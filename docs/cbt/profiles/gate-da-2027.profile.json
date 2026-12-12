@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "id": "gate-da-2027",
+  "code": "GATE-DA-2027",
+  "family": "GATE",
+  "authority": "IIT_MADRAS",
+  "name": "GATE 2027 Data Science and Artificial Intelligence",
+  "shortName": "GATE DA 2027",
+  "subjectCode": "DA",
+  "subjectName": "Data Science and Artificial Intelligence",
+  "examYear": 2027,
+  "session": null,
+  "version": "1.1.0",
+  "status": "published",
+  "publishedAt": "2026-12-12",
+  "effectiveFrom": "2026-12-12",
+  "effectiveTo": null,
+  "supersedes": null,
+  "durationMinutes": 180,
+  "totalQuestions": 65,
+  "totalMarks": 100,
+  "questionTypes": ["single", "multiple", "numeric"],
+  "presentationTypes": [
+    "text",
+    "passage",
+    "table",
+    "diagram",
+    "code",
+    "mathematical",
+    "data-interpretation"
+  ],
+  "sections": [
+    {
+      "id": "general-aptitude",
+      "code": "GA",
+      "name": "General Aptitude",
+      "kind": "general-aptitude",
+      "order": 1,
+      "questionCount": 10,
+      "marks": 15,
+      "questionRules": [
+        { "responseType": "single", "marks": 1, "count": 5 },
+        { "responseType": "single", "marks": 2, "count": 5 }
+      ],
+      "language": { "default": "en", "available": ["en"] },
+      "instructions": [
+        "10 questions, 15 marks: 5 questions carrying 1 mark each and 5 questions carrying 2 marks each.",
+        "GA is a common section for all GATE 2027 papers."
+      ]
+    },
+    {
+      "id": "data-science-ai",
+      "code": "DS-AI",
+      "name": "Data Science and Artificial Intelligence",
+      "kind": "subject",
+      "order": 2,
+      "questionCount": 55,
+      "marks": 85,
+      "questionRules": [
+        { "responseType": "single", "marks": 1 },
+        { "responseType": "single", "marks": 2 },
+        { "responseType": "multiple", "marks": 1 },
+        { "responseType": "multiple", "marks": 2 },
+        { "responseType": "numeric", "marks": 1 },
+        { "responseType": "numeric", "marks": 2 }
+      ],
+      "language": { "default": "en", "available": ["en"] },
+      "instructions": [
+        "55 subject questions, 85 marks. Questions carry 1 or 2 marks each.",
+        "There is no separate Engineering Mathematics component in the DA paper; the full 85 subject marks come from the DA syllabus (Probability & Statistics, Linear Algebra, Calculus & Optimization, Programming/Data Structures & Algorithms, Database Management & Warehousing, Machine Learning, AI).",
+        "The 1-mark/2-mark split inside the subject component is not published officially; NETPrep's blueprint distribution is a platform choice."
+      ]
+    }
+  ],
+  "marking": {
+    "correct": "full-marks",
+    "incorrect": {
+      "single": {
+        "mode": "fraction-of-question-marks",
+        "fraction": { "numerator": 1, "denominator": 3 }
+      },
+      "multiple": {
+        "mode": "none",
+        "partialMarking": false,
+        "requiresExactMatch": true
+      },
+      "numeric": {
+        "mode": "none",
+        "partialMarking": false
+      }
+    },
+    "numeric": {
+      "precision": 2,
+      "defaultTolerance": 0,
+      "toleranceMode": "none"
+    },
+    "droppedQuestion": "award-all"
+  },
+  "language": {
+    "default": "en",
+    "available": ["en"],
+    "bilingual": false,
+    "fallback": "en",
+    "note": "GATE papers are administered in English only."
+  },
+  "navigation": {
+    "allowBackwardNavigation": true,
+    "allowSectionSwitching": true,
+    "allowReviewMarking": true,
+    "allowAnswerChange": true,
+    "autoSubmitOnExpiry": true,
+    "sectionLocking": "none",
+    "showQuestionPalette": true,
+    "showSectionTimer": false,
+    "questionOrder": "fixed",
+    "optionOrder": "fixed",
+    "calculator": "virtual"
+  },
+  "result": {
+    "roundingDecimals": 2,
+    "clampTotalToZero": false,
+    "includeSectionBreakdown": true,
+    "includeQuestionBreakdown": true,
+    "accuracyBasis": "attempted",
+    "showNegativePenalty": true
+  },
+  "selection": {
+    "mode": "blueprint",
+    "allowQuestionReuse": false,
+    "requireVerifiedQuestions": true,
+    "allowedDifficulties": ["easy", "medium", "hard"],
+    "maxQuestionsPerTopic": null
+  },
+  "instructions": [
+    "The paper contains 65 questions worth 100 marks in a single 180-minute session; the examination terminates automatically when the timer reaches zero.",
+    "General Aptitude contains 10 questions worth 15 marks (5 one-mark and 5 two-mark questions).",
+    "Data Science and Artificial Intelligence contains 55 questions worth 85 marks.",
+    "Questions are of three types: Multiple Choice (MCQ, one correct of four), Multiple Select (MSQ, one or more correct of four) and Numerical Answer Type (NAT, a signed real number entered on the virtual numeric keypad).",
+    "For a 1-mark MCQ, 1/3 mark is deducted for a wrong answer; for a 2-mark MCQ, 2/3 mark is deducted for a wrong answer.",
+    "MSQ and NAT questions carry no negative marking and no partial marking; an MSQ earns full marks only for the exact correct combination.",
+    "NAT answers use the decimal places stated in each question; round off only at the end of the calculation.",
+    "An on-screen virtual scientific calculator is available; physical calculators and electronic devices are prohibited in the real examination.",
+    "The GATE 2027 syllabus for this paper has been revised; question content follows the official 2027 syllabus."
+  ],
+  "sources": [
+    {
+      "title": "GATE 2027 Information Brochure (IIT Madras), sections 4, 7.1, 7.2.1, 7.3",
+      "url": "https://gate2027ib.iitm.ac.in/GATE2027-IB.pdf",
+      "authority": "IIT_MADRAS",
+      "documentType": "information-bulletin",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "title": "GATE 2027 Question Paper Pattern (official page)",
+      "url": "https://gate2027.iitm.ac.in/question_paper_pattern",
+      "authority": "IIT_MADRAS",
+      "documentType": "pattern",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "title": "GATE 2027 — DA: Data Science and Artificial Intelligence syllabus (revised for 2027)",
+      "url": "https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/DA_GATE2027_Syllabus.pdf",
+      "authority": "IIT_MADRAS",
+      "documentType": "syllabus",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "title": "GATE 2027 — GA: General Aptitude syllabus (common section)",
+      "url": "https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/GA_GATE2027_Syllabus.pdf",
+      "authority": "IIT_MADRAS",
+      "documentType": "syllabus",
+      "retrievedAt": "2026-12-12"
+    }
+  ],
+  "metadata": {
+    "officialPattern": true,
+    "generalAptitudeQuestions": 10,
+    "generalAptitudeMarks": 15,
+    "generalAptitudeOneMarkQuestions": 5,
+    "generalAptitudeTwoMarkQuestions": 5,
+    "dataScienceQuestions": 55,
+    "dataScienceMarks": 85,
+    "engineeringMathematicsMarks": 0,
+    "negativeMarkingFractions": "1/3 for 1-mark MCQ, 2/3 for 2-mark MCQ (exact rationals)",
+    "msqNegativeMarking": false,
+    "natNegativeMarking": false,
+    "droppedQuestionPolicy": "award-all (NETPrep platform policy; not published by GATE)",
+    "calculator": "virtual scientific (on-screen)",
+    "compensatoryTimeMinutes": 60,
+    "compensatoryTimeRule": "20 minutes per hour; 60 minutes for the 3-hour examination, automatic for scribe users",
+    "syllabusRevisedFor2027": true,
+    "paperIntroducedInGate": 2024,
+    "examDates": "2027-02-06, 07, 13, 14, 20, 21",
+    "sourceCheckedAt": "2026-12-12"
+  }
+}

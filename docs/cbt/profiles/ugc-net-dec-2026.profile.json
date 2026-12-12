@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "id": "ugc-net-dec-2026",
+  "code": "UGC-NET-DEC-2026",
+  "family": "UGC_NET",
+  "authority": "NTA",
+  "name": "UGC NET December 2026 — Paper I + Paper II Computer Science and Applications",
+  "shortName": "UGC NET Dec 2026",
+  "subjectCode": "87",
+  "subjectName": "Computer Science & Applications",
+  "examYear": 2026,
+  "session": "December",
+  "version": "1.1.0",
+  "status": "published",
+  "publishedAt": "2026-12-12",
+  "effectiveFrom": "2026-10-16",
+  "effectiveTo": null,
+  "supersedes": null,
+  "durationMinutes": 180,
+  "totalQuestions": 150,
+  "totalMarks": 300,
+  "questionTypes": ["single"],
+  "presentationTypes": [
+    "text",
+    "passage",
+    "table",
+    "diagram",
+    "code",
+    "mathematical",
+    "data-interpretation"
+  ],
+  "sections": [
+    {
+      "id": "paper-1",
+      "code": "P1",
+      "name": "Paper I: General Paper on Teaching & Research Aptitude",
+      "kind": "paper",
+      "order": 1,
+      "questionCount": 50,
+      "marks": 100,
+      "questionRules": [
+        { "responseType": "single", "marks": 2, "count": 50 }
+      ],
+      "language": { "default": "en", "available": ["en", "hi"] },
+      "instructions": [
+        "50 compulsory questions, 2 marks each, 100 marks total. Five questions are set from each of the ten official Paper I modules.",
+        "No negative marking.",
+        "Available in English and Hindi."
+      ]
+    },
+    {
+      "id": "paper-2",
+      "code": "P2",
+      "name": "Paper II: Computer Science & Applications (subject code 87)",
+      "kind": "paper",
+      "order": 2,
+      "questionCount": 100,
+      "marks": 200,
+      "questionRules": [
+        { "responseType": "single", "marks": 2, "count": 100 }
+      ],
+      "language": { "default": "en", "available": ["en", "hi"] },
+      "instructions": [
+        "100 compulsory questions, 2 marks each, 200 marks total.",
+        "No negative marking.",
+        "Official unit-wise question distribution is not published; NETPrep's blueprint distribution across the ten units is a platform choice."
+      ]
+    }
+  ],
+  "marking": {
+    "correct": "full-marks",
+    "incorrect": {
+      "single": { "mode": "none" },
+      "multiple": {
+        "mode": "none",
+        "partialMarking": false,
+        "requiresExactMatch": true
+      },
+      "numeric": {
+        "mode": "none",
+        "partialMarking": false
+      }
+    },
+    "numeric": {
+      "precision": 2,
+      "defaultTolerance": 0,
+      "toleranceMode": "none"
+    },
+    "droppedQuestion": "award-attempted"
+  },
+  "language": {
+    "default": "en",
+    "available": ["en", "hi"],
+    "bilingual": true,
+    "fallback": "en",
+    "note": "Papers are bilingual (English and Hindi); the English version is treated as final in case of any ambiguity. NETPrep shows reviewed Hindi translations where available and falls back to English otherwise."
+  },
+  "navigation": {
+    "allowBackwardNavigation": true,
+    "allowSectionSwitching": true,
+    "allowReviewMarking": true,
+    "allowAnswerChange": true,
+    "autoSubmitOnExpiry": true,
+    "sectionLocking": "none",
+    "showQuestionPalette": true,
+    "showSectionTimer": false,
+    "questionOrder": "fixed",
+    "optionOrder": "fixed",
+    "calculator": "none"
+  },
+  "result": {
+    "roundingDecimals": 2,
+    "clampTotalToZero": false,
+    "includeSectionBreakdown": true,
+    "includeQuestionBreakdown": true,
+    "accuracyBasis": "attempted",
+    "showNegativePenalty": false
+  },
+  "selection": {
+    "mode": "blueprint",
+    "allowQuestionReuse": false,
+    "requireVerifiedQuestions": true,
+    "allowedDifficulties": ["easy", "medium", "hard"],
+    "maxQuestionsPerTopic": null
+  },
+  "instructions": [
+    "The examination is a single 180-minute session with no break between Paper I and Paper II; both papers remain open for the whole session and there is no separate time limit per paper.",
+    "Paper I contains 50 compulsory questions worth 100 marks; Paper II contains 100 compulsory questions worth 200 marks; every question carries 2 marks.",
+    "Each correct response awards 2 marks; there is no negative marking.",
+    "Only questions with a saved answer are evaluated, whether or not they are marked for review; unsaved or unanswered questions are never evaluated.",
+    "If a question is dropped or found wrong after the examination, 2 marks are awarded only to candidates who attempted it; if more than one option is correct, any of the correct options earns 2 marks.",
+    "Answers are selected with the mouse only; the keyboard is disabled; there are no typed or numerical-entry questions.",
+    "Use Save & Next to record an answer; a selected but unsaved answer is not recorded. Clear Response removes a saved answer. Answers can be changed until the timer reaches zero.",
+    "The two papers are shown as sections on the top bar; you may move between them and between questions at any time.",
+    "English and Hindi presentation are available; in case of ambiguity the English text is authoritative.",
+    "The combined paper is worth 300 marks."
+  ],
+  "sources": [
+    {
+      "title": "Updated Information Bulletin of UGC-NET December 2026 (as on 16.10.2026), Ch 3.2, 3.4, 3.5, 4.2, Annexure II & IX",
+      "url": "https://cdnbbsr.s3waas.gov.in/s301eee509ee2f68dc6014898c309e86bf/uploads/2026/10/20261016860019603.pdf",
+      "authority": "NTA",
+      "documentType": "information-bulletin",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "title": "UGC-NET Information Bulletin index (NTA portal)",
+      "url": "https://ugcnet.nta.nic.in/information-bulletin",
+      "authority": "NTA",
+      "documentType": "other",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "title": "UGC NET Bureau — Syllabus: General Paper on Teaching & Research Aptitude, Paper I, Code 00",
+      "url": "https://www.ugcnetonline.in/showPdf.php?p1=NTA_All_R_Syllabus/00-Paper-I/Paper-I_English.pdf",
+      "authority": "NTA",
+      "documentType": "syllabus",
+      "retrievedAt": "2026-12-12"
+    },
+    {
+      "title": "UGC NET Bureau — Syllabus: Computer Science and Applications, Code 87 (English Only version)",
+      "url": "https://www.ugcnetonline.in/showPdf.php?p1=NTA_All_R_Syllabus/87/Computer%20Science%20and%20Applications_English%20Only.pdf",
+      "authority": "NTA",
+      "documentType": "syllabus",
+      "retrievedAt": "2026-12-12"
+    }
+  ],
+  "metadata": {
+    "officialPattern": true,
+    "paper1Questions": 50,
+    "paper1Marks": 100,
+    "paper2Questions": 100,
+    "paper2Marks": 200,
+    "marksPerCorrectAnswer": 2,
+    "negativeMarking": false,
+    "breakBetweenPapers": false,
+    "paperOneUnits": 10,
+    "paperTwoUnits": 10,
+    "paperOneQuestionsPerUnit": 5,
+    "bilingual": true,
+    "unitCoverage": "official",
+    "compensatoryTimeMinutes": 60,
+    "compensatoryTimeRule": "min 20 minutes per hour; min 1 hour for a 3-hour examination for eligible benchmark-disability candidates",
+    "droppedQuestionRule": "award-attempted (bulletin Ch 3.5 item 6c)",
+    "examDates": "2026-12-14 to 2026-12-18 and 2026-12-21",
+    "sourceCheckedAt": "2026-12-12"
+  }
+}
