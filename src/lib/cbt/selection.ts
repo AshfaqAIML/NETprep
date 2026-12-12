@@ -8,12 +8,10 @@
  * attempt is created.
  */
 
-import { findSection } from '../exam/blueprint'
+import { findSection, getLeafSections } from '../exam/blueprint'
 import {
   UGC_FULL_PAPER_UNIT_QUESTION_COUNT,
   ugcUnitByCode,
-  ugcUnitsForPaper,
-  type UgcPaper,
 } from '../exam/ugc-units'
 import type { ExamProfile, ExamSection } from '../exam/types'
 import type {
@@ -130,17 +128,18 @@ function selectSingleSection(
 }
 
 /**
- * Assign 1/2-mark slots to a GATE subject component. The official pattern fixes
- * the component's marks, not its individual question count, so we derive the
- * number of two-mark questions from `marks - count`.
+ * Assign 1/2-mark slots to a marks-fixed section (e.g. a GATE subject
+ * component). The official pattern fixes the component's marks, not its
+ * individual question count, so the planned count comes from the section's
+ * `selection.plannedCount` (or its official `questionCount` when one exists)
+ * and the number of two-mark questions is derived from `marks - count`.
  */
-function selectGateSubjectSection(
-  profile: ExamProfile,
-  sectionId: string,
+function selectMarksFixedSection(
+  section: ExamSection,
   pool: CbtQuestionCandidate[],
   count: number,
 ): CbtSelectionAssignment[] {
-  const section = requireSection(profile, sectionId)
+  const sectionId = section.id
   const twoMarkCount = section.marks - count
   if (twoMarkCount < 0 || twoMarkCount > count) {
     throw new CbtSelectionError(
@@ -203,12 +202,17 @@ function selectGateSubjectSection(
   ]
 }
 
-function selectGateGeneralAptitude(
-  profile: ExamProfile,
+/**
+ * Fixed-slot section semantics (e.g. GATE General Aptitude): the official
+ * pattern fixes both the count and the marks of every response type, so the
+ * question rules provide the exact mark slots. Easier questions get the
+ * one-mark slots; harder questions get two marks.
+ */
+function selectFixedSlotSection(
+  section: ExamSection,
   pool: CbtQuestionCandidate[],
 ): CbtSelectionAssignment[] {
-  const sectionId = 'general-aptitude'
-  const section = requireSection(profile, sectionId)
+  const sectionId = section.id
   const slots = fixedMarksForSection(section)
   const count = slots.length
   const eligible = pool.filter((question) => question.responseType === 'single')
@@ -235,34 +239,42 @@ function selectGateGeneralAptitude(
 }
 
 /**
- * Select an official-unit-complete UGC paper. Each of the ten syllabus units
- * contributes exactly `perUnit` questions, so a full paper covers the whole
- * syllabus instead of exhausting whichever topics happen to be largest.
+ * Topic-balanced section semantics (e.g. a UGC paper): the section declares
+ * its official topic ids (`selection.topicIds`), and the selector draws an
+ * equal share from each topic so a full paper covers the whole syllabus
+ * instead of exhausting whichever topics happen to be largest.
  */
-function selectUgcPaperSection(
+function selectTopicBalancedSection(
   profile: ExamProfile,
-  paper: UgcPaper,
-  sectionId: string,
+  section: ExamSection,
   pool: CbtQuestionCandidate[],
-  perUnit: number,
 ): CbtSelectionAssignment[] {
-  const section = requireSection(profile, sectionId)
+  const sectionId = section.id
+  const topicIds = section.selection?.topicIds ?? []
+  const count = section.questionCount
+  if (topicIds.length === 0 || count === null) {
+    throw new CbtSelectionError(
+      `Section "${sectionId}" declares topic-balanced selection without topics or a fixed question count`,
+    )
+  }
+  if (count % topicIds.length !== 0) {
+    throw new CbtSelectionError(
+      `Section "${sectionId}" has ${count} questions which cannot be split evenly across ${topicIds.length} topics`,
+    )
+  }
   const marks = singleMarkValue(section)
+  const perTopic = count / topicIds.length
   const assignments: CbtSelectionAssignment[] = []
   const shortfalls: string[] = []
 
-  for (const unit of ugcUnitsForPaper(paper)) {
+  for (const topicId of topicIds) {
     const eligible = pool.filter(
       (question) =>
-        question.paper === paper &&
-        question.responseType === 'single' &&
-        question.syllabusUnit === unit.code,
+        question.responseType === 'single' && question.syllabusUnit === topicId,
     )
-    const selected = roundRobinByTopic(eligible, perUnit)
-    if (selected.length < perUnit) {
-      shortfalls.push(
-        `${unit.code} ${unit.shortName} (${selected.length}/${perUnit})`,
-      )
+    const selected = roundRobinByTopic(eligible, perTopic)
+    if (selected.length < perTopic) {
+      shortfalls.push(`${topicId} (${selected.length}/${perTopic})`)
       continue
     }
     for (const candidate of selected) {
@@ -272,45 +284,8 @@ function selectUgcPaperSection(
 
   if (shortfalls.length > 0) {
     throw new CbtSelectionError(
-      `Section "${sectionId}" is missing official-unit coverage: ${shortfalls.join(', ')}`,
+      `Section "${sectionId}" is missing topic coverage: ${shortfalls.join(', ')}`,
     )
-  }
-  return assignments
-}
-
-export function selectUgcPaper(
-  profile: ExamProfile,
-  paperOnePool: CbtQuestionCandidate[],
-  paperTwoPool: CbtQuestionCandidate[],
-): CbtSelectionAssignment[] {
-  const assignments: CbtSelectionAssignment[] = []
-  const paperOne = findSection(profile, 'paper-1')
-  const paperTwo = findSection(profile, 'paper-2')
-
-  if (paperOne) {
-    assignments.push(
-      ...selectUgcPaperSection(
-        profile,
-        'I',
-        'paper-1',
-        paperOnePool,
-        UGC_FULL_PAPER_UNIT_QUESTION_COUNT.I,
-      ),
-    )
-  }
-  if (paperTwo) {
-    assignments.push(
-      ...selectUgcPaperSection(
-        profile,
-        'II',
-        'paper-2',
-        paperTwoPool,
-        UGC_FULL_PAPER_UNIT_QUESTION_COUNT.II,
-      ),
-    )
-  }
-  if (assignments.length === 0) {
-    throw new CbtSelectionError(`Profile ${profile.code} has no UGC paper sections`)
   }
   return assignments
 }
@@ -354,124 +329,92 @@ export function selectUgcUnitPractice(
   return selected.map((candidate) => ({ candidate, sectionId, marks }))
 }
 
-export function selectGateCsPaper(
-  profile: ExamProfile,
-  generalAptitudePool: CbtQuestionCandidate[],
-  engineeringMathematicsPool: CbtQuestionCandidate[],
-  computerSciencePool: CbtQuestionCandidate[],
-): CbtSelectionAssignment[] {
-  const assignments: CbtSelectionAssignment[] = []
-  assignments.push(
-    ...selectGateGeneralAptitude(
-      profile,
-      generalAptitudePool.filter((question) => question.paper === 'I'),
-    ),
-  )
+/**
+ * Question pools for paper selection, keyed by the pool names the examination
+ * profiles declare on their leaf sections (`selection.poolKey`). Known keys
+ * include `paperOne`, `paperTwo`, `generalAptitude`, `engineeringMathematics`,
+ * `computerScience` and `dataScience`; any future profile may introduce more.
+ */
+export type CbtSelectionPools = Record<string, CbtQuestionCandidate[] | undefined>
 
-  const em = requireSection(profile, 'engineering-mathematics')
-  const emCount = 10
-  assignments.push(
-    ...selectGateSubjectSection(
-      profile,
-      'engineering-mathematics',
-      engineeringMathematicsPool.filter((question) => question.paper === 'II'),
-      emCount,
-    ),
-  )
-
-  const cs = requireSection(profile, 'computer-science')
-  const subject = findSection(profile, 'subject')
-  const subjectCount = subject?.questionCount ?? 55
-  const csCount = subjectCount - emCount
-  assignments.push(
-    ...selectGateSubjectSection(
-      profile,
-      'computer-science',
-      computerSciencePool.filter((question) => question.paper === 'II'),
-      csCount,
-    ),
-  )
-
-  // A guard for future profile edits: every leaf section's marks must be
-  // exactly satisfied by the selected assignments.
-  for (const section of [em, cs]) {
-    const actual = assignments
-      .filter((assignment) => assignment.sectionId === section.id)
-      .reduce((sum, assignment) => sum + assignment.marks, 0)
-    if (actual !== section.marks) {
-      throw new CbtSelectionError(
-        `Section "${section.id}" selected ${actual} marks but the profile requires ${section.marks}`,
-      )
-    }
-  }
-
-  return assignments
-}
-
-export function selectGateDaPaper(
-  profile: ExamProfile,
-  generalAptitudePool: CbtQuestionCandidate[],
-  dataSciencePool: CbtQuestionCandidate[],
-): CbtSelectionAssignment[] {
-  const assignments: CbtSelectionAssignment[] = []
-  assignments.push(
-    ...selectGateGeneralAptitude(
-      profile,
-      generalAptitudePool.filter((question) => question.paper === 'I'),
-    ),
-  )
-  const da = requireSection(profile, 'data-science-ai')
-  const count = da.questionCount ?? 55
-  assignments.push(
-    ...selectGateSubjectSection(
-      profile,
-      'data-science-ai',
-      dataSciencePool.filter((question) => question.paper === 'II'),
-      count,
-    ),
-  )
-  return assignments
+function poolForSection(
+  pools: CbtSelectionPools,
+  section: ExamSection,
+): CbtQuestionCandidate[] {
+  const key = section.selection?.poolKey ?? section.id
+  return pools[key] ?? pools[section.id] ?? []
 }
 
 /**
- * Dispatch by profile code. Unknown profiles fall back to a section-aware
- * generic selector using the supplied pools keyed by section id.
+ * Assemble one leaf section from its own configuration.
+ *
+ * The dispatch is driven purely by the section's declared question rules and
+ * selection settings — never by the exam family or profile code:
+ *
+ * 1. rules with fixed counts -> fixed-slot semantics (exact mark slots);
+ * 2. a single denomination with declared topics -> topic-balanced semantics;
+ * 3. a single denomination -> uniform single-response semantics;
+ * 4. otherwise -> marks-fixed semantics (plannedCount, 1/2-mark derivation).
+ */
+function selectLeafSection(
+  profile: ExamProfile,
+  section: ExamSection,
+  pool: CbtQuestionCandidate[],
+): CbtSelectionAssignment[] {
+  if (fixedMarksForSection(section).length > 0) {
+    return selectFixedSlotSection(section, pool)
+  }
+
+  const denominations = Array.from(
+    new Set(section.questionRules.map((rule) => rule.marks)),
+  )
+  const count = section.questionCount ?? section.selection?.plannedCount ?? null
+
+  if (denominations.length === 1) {
+    if (section.selection?.topicIds?.length && section.questionCount !== null) {
+      return selectTopicBalancedSection(profile, section, pool)
+    }
+    if (count !== null) {
+      return selectSingleSection(profile, section.id, pool, count)
+    }
+  }
+
+  if (count === null) {
+    throw new CbtSelectionError(
+      `Section "${section.id}" declares neither an official question count nor a planned count; cannot assemble`,
+    )
+  }
+  return selectMarksFixedSection(section, pool, count)
+}
+
+/**
+ * Configuration-driven paper selection (Prompt 5).
+ *
+ * The dispatcher walks the profile's leaf sections and assembles each from the
+ * pool named by its `selection.poolKey`. Sectional practice profiles are
+ * recognised by `metadata.unitPractice`. No exam-specific condition (family
+ * or profile code) appears here: adding a new examination requires only a new
+ * profile, not a selector change.
  */
 export function selectCbtPaper(
   profile: ExamProfile,
-  pools: {
-    paperOne?: CbtQuestionCandidate[]
-    paperTwo?: CbtQuestionCandidate[]
-    generalAptitude?: CbtQuestionCandidate[]
-    engineeringMathematics?: CbtQuestionCandidate[]
-    computerScience?: CbtQuestionCandidate[]
-    dataScience?: CbtQuestionCandidate[]
-  },
+  pools: CbtSelectionPools,
 ): CbtSelectionAssignment[] {
-  if (profile.family === 'UGC_NET') {
-    if (profile.metadata?.unitPractice === true) {
-      return selectUgcUnitPractice(profile, [
-        ...(pools.paperOne ?? []),
-        ...(pools.paperTwo ?? []),
-      ])
-    }
-    return selectUgcPaper(
-      profile,
-      pools.paperOne ?? [],
-      pools.paperTwo ?? [],
+  if (profile.metadata?.unitPractice === true) {
+    return selectUgcUnitPractice(profile, [
+      ...(pools.paperOne ?? []),
+      ...(pools.paperTwo ?? []),
+    ])
+  }
+
+  const assignments: CbtSelectionAssignment[] = []
+  for (const node of getLeafSections(profile)) {
+    assignments.push(
+      ...selectLeafSection(profile, node.section, poolForSection(pools, node.section)),
     )
   }
-  if (profile.code === 'GATE-DA-2027') {
-    return selectGateDaPaper(
-      profile,
-      pools.generalAptitude ?? pools.paperOne ?? [],
-      pools.dataScience ?? pools.paperTwo ?? [],
-    )
+  if (assignments.length === 0) {
+    throw new CbtSelectionError(`Profile ${profile.code} defines no selectable sections`)
   }
-  return selectGateCsPaper(
-    profile,
-    pools.generalAptitude ?? pools.paperOne ?? [],
-    pools.engineeringMathematics ?? pools.paperTwo ?? [],
-    pools.computerScience ?? pools.paperTwo ?? [],
-  )
+  return assignments
 }

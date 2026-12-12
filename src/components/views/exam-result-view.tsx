@@ -311,7 +311,7 @@ export function ExamResultView() {
           <div className="border-b border-slate-700 bg-slate-900 px-5 py-5 text-white">
             <div className="flex flex-wrap items-center gap-2">
               <Badge className="border-white/30 bg-white/10 text-white">
-                {result.profile.family === 'GATE' ? 'GATE' : 'UGC NET'}
+                {result.profile.family.replace(/_/g, ' ')}
               </Badge>
               <Badge className="border-white/30 bg-white/10 text-white">
                 {result.submittedReason === 'timer_expired'

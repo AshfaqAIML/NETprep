@@ -29,7 +29,9 @@ import type {
 } from '@/lib/cbt/types'
 
 function familyLabel(profile: CbtProfileSummary): string {
-  return profile.family === 'GATE' ? 'GATE' : 'UGC NET'
+  // Render the profile's configured family as a label; no family-specific
+  // branch so future examinations need only a new profile.
+  return profile.family.replace(/_/g, ' ')
 }
 
 function responseTypeLabel(type: 'single' | 'multiple' | 'numeric'): string {

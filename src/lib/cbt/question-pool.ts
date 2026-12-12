@@ -206,6 +206,12 @@ export interface CbtPoolStats {
   dataScience: number
   /** Deliverable single-response count keyed by official unit code (P1-U01 …). */
   unitSingleCounts: Record<string, number>
+  /**
+   * Deliverable question count keyed by the pool names examination profiles
+   * declare on their leaf sections (`selection.poolKey`). Mirrors the named
+   * fields above so the availability engine can be configuration-driven.
+   */
+  poolCounts: Record<string, number>
   totalDeliverable: number
 }
 
@@ -265,6 +271,18 @@ export function computePoolStats(pool: CbtQuestionCandidate[]): CbtPoolStats {
     computerScience: pool.filter(isComputerScienceCandidate).length,
     dataScience: pool.filter(isDataScienceCandidate).length,
     unitSingleCounts: computeUnitSingleCounts(pool),
+    poolCounts: {
+      paperOne: pool.filter(
+        (question) => question.paper === 'I' && question.responseType === 'single',
+      ).length,
+      paperTwo: pool.filter(
+        (question) => question.paper === 'II' && question.responseType === 'single',
+      ).length,
+      generalAptitude: pool.filter(isGeneralAptitudeCandidate).length,
+      engineeringMathematics: pool.filter(isEngineeringMathematicsCandidate).length,
+      computerScience: pool.filter(isComputerScienceCandidate).length,
+      dataScience: pool.filter(isDataScienceCandidate).length,
+    },
     totalDeliverable: pool.length,
   }
 }

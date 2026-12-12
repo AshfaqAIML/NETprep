@@ -19,6 +19,7 @@ import type {
   SourceReference,
   SectionLanguageConfig,
 } from '../types'
+import { ugcUnitsForPaper } from '../ugc-units'
 
 export const ALL_PRESENTATION_TYPES: QuestionPresentationType[] = [
   'text',
@@ -328,7 +329,11 @@ export function ugcPaperOneSection(): ExamSection {
     marks: 100,
     questionRules: ugcSingleCorrectRules(50),
     language: ugcPaperOneLanguage(),
-    selection: { poolKey: 'paperOne' },
+    selection: {
+      poolKey: 'paperOne',
+      // Official unit codes: the selector draws an equal share from each unit.
+      topicIds: ugcUnitsForPaper('I').map((unit) => unit.code),
+    },
     instructions: [
       '50 compulsory questions, 2 marks each, 100 marks total.',
       'No negative marking.',
@@ -348,7 +353,11 @@ export function ugcPaperTwoSection(): ExamSection {
     marks: 200,
     questionRules: ugcSingleCorrectRules(100),
     language: ugcPaperTwoLanguage(),
-    selection: { poolKey: 'paperTwo' },
+    selection: {
+      poolKey: 'paperTwo',
+      // Official unit codes: the selector draws an equal share from each unit.
+      topicIds: ugcUnitsForPaper('II').map((unit) => unit.code),
+    },
     instructions: [
       '100 compulsory questions, 2 marks each, 200 marks total.',
       'No negative marking.',
