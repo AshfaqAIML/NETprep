@@ -21,10 +21,38 @@ import type {
   ResultConfig,
   ScoreCounts,
   SectionScore,
+  AccessibilityConfig,
 } from '../exam/types'
 
 export type CbtAttemptStatus = 'in_progress' | 'submitted' | 'abandoned'
 export type CbtSubmittedReason = 'manual' | 'timer_expired'
+
+/**
+ * Interface configuration frozen into a paper snapshot (Prompt 6).
+ *
+ * A verbatim copy of the profile `NavigationConfig` plus the display
+ * capabilities announced by the profile's accessibility policy. It contains
+ * no answer material, so the sanitized paper delivers it to the browser; the
+ * server enforces the same values inside `saveAttempt`. Snapshots frozen
+ * before Prompt 6 have no block and resolve to permissive defaults.
+ */
+export interface CbtPaperNavigation {
+  allowBackwardNavigation: boolean
+  allowSectionSwitching: boolean
+  allowReviewMarking: boolean
+  allowAnswerChange: boolean
+  autoSubmitOnExpiry: boolean
+  sectionLocking: 'none' | 'sequential'
+  showQuestionPalette: boolean
+  showSectionTimer: boolean
+  questionOrder: 'fixed' | 'randomized'
+  optionOrder: 'fixed' | 'randomized'
+  calculator: 'none' | 'virtual'
+  display: {
+    fontScaling: boolean
+    highContrast: boolean
+  }
+}
 
 export interface CbtCandidate {
   name: string
@@ -139,6 +167,10 @@ export interface CbtPaperSnapshot {
   generatedAt: string
   /** Languages offered by the profile. Optional for pre-language snapshots. */
   language?: CbtPaperLanguage
+  /** Interface configuration (Prompt 6). Optional for pre-Prompt-6 snapshots. */
+  navigation?: CbtPaperNavigation
+  /** Candidate-facing instructions (Prompt 6). Optional for legacy snapshots. */
+  instructions?: string[]
   sections: CbtPaperSection[]
   questions: CbtAttemptQuestion[]
 }
@@ -183,6 +215,10 @@ export interface CbtSanitizedPaper {
   subjectName: string | null
   generatedAt: string
   language?: CbtPaperLanguage
+  /** Interface configuration driving the runner (Prompt 6). */
+  navigation?: CbtPaperNavigation
+  /** Candidate-facing instructions, viewable during the examination. */
+  instructions?: string[]
   sections: CbtPaperSection[]
   questions: CbtSanitizedQuestion[]
 }
@@ -308,6 +344,8 @@ export interface CbtProfileSummary {
   language: LanguageConfig
   navigation: NavigationConfig
   result: ResultConfig
+  /** Accessibility policy (Prompt 5) — optional for legacy summaries. */
+  accessibility?: AccessibilityConfig
   instructions: string[]
   publishedAt: string | null
   effectiveFrom: string | null

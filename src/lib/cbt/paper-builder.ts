@@ -25,6 +25,7 @@ import type {
   CbtAttemptQuestion,
   CbtNegativeMarking,
   CbtOption,
+  CbtPaperNavigation,
   CbtPaperSection,
   CbtPaperSnapshot,
   CbtQuestionCandidate,
@@ -163,6 +164,33 @@ function answerKey(
       ...(candidate.numericPrecision !== null
         ? { precision: clampPrecision(candidate.numericPrecision) }
         : {}),
+    },
+  }
+}
+
+/**
+ * Freeze the profile's interface configuration (navigation + accessibility
+ * display capabilities + candidate instructions) into the paper snapshot so
+ * the attempt always resolves to the exact rules it was started under
+ * (Prompt 6). The block is client-safe: no answer material is involved.
+ */
+function navigationForProfile(profile: ExamProfile): CbtPaperNavigation {
+  const accessibility = profile.accessibility
+  return {
+    allowBackwardNavigation: profile.navigation.allowBackwardNavigation,
+    allowSectionSwitching: profile.navigation.allowSectionSwitching,
+    allowReviewMarking: profile.navigation.allowReviewMarking,
+    allowAnswerChange: profile.navigation.allowAnswerChange,
+    autoSubmitOnExpiry: profile.navigation.autoSubmitOnExpiry,
+    sectionLocking: profile.navigation.sectionLocking,
+    showQuestionPalette: profile.navigation.showQuestionPalette,
+    showSectionTimer: profile.navigation.showSectionTimer,
+    questionOrder: profile.navigation.questionOrder,
+    optionOrder: profile.navigation.optionOrder,
+    calculator: profile.navigation.calculator,
+    display: {
+      fontScaling: accessibility?.fontScalingAvailable ?? true,
+      highContrast: accessibility?.highContrastAvailable ?? true,
     },
   }
 }
@@ -334,6 +362,8 @@ export function buildCbtPaperFromAssignments(
       available: [...profile.language.available],
       bilingual: profile.language.bilingual,
     },
+    navigation: navigationForProfile(profile),
+    instructions: [...profile.instructions],
     sections,
     questions,
   }

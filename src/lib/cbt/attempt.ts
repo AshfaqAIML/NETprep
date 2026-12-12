@@ -47,6 +47,12 @@ import {
   reportIntegrityFailure,
   verifyResponsesChain,
 } from './attempt-integrity'
+import {
+  canChangeAnswer,
+  canMarkForReview,
+  canNavigateToQuestion,
+  navigationForSnapshot,
+} from './navigation'
 
 export class CbtAttemptError extends Error {
   readonly statusCode: number
@@ -430,6 +436,8 @@ function sanitizePaper(
     subjectName: snapshot.subjectName,
     generatedAt: snapshot.generatedAt,
     language: snapshot.language,
+    navigation: snapshot.navigation,
+    instructions: snapshot.instructions,
     sections: snapshot.sections,
     questions,
   }
@@ -737,6 +745,14 @@ async function finalizeExpired(row: ExamAttemptRow, now: Date): Promise<ExamAtte
   if (row.status !== 'in_progress' || now.getTime() < row.expiresAt.getTime()) {
     return row
   }
+  // Prompt 6: profiles may disable auto-submission at timer zero. The
+  // server clock still ends the examination (writes are refused, remaining
+  // time reads zero), but the stored attempt waits for the candidate's
+  // manual submission.
+  const navigation = navigationForSnapshot(parseSnapshot(row))
+  if (!navigation.autoSubmitOnExpiry) {
+    return row
+  }
   return finalizeWithResponses(row, 'timer_expired', parseResponses(row), now)
 }
 
@@ -917,6 +933,11 @@ export async function saveAttempt(
   const questions = new Map(snapshot.questions.map((question) => [question.id, question]))
   let responses = parseResponses(row)
 
+  // Interface configuration frozen with the paper drives server-side
+  // enforcement (Prompt 6). Legacy snapshots without a block resolve to the
+  // permissive defaults, so existing attempts are unaffected.
+  const navigation = navigationForSnapshot(snapshot)
+
   if (input.response) {
     const question = questions.get(input.response.questionId)
     if (!question) {
@@ -926,6 +947,31 @@ export async function saveAttempt(
         `Question ${input.response.questionId} is not part of this attempt`,
       )
     }
+
+    if (
+      !canChangeAnswer(navigation, responses[question.id] ?? null, input.response)
+        .allowed
+    ) {
+      throw new CbtAttemptError(
+        409,
+        'NAVIGATION_RESTRICTED',
+        `This examination configuration does not allow changing the saved answer for question ${question.number}`,
+      )
+    }
+
+    if (
+      !canMarkForReview(
+        navigation,
+        input.response.markedForReview === true,
+      )
+    ) {
+      throw new CbtAttemptError(
+        409,
+        'NAVIGATION_RESTRICTED',
+        'This examination configuration does not allow marking questions for review',
+      )
+    }
+
     const normalized = normalizeResponse(
       question,
       input.response,
@@ -939,6 +985,34 @@ export async function saveAttempt(
   let currentQuestionId = row.currentQuestionId
   if (input.position) {
     const position = validatePosition(snapshot, input.position)
+    // validatePosition guarantees both ids exist in the snapshot.
+    const to = questions.get(position.currentQuestionId)
+    if (currentQuestionId && to) {
+      const from = questions.get(currentQuestionId)
+      const decision = canNavigateToQuestion(
+        navigation,
+        snapshot.sections,
+        from
+          ? { id: from.id, sectionId: from.sectionId, number: from.number }
+          : null,
+        { id: to.id, sectionId: to.sectionId, number: to.number },
+      )
+      if (!decision.allowed) {
+        const reasons: Record<string, string> = {
+          'backward-navigation-disabled':
+            'This examination configuration does not allow navigating back to earlier questions',
+          'section-switching-disabled':
+            'This examination configuration does not allow switching between sections',
+          'section-locked':
+            'This examination configuration does not allow returning to an earlier section',
+        }
+        throw new CbtAttemptError(
+          409,
+          'NAVIGATION_RESTRICTED',
+          reasons[decision.denial ?? ''] ?? 'This navigation is not allowed by the examination configuration',
+        )
+      }
+    }
     currentSectionId = position.currentSectionId
     currentQuestionId = position.currentQuestionId
   }
@@ -1016,6 +1090,17 @@ export async function submitAttempt(
 
   if (now.getTime() >= row.expiresAt.getTime()) {
     row = await finalizeExpired(row, now)
+    // With autoSubmitOnExpiry disabled the row is still in progress here:
+    // the clock has ended the examination, and this call is the
+    // candidate's manual confirmation.
+    if (row.status !== 'submitted') {
+      row = await finalizeWithResponses(
+        row,
+        'timer_expired',
+        parseResponses(row),
+        now,
+      )
+    }
     const result = parseResult(row)
     if (!result) {
       throw new CbtAttemptError(500, 'RESULT_UNAVAILABLE', 'The result could not be stored')
