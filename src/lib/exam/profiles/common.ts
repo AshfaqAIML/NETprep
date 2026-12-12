@@ -132,7 +132,10 @@ export function ugcMarking(): MarkingScheme {
       defaultTolerance: 0,
       toleranceMode: 'none',
     },
-    droppedQuestion: 'award-all',
+    // UGC-NET December 2026 Information Bulletin, Ch 3.5 item 6(c): questions
+    // officially dropped as wrong/none-correct award marks only to candidates
+    // who attempted them (verification register UG-15, VERIFIED).
+    droppedQuestion: 'award-attempted',
   }
 }
 
