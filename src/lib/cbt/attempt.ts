@@ -7,6 +7,7 @@
  */
 
 import type { ExamAttempt as ExamAttemptRow } from '@prisma/client'
+import { randomUUID } from 'node:crypto'
 import { db } from '@/lib/db'
 import { getDefaultExamRegistry } from '../exam/profiles'
 import { scoreExam } from '../exam/scoring'
@@ -40,6 +41,12 @@ import type {
 import { availabilityForProfile } from './availability'
 import { buildCbtPaper, numericPrecision } from './paper-builder'
 import { computePoolStats, loadCbtQuestionPool } from './question-pool'
+import {
+  advanceResponsesChain,
+  computeResponsesHash,
+  reportIntegrityFailure,
+  verifyResponsesChain,
+} from './attempt-integrity'
 
 export class CbtAttemptError extends Error {
   readonly statusCode: number
@@ -664,6 +671,21 @@ async function finalizeWithResponses(
 ): Promise<ExamAttemptRow> {
   if (row.status === 'submitted') return row
 
+  const verification = verifyResponsesChain({
+    attemptId: row.id,
+    responses: parseResponses(row),
+    storedHash: row.responsesHash,
+    integrityRaw: row.integrityJson,
+  })
+  if (!verification.ok) {
+    await reportIntegrityFailure(row.id, row.userId)
+    throw new CbtAttemptError(
+      409,
+      'EXAM_INTEGRITY',
+      'The saved responses for this attempt failed the integrity check and cannot be submitted',
+    )
+  }
+
   const profile = resolveProfile(row.profileCode, row.profileVersion)
   const snapshot = parseSnapshot(row)
   const score = scoreExam(profile, examPaperFromSnapshot(snapshot), responses, {
@@ -685,6 +707,11 @@ async function finalizeWithResponses(
       submittedAt,
       submittedReason: reason,
       responsesJson: JSON.stringify(responses),
+      responsesHash: computeResponsesHash(responses, row.responsesHash, row.id),
+      integrityJson: JSON.stringify({
+        ...(JSON.parse(row.integrityJson ?? '{}') as Record<string, unknown>),
+        prevResponsesHash: row.responsesHash ?? 'genesis',
+      }),
       resultJson: JSON.stringify(result),
       score: score.totals.finalScore,
       maxMarks: score.totals.maxMarks,
@@ -765,7 +792,7 @@ export async function startAttempt(
     }
   }
 
-  const pool = await loadCbtQuestionPool()
+  const pool = await loadCbtQuestionPool(profile)
   const availability = availabilityForProfile(profile, computePoolStats(pool))
   if (!availability.available) {
     throw new CbtAttemptError(
@@ -781,9 +808,12 @@ export async function startAttempt(
     ? { [first.id]: { questionId: first.id, visited: true } }
     : {}
   const expiresAt = new Date(now.getTime() + profile.durationMinutes * 60_000)
+  const attemptId = randomUUID()
+  const initialHash = computeResponsesHash(initialResponses, null, attemptId)
 
   const row = await db.examAttempt.create({
     data: {
+      id: attemptId,
       userId: input.userId,
       profileCode: profile.code,
       profileVersion: profile.version,
@@ -799,6 +829,12 @@ export async function startAttempt(
       durationSec: profile.durationMinutes * 60,
       paperJson: JSON.stringify(snapshot),
       responsesJson: JSON.stringify(initialResponses),
+      responsesHash: initialHash,
+      integrityJson: JSON.stringify({
+        prevResponsesHash: 'genesis',
+        savedCount: 0,
+        heartbeatGaps: 0,
+      }),
       currentSectionId: first?.sectionId ?? null,
       currentQuestionId: first?.id ?? null,
       totalQuestions: snapshot.questions.length,
@@ -868,10 +904,31 @@ export async function saveAttempt(
 
   const counts = countAttempt(snapshot, responses)
   const markedCount = counts.marked + counts.answeredMarked
+
+  let chain: { responsesHash: string; integrityJson: string }
+  try {
+    chain = advanceResponsesChain({
+      attemptId: row.id,
+      storedResponses: parseResponses(row),
+      responses,
+      storedHash: row.responsesHash,
+      integrityRaw: row.integrityJson,
+    })
+  } catch {
+    await reportIntegrityFailure(row.id, userId)
+    throw new CbtAttemptError(
+      409,
+      'EXAM_INTEGRITY',
+      'The saved responses failed the integrity check; the examination state was not changed',
+    )
+  }
+
   const updated = await db.examAttempt.update({
     where: { id: row.id },
     data: {
       responsesJson: JSON.stringify(responses),
+      responsesHash: chain.responsesHash,
+      integrityJson: chain.integrityJson,
       currentSectionId,
       currentQuestionId,
       answeredCount: counts.answered + counts.answeredMarked,

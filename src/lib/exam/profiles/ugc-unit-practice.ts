@@ -111,6 +111,8 @@ function unitPracticeProfile(paper: UgcPaper, unit: UgcSyllabusUnit): ExamProfil
       unitCoverage: 'official',
       bilingual: true,
       durationBasis: 'proportional-official-session',
+      // Bank-scoped delivery (doc 07 §3); legacy pool stays available.
+      bankCodes: ['ugc-net-original'],
       sourceCheckedAt: SOURCE_CHECKED_AT,
     },
   })

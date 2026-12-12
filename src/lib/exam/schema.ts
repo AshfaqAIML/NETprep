@@ -227,7 +227,14 @@ export const examProfileSchema = z
     metadata: z
       .record(
         z.string(),
-        z.union([z.string(), z.number(), z.boolean(), z.null()]),
+        z.union([
+          z.string(),
+          z.number(),
+          z.boolean(),
+          z.null(),
+          // bankCodes: pool selection for bank-scoped delivery (doc 07 §3)
+          z.array(z.string()),
+        ]),
       )
       .optional(),
   })

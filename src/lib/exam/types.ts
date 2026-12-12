@@ -208,7 +208,8 @@ export interface ExamProfile {
   selection: SelectionPolicy
   instructions: string[]
   sources: SourceReference[]
-  metadata?: Record<string, string | number | boolean | null>
+  /** Free-form profile metadata. `bankCodes` selects question-bank pools. */
+  metadata?: Record<string, string | number | boolean | null | string[]>
 }
 
 // ---------------------------------------------------------------------------

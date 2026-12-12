@@ -86,6 +86,9 @@ export const GATE_CS_2027 = deepFreeze<ExamProfile>({
     computerScienceMarks: 72,
     subjectMarks: 85,
     subjectQuestions: 55,
+    // Bank-scoped delivery (doc 07 §3). The legacy global pool (bankId =
+    // null) remains available to every profile, so this is additive.
+    bankCodes: ['gate-general-aptitude', 'gate-cs-original'],
     sourceCheckedAt: SOURCE_CHECKED_AT,
   },
 })

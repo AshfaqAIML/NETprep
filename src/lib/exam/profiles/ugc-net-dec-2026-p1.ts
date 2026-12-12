@@ -65,6 +65,8 @@ export const UGC_NET_DEC_2026_P1 = deepFreeze<ExamProfile>({
     paperUnits: 10,
     unitCoverage: 'official',
     bilingual: true,
+    // Bank-scoped delivery (doc 07 §3); legacy pool stays available.
+    bankCodes: ['ugc-net-original'],
     sourceCheckedAt: SOURCE_CHECKED_AT,
   },
 })

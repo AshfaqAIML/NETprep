@@ -12,7 +12,11 @@ import type { ExamProfile } from '../exam/types'
 import { CbtAttemptError, listActiveAttempts } from './attempt'
 import { availabilityForProfile } from './availability'
 import type { CbtIdentity } from './candidate'
-import { computePoolStats, loadCbtQuestionPool } from './question-pool'
+import {
+  bankCodesForProfile,
+  computePoolStats,
+  loadCbtQuestionPool,
+} from './question-pool'
 import type {
   CbtCatalogueResponse,
   CbtProfileDetailResponse,
@@ -83,8 +87,20 @@ export async function getCbtCatalogue(
   identity: CbtIdentity,
   now: Date = new Date(),
 ): Promise<CbtCatalogueResponse> {
-  const pool = await loadCbtQuestionPool()
-  const stats = computePoolStats(pool)
+  // Availability must reflect each profile's own bank-scoped pool: a profile
+  // listing bankCodes may see fewer deliverable questions than the global
+  // pool. Profiles without bankCodes share the same (legacy) pool, so the
+  // pool is loaded once per distinct bank-code signature and reused.
+  const poolCache = new Map<string, ReturnType<typeof computePoolStats>>()
+  const statsFor = async (profile: ExamProfile) => {
+    const codes = bankCodesForProfile(profile)?.join('|') ?? ''
+    const cached = poolCache.get(codes)
+    if (cached) return cached
+    const stats = computePoolStats(await loadCbtQuestionPool(profile))
+    poolCache.set(codes, stats)
+    return stats
+  }
+
   const active = await listActiveAttempts(identity.userId, now)
 
   const entries: CbtCatalogueResponse['entries'] = []
@@ -92,7 +108,7 @@ export async function getCbtCatalogue(
 
   for (const profile of publishedProfiles()) {
     const summary = summarizeProfile(profile)
-    const availability = availabilityForProfile(profile, stats)
+    const availability = availabilityForProfile(profile, await statsFor(profile))
     const activeAttempt = active[profile.code] ?? null
     if (availability.available) {
       entries.push({ profile: summary, availability, activeAttempt })
@@ -122,7 +138,7 @@ export async function getCbtProfileDetail(
     )
   }
 
-  const pool = await loadCbtQuestionPool()
+  const pool = await loadCbtQuestionPool(profile)
   const stats = computePoolStats(pool)
   const active = await listActiveAttempts(identity.userId, now)
 

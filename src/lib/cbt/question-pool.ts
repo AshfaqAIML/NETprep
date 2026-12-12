@@ -15,6 +15,19 @@ import type {
 } from '../exam/types'
 import type { CbtHindiContent, CbtQuestionCandidate } from './types'
 
+/**
+ * Bank codes a profile draws from (`metadata.bankCodes`). When absent the
+ * pool is the legacy global bank — exactly the pre-bank behaviour.
+ */
+export function bankCodesForProfile(
+  profile?: { metadata?: Record<string, unknown> } | null,
+): string[] | null {
+  const raw = profile?.metadata?.bankCodes
+  if (!Array.isArray(raw)) return null
+  const codes = raw.filter((code): code is string => typeof code === 'string' && code.length > 0)
+  return codes.length > 0 ? codes : null
+}
+
 const RESPONSE_TYPES = new Set<ResponseType>(['single', 'multiple', 'numeric'])
 const PRESENTATION_TYPES = new Set<QuestionPresentationType>([
   'text',
@@ -256,9 +269,30 @@ export function computePoolStats(pool: CbtQuestionCandidate[]): CbtPoolStats {
   }
 }
 
-export async function loadCbtQuestionPool(): Promise<CbtQuestionCandidate[]> {
+export async function loadCbtQuestionPool(
+  profile?: { metadata?: Record<string, unknown> } | null,
+): Promise<CbtQuestionCandidate[]> {
+  const bankCodes = bankCodesForProfile(profile)
+  let bankIds: string[] | null = null
+  if (bankCodes) {
+    const banks = await db.questionBank.findMany({
+      where: { code: { in: bankCodes }, status: 'active' },
+      select: { id: true },
+    })
+    bankIds = banks.map((bank) => bank.id)
+  }
+
+  // A profile with bankCodes delivers from those banks. The legacy global
+  // pool (bankId = null) stays available to every profile so the backfill is
+  // non-breaking; once questions are assigned to banks, the banks dominate.
+  // Unknown/inactive bank codes simply contribute no rows — availability
+  // rules then report the profile as unavailable instead of crashing.
+  const bankFilter = bankIds
+    ? { OR: [{ bankId: { in: bankIds } }, { bankId: null }] }
+    : undefined
+
   const rows = await db.question.findMany({
-    where: { status: 'published' },
+    where: { status: 'published', ...(bankFilter ? { AND: [bankFilter] } : {}) },
     include: {
       topic: {
         include: { unit: true },

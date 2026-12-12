@@ -313,7 +313,7 @@ export interface CbtProfileSummary {
   effectiveFrom: string | null
   derivedPractice: boolean
   officialPattern: boolean
-  metadata?: Record<string, string | number | boolean | null>
+  metadata?: Record<string, string | number | boolean | null | string[]>
 }
 
 export interface CbtContentRequirement {

@@ -68,6 +68,8 @@ export const GATE_DA_2027 = deepFreeze<ExamProfile>({
     generalAptitudeMarks: 15,
     dataScienceQuestions: 55,
     dataScienceMarks: 85,
+    // Bank-scoped delivery (doc 07 §3); legacy pool stays available.
+    bankCodes: ['gate-general-aptitude', 'gate-da-original'],
     sourceCheckedAt: SOURCE_CHECKED_AT,
   },
 })
