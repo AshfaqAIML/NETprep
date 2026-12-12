@@ -17,6 +17,7 @@ import {
   ExamProfileStoreError,
   DbExamProfileRegistry,
   canonicalProfileJson,
+  isProfileReferenced,
   profileChecksum,
   profileToRecordColumns as recordColumnsOf,
   recordToProfile,
@@ -84,6 +85,13 @@ async function main() {
   await db.questionBank.deleteMany({ where: { code: BANK_CODE } })
   await db.candidateAccommodation.deleteMany({ where: { userId: USER_ID } })
   await db.examAuditEvent.deleteMany({ where: { actorId: USER_ID } })
+  // Prompt 5 verification rows (verification-only, safe to drop before a run).
+  await db.examProfileRecord.deleteMany({
+    where: {
+      code: UGC_NET_DEC_2026.code,
+      version: { in: ['1.0.0', '9.9.9-draft'] },
+    },
+  })
 
   // ---------------------------------------------------------------------
   // 1. Profile persistence
@@ -169,6 +177,109 @@ async function main() {
   const anyRow = await db.examProfileRecord.findFirstOrThrow()
   const roundTripped = recordToProfile(anyRow)
   check(roundTripped.code === anyRow.code, 'recordToProfile round-trips stored rows')
+
+  // ---------------------------------------------------------------------
+  // 1b. Prompt 5 — historical version resolution against the store
+  // ---------------------------------------------------------------------
+  section('profile version resolution (Prompt 5)')
+
+  // Register the historical v1.0.0 pattern the seeds superseded.
+  const { cloneExamProfile: cloneForHistory } = await import('../src/lib/exam/blueprint')
+  const historical = cloneForHistory(UGC_NET_DEC_2026)
+  historical.version = '1.0.0'
+  historical.publishedAt = '2026-10-16'
+  historical.effectiveFrom = '2026-10-16'
+  historical.effectiveTo = '2026-12-11T23:59:59.000Z'
+  historical.supersedes = null
+  await db.examProfileRecord.create({
+    data: { ...recordColumnsOf(historical), source: 'seed', createdById: USER_ID },
+  })
+
+  const historyRegistry = new DbExamProfileRegistry()
+  const inHistory = await historyRegistry.resolve(UGC_NET_DEC_2026.code, { at: '2026-11-01' })
+  check(inHistory !== null && inHistory.version === '1.0.0',
+    'resolving inside the historical window returns v1.0.0')
+  const inCurrent = await historyRegistry.resolve(UGC_NET_DEC_2026.code)
+  check(inCurrent !== null && inCurrent.version === UGC_NET_DEC_2026.version,
+    `resolving today returns the current v${UGC_NET_DEC_2026.version}`)
+  const fetchedHistorical = await historyRegistry.get(UGC_NET_DEC_2026.code, '1.0.0')
+  check(fetchedHistorical?.version === '1.0.0',
+    'an attempt stored against v1.0.0 can still be explained by exact version')
+  const allVersions = await historyRegistry.versions(UGC_NET_DEC_2026.code)
+  check(allVersions.length === 2 && allVersions[0].version === UGC_NET_DEC_2026.version,
+    'both stored versions are retrievable, newest first')
+  await db.examProfileRecord.deleteMany({
+    where: { code: UGC_NET_DEC_2026.code, version: '1.0.0' },
+  })
+
+  // ---------------------------------------------------------------------
+  // 1c. Prompt 5 — a draft referenced by an attempt becomes immutable
+  // ---------------------------------------------------------------------
+  section('referenced-draft immutability (Prompt 5)')
+
+  const draftSeed = cloneForHistory(UGC_NET_DEC_2026)
+  draftSeed.version = '9.9.9-draft'
+  draftSeed.status = 'draft'
+  draftSeed.publishedAt = null
+  draftSeed.effectiveFrom = null
+  draftSeed.effectiveTo = null
+  draftSeed.supersedes = null
+  const draftSync = await syncExamProfiles([draftSeed], { actorId: USER_ID })
+  check(draftSync.created.length === 1, 'unreferenced draft registers normally')
+
+  check(
+    (await isProfileReferenced(UGC_NET_DEC_2026.code, '9.9.9-draft')) === false,
+    'isProfileReferenced is false before any attempt',
+  )
+
+  // Reference the draft with a minimal attempt row (status draft means the
+  // runtime would refuse to start it; direct insertion simulates an attempt
+  // created between publishing stages).
+  const draftRow = await db.examProfileRecord.findUniqueOrThrow({
+    where: { code_version: { code: UGC_NET_DEC_2026.code, version: '9.9.9-draft' } },
+  })
+  await db.examAttempt.create({
+    data: {
+      userId: USER_ID,
+      profileCode: UGC_NET_DEC_2026.code,
+      profileVersion: '9.9.9-draft',
+      profileName: UGC_NET_DEC_2026.name,
+      profileFamily: UGC_NET_DEC_2026.family,
+      candidateName: CANDIDATE.name,
+      candidateId: CANDIDATE.id,
+      status: 'submitted',
+      startedAt: new Date(),
+      expiresAt: new Date(Date.now() + 60_000),
+      durationSec: 60,
+      paperJson: '{}',
+      responsesJson: '{}',
+      responsesHash: 'verification-only',
+      integrityJson: '{}',
+      totalQuestions: 0,
+      maxMarks: 0,
+      lastHeartbeatAt: new Date(),
+      lastSavedAt: new Date(),
+    },
+  })
+  check(
+    (await isProfileReferenced(UGC_NET_DEC_2026.code, '9.9.9-draft')) === true,
+    'isProfileReferenced detects the referencing attempt',
+  )
+
+  const editedDraft = cloneForHistory(draftSeed)
+  editedDraft.instructions = [...editedDraft.instructions, 'Edited after reference.']
+  const refSync = await syncExamProfiles([editedDraft], { actorId: USER_ID })
+  check(refSync.updatedDrafts.length === 0 && refSync.immutableDrift.length === 1,
+    'a draft referenced by an attempt cannot be replaced (immutable drift)')
+  const referenceAudit = await db.examAuditEvent.findFirst({
+    where: { action: 'profile.referenced-immutable', entityId: draftRow.id },
+  })
+  check(referenceAudit !== null, 'referenced-draft immutability is audited')
+  const draftUnchanged = await db.examProfileRecord.findUniqueOrThrow({
+    where: { id: draftRow.id },
+  })
+  check(draftUnchanged.checksum === profileChecksum(draftSeed),
+    'the referenced draft row itself is untouched')
 
   // ---------------------------------------------------------------------
   // 2. Question lifecycle: creation + validation

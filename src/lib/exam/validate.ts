@@ -569,6 +569,7 @@ export function validateExamProfile(input: unknown): ExamProfileValidation {
 
   const seenIds = new Map<string, string>()
   const seenCodes = new Map<string, string>()
+  const seenPoolKeys = new Map<string, string>()
   let resolvedMarks = 0
   const topLevelOrders = new Set<number>()
 
@@ -579,7 +580,7 @@ export function validateExamProfile(input: unknown): ExamProfileValidation {
     }
     topLevelOrders.add(section.order)
     resolvedMarks += section.marks
-    validateSectionTree(profile, section, path, errors, warnings, seenIds, seenCodes)
+    validateSectionTree(profile, section, path, errors, warnings, seenIds, seenCodes, seenPoolKeys)
   }
 
   if (resolvedMarks !== profile.totalMarks) {
