@@ -255,8 +255,9 @@ export function CbtAnswerOptions({
           <label
             key={option.id}
             className={cn(
-              'flex cursor-pointer items-start gap-3 border-2 px-3 py-3 transition-colors',
+              'cbt-option flex cursor-pointer items-start gap-3 border-2 px-3 py-3 transition-colors',
               optionTone(selected, correct, reviewing),
+              selected && 'cbt-option-selected',
               (disabled || reviewing) && 'cursor-default',
             )}
           >

@@ -4,12 +4,14 @@ import * as React from 'react'
 import {
   AlertTriangle,
   ArrowLeft,
+  Calculator,
   Check,
   ChevronLeft,
   ChevronRight,
   Clock,
   Flag,
   Grid3X3,
+  Info,
   Loader2,
   RotateCcw,
   Save,
@@ -41,6 +43,11 @@ import {
   responseTypeLabel,
   type AnswerPatch,
 } from '@/components/cbt/question-content'
+import { CbtCalculator } from '@/components/cbt/calculator'
+import {
+  CbtDisplaySettingsControl,
+  useCbtDisplaySettings,
+} from '@/components/cbt/display-settings'
 import { useAppStore } from '@/lib/store'
 import { api } from '@/lib/api'
 import { cn } from '@/lib/utils'
@@ -62,6 +69,12 @@ import {
   questionStatus,
   statusLabel,
 } from '@/lib/cbt/status'
+import {
+  canNavigateToQuestion,
+  navigationForPaper,
+  responseHasAnswer,
+} from '@/lib/cbt/navigation'
+import { fontScaleFor } from '@/lib/cbt/display-settings'
 import type {
   CbtAttemptPayload,
   CbtResponse,
@@ -92,6 +105,15 @@ interface SaveBody {
 }
 
 type SaveState = 'idle' | 'saving' | 'saved' | 'error'
+
+const NAVIGATION_DENIAL_MESSAGES: Record<string, string> = {
+  'backward-navigation-disabled':
+    'This examination does not allow navigating back to earlier questions.',
+  'section-switching-disabled':
+    'This examination does not allow switching between sections.',
+  'section-locked':
+    'This examination does not allow returning to an earlier section.',
+}
 
 function responsePatchFor(
   question: CbtSanitizedQuestion,
@@ -201,6 +223,12 @@ export function ExamRunnerView() {
   const [submitOpen, setSubmitOpen] = React.useState(false)
   const [submitError, setSubmitError] = React.useState<string | null>(null)
   const [paletteOpen, setPaletteOpen] = React.useState(false)
+  const [calculatorOpen, setCalculatorOpen] = React.useState(false)
+  const [instructionsOpen, setInstructionsOpen] = React.useState(false)
+
+  const display = useCbtDisplaySettings(
+    payload?.paper.profileFamily ?? undefined,
+  )
 
   const submittedRef = React.useRef(false)
   const finalizingRef = React.useRef(false)
@@ -313,6 +341,16 @@ export function ExamRunnerView() {
 
   const questions = payload?.paper.questions ?? []
   const sections = payload?.paper.sections ?? []
+
+  /**
+   * Prompt 6: the interface configuration frozen with the paper drives every
+   * conditional in this runner — no exam-family branch exists here. Papers
+   * stored before Prompt 6 resolve to permissive defaults.
+   */
+  const navigation = React.useMemo(
+    () => navigationForPaper(payload?.paper ?? {}),
+    [payload],
+  )
   const questionMap = React.useMemo(
     () => new Map(questions.map((question) => [question.id, question])),
     [questions],
@@ -469,6 +507,26 @@ export function ExamRunnerView() {
         return
       }
 
+      // Navigation gating per the frozen interface configuration. The same
+      // decision is enforced server-side in saveAttempt (409
+      // NAVIGATION_RESTRICTED); the client gate keeps the interface honest.
+      const fromQuestion = currentIdRef.current
+        ? questionMap.get(currentIdRef.current) ?? null
+        : null
+      if (fromQuestion) {
+        const decision = canNavigateToQuestion(
+          navigation,
+          sections,
+          fromQuestion,
+          question,
+        )
+        if (!decision.allowed) {
+          toast.info(NAVIGATION_DENIAL_MESSAGES[decision.denial ?? ''])
+          setPaletteOpen(false)
+          return
+        }
+      }
+
       const previousId = currentIdRef.current
       captureElapsed()
       if (previousId && previousId !== questionId) {
@@ -517,7 +575,7 @@ export function ExamRunnerView() {
         window.scrollTo({ top: 0, behavior: 'auto' })
       }
     },
-    [captureElapsed, flushSave, questionMap, submitting],
+    [captureElapsed, flushSave, navigation, questionMap, sections, submitting],
   )
 
   // Initial attempt load and resume.
@@ -792,6 +850,50 @@ export function ExamRunnerView() {
   const unansweredTotal = counts.total - totalAnswered
   const critical = remaining > 0 && remaining <= CBT_CRITICAL_TIME_SEC
 
+  // --- Configuration-driven interface state (Prompt 6) ---------------------
+  // Answered questions cannot be edited when the configuration locks
+  // answers (the server rejects genuine changes with 409 too).
+  const answerLocked =
+    !navigation.allowAnswerChange && responseHasAnswer(responses[currentQuestion.id])
+
+  // Palette restriction: without backward navigation, earlier questions are
+  // shown but cannot be re-entered — the official forward-only behaviour.
+  // (Plain computation: this render block sits after early returns, so no
+  // hooks are allowed here.)
+  let disabledQuestionIds: ReadonlySet<string> | undefined
+  if (!navigation.allowBackwardNavigation) {
+    disabledQuestionIds = new Set(
+      questions
+        .filter((question) => question.number < currentQuestion.number)
+        .map((question) => question.id),
+    )
+  }
+
+  // Sequential section locking: sections already left cannot be re-entered.
+  let lockedSectionIds: ReadonlySet<string> | undefined
+  if (navigation.sectionLocking === 'sequential') {
+    const currentOrder =
+      sections.find((section) => section.id === currentQuestion.sectionId)?.order ?? 0
+    lockedSectionIds = new Set(
+      sections
+        .filter((section) => section.order < currentOrder)
+        .map((section) => section.id),
+    )
+  }
+
+  // Without section switching, the palette only lists the current section.
+  const paletteSections = navigation.allowSectionSwitching
+    ? sections
+    : sections.filter((section) => section.id === currentQuestion.sectionId)
+  const paletteQuestions = navigation.allowSectionSwitching
+    ? questions
+    : questions.filter((question) => question.sectionId === currentQuestion.sectionId)
+  const paletteCounts = navigation.allowSectionSwitching
+    ? counts
+    : computeAttemptCounts(paletteQuestions, responses)
+
+  const fontScale = fontScaleFor(display.settings)
+
   const goPrevious = () => {
     const previous = questions[currentIndex - 1]
     if (previous) goToQuestion(previous.id)
@@ -835,8 +937,13 @@ export function ExamRunnerView() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-100 text-slate-900">
-      <header className="sticky top-0 z-40 border-b border-slate-300 bg-white">
+    <div
+      className={cn(
+        'min-h-screen text-slate-900',
+        display.settings.highContrast ? 'bg-black cbt-high-contrast' : 'bg-slate-100',
+      )}
+    >
+      <header className="cbt-header sticky top-0 z-40 border-b border-slate-300 bg-white">
         <div className="mx-auto max-w-[1600px] px-3 sm:px-5">
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-2.5">
             <div className="flex min-w-0 items-center gap-3">
@@ -929,15 +1036,53 @@ export function ExamRunnerView() {
                 available={payload.paper.language?.available ?? ['en']}
               />
 
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setPaletteOpen(true)}
-                className="gap-1.5 rounded-none lg:hidden"
-              >
-                <Grid3X3 className="h-3.5 w-3.5" />
-                Palette
-              </Button>
+              {(navigation.display.fontScaling || navigation.display.highContrast) && (
+                <CbtDisplaySettingsControl
+                  settings={display.settings}
+                  onChange={display.update}
+                  fontScaling={navigation.display.fontScaling}
+                  highContrast={navigation.display.highContrast}
+                />
+              )}
+
+              {(payload.paper.instructions?.length ?? 0) > 0 && (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setInstructionsOpen(true)}
+                  className="gap-1.5 rounded-none"
+                  aria-label="View examination instructions"
+                >
+                  <Info className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">Instructions</span>
+                </Button>
+              )}
+
+              {navigation.calculator === 'virtual' && (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setCalculatorOpen((open) => !open)}
+                  aria-pressed={calculatorOpen}
+                  className="gap-1.5 rounded-none"
+                  title="Virtual scientific calculator"
+                >
+                  <Calculator className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">Calculator</span>
+                </Button>
+              )}
+
+              {navigation.showQuestionPalette && (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setPaletteOpen(true)}
+                  className="gap-1.5 rounded-none lg:hidden"
+                >
+                  <Grid3X3 className="h-3.5 w-3.5" />
+                  Palette
+                </Button>
+              )}
 
               <Button
                 size="sm"
@@ -954,38 +1099,46 @@ export function ExamRunnerView() {
             </div>
           </div>
 
-          <div className="flex gap-0 overflow-x-auto border-t border-slate-200">
-            {sections
-              .filter((section) =>
-                questions.some((question) => question.sectionId === section.id),
-              )
-              .map((section) => {
-                const sectionCount = questions.filter(
-                  (question) => question.sectionId === section.id,
-                ).length
-                const active = section.id === currentQuestion.sectionId
-                return (
-                  <button
-                    key={section.id}
-                    type="button"
-                    onClick={() => jumpToSection(section.id)}
-                    aria-current={active ? 'page' : undefined}
-                    className={cn(
-                      'shrink-0 border-b-2 px-3 py-2 text-left text-[11px] font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-slate-900',
-                      active
-                        ? 'border-slate-900 text-slate-900'
-                        : 'border-transparent text-slate-600 hover:border-slate-400 hover:text-slate-900',
-                    )}
-                  >
-                    <span className="font-semibold">{section.code}</span>
-                    <span className="ml-1 hidden sm:inline">{section.name}</span>
-                    <span className="ml-1.5 tabular-nums text-slate-500">
-                      ({sectionCount})
-                    </span>
-                  </button>
+          {navigation.allowSectionSwitching && (
+            <div className="flex gap-0 overflow-x-auto border-t border-slate-200">
+              {sections
+                .filter((section) =>
+                  questions.some((question) => question.sectionId === section.id),
                 )
-              })}
-          </div>
+                .map((section) => {
+                  const sectionCount = questions.filter(
+                    (question) => question.sectionId === section.id,
+                  ).length
+                  const active = section.id === currentQuestion.sectionId
+                  const locked =
+                    navigation.sectionLocking === 'sequential' &&
+                    section.order <
+                      (currentSection?.order ?? section.order)
+                  return (
+                    <button
+                      key={section.id}
+                      type="button"
+                      onClick={() => jumpToSection(section.id)}
+                      disabled={locked}
+                      aria-current={active ? 'page' : undefined}
+                      className={cn(
+                        'shrink-0 border-b-2 px-3 py-2 text-left text-[11px] font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-1',
+                        active
+                          ? 'border-slate-900 text-slate-900'
+                          : 'border-transparent text-slate-600 hover:border-slate-400 hover:text-slate-900',
+                        locked && 'cursor-not-allowed opacity-40 hover:border-transparent',
+                      )}
+                    >
+                      <span className="font-semibold">{section.code}</span>
+                      <span className="ml-1 hidden sm:inline">{section.name}</span>
+                      <span className="ml-1.5 tabular-nums text-slate-500">
+                        ({sectionCount})
+                      </span>
+                    </button>
+                  )
+                })}
+            </div>
+          )}
         </div>
       </header>
 
@@ -1002,7 +1155,7 @@ export function ExamRunnerView() {
 
       <div className="mx-auto grid max-w-[1600px] gap-4 px-3 py-4 sm:px-5 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="min-w-0">
-          <div className="border border-slate-300 bg-white">
+          <div className="cbt-surface border border-slate-300 bg-white">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-4 py-2.5">
               <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
                 <h1 className="text-sm font-bold text-slate-900">
@@ -1031,57 +1184,79 @@ export function ExamRunnerView() {
                   {currentSectionIndex} of {sectionQuestions.length}
                 </span>
               </div>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={toggleMark}
-                disabled={submitting}
-                className={cn(
-                  'gap-1.5 rounded-none',
-                  isMarked
-                    ? 'border-violet-500 bg-violet-50 text-violet-800 hover:bg-violet-100'
-                    : 'border-slate-400 text-slate-700',
-                )}
-              >
-                <Flag className="h-3.5 w-3.5" />
-                {isMarked ? 'Marked for Review' : 'Mark for Review'}
-              </Button>
+              {navigation.allowReviewMarking && (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={toggleMark}
+                  disabled={submitting}
+                  className={cn(
+                    'gap-1.5 rounded-none',
+                    isMarked
+                      ? 'border-violet-500 bg-violet-50 text-violet-800 hover:bg-violet-100'
+                      : 'border-slate-400 text-slate-700',
+                  )}
+                >
+                  <Flag className="h-3.5 w-3.5" />
+                  {isMarked ? 'Marked for Review' : 'Mark for Review'}
+                </Button>
+              )}
             </div>
 
-            <div className="px-4 py-4 sm:px-5">
+            <div
+              className="cbt-question-prose px-4 py-4 sm:px-5"
+              style={
+                fontScale !== 1
+                  ? ({ zoom: fontScale } as React.CSSProperties)
+                  : undefined
+              }
+            >
               <CbtQuestionBody question={currentQuestion} language={language} />
               <CbtAnswerOptions
                 question={currentQuestion}
                 value={responses[currentQuestion.id] ?? null}
                 onChange={(patch) => applyPatch(currentQuestion, patch)}
-                disabled={submitting}
+                disabled={submitting || answerLocked}
                 language={language}
               />
+              {answerLocked && (
+                <p className="mt-3 border-l-4 border-amber-400 bg-amber-50 px-3 py-2 text-[12px] text-amber-900">
+                  The saved answer for this question is locked by the examination
+                  configuration and cannot be changed.
+                </p>
+              )}
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-300 bg-slate-50 px-4 py-3">
+            <div className="cbt-muted sticky bottom-0 z-10 flex flex-wrap items-center justify-between gap-2 border-t border-slate-300 bg-slate-50 px-4 py-3 shadow-[0_-4px_12px_rgba(15,23,42,0.06)]">
               <div className="flex flex-wrap gap-2">
                 <Button
                   variant="outline"
                   size="sm"
                   onClick={clearResponse}
-                  disabled={submitting}
-                  className="rounded-none border-slate-400"
+                  disabled={submitting || answerLocked}
+                  title={
+                    answerLocked
+                      ? 'The saved answer is locked by the examination configuration'
+                      : undefined
+                  }
+                  className="cbt-outline rounded-none border-slate-400"
                 >
                   Clear Response
                 </Button>
               </div>
               <div className="flex flex-wrap gap-2">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={goPrevious}
-                  disabled={submitting || currentIndex === 0}
-                  className="gap-1 rounded-none border-slate-400"
-                >
-                  <ChevronLeft className="h-3.5 w-3.5" />
-                  Previous
-                </Button>
+                {navigation.allowBackwardNavigation && (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={goPrevious}
+                    disabled={submitting || currentIndex === 0}
+                    className="gap-1 rounded-none border-slate-400"
+                  >
+                    <ChevronLeft className="h-3.5 w-3.5" />
+                    Previous
+                  </Button>
+                )}
                 <Button
                   variant="outline"
                   size="sm"
@@ -1092,16 +1267,18 @@ export function ExamRunnerView() {
                   Next
                   <ChevronRight className="h-3.5 w-3.5" />
                 </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={markAndNext}
-                  disabled={submitting}
-                  className="gap-1.5 rounded-none border-violet-400 text-violet-800 hover:bg-violet-50"
-                >
-                  <Flag className="h-3.5 w-3.5" />
-                  Mark for Review &amp; Next
-                </Button>
+                {navigation.allowReviewMarking && (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={markAndNext}
+                    disabled={submitting}
+                    className="gap-1.5 rounded-none border-violet-400 text-violet-800 hover:bg-violet-50"
+                  >
+                    <Flag className="h-3.5 w-3.5" />
+                    Mark for Review &amp; Next
+                  </Button>
+                )}
                 <Button
                   size="sm"
                   onClick={saveAndNext}
@@ -1129,27 +1306,88 @@ export function ExamRunnerView() {
           </div>
         </div>
 
-        <aside className="hidden lg:block">
-          <div className="sticky top-[118px] max-h-[calc(100vh-130px)] overflow-y-auto border border-slate-300 bg-white p-4 scrollbar-thin">
-            <div className="mb-3 flex items-center justify-between">
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-700">
-                Question Palette
-              </h2>
-              <span className="text-[10px] tabular-nums text-slate-500">
-                {totalAnswered}/{counts.total} answered
-              </span>
+        {navigation.showQuestionPalette ? (
+          <aside className="hidden lg:block">
+            <div className="cbt-surface sticky top-[118px] max-h-[calc(100vh-130px)] overflow-y-auto border border-slate-300 bg-white p-4 scrollbar-thin">
+              <div className="mb-3 flex items-center justify-between">
+                <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-700">
+                  Question Palette
+                </h2>
+                <span className="text-[10px] tabular-nums text-slate-500">
+                  {totalAnswered}/{counts.total} answered
+                </span>
+              </div>
+              <QuestionPalette
+                sections={paletteSections}
+                questions={paletteQuestions}
+                responses={responses}
+                counts={paletteCounts}
+                currentQuestionId={currentQuestion.id}
+                onSelect={goToQuestion}
+                disabledQuestionIds={disabledQuestionIds}
+                lockedSectionIds={lockedSectionIds}
+              />
             </div>
-            <QuestionPalette
-              sections={sections}
-              questions={questions}
-              responses={responses}
-              counts={counts}
-              currentQuestionId={currentQuestion.id}
-              onSelect={goToQuestion}
-            />
-          </div>
-        </aside>
+          </aside>
+        ) : (
+          <aside className="hidden lg:block">
+            <div className="cbt-surface sticky top-[118px] max-h-[calc(100vh-130px)] overflow-y-auto border border-slate-300 bg-white p-4 scrollbar-thin">
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-700">
+                Progress
+              </h2>
+              <div className="mt-3 space-y-2 text-[12px] text-slate-700">
+                <p>
+                  Question {currentIndex + 1} of {questions.length}
+                </p>
+                <p>{totalAnswered} answered · {unansweredTotal} without a saved answer</p>
+                {counts.marked + counts.answeredMarked > 0 && (
+                  <p>{counts.marked + counts.answeredMarked} marked for review</p>
+                )}
+              </div>
+              <p className="mt-4 border-t border-slate-200 pt-3 text-[11px] leading-5 text-slate-500">
+                This examination does not provide a question palette. Move
+                through the paper with Next, Save &amp; Next
+                {navigation.allowReviewMarking ? ' and Mark for Review & Next' : ''}.
+              </p>
+            </div>
+          </aside>
+        )}
       </div>
+
+      {navigation.calculator === 'virtual' && (
+        <CbtCalculator open={calculatorOpen} onClose={() => setCalculatorOpen(false)} />
+      )}
+
+      <Sheet open={instructionsOpen} onOpenChange={setInstructionsOpen}>
+        <SheetContent
+          side="right"
+          animated={false}
+          className="w-[92vw] overflow-y-auto bg-white p-0 text-slate-900 sm:max-w-md"
+        >
+          <SheetHeader className="border-b border-slate-300 p-4">
+            <SheetTitle className="text-sm uppercase tracking-wider text-slate-700">
+              Examination Instructions
+            </SheetTitle>
+          </SheetHeader>
+          <div className="p-4">
+            <ul className="space-y-2.5">
+              {(payload.paper.instructions ?? []).map((instruction, index) => (
+                <li
+                  key={index}
+                  className="flex gap-2 text-[13px] leading-6 text-slate-800"
+                >
+                  <span className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-slate-400" aria-hidden="true" />
+                  <span>{instruction}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 border-t border-slate-200 pt-3 text-[11px] leading-5 text-slate-500">
+              These are the instructions of this examination profile. The
+              server-set clock remains authoritative at all times.
+            </p>
+          </div>
+        </SheetContent>
+      </Sheet>
 
       <Sheet open={paletteOpen} onOpenChange={setPaletteOpen}>
         <SheetContent
@@ -1164,12 +1402,14 @@ export function ExamRunnerView() {
           </SheetHeader>
           <div className="p-4">
             <QuestionPalette
-              sections={sections}
-              questions={questions}
+              sections={paletteSections}
+              questions={paletteQuestions}
               responses={responses}
-              counts={counts}
+              counts={paletteCounts}
               currentQuestionId={currentQuestion.id}
               onSelect={goToQuestion}
+              disabledQuestionIds={disabledQuestionIds}
+              lockedSectionIds={lockedSectionIds}
             />
           </div>
         </SheetContent>
@@ -1258,8 +1498,9 @@ export function ExamRunnerView() {
           <DialogHeader>
             <DialogTitle>Time expired</DialogTitle>
             <DialogDescription className="text-slate-600">
-              The examination timer has reached zero. Your saved responses are
-              being submitted now.
+              {navigation.autoSubmitOnExpiry
+                ? 'The examination timer has reached zero. Your saved responses are being submitted now.'
+                : 'The examination timer has reached zero. Answers can no longer be changed — confirm the final submission of your saved responses.'}
             </DialogDescription>
           </DialogHeader>
           {expiredError ? (
@@ -1275,11 +1516,26 @@ export function ExamRunnerView() {
                 Retry submission
               </Button>
             </div>
-          ) : (
+          ) : navigation.autoSubmitOnExpiry ? (
             <div className="flex items-center gap-2 text-sm text-slate-700">
               <Loader2 className="h-4 w-4 animate-spin" />
               Submitting your responses…
             </div>
+          ) : (
+            <Button
+              onClick={() => void finalize('timer_expired')}
+              disabled={submitting}
+              className="w-full rounded-none bg-slate-900 text-white hover:bg-slate-800"
+            >
+              {submitting ? (
+                <>
+                  <Loader2 className="mr-1.5 h-3.5 w-3.5 animate-spin" />
+                  Submitting…
+                </>
+              ) : (
+                'Submit final responses'
+              )}
+            </Button>
           )}
         </DialogContent>
       </Dialog>

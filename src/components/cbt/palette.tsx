@@ -1,6 +1,7 @@
 'use client'
 
 import * as React from 'react'
+import { Lock } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import {
   questionStatus,
@@ -93,6 +94,10 @@ interface QuestionPaletteProps {
   currentQuestionId: string | null
   onSelect: (questionId: string) => void
   className?: string
+  /** Question ids the navigation configuration forbids moving to. */
+  disabledQuestionIds?: ReadonlySet<string>
+  /** Sections locked by the navigation configuration (sequential locking). */
+  lockedSectionIds?: ReadonlySet<string>
 }
 
 export function QuestionPalette({
@@ -103,6 +108,8 @@ export function QuestionPalette({
   currentQuestionId,
   onSelect,
   className,
+  disabledQuestionIds,
+  lockedSectionIds,
 }: QuestionPaletteProps) {
   const groups = React.useMemo(() => {
     const bySection = new Map<string, CbtSanitizedQuestion[]>()
@@ -149,32 +156,39 @@ export function QuestionPalette({
             questionStatus(question, responses[question.id]) === 'answered' ||
             questionStatus(question, responses[question.id]) === 'answered-marked',
         ).length
+        const locked = lockedSectionIds?.has(group.section.id) === true
 
         return (
           <section key={group.section.id} aria-label={group.section.name}>
             <div className="mb-2 flex items-baseline justify-between gap-2">
-              <h3 className="min-w-0 truncate text-[11px] font-semibold uppercase tracking-wider text-slate-700">
-                {group.section.name}
+              <h3 className="flex min-w-0 items-center gap-1 truncate text-[11px] font-semibold uppercase tracking-wider text-slate-700">
+                {locked && <Lock className="h-3 w-3 shrink-0" aria-label="Section locked" />}
+                <span className="truncate">{group.section.name}</span>
               </h3>
               <span className="shrink-0 text-[10px] tabular-nums text-slate-500">
-                {answered}/{group.questions.length}
+                {locked ? 'Locked' : `${answered}/${group.questions.length}`}
               </span>
             </div>
             <div className="grid grid-cols-6 gap-1.5 sm:grid-cols-8 lg:grid-cols-5">
               {group.questions.map((question) => {
                 const status = questionStatus(question, responses[question.id])
                 const current = question.id === currentQuestionId
+                const disabled = disabledQuestionIds?.has(question.id) === true
                 return (
                   <button
                     key={question.id}
                     type="button"
                     onClick={() => onSelect(question.id)}
-                    aria-label={`Question ${question.number}, ${statusLabel(status)}`}
+                    disabled={disabled}
+                    aria-label={`Question ${question.number}, ${statusLabel(status)}${
+                      disabled ? ', navigation not allowed' : ''
+                    }`}
                     aria-current={current ? 'true' : undefined}
                     className={cn(
                       'relative flex h-9 min-w-0 items-center justify-center border px-1 text-[12px] font-semibold tabular-nums outline-none transition-colors focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-1',
                       STATUS_BUTTON[status],
                       current && 'ring-2 ring-slate-900 ring-offset-2',
+                      disabled && 'cursor-not-allowed opacity-40 hover:bg-inherit',
                     )}
                   >
                     {question.number}

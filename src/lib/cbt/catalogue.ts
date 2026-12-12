@@ -67,6 +67,7 @@ export function summarizeProfile(profile: ExamProfile): CbtProfileSummary {
     language: profile.language,
     navigation: profile.navigation,
     result: profile.result,
+    ...(profile.accessibility ? { accessibility: profile.accessibility } : {}),
     instructions: [...profile.instructions],
     publishedAt: profile.publishedAt,
     effectiveFrom: profile.effectiveFrom,

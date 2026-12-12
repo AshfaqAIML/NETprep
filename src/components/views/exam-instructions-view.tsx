@@ -432,28 +432,45 @@ export function ExamInstructionsView() {
                 <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-700">
                   Navigation and submission
                 </h2>
+                {/* Every claim below derives from this profile's frozen
+                    navigation configuration — no exam-specific branch. */}
                 <ul className="mt-3 space-y-2 text-sm leading-6 text-slate-700">
                   <li className="flex gap-2">
                     <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-slate-600" />
-                    You may move backward and forward between questions and sections.
+                    {profile.navigation.allowBackwardNavigation
+                      ? 'You may move backward and forward between questions.'
+                      : 'You may move forward between questions only; earlier questions cannot be revisited.'}
                   </li>
                   <li className="flex gap-2">
                     <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-slate-600" />
-                    Answers may be changed until you submit the examination.
+                    {profile.navigation.allowSectionSwitching
+                      ? 'You may move between sections of the paper.'
+                      : profile.navigation.sectionLocking === 'sequential'
+                        ? 'Once you move to a later section, earlier sections are locked.'
+                        : 'This paper is delivered as a single section.'}
                   </li>
                   <li className="flex gap-2">
                     <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-slate-600" />
-                    Use Mark for Review to flag a question; marking does not affect
-                    scoring.
+                    {profile.navigation.allowAnswerChange
+                      ? 'Answers may be changed until you submit the examination.'
+                      : 'Once an answer is saved, it cannot be changed.'}
                   </li>
+                  {profile.navigation.allowReviewMarking && (
+                    <li className="flex gap-2">
+                      <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-slate-600" />
+                      Use Mark for Review to flag a question; marking does not
+                      affect scoring.
+                    </li>
+                  )}
                   <li className="flex gap-2">
                     <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-slate-600" />
                     Your answers are saved automatically while you work.
                   </li>
                   <li className="flex gap-2">
                     <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-slate-600" />
-                    When the timer reaches zero, the examination is submitted
-                    automatically.
+                    {profile.navigation.autoSubmitOnExpiry
+                      ? 'When the timer reaches zero, the examination is submitted automatically.'
+                      : 'When the timer reaches zero, answers lock and you confirm the final submission.'}
                   </li>
                   <li className="flex gap-2">
                     <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-slate-600" />
@@ -489,6 +506,15 @@ export function ExamInstructionsView() {
                   </p>
                   <p className="mt-1 text-xs text-slate-500">
                     Question and option order: {profile.navigation.questionOrder}.
+                  </p>
+                  <p className="mt-1 text-xs text-slate-500">
+                    Display adjustments available during the examination:
+                    {[
+                      profile.accessibility?.fontScalingAvailable && 'text size',
+                      profile.accessibility?.highContrastAvailable && 'high contrast',
+                    ]
+                      .filter(Boolean)
+                      .join(', ') || 'none'}.
                   </p>
                 </div>
               </section>
