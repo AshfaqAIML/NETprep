@@ -47,6 +47,27 @@ export interface ProfileRecordRow {
 
 export type ExamProfileStatus = 'draft' | 'published' | 'retired'
 
+/**
+ * True when an examination attempt (or any published paper) already references
+ * this profile version. Referenced versions are immutable even while still in
+ * draft: their attempts must remain explainable (Prompt 5).
+ */
+export type ProfileReferenceChecker = (
+  code: string,
+  version: string,
+) => Promise<boolean>
+
+export async function isProfileReferenced(
+  code: string,
+  version: string,
+): Promise<boolean> {
+  const attempt = await db.examAttempt.findFirst({
+    where: { profileCode: code, profileVersion: version },
+    select: { id: true },
+  })
+  return attempt !== null
+}
+
 export class ExamProfileStoreError extends Error {
   readonly code: string
   readonly version: string
@@ -156,6 +177,11 @@ export interface SyncExamProfilesOptions {
   actorId?: string
   /** Skip draft-replace audit noise when the row already matches. */
   clientIp?: string
+  /**
+   * Injectable reference checker (defaults to the ExamAttempt lookup) so the
+   * immutability semantics can be unit-tested without a database.
+   */
+  isReferenced?: ProfileReferenceChecker
 }
 
 export interface SyncResult {
@@ -178,6 +204,7 @@ export async function syncExamProfiles(
   options: SyncExamProfilesOptions = {},
 ): Promise<SyncResult> {
   const actorId = options.actorId ?? 'system'
+  const isReferenced = options.isReferenced ?? isProfileReferenced
   const result: SyncResult = {
     created: [],
     updatedDrafts: [],
@@ -200,7 +227,24 @@ export async function syncExamProfiles(
         recordToProfile(existing)
       } catch (error) {
         if (existing.status === 'draft') {
-          // Drafts can be repaired from the authoritative seed.
+          // Drafts can be repaired from the authoritative seed — unless an
+          // attempt already references this version; then it is immutable.
+          if (await isReferenced(profile.code, profile.version)) {
+            await recordExamAudit({
+              actorId,
+              action: 'profile.referenced-immutable',
+              entityType: 'ExamProfileRecord',
+              entityId: existing.id,
+              payload: {
+                code: profile.code,
+                version: profile.version,
+                reason: 'referenced by an examination attempt; draft cannot be replaced',
+              },
+              clientIp: options.clientIp,
+            })
+            result.immutableDrift.push(`${profile.code}@${profile.version}`)
+            continue
+          }
           await db.examProfileRecord.update({
             where: { id: existing.id },
             data: { ...columns, source: 'seed', createdById: actorId },
@@ -257,6 +301,26 @@ export async function syncExamProfiles(
 
     if (existing.checksum !== columns.checksum) {
       if (existing.status === 'draft') {
+        // Referenced drafts are as immutable as published rows: attempts
+        // already explain their results against this exact configuration.
+        if (await isReferenced(profile.code, profile.version)) {
+          await recordExamAudit({
+            actorId,
+            action: 'profile.referenced-immutable',
+            entityType: 'ExamProfileRecord',
+            entityId: existing.id,
+            payload: {
+              code: profile.code,
+              version: profile.version,
+              storedChecksum: existing.checksum,
+              seedChecksum: columns.checksum,
+              reason: 'referenced by an examination attempt; draft cannot be replaced',
+            },
+            clientIp: options.clientIp,
+          })
+          result.immutableDrift.push(`${profile.code}@${profile.version}`)
+          continue
+        }
         await db.examProfileRecord.update({
           where: { id: existing.id },
           data: { ...columns, source: 'seed', createdById: actorId },

@@ -763,6 +763,50 @@ export async function getAttemptPayload(
   return payloadForRow(row, now)
 }
 
+/**
+ * Compensatory time granted to a candidate for one profile (Prompt 5).
+ *
+ * The entitlement lives in CandidateAccommodation rows; how it may be applied
+ * is declared by the profile's `accessibility.compensatoryTime` policy:
+ *
+ * - unsupported -> no extra time regardless of grants;
+ * - percent basis -> `compensatory_time_pct` grants apply, capped at maxPercent;
+ * - minutes basis -> `compensatory_time_min` grants apply;
+ * - scribe/screen-reader grants never affect timing.
+ *
+ * Grants scoped to the profile's family or to all families (null) both apply.
+ */
+export async function compensatoryTimeSec(
+  profile: ExamProfile,
+  userId: string,
+): Promise<number> {
+  const policy = profile.accessibility?.compensatoryTime
+  if (!policy?.supported) return 0
+
+  const grants = await db.candidateAccommodation.findMany({
+    where: {
+      userId,
+      status: 'active',
+      OR: [{ profileFamily: profile.family }, { profileFamily: null }],
+    },
+  })
+
+  let extraSec = 0
+  for (const grant of grants) {
+    if (grant.kind === 'compensatory_time_pct' && policy.basis === 'percent') {
+      const cap = policy.maxPercent
+      const percent = cap === null ? grant.value : Math.min(grant.value, cap)
+      extraSec += Math.round((profile.durationMinutes * 60 * percent) / 100)
+    } else if (
+      grant.kind === 'compensatory_time_min' &&
+      policy.basis === 'minutes'
+    ) {
+      extraSec += Math.round(grant.value * 60)
+    }
+  }
+  return extraSec
+}
+
 export async function startAttempt(
   input: StartAttemptInput,
 ): Promise<CbtStartResponse> {
@@ -807,7 +851,12 @@ export async function startAttempt(
   const initialResponses: CbtResponses = first
     ? { [first.id]: { questionId: first.id, visited: true } }
     : {}
-  const expiresAt = new Date(now.getTime() + profile.durationMinutes * 60_000)
+  // Accessibility: granted compensatory time extends the server-authoritative
+  // deadline (and durationSec) according to the profile's policy.
+  const extraSec = await compensatoryTimeSec(profile, input.userId)
+  const expiresAt = new Date(
+    now.getTime() + (profile.durationMinutes * 60 + extraSec) * 1000,
+  )
   const attemptId = randomUUID()
   const initialHash = computeResponsesHash(initialResponses, null, attemptId)
 
@@ -826,7 +875,7 @@ export async function startAttempt(
       startedAt: now,
       expiresAt,
       acknowledgedAt: now,
-      durationSec: profile.durationMinutes * 60,
+      durationSec: profile.durationMinutes * 60 + extraSec,
       paperJson: JSON.stringify(snapshot),
       responsesJson: JSON.stringify(initialResponses),
       responsesHash: initialHash,
