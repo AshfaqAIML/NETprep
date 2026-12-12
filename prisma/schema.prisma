@@ -357,6 +357,13 @@ model Question {
   verificationData     String?
   reviewedBy           String?
   reviewNotes          String?
+  // --- CBT data foundation (Prompt 4) ---
+  // Editorial revision counter; incremented on every repo-mediated change and
+  // mirrored as an append-only QuestionRevision snapshot for full history.
+  revision             Int                   @default(1)
+  // Bank membership. null = legacy global pool (pre-bank behaviour preserved).
+  bankId               String?
+  bank                 QuestionBank?         @relation(fields: [bankId], references: [id], onDelete: SetNull)
   // --- CBT delivery metadata ---
   // The response type is authoritative for CBT scoring; questionType remains
   // the editorial/content classification.
@@ -403,6 +410,7 @@ model Question {
   mockTests            MockTestQuestion[]
   attempts             Attempt[]
   translations         QuestionTranslation[]
+  revisions            QuestionRevision[]
   createdAt            DateTime              @default(now())
   updatedAt            DateTime              @updatedAt
 
@@ -416,6 +424,61 @@ model Question {
   @@index([pyqYear, pyqSession])
   @@index([pyqPaperId])
   @@index([topicId])
+  @@index([bankId, status])
+}
+
+// ---------------------------------------------------------------------------
+// Question banks (Prompt 4 — multiple independent, per-exam banks)
+//
+// bankId = null on Question keeps the legacy global pool exactly as the CBT
+// engine behaves today. Banks are editorial/ownership containers; a profile
+// selects pools via metadata.bankCodes (doc 07 §3).
+// ---------------------------------------------------------------------------
+
+model QuestionBank {
+  id          String   @id @default(cuid())
+  code        String   @unique // ugc-net-original | gate-cs-original | gate-da-original | gate-general-aptitude
+  name        String
+  family      String // UGC_NET | GATE
+  subjectCode String? // '87', 'CS', 'DA'; null = cross-subject (GA)
+  description String   @default("")
+  status      String   @default("active") // active | frozen | retired
+  sourceType  String   @default("original") // original | licensed | imported | community
+  ownerId     String? // accountable admin user id
+  metadata    Json? // authoring-standard version, license terms, coverage notes
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  questions Question[]
+
+  @@index([family, status])
+  @@index([status, subjectCode])
+}
+
+// ---------------------------------------------------------------------------
+// Question revision history (Prompt 4 — question revision tracking)
+//
+// Append-only snapshots written by the question repository on every mediated
+// change. The Question row stays the single live copy (no second questions
+// table); this table is the auditable restore point for any point in time.
+// snapshotJson contains the full row including answer fields — server-side
+// only, never delivered to candidates.
+// ---------------------------------------------------------------------------
+
+model QuestionRevision {
+  id            String   @id @default(cuid())
+  questionId    String
+  question      Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  revision      Int
+  changeKind    String // created | updated | imported | status_change | archived | restored
+  changeSummary String   @default("")
+  actorId       String   @default("system")
+  source        String   @default("system") // admin | import | seed | system
+  snapshotJson  Json
+  createdAt     DateTime @default(now())
+
+  @@unique([questionId, revision])
+  @@index([questionId, createdAt])
 }
 
 // ---------------------------------------------------------------------------
@@ -550,41 +613,51 @@ model MockTestAttempt {
 // ---------------------------------------------------------------------------
 
 model ExamAttempt {
-  id                String    @id @default(cuid())
-  userId            String    @default("demo-user")
-  profileCode       String
-  profileVersion    String
-  profileName       String
-  profileFamily     String // UGC_NET | GATE
-  subjectName       String?
-  candidateName     String
-  candidateId       String
-  status            String    @default("in_progress") // in_progress | submitted | abandoned
-  startedAt         DateTime  @default(now())
-  expiresAt         DateTime
-  acknowledgedAt    DateTime?
-  submittedAt       DateTime?
-  submittedReason   String? // manual | timer_expired
-  durationSec       Int
-  paperJson         String    @db.Text
-  responsesJson     String    @default("{}") @db.Text
-  resultJson        String?   @db.Text
-  currentSectionId  String?
-  currentQuestionId String?
-  totalQuestions    Int
-  answeredCount     Int       @default(0)
-  markedCount       Int       @default(0)
-  visitedCount      Int       @default(0)
-  score             Float     @default(0)
-  maxMarks          Float     @default(0)
-  correctCount      Int       @default(0)
-  incorrectCount    Int       @default(0)
-  unansweredCount   Int       @default(0)
-  penalty           Float     @default(0)
-  lastHeartbeatAt   DateTime  @default(now())
-  lastSavedAt       DateTime  @default(now())
-  createdAt         DateTime  @default(now())
-  updatedAt         DateTime  @updatedAt
+  id                   String    @id @default(cuid())
+  userId               String    @default("demo-user")
+  profileCode          String
+  profileVersion       String
+  profileName          String
+  profileFamily        String // UGC_NET | GATE
+  subjectName          String?
+  candidateName        String
+  candidateId          String
+  status               String    @default("in_progress") // in_progress | submitted | abandoned
+  startedAt            DateTime  @default(now())
+  expiresAt            DateTime
+  acknowledgedAt       DateTime?
+  submittedAt          DateTime?
+  submittedReason      String? // manual | timer_expired
+  durationSec          Int
+  paperJson            String    @db.Text
+  responsesJson        String    @default("{}") @db.Text
+  resultJson           String?   @db.Text
+  currentSectionId     String?
+  currentQuestionId    String?
+  totalQuestions       Int
+  answeredCount        Int       @default(0)
+  markedCount          Int       @default(0)
+  visitedCount         Int       @default(0)
+  score                Float     @default(0)
+  maxMarks             Float     @default(0)
+  correctCount         Int       @default(0)
+  incorrectCount       Int       @default(0)
+  unansweredCount      Int       @default(0)
+  penalty              Float     @default(0)
+  // --- CBT data foundation (Prompt 4 / security doc §5.7) ---
+  // HMAC-SHA-256 chain over the canonical responsesJson, recomputed on each
+  // save and verified before submit. null = row written before the integrity
+  // chain existed (the first save after upgrade backfills it).
+  responsesHash        String?
+  // Server-recorded integrity counters (heartbeat discontinuities, tab
+  // events) — audit-only, never auto-punitive (security doc §5.9).
+  integrityJson        String?   @db.Text
+  // Snapshot of accommodations used to compute durationSec (explains timing).
+  accommodationApplied Json?
+  lastHeartbeatAt      DateTime  @default(now())
+  lastSavedAt          DateTime  @default(now())
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
 
   @@index([userId, profileCode, status])
   @@index([status, expiresAt])
@@ -811,6 +884,69 @@ model PYQSource {
 
   @@index([examYear, examCycle])
   @@index([subjectCode])
+}
+
+// ---------------------------------------------------------------------------
+// CBT data foundation (Prompt 4 / docs 07 §4-§6): persisted, versioned,
+// immutable examination profiles; append-only audit trail; candidate
+// compensatory-time entitlements.
+// ---------------------------------------------------------------------------
+
+model ExamProfileRecord {
+  id            String    @id @default(cuid())
+  code          String // 'UGC-NET-DEC-2026' | 'GATE-CS-2027' | ...
+  version       String // semver '1.0.0'
+  family        String // 'UGC_NET' | 'GATE'
+  status        String    @default("draft") // draft | published | retired
+  subjectCode   String?
+  examYear      Int
+  session       String?
+  publishedAt   DateTime?
+  effectiveFrom DateTime?
+  effectiveTo   DateTime?
+  supersedes    String? // '<code>@<version>'
+  profileJson   Json // full validated ExamProfile (Zod + semantic checks on write)
+  checksum      String // sha256(canonical profileJson) — integrity/audit
+  source        String    @default("seed") // seed | admin
+  createdById   String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@unique([code, version])
+  @@index([family, status])
+  @@index([status, effectiveFrom, effectiveTo])
+}
+
+model ExamAuditEvent {
+  id          String   @id @default(cuid())
+  actorId     String // User.id, or 'system' for seeds
+  actorRole   String   @default("system")
+  action      String // profile.publish | profile.retire | bank.assign | question.publish | ...
+  entityType  String // ExamProfileRecord | QuestionBank | Question | ExamAttempt | CandidateAccommodation
+  entityId    String
+  payloadJson Json? // before/after diff (keys only; never answer keys)
+  ipHash      String? // salted HMAC of client IP
+  createdAt   DateTime @default(now())
+
+  @@index([entityType, entityId, createdAt])
+  @@index([actorId, createdAt])
+  @@index([action, createdAt])
+}
+
+model CandidateAccommodation {
+  id            String   @id @default(cuid())
+  userId        String
+  profileFamily String? // null = applies to all families
+  kind          String // compensatory_time_pct | compensatory_time_min | scribe | screen_reader
+  value         Float // percent (e.g. 20) or minutes — interpretation by kind
+  grantedById   String
+  reason        String   @default("")
+  status        String   @default("active") // active | revoked
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@unique([userId, profileFamily, kind])
+  @@index([userId, status])
 }
 
 // ---------------------------------------------------------------------------
