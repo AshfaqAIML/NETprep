@@ -245,3 +245,81 @@
 .prose-netprep hr {
   @apply my-6 border-border;
 }
+
+/* ---------------------------------------------------------------------------
+   CBT runner: high-contrast display scheme (Prompt 6)
+   Activated on the runner root by the display-settings control when the
+   frozen paper's accessibility capabilities allow it. Marker classes
+   (cbt-surface, cbt-header, cbt-muted, cbt-outline) are placed on the
+   runner surfaces; palette status colors (green/red/violet) are
+   intentionally preserved — they encode the five answer states.
+--------------------------------------------------------------------------- */
+.cbt-high-contrast {
+  background-color: #000000;
+  color: #ffffff;
+}
+.cbt-high-contrast .cbt-header {
+  background-color: #111111;
+  border-color: #6b6b6b;
+}
+.cbt-high-contrast .cbt-header h1,
+.cbt-high-contrast .cbt-header h2,
+.cbt-high-contrast .cbt-header h3,
+.cbt-high-contrast .cbt-header span,
+.cbt-high-contrast .cbt-header div,
+.cbt-high-contrast .cbt-header button {
+  color: #f5f5f5;
+}
+.cbt-high-contrast .cbt-surface {
+  background-color: #111111;
+  border-color: #6b6b6b;
+  color: #ffffff;
+}
+.cbt-high-contrast .cbt-surface h1,
+.cbt-high-contrast .cbt-surface h2,
+.cbt-high-contrast .cbt-surface h3,
+.cbt-high-contrast .cbt-surface p,
+.cbt-high-contrast .cbt-surface li,
+.cbt-high-contrast .cbt-surface span,
+.cbt-high-contrast .cbt-surface label {
+  color: #ffffff;
+}
+.cbt-high-contrast .cbt-surface .text-slate-500,
+.cbt-high-contrast .cbt-surface .text-slate-600,
+.cbt-high-contrast .cbt-surface .text-slate-700 {
+  color: #d4d4d4;
+}
+.cbt-high-contrast .cbt-muted {
+  background-color: #1a1a1a;
+  border-color: #6b6b6b;
+  color: #f5f5f5;
+}
+.cbt-high-contrast .cbt-outline {
+  border-color: #ffffff;
+  color: #ffffff;
+  background-color: transparent;
+}
+.cbt-high-contrast .cbt-outline:hover {
+  background-color: #2a2a2a;
+}
+.cbt-high-contrast .cbt-question-prose,
+.cbt-high-contrast .cbt-question-prose p,
+.cbt-high-contrast .cbt-question-prose li,
+.cbt-high-contrast .cbt-question-prose code,
+.cbt-high-contrast .cbt-question-prose pre,
+.cbt-high-contrast .cbt-question-prose td,
+.cbt-high-contrast .cbt-question-prose th {
+  color: #ffffff;
+}
+.cbt-high-contrast .cbt-question-prose code,
+.cbt-high-contrast .cbt-question-prose pre {
+  background-color: #1f1f1f;
+}
+.cbt-high-contrast .cbt-option {
+  border-color: #ffffff;
+}
+.cbt-high-contrast .cbt-option.cbt-option-selected {
+  background-color: #003a8c;
+  border-color: #69b1ff;
+  color: #ffffff;
+}
