@@ -366,8 +366,12 @@ describe('versioned profile registry', () => {
     expect(
       codes.filter((code) => code.startsWith('UGC-NET-DEC-2026-P2-U')),
     ).toHaveLength(10)
-    expect(registry.resolve('GATE-CS-2027', { at: '2026-11-15' })?.version).toBe('1.0.0')
-    expect(registry.resolve('UGC-NET-DEC-2026', { at: '2026-10-16' })?.code).toBe(
+    // v1.1.0 (accessibility revision) took effect 2026-12-12. The in-memory
+    // registry ships only the current version — the historical v1.0.0 lives in
+    // the persisted ExamProfileRecord store — so earlier dates resolve to null.
+    expect(registry.resolve('GATE-CS-2027', { at: '2026-11-15' })).toBeNull()
+    expect(registry.resolve('GATE-CS-2027', { at: '2026-12-12' })?.version).toBe('1.1.0')
+    expect(registry.resolve('UGC-NET-DEC-2026', { at: '2026-12-12' })?.code).toBe(
       'UGC-NET-DEC-2026',
     )
     expect(registry.resolve('GATE-CS-2027', { at: '2025-01-01' })).toBeNull()
@@ -403,15 +407,16 @@ describe('versioned profile registry', () => {
   test('resolves the latest effective version after an admin registers a revision', () => {
     const registry = createDefaultExamRegistry()
     const revision = cloneExamProfile(GATE_CS_2027)
-    revision.version = '1.1.0'
-    revision.publishedAt = '2026-12-01'
+    revision.version = '1.2.0'
+    revision.supersedes = 'GATE-CS-2027@1.1.0'
+    revision.publishedAt = '2026-12-13'
     revision.effectiveFrom = '2027-01-01'
-    revision.instructions = [...revision.instructions, 'Revision 1.1']
+    revision.instructions = [...revision.instructions, 'Revision 1.2']
     registry.register(revision)
 
-    expect(registry.get('GATE-CS-2027')?.version).toBe('1.1.0')
-    expect(registry.resolve('GATE-CS-2027', { at: '2026-12-31' })?.version).toBe('1.0.0')
-    expect(registry.resolve('GATE-CS-2027', { at: '2027-01-01' })?.version).toBe('1.1.0')
+    expect(registry.get('GATE-CS-2027')?.version).toBe('1.2.0')
+    expect(registry.resolve('GATE-CS-2027', { at: '2026-12-31' })?.version).toBe('1.1.0')
+    expect(registry.resolve('GATE-CS-2027', { at: '2027-01-01' })?.version).toBe('1.2.0')
   })
 
   test('deep-freezes registered profiles and their nested sections', () => {

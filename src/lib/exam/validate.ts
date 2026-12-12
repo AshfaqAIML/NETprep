@@ -16,6 +16,7 @@ import {
 import { examProfileSchema } from './schema'
 import { EXAM_PROFILE_SCHEMA_VERSION } from './types'
 import type {
+  AccessibilityConfig,
   ExamProfile,
   ExamProfileValidation,
   ExamSection,
@@ -49,6 +50,55 @@ function validatePenaltyFraction(
   if (numerator > denominator) {
     errors.push(
       issue(path, 'PENALTY_EXCEEDS_QUESTION_MARKS', 'Penalty cannot exceed the question marks'),
+    )
+  }
+}
+
+/**
+ * Accessibility policy coherence (Prompt 5).
+ *
+ * - `maxPercent` only exists for percentage-based policies;
+ * - a supported percentage policy must bound the grant;
+ * - permitted tools must be unique.
+ */
+function validateAccessibility(
+  accessibility: AccessibilityConfig,
+  path: string,
+  errors: ValidationIssue[],
+): void {
+  const compensatory = accessibility.compensatoryTime
+  if (compensatory.supported) {
+    if (compensatory.basis === 'percent' && compensatory.maxPercent == null) {
+      errors.push(
+        issue(
+          `${path}.compensatoryTime.maxPercent`,
+          'MISSING_COMPENSATORY_TIME_CAP',
+          'A supported percent-based compensatory-time policy must declare maxPercent',
+        ),
+      )
+    }
+    if (compensatory.basis === 'minutes' && compensatory.maxPercent != null) {
+      errors.push(
+        issue(
+          `${path}.compensatoryTime.maxPercent`,
+          'MINUTES_BASIS_WITH_PERCENT_CAP',
+          'maxPercent applies to percent-based compensatory time only; use null for minutes',
+        ),
+      )
+    }
+  } else if (compensatory.maxPercent != null) {
+    errors.push(
+      issue(
+        `${path}.compensatoryTime.maxPercent`,
+        'UNSUPPORTED_TIME_WITH_CAP',
+        'maxPercent must be null when compensatory time is not supported',
+      ),
+    )
+  }
+  const uniqueTools = new Set(accessibility.permittedTools)
+  if (uniqueTools.size !== accessibility.permittedTools.length) {
+    errors.push(
+      issue(`${path}.permittedTools`, 'DUPLICATE_ASSISTIVE_TOOL', 'Permitted assistive tools must be unique'),
     )
   }
 }
@@ -91,6 +141,11 @@ function validateRule(
 /**
  * Validate a leaf section: rules -> count -> marks must be internally
  * consistent, and marks must be reachable from the allowed denominations.
+ *
+ * Prompt 5 configuration hints are also checked here: `poolKey` must be
+ * unique across the profile, and `plannedCount` (for marks-fixed leaves whose
+ * official pattern does not fix a question count) must be consistent with the
+ * section's marks and question-rule denominations.
  */
 function validateLeafSection(
   profile: ExamProfile,
@@ -98,6 +153,7 @@ function validateLeafSection(
   path: string,
   errors: ValidationIssue[],
   warnings: ValidationIssue[],
+  seenPoolKeys: Map<string, string> = new Map(),
 ): number | null {
   if (section.questionRules.length === 0) {
     errors.push(
@@ -120,6 +176,59 @@ function validateLeafSection(
       )
     }
     seenRuleKeys.add(key)
+  }
+
+  const poolKey = section.selection?.poolKey
+  if (poolKey) {
+    if (seenPoolKeys.has(poolKey)) {
+      errors.push(
+        issue(
+          `${path}.selection.poolKey`,
+          'DUPLICATE_POOL_KEY',
+          `Pool key "${poolKey}" is already used at ${seenPoolKeys.get(poolKey)}; leaf sections must draw from distinct pools`,
+        ),
+      )
+    } else {
+      seenPoolKeys.set(poolKey, path)
+    }
+  }
+
+  const plannedCount = section.selection?.plannedCount
+  if (plannedCount !== undefined) {
+    if (section.questionCount !== null) {
+      warnings.push(
+        issue(
+          `${path}.selection.plannedCount`,
+          'REDUNDANT_PLANNED_COUNT',
+          'Section already has an official question count; plannedCount is only for marks-fixed sections',
+        ),
+      )
+    } else if (section.questionRules.length > 0) {
+      const denominations = Array.from(
+        new Set(section.questionRules.map((rule) => rule.marks)),
+      ).sort((a, b) => a - b)
+      const min = denominations[0]
+      const max = denominations[denominations.length - 1]
+      const minTotal = min * plannedCount
+      const maxTotal = max * plannedCount
+      if (section.marks < minTotal || section.marks > maxTotal) {
+        errors.push(
+          issue(
+            `${path}.selection.plannedCount`,
+            'PLANNED_COUNT_MARKS_OUT_OF_RANGE',
+            `A plan of ${plannedCount} questions can only award between ${minTotal} and ${maxTotal} marks, but the section declares ${section.marks}`,
+          ),
+        )
+      } else if (min !== max && (maxTotal - section.marks) % (max - min) !== 0) {
+        errors.push(
+          issue(
+            `${path}.selection.plannedCount`,
+            'PLANNED_COUNT_MARKS_UNACHIEVABLE',
+            `Section marks ${section.marks} cannot be formed from exactly ${plannedCount} questions in ${denominations.join('/')}-mark denominations`,
+          ),
+        )
+      }
+    }
   }
 
   const unknownRules = section.questionRules.filter((rule) => rule.count === undefined)
@@ -208,11 +317,12 @@ function validateGroupSection(
   path: string,
   errors: ValidationIssue[],
   warnings: ValidationIssue[],
-  validateSection: (profile: ExamProfile, section: ExamSection, path: string, errors: ValidationIssue[], warnings: ValidationIssue[]) => number | null,
+  seenPoolKeys: Map<string, string>,
+  validateSection: (profile: ExamProfile, section: ExamSection, path: string, errors: ValidationIssue[], warnings: ValidationIssue[], seenPoolKeys: Map<string, string>) => number | null,
 ): number | null {
   const children = section.children ?? []
   if (children.length === 0) {
-    return validateLeafSection(profile, section, path, errors, warnings)
+    return validateLeafSection(profile, section, path, errors, warnings, seenPoolKeys)
   }
   if (section.questionRules.length > 0) {
     errors.push(
@@ -232,7 +342,7 @@ function validateGroupSection(
   }
 
   const childCounts = children.map((child, index) =>
-    validateSection(profile, child, `${path}.children[${index}]`, errors, warnings),
+    validateSection(profile, child, `${path}.children[${index}]`, errors, warnings, seenPoolKeys),
   )
   const fixedChildCount = children.reduce(
     (sum, child) => sum + (resolvedSectionQuestionCount(child) ?? 0),
@@ -263,6 +373,31 @@ function validateGroupSection(
     }
   }
 
+  // Prompt 5: when a marks-fixed leaf declares a planned question count, the
+  // plans of all sibling leaves must reconstruct the group's official total.
+  const plannedChildren = children.filter(
+    (child) => child.selection?.plannedCount !== undefined,
+  )
+  if (
+    section.questionCount !== null &&
+    plannedChildren.length === children.length &&
+    children.length > 0
+  ) {
+    const plannedSum = plannedChildren.reduce(
+      (sum, child) => sum + (child.selection?.plannedCount ?? 0),
+      0,
+    )
+    if (plannedSum !== section.questionCount) {
+      errors.push(
+        issue(
+          path,
+          'GROUP_PLANNED_COUNT_MISMATCH',
+          `Planned child question counts sum to ${plannedSum} but the group's official question count is ${section.questionCount}`,
+        ),
+      )
+    }
+  }
+
   return resolvedSectionQuestionCount(section)
 }
 
@@ -274,6 +409,7 @@ function validateSectionTree(
   warnings: ValidationIssue[],
   seenIds: Map<string, string>,
   seenCodes: Map<string, string>,
+  seenPoolKeys: Map<string, string> = new Map(),
 ): number | null {
   if (seenIds.has(section.id)) {
     errors.push(
@@ -315,8 +451,9 @@ function validateSectionTree(
     path,
     errors,
     warnings,
-    (p, s, childPath, errs, warns) =>
-      validateSectionTree(p, s, childPath, errs, warns, seenIds, seenCodes),
+    seenPoolKeys,
+    (p, s, childPath, errs, warns, keys) =>
+      validateSectionTree(p, s, childPath, errs, warns, seenIds, seenCodes, keys),
   )
 }
 
@@ -373,6 +510,19 @@ export function validateExamProfile(input: unknown): ExamProfileValidation {
   }
 
   validatePenaltyFraction(profile.marking.incorrect.single, 'marking.incorrect.single', errors)
+
+  // Prompt 5: accessibility settings are part of the configuration engine.
+  if (profile.accessibility) {
+    validateAccessibility(profile.accessibility, 'accessibility', errors)
+  } else if (profile.status === 'published') {
+    warnings.push(
+      issue(
+        'accessibility',
+        'MISSING_ACCESSIBILITY_CONFIG',
+        'Published profiles should declare an accessibility policy; a generic default is assumed at runtime',
+      ),
+    )
+  }
 
   if (!profile.language.available.includes(profile.language.default)) {
     errors.push(

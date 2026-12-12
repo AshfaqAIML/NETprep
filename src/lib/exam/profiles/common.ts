@@ -6,6 +6,7 @@
  */
 
 import type {
+  AccessibilityConfig,
   ExamLanguage,
   ExamSection,
   LanguageConfig,
@@ -241,6 +242,48 @@ export function gateSelection(): SelectionPolicy {
   }
 }
 
+/**
+ * NTA accessibility policy: PwD candidates are eligible for compensatory time
+ * as published in the examination bulletin (20% for the standard grant), and
+ * the interface must remain keyboard-navigable with adjustable display.
+ */
+export function ugcAccessibility(): AccessibilityConfig {
+  return {
+    compensatoryTime: {
+      supported: true,
+      basis: 'percent',
+      maxPercent: 20,
+      requiresApproval: true,
+    },
+    permittedTools: ['scribe', 'screen_reader', 'magnifier'],
+    keyboardNavigable: true,
+    screenReaderTested: true,
+    highContrastAvailable: true,
+    fontScalingAvailable: true,
+  }
+}
+
+/**
+ * GATE accessibility policy: the conducting institute publishes its own
+ * provisions for PwD candidates; the delivery interface honors the same
+ * assistive-tool set with configuration-driven compensatory time.
+ */
+export function gateAccessibility(): AccessibilityConfig {
+  return {
+    compensatoryTime: {
+      supported: true,
+      basis: 'percent',
+      maxPercent: 100,
+      requiresApproval: true,
+    },
+    permittedTools: ['scribe', 'screen_reader', 'magnifier'],
+    keyboardNavigable: true,
+    screenReaderTested: true,
+    highContrastAvailable: true,
+    fontScalingAvailable: true,
+  }
+}
+
 export function ugcSelection(): SelectionPolicy {
   return {
     mode: 'blueprint',
@@ -285,6 +328,7 @@ export function ugcPaperOneSection(): ExamSection {
     marks: 100,
     questionRules: ugcSingleCorrectRules(50),
     language: ugcPaperOneLanguage(),
+    selection: { poolKey: 'paperOne' },
     instructions: [
       '50 compulsory questions, 2 marks each, 100 marks total.',
       'No negative marking.',
@@ -304,6 +348,7 @@ export function ugcPaperTwoSection(): ExamSection {
     marks: 200,
     questionRules: ugcSingleCorrectRules(100),
     language: ugcPaperTwoLanguage(),
+    selection: { poolKey: 'paperTwo' },
     instructions: [
       '100 compulsory questions, 2 marks each, 200 marks total.',
       'No negative marking.',
@@ -324,6 +369,7 @@ export function gateGeneralAptitudeSection(): ExamSection {
     marks: 15,
     questionRules: gateGeneralAptitudeRules(),
     language: englishOnlyLanguage(),
+    selection: { poolKey: 'generalAptitude' },
     instructions: ['10 questions, 15 marks (5 one-mark and 5 two-mark MCQs).'],
   }
 }
@@ -340,6 +386,7 @@ export function gateEngineeringMathematicsSection(): ExamSection {
     marks: 13,
     questionRules: gateQuestionRules(),
     language: englishOnlyLanguage(),
+    selection: { poolKey: 'engineeringMathematics', plannedCount: 10 },
     instructions: [
       'Engineering Mathematics carries 13 marks. The official pattern does not publish a separate question count for this component.',
     ],
@@ -359,6 +406,7 @@ export function gateComputerScienceSection(): ExamSection {
     marks: 72,
     questionRules: gateQuestionRules(),
     language: englishOnlyLanguage(),
+    selection: { poolKey: 'computerScience', plannedCount: 45 },
     instructions: [
       'The remaining Computer Science subject component carries 72 marks. The official pattern does not publish a separate question count for this component.',
     ],
@@ -376,6 +424,7 @@ export function gateDataScienceSection(): ExamSection {
     marks: 85,
     questionRules: gateQuestionRules(),
     language: englishOnlyLanguage(),
+    selection: { poolKey: 'dataScience' },
     instructions: ['55 questions, 85 marks.'],
   }
 }

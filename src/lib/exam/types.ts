@@ -36,6 +36,40 @@ export type SectionKind =
 
 export type Difficulty = 'easy' | 'medium' | 'hard'
 
+/**
+ * Assistive arrangements the delivery interface can honor for a profile.
+ * Values align with the `CandidateAccommodation.kind` database enum minus the
+ * compensatory-time kinds, which live under `AccessibilityConfig.compensatoryTime`.
+ */
+export type AssistiveTool = 'scribe' | 'screen_reader' | 'magnifier'
+
+/**
+ * Accessibility policy for one examination profile.
+ *
+ * Compensatory time follows the authority's published policy: NTA grants a
+ * percentage of extra time to eligible PwD candidates; GATE papers honor the
+ * institute's own provisions. The engine reads this configuration instead of
+ * branching on the exam family.
+ */
+export interface AccessibilityConfig {
+  compensatoryTime: {
+    supported: boolean
+    /** How an entitlement value is interpreted ('percent' of duration or flat 'minutes'). */
+    basis: 'percent' | 'minutes'
+    /** Upper bound on a percentage-based grant, when supported. */
+    maxPercent: number | null
+    /** Whether an administrator must grant the entitlement before it applies. */
+    requiresApproval: boolean
+  }
+  /** Assistive arrangements permitted/expected by this examination. */
+  permittedTools: AssistiveTool[]
+  /** Interface guarantees the candidate UI must satisfy. */
+  keyboardNavigable: boolean
+  screenReaderTested: boolean
+  highContrastAvailable: boolean
+  fontScalingAvailable: boolean
+}
+
 /** Exact rational number used for negative-marking fractions (1/3, 2/3, ...). */
 export interface Rational {
   numerator: number
@@ -59,6 +93,19 @@ export interface SectionSelection {
   tags?: string[]
   topicIds?: string[]
   maxQuestionsPerTopic?: number | null
+  /**
+   * Pool key this section draws its questions from (e.g. 'paperOne',
+   * 'generalAptitude'). Declared on leaf sections so the selection engine can
+   * map sections to question pools from configuration alone.
+   */
+  poolKey?: string
+  /**
+   * Planned question count for a marks-fixed section whose official pattern
+   * fixes marks but not the individual question count (e.g. GATE Engineering
+   * Mathematics: 13 marks). The plan must be consistent with the section's
+   * question-rule denominations; validation enforces it.
+   */
+  plannedCount?: number
 }
 
 export interface SectionTiming {
@@ -206,6 +253,8 @@ export interface ExamProfile {
   navigation: NavigationConfig
   result: ResultConfig
   selection: SelectionPolicy
+  /** Accessibility policy for this examination (Prompt 5). */
+  accessibility?: AccessibilityConfig
   instructions: string[]
   sources: SourceReference[]
   /** Free-form profile metadata. `bankCodes` selects question-bank pools. */

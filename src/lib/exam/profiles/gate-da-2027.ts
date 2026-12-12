@@ -3,6 +3,7 @@ import { EXAM_PROFILE_SCHEMA_VERSION, type ExamProfile } from '../types'
 import {
   ALL_PRESENTATION_TYPES,
   SOURCE_CHECKED_AT,
+  gateAccessibility,
   gateDataScienceSection,
   gateGeneralAptitudeSection,
   gateLanguage,
@@ -33,12 +34,12 @@ export const GATE_DA_2027 = deepFreeze<ExamProfile>({
   subjectName: 'Data Science and Artificial Intelligence',
   examYear: 2027,
   session: null,
-  version: '1.0.0',
+  version: '1.1.0',
   status: 'published',
-  publishedAt: '2026-11-15',
-  effectiveFrom: '2026-11-15',
+  publishedAt: '2026-12-12',
+  effectiveFrom: '2026-12-12',
   effectiveTo: null,
-  supersedes: null,
+  supersedes: 'GATE-DA-2027@1.0.0',
   durationMinutes: 180,
   totalQuestions: 65,
   totalMarks: 100,
@@ -50,6 +51,7 @@ export const GATE_DA_2027 = deepFreeze<ExamProfile>({
   navigation: gateNavigation(),
   result: gateResult(),
   selection: gateSelection(),
+  accessibility: gateAccessibility(),
   instructions: [
     'The paper contains 65 questions worth 100 marks in a single 180-minute session.',
     'General Aptitude contains 10 questions worth 15 marks (5 one-mark and 5 two-mark MCQs).',
@@ -68,6 +70,8 @@ export const GATE_DA_2027 = deepFreeze<ExamProfile>({
     generalAptitudeMarks: 15,
     dataScienceQuestions: 55,
     dataScienceMarks: 85,
+    availabilityNote:
+      'GATE DA content is in preparation. The official pattern is configured, but no Data Science & AI questions are available yet.',
     // Bank-scoped delivery (doc 07 §3); legacy pool stays available.
     bankCodes: ['gate-general-aptitude', 'gate-da-original'],
     sourceCheckedAt: SOURCE_CHECKED_AT,

@@ -77,6 +77,8 @@ export const examSectionSchema: z.ZodType<ExamSection> = z.lazy(() =>
           tags: z.array(z.string()).optional(),
           topicIds: z.array(z.string()).optional(),
           maxQuestionsPerTopic: z.number().int().positive().nullable().optional(),
+          poolKey: z.string().min(1).optional(),
+          plannedCount: z.number().int().positive().optional(),
         })
         .strict()
         .optional(),
@@ -102,6 +104,26 @@ export const negativeMarkingSchema = z.discriminatedUnion('mode', [
     })
     .strict(),
 ])
+
+const assistiveTool = z.enum(['scribe', 'screen_reader', 'magnifier'])
+
+export const accessibilitySchema = z
+  .object({
+    compensatoryTime: z
+      .object({
+        supported: z.boolean(),
+        basis: z.enum(['percent', 'minutes']),
+        maxPercent: z.number().int().positive().max(100).nullable(),
+        requiresApproval: z.boolean(),
+      })
+      .strict(),
+    permittedTools: z.array(assistiveTool),
+    keyboardNavigable: z.boolean(),
+    screenReaderTested: z.boolean(),
+    highContrastAvailable: z.boolean(),
+    fontScalingAvailable: z.boolean(),
+  })
+  .strict()
 
 export const markingSchemeSchema = z
   .object({
@@ -222,6 +244,7 @@ export const examProfileSchema = z
     navigation: navigationSchema,
     result: resultConfigSchema,
     selection: selectionPolicySchema,
+    accessibility: accessibilitySchema.optional(),
     instructions: z.array(z.string()),
     sources: z.array(sourceReferenceSchema),
     metadata: z
