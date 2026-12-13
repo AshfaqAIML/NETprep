@@ -13,6 +13,7 @@
     "exam:verify:cbt": "bun scripts/verify-cbt-content.ts",
     "exam:verify:flow": "bun scripts/verify-cbt-flow.ts",
     "exam:verify:interface": "bun scripts/verify-cbt-interface.ts",
+    "exam:verify:session": "bun scripts/verify-cbt-session.ts",
     "db:push": "prisma db push",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",

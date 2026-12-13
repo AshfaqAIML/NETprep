@@ -79,11 +79,21 @@ export function parseLease(raw: string | null | undefined): CbtSessionLease | nu
   if (typeof lease.attemptId !== 'string') return null
   if (typeof lease.tabId !== 'string' || lease.tabId === '') return null
   if (typeof lease.updatedAt !== 'number' || !Number.isFinite(lease.updatedAt)) return null
-  if (typeof lease.remainingSec !== 'number' || lease.remainingSec < 0) return null
+  if (
+    typeof lease.remainingSec !== 'number' ||
+    !Number.isInteger(lease.remainingSec) ||
+    lease.remainingSec < 0
+  ) {
+    return null
+  }
   if (lease.currentQuestionId !== null && typeof lease.currentQuestionId !== 'string') {
     return null
   }
-  if (typeof lease.saveSeq !== 'number' || !Number.isFinite(lease.saveSeq) || lease.saveSeq < 0) {
+  if (
+    typeof lease.saveSeq !== 'number' ||
+    !Number.isInteger(lease.saveSeq) ||
+    lease.saveSeq < 0
+  ) {
     return null
   }
   if (lease.lastSavedAt !== null && typeof lease.lastSavedAt !== 'string') return null
@@ -547,6 +557,12 @@ export class CbtSessionSync {
     }
 
     if (this.role === 'mirror' || this.role === null) {
+      if (!leaseIsFresh(lease, this.now(), this.ttlMs)) {
+        // The owner died while we were mirroring: take over now instead of
+        // waiting for the next keep-alive tick.
+        this.claim()
+        return
+      }
       this.role = 'mirror'
       this.onMirrorState?.(lease)
     }
