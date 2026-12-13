@@ -222,6 +222,23 @@ export function validateExamPaper(
           ),
         )
       }
+      // Prompt 8: an explicit accepted interval must be a real interval.
+      const range = question.numericAnswer.range
+      if (range !== undefined) {
+        const { min, max } = range
+        if (
+          typeof min !== 'number' || typeof max !== 'number' ||
+          !Number.isFinite(min) || !Number.isFinite(max) || min > max
+        ) {
+          errors.push(
+            issue(
+              `${path}.numericAnswer.range`,
+              'INVALID_ANSWER_KEY',
+              'Numeric answer range requires two finite numbers with min <= max',
+            ),
+          )
+        }
+      }
     }
 
     const list = questionsBySection.get(question.sectionId) ?? []

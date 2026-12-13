@@ -127,6 +127,15 @@ export const accessibilitySchema = z
 
 export const markingSchemeSchema = z
   .object({
+    // Prompt 8: the versioned evaluation program that interprets this scheme.
+    // Optional — profiles stored before Prompt 8 resolve to netprep-standard@1.
+    strategy: z
+      .object({
+        id: z.string().min(1),
+        version: z.number().int().min(1),
+      })
+      .strict()
+      .optional(),
     correct: z.literal('full-marks'),
     incorrect: z
       .object({

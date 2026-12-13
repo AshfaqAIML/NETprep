@@ -145,6 +145,12 @@ export type NegativeMarkingRule =
   | { mode: 'none' }
   | { mode: 'fraction-of-question-marks'; fraction: Rational }
 
+/** Identifies the versioned evaluation program a profile's marking selects. */
+export interface ScoringStrategyRef {
+  id: string
+  version: number
+}
+
 export interface NumericMarkingConfig {
   /** Decimal places used when comparing numeric answers. 0-6. */
   precision: number
@@ -154,6 +160,12 @@ export interface NumericMarkingConfig {
 }
 
 export interface MarkingScheme {
+  /**
+   * The versioned evaluation strategy that interprets this marking scheme
+   * (Prompt 8). Optional for backwards compatibility: profiles stored before
+   * Prompt 8 resolve to the default `netprep-standard` strategy, version 1.
+   */
+  strategy?: ScoringStrategyRef
   correct: 'full-marks'
   incorrect: {
     single: NegativeMarkingRule
@@ -274,6 +286,13 @@ export interface NumericAnswerKey {
   tolerance?: number
   toleranceMode?: NumericToleranceMode
   precision?: number
+  /**
+   * Explicit accepted interval, inclusive at both ends (Prompt 8). When
+   * present, `range` takes precedence over `value`/`tolerance`: the candidate
+   * value (rounded to the effective precision) is correct inside
+   * [min, max]. `min <= max` is enforced by paper validation.
+   */
+  range?: { min: number; max: number }
 }
 
 export interface ExamQuestion {
@@ -365,6 +384,33 @@ export interface SectionScore extends ScoreCounts {
   parentSectionIds: string[]
 }
 
+/**
+ * Question-type performance rollup (Prompt 8). Aggregates official per-question
+ * outcomes by response format so a result can report how the candidate fared
+ * on MCQ vs MSQ vs NAT separately.
+ */
+export interface ResponseTypeScore {
+  responseType: ResponseType
+  questionCount: number
+  answered: number
+  correct: number
+  incorrect: number
+  unanswered: number
+  marksAvailable: number
+  marksAwarded: number
+  penalty: number
+  netMarks: number
+  accuracy: number
+  timeSpentSec: number
+}
+
+/** The strategy that produced a score, stamped into the result for audit. */
+export interface ScoringStrategyStamp {
+  id: string
+  version: number
+  name: string
+}
+
 export interface ExamScoreResult {
   profile: {
     id: string
@@ -372,9 +418,13 @@ export interface ExamScoreResult {
     version: string
     name: string
   }
+  /** The versioned strategy that evaluated this paper (Prompt 8 audit trail). */
+  strategy: ScoringStrategyStamp
   paperId: string | null
   totals: ScoreCounts
   sections: SectionScore[]
+  /** Per-response-type performance (Prompt 8). */
+  responseTypes: ResponseTypeScore[]
   questions: QuestionScore[]
   exact: {
     rawScore: Rational

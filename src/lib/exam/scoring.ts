@@ -1,22 +1,25 @@
 /**
- * Server-side examination scoring.
+ * Server-side examination scoring (Prompt 8: marking and evaluation engine).
  *
  * The scoring engine is deliberately pure: it takes a frozen profile, a
  * delivered paper and candidate responses, and returns an auditable result. No
  * database, React or network code belongs here, which is what makes the rules
  * unit-testable and safe to run inside a route handler.
  *
- * Exact rational arithmetic is used for negative marking. A 2-mark GATE MCQ
- * answered incorrectly is exactly -2/3, never -0.6666666666666666.
+ * Prompt 8 restructured the engine around *versioned scoring strategies*
+ * (`scoring-strategy.ts`): the profile's `marking.strategy` field selects the
+ * evaluation program, this module orchestrates it — normalizing responses,
+ * validating the paper, aggregating official totals, section breakdowns and
+ * the per-question-type rollup. Exact rational arithmetic is used throughout:
+ * a 2-mark GATE MCQ answered incorrectly is exactly -2/3, never
+ * -0.6666666666666666.
  */
 
 import {
+  add,
   compare,
-  frac,
   fromRational,
-  mul,
   roundFraction,
-  sub,
   toNumber,
   toRational,
   ZERO,
@@ -25,15 +28,20 @@ import {
 import { getSectionNodes, descendantLeafIds } from './blueprint'
 import { assertValidExamPaper, validateExamPaper, type PaperValidationOptions } from './paper'
 import { validateExamProfile } from './validate'
+import {
+  ScoringStrategyError,
+  resolveScoringStrategy,
+  stampFor,
+  type ScoringStrategy,
+} from './scoring-strategy'
 import type {
   CandidateResponse,
   ExamPaper,
   ExamProfile,
   ExamQuestion,
   ExamScoreResult,
-  NumericToleranceMode,
-  QuestionOutcome,
   QuestionScore,
+  ResponseTypeScore,
   ScoreCounts,
   SectionScore,
 } from './types'
@@ -88,232 +96,48 @@ function normalizeResponses(
   return map
 }
 
-function parseNumeric(value: number | string | null | undefined): number | null {
-  if (value === null || value === undefined) return null
-  if (typeof value === 'string') {
-    const trimmed = value.trim()
-    if (trimmed === '') return null
-    const parsed = Number(trimmed)
-    return Number.isFinite(parsed) ? parsed : null
-  }
-  return Number.isFinite(value) ? value : null
-}
-
-function isAnswered(question: ExamQuestion, response: CandidateResponse | null): boolean {
-  if (!response) return false
-  if (question.responseType === 'single') {
-    return (
-      typeof response.selectedOptionId === 'string' &&
-      response.selectedOptionId.trim() !== ''
-    )
-  }
-  if (question.responseType === 'multiple') {
-    return (
-      Array.isArray(response.selectedOptionIds) &&
-      response.selectedOptionIds.some(
-        (optionId) => typeof optionId === 'string' && optionId.trim() !== '',
-      )
-    )
-  }
-  return parseNumeric(response.numericValue) !== null
-}
-
-function normalizeOptionIds(ids: string[] | null | undefined): string[] {
-  if (!ids) return []
-  return Array.from(
-    new Set(
-      ids
-        .filter((id): id is string => typeof id === 'string')
-        .map((id) => id.trim())
-        .filter((id) => id !== ''),
-    ),
-  ).sort()
-}
-
-function sameOptionSet(
-  selected: string[] | null | undefined,
-  correct: string[] | null | undefined,
-): boolean {
-  const left = normalizeOptionIds(selected)
-  const right = normalizeOptionIds(correct)
-  if (left.length === 0 || left.length !== right.length) return false
-  return left.every((id, index) => id === right[index])
-}
-
-function clampPrecision(precision: number): number {
-  return Math.max(0, Math.min(6, Math.trunc(precision)))
-}
-
-function roundToPrecision(value: number, precision: number): number {
-  const places = clampPrecision(precision)
-  const factor = 10 ** places
-  const sign = Math.sign(value)
-  const rounded = Math.round(Math.abs(value) * factor + Number.EPSILON) / factor
-  return sign === 0 ? 0 : sign * rounded
-}
-
-function numericToleranceMode(
-  profile: ExamProfile,
-  question: ExamQuestion,
-): NumericToleranceMode {
-  return (
-    question.numericAnswer?.toleranceMode ??
-    profile.marking.numeric.toleranceMode
-  )
-}
-
-function numericPrecision(profile: ExamProfile, question: ExamQuestion): number {
-  return clampPrecision(
-    question.numericAnswer?.precision ?? profile.marking.numeric.precision,
-  )
-}
-
-function numericTolerance(profile: ExamProfile, question: ExamQuestion): number {
-  const value =
-    question.numericAnswer?.tolerance ?? profile.marking.numeric.defaultTolerance
-  return Math.max(0, value)
-}
-
-function numericAnswerMatches(
-  profile: ExamProfile,
-  question: ExamQuestion,
-  candidateValue: number,
-): boolean {
-  if (!question.numericAnswer) return false
-
-  const precision = numericPrecision(profile, question)
-  const candidate = roundToPrecision(candidateValue, precision)
-  const expected = roundToPrecision(question.numericAnswer.value, precision)
-  const difference = Math.abs(candidate - expected)
-  const epsilon = 10 ** -(precision + 6)
-
-  if (difference <= epsilon) return true
-
-  const tolerance = numericTolerance(profile, question)
-  if (tolerance <= 0) return false
-
-  const mode = numericToleranceMode(profile, question)
-  if (mode === 'none') return false
-  if (mode === 'absolute') return difference <= tolerance + epsilon
-
-  // Relative tolerance. If the key is zero, relative error is undefined, so
-  // fall back to an absolute comparison against the configured tolerance.
-  if (Math.abs(expected) <= epsilon) return difference <= tolerance + epsilon
-  return difference / Math.abs(expected) <= tolerance + epsilon
-}
-
 /**
- * Penalty magnitude for one incorrect single-correct question. The profile
- * stores a fraction of the question's own marks, which expresses both GATE
- * rules at once: 1 mark x 1/3 = 1/3 and 2 marks x 1/3 = 2/3.
+ * Penalty magnitude for one incorrect single-correct question, delegated to
+ * the profile's selected strategy. Exported for the paper builder (the
+ * candidate-facing marking summary) and diagnostics.
  */
 export function incorrectPenalty(
   profile: ExamProfile,
   question: ExamQuestion,
 ): Fraction {
-  if (question.responseType !== 'single') return ZERO
-  const rule = profile.marking.incorrect.single
-  if (rule.mode === 'none') return ZERO
-
-  const penalty = mul(frac(question.marks), fromRational(rule.fraction))
-  const maximum = frac(question.marks)
-  return compare(penalty, maximum) > 0 ? maximum : penalty
-}
-
-function buildQuestionScore(
-  question: ExamQuestion,
-  outcome: QuestionOutcome,
-  awardedExact: Fraction,
-  penaltyExact: Fraction,
-  answered: boolean,
-  response: CandidateResponse | null,
-): QuestionScore {
-  const netExact = sub(awardedExact, penaltyExact)
-  return {
-    questionId: question.id,
-    sectionId: question.sectionId,
-    responseType: question.responseType,
-    marksAvailable: question.marks,
-    marksAwarded: toNumber(awardedExact),
-    penalty: toNumber(penaltyExact),
-    netMarks: toNumber(netExact),
-    marksAwardedExact: toRational(awardedExact),
-    penaltyExact: toRational(penaltyExact),
-    netMarksExact: toRational(netExact),
-    outcome,
-    answered,
-    markedForReview: response?.markedForReview === true,
-    timeSpentSec:
-      typeof response?.timeSpentSec === 'number' && response.timeSpentSec > 0
-        ? response.timeSpentSec
-        : 0,
+  try {
+    return resolveScoringStrategy(profile.marking).penaltyForIncorrect(profile, question)
+  } catch (error) {
+    if (error instanceof ScoringStrategyError) {
+      throw new ExamScoringError(error.message)
+    }
+    throw error
   }
 }
 
 /**
- * Score a single question against the profile's marking scheme. Exported so
- * unit tests and admin diagnostics can inspect individual decisions.
+ * Score a single question through the strategy the profile's marking scheme
+ * selects. Exported so unit tests and admin diagnostics can inspect individual
+ * decisions.
  */
 export function scoreQuestion(
   profile: ExamProfile,
   question: ExamQuestion,
   response: CandidateResponse | null = null,
 ): QuestionScore {
-  const answered = isAnswered(question, response)
-  const marks = frac(question.marks)
+  const strategy = resolveStrategy(profile)
+  return strategy.evaluateQuestion(profile, question, response)
+}
 
-  if (question.status === 'dropped') {
-    const policy = profile.marking.droppedQuestion
-    const award =
-      policy === 'award-all' || (policy === 'award-attempted' && answered)
-    return buildQuestionScore(
-      question,
-      award ? 'dropped-bonus' : 'dropped',
-      award ? marks : ZERO,
-      ZERO,
-      answered,
-      response,
-    )
-  }
-
-  if (!answered) {
-    return buildQuestionScore(question, 'unanswered', ZERO, ZERO, false, response)
-  }
-
-  if (question.responseType === 'single') {
-    const selected = response?.selectedOptionId?.trim() ?? ''
-    const correct = question.correctOptionId?.trim() ?? ''
-    if (correct !== '' && selected === correct) {
-      return buildQuestionScore(question, 'correct', marks, ZERO, true, response)
+function resolveStrategy(profile: ExamProfile): ScoringStrategy {
+  try {
+    return resolveScoringStrategy(profile.marking)
+  } catch (error) {
+    if (error instanceof ScoringStrategyError) {
+      throw new ExamScoringError(error.message)
     }
-    return buildQuestionScore(
-      question,
-      'incorrect',
-      ZERO,
-      incorrectPenalty(profile, question),
-      true,
-      response,
-    )
+    throw error
   }
-
-  if (question.responseType === 'multiple') {
-    // GATE MSQ: no partial marking. Only the exact correct combination earns
-    // marks, and an incorrect combination is never penalised.
-    if (sameOptionSet(response?.selectedOptionIds, question.correctOptionIds)) {
-      return buildQuestionScore(question, 'correct', marks, ZERO, true, response)
-    }
-    return buildQuestionScore(question, 'incorrect', ZERO, ZERO, true, response)
-  }
-
-  const candidateValue = parseNumeric(response?.numericValue)
-  if (
-    candidateValue !== null &&
-    numericAnswerMatches(profile, question, candidateValue)
-  ) {
-    return buildQuestionScore(question, 'correct', marks, ZERO, true, response)
-  }
-  // NAT: no negative marking.
-  return buildQuestionScore(question, 'incorrect', ZERO, ZERO, true, response)
 }
 
 interface Aggregate {
@@ -353,13 +177,9 @@ function addToAggregate(aggregate: Aggregate, score: QuestionScore): void {
   else if (score.outcome === 'unanswered') aggregate.unanswered += 1
   else aggregate.dropped += 1
 
-  aggregate.awarded = addFraction(aggregate.awarded, fromRational(score.marksAwardedExact))
-  aggregate.penalty = addFraction(aggregate.penalty, fromRational(score.penaltyExact))
-  aggregate.raw = addFraction(aggregate.raw, fromRational(score.netMarksExact))
-}
-
-function addFraction(a: Fraction, b: Fraction): Fraction {
-  return frac(a.n * b.d + b.n * a.d, a.d * b.d)
+  aggregate.awarded = add(aggregate.awarded, fromRational(score.marksAwardedExact))
+  aggregate.penalty = add(aggregate.penalty, fromRational(score.penaltyExact))
+  aggregate.raw = add(aggregate.raw, fromRational(score.netMarksExact))
 }
 
 function round2(value: number): number {
@@ -399,9 +219,79 @@ function countsFromAggregate(
 }
 
 /**
+ * Question-type performance rollup (Prompt 8): official per-question outcomes
+ * grouped by response format, in the order the profile declares its question
+ * types (falling back to a stable canonical order for profiles that list none).
+ */
+function responseTypeScores(
+  profile: ExamProfile,
+  questions: ExamQuestion[],
+  scores: QuestionScore[],
+): ResponseTypeScore[] {
+  const declared = profile.questionTypes.length > 0
+    ? profile.questionTypes
+    : (['single', 'multiple', 'numeric'] as const)
+  const order = new Map<string, number>(
+    declared.map((type, index) => [type as string, index] as [string, number]),
+  )
+
+  const byType = new Map<string, { questions: ExamQuestion[]; scores: QuestionScore[] }>()
+  for (let i = 0; i < questions.length; i += 1) {
+    const question = questions[i]
+    const score = scores[i]
+    if (!score) continue
+    const bucket = byType.get(question.responseType) ?? { questions: [], scores: [] }
+    bucket.questions.push(question)
+    bucket.scores.push(score)
+    byType.set(question.responseType, bucket)
+  }
+
+  const rollup: ResponseTypeScore[] = []
+  for (const [responseType, bucket] of byType) {
+    const aggregate = emptyAggregate()
+    let marksAvailable = 0
+    let timeSpentSec = 0
+    for (const score of bucket.scores) {
+      addToAggregate(aggregate, score)
+      marksAvailable += score.marksAvailable
+      timeSpentSec += score.timeSpentSec
+    }
+    const attempted = aggregate.correct + aggregate.incorrect + aggregate.partial
+    const accuracyDenominator =
+      profile.result.accuracyBasis === 'attempted' ? attempted : aggregate.questionCount
+    rollup.push({
+      responseType: responseType as ResponseTypeScore['responseType'],
+      questionCount: aggregate.questionCount,
+      answered: aggregate.answered,
+      correct: aggregate.correct,
+      incorrect: aggregate.incorrect,
+      unanswered: aggregate.unanswered,
+      marksAvailable,
+      marksAwarded: toNumber(aggregate.awarded),
+      penalty: toNumber(aggregate.penalty),
+      netMarks: roundFraction(aggregate.raw, profile.result.roundingDecimals),
+      accuracy:
+        accuracyDenominator > 0
+          ? round2((aggregate.correct / accuracyDenominator) * 100)
+          : 0,
+      timeSpentSec,
+    })
+  }
+
+  rollup.sort((left, right) => {
+    const leftOrder = order.get(left.responseType) ?? declared.length
+    const rightOrder = order.get(right.responseType) ?? declared.length
+    return leftOrder - rightOrder || left.responseType.localeCompare(right.responseType)
+  })
+  return rollup
+}
+
+/**
  * Score a delivered paper. By default the paper is validated against the
  * profile first, so a paper with missing answer keys, wrong section counts or
- * disallowed marks can never be scored silently.
+ * disallowed marks can never be scored silently. Evaluation itself runs
+ * through the versioned strategy the profile's marking scheme selects; the
+ * result stamps that strategy so every score is reproducible and auditable.
  */
 export function scoreExam(
   profile: ExamProfile,
@@ -433,9 +323,10 @@ export function scoreExam(
     }
   }
 
+  const strategy = resolveStrategy(profile)
   const responseMap = normalizeResponses(responses)
   const questionScores = paper.questions.map((question) =>
-    scoreQuestion(profile, question, responseMap.get(question.id) ?? null),
+    strategy.evaluateQuestion(profile, question, responseMap.get(question.id) ?? null),
   )
 
   const totalAggregate = emptyAggregate()
@@ -497,9 +388,11 @@ export function scoreExam(
       version: profile.version,
       name: profile.name,
     },
+    strategy: stampFor(strategy),
     paperId: paper.id ?? null,
     totals,
     sections: sectionScores,
+    responseTypes: responseTypeScores(profile, paper.questions, questionScores),
     questions: questionScores,
     exact: {
       rawScore: toRational(rawExact),

@@ -13,6 +13,7 @@ import {
   resolvedProfileQuestionCount,
   resolvedSectionQuestionCount,
 } from './blueprint'
+import { findScoringStrategy } from './scoring-strategy'
 import { examProfileSchema } from './schema'
 import { EXAM_PROFILE_SCHEMA_VERSION } from './types'
 import type {
@@ -510,6 +511,32 @@ export function validateExamProfile(input: unknown): ExamProfileValidation {
   }
 
   validatePenaltyFraction(profile.marking.incorrect.single, 'marking.incorrect.single', errors)
+
+  // Prompt 8: the marking scheme may select a versioned scoring strategy.
+  // When declared, the id@version pair must exist in the registry — an
+  // unknown strategy must fail validation instead of failing at scoring time.
+  const strategyRef = profile.marking.strategy
+  if (strategyRef !== undefined) {
+    if (
+      typeof strategyRef.id !== 'string' ||
+      strategyRef.id.trim() === '' ||
+      typeof strategyRef.version !== 'number' ||
+      !Number.isInteger(strategyRef.version) ||
+      strategyRef.version < 1
+    ) {
+      errors.push(
+        issue('marking.strategy', 'INVALID_SCORING_STRATEGY_REF', 'Scoring strategy needs a non-empty id and an integer version >= 1'),
+      )
+    } else if (!findScoringStrategy(strategyRef)) {
+      errors.push(
+        issue(
+          'marking.strategy',
+          'UNKNOWN_SCORING_STRATEGY',
+          `Scoring strategy "${strategyRef.id}@${strategyRef.version}" is not registered`,
+        ),
+      )
+    }
+  }
 
   // Prompt 5: accessibility settings are part of the configuration engine.
   if (profile.accessibility) {

@@ -87,6 +87,8 @@ export function ugcSources(): SourceReference[] {
 
 export function gateMarking(): MarkingScheme {
   return {
+    // Prompt 8: the versioned evaluation program that interprets this scheme.
+    strategy: { id: 'netprep-standard', version: 1 },
     correct: 'full-marks',
     incorrect: {
       single: {
@@ -114,6 +116,8 @@ export function gateMarking(): MarkingScheme {
 
 export function ugcMarking(): MarkingScheme {
   return {
+    // Prompt 8: the versioned evaluation program that interprets this scheme.
+    strategy: { id: 'netprep-standard', version: 1 },
     correct: 'full-marks',
     incorrect: {
       single: { mode: 'none' },

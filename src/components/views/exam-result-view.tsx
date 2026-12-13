@@ -260,6 +260,9 @@ export function ExamResultView() {
   )
   const paperRows = result.papers ?? []
   const unitRows = result.units ?? []
+  const responseTypeRows = (result.responseTypes ?? []).filter(
+    (row) => row.questionCount > 0,
+  )
   const languageOptions: ExamLanguage[] =
     result.language?.available ??
     (result.review.some((question) => question.hindi) ? ['en', 'hi'] : ['en'])
@@ -328,6 +331,11 @@ export function ExamResultView() {
               </span>
               <span className="font-mono">{result.candidate.id}</span>
               <span>Submitted: {dateTimeLabel(result.submittedAt)}</span>
+              {result.strategy && (
+                <span className="text-slate-400">
+                  Official marking: {result.strategy.name} (v{result.strategy.version})
+                </span>
+              )}
             </div>
           </div>
 
@@ -474,6 +482,85 @@ export function ExamResultView() {
                         {formatScore(section.finalScore)}
                         <span className="ml-1 text-[10px] font-normal text-slate-500">
                           / {formatScore(section.maxMarks)}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
+
+        {responseTypeRows.length > 1 && (
+          <section className="border border-slate-300 bg-white">
+            <div className="border-b border-slate-300 px-4 py-3">
+              <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-700">
+                Question-type performance
+              </h2>
+              <p className="mt-0.5 text-[11px] text-slate-500">
+                Official outcomes grouped by response format. The marking rules
+                differ by type in some examinations.
+              </p>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[720px] border-collapse text-left text-sm">
+                <thead className="bg-slate-100 text-[10px] uppercase tracking-wider text-slate-600">
+                  <tr>
+                    <th className="border-b border-slate-300 px-3 py-2 font-semibold">
+                      Question type
+                    </th>
+                    <th className="border-b border-slate-300 px-3 py-2 font-semibold">
+                      Questions
+                    </th>
+                    <th className="border-b border-slate-300 px-3 py-2 font-semibold">
+                      Correct
+                    </th>
+                    <th className="border-b border-slate-300 px-3 py-2 font-semibold">
+                      Incorrect
+                    </th>
+                    <th className="border-b border-slate-300 px-3 py-2 font-semibold">
+                      Unanswered
+                    </th>
+                    <th className="border-b border-slate-300 px-3 py-2 font-semibold">
+                      Penalty
+                    </th>
+                    <th className="border-b border-slate-300 px-3 py-2 font-semibold">
+                      Accuracy
+                    </th>
+                    <th className="border-b border-slate-300 px-3 py-2 font-semibold">
+                      Net marks
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {responseTypeRows.map((row) => (
+                    <tr key={row.responseType}>
+                      <td className="border-b border-slate-200 px-3 py-2.5 font-medium text-slate-900">
+                        {responseTypeLabel(row.responseType)}
+                      </td>
+                      <td className="border-b border-slate-200 px-3 py-2.5 tabular-nums text-slate-700">
+                        {row.questionCount}
+                      </td>
+                      <td className="border-b border-slate-200 px-3 py-2.5 tabular-nums text-emerald-800">
+                        {row.correct}
+                      </td>
+                      <td className="border-b border-slate-200 px-3 py-2.5 tabular-nums text-red-800">
+                        {row.incorrect}
+                      </td>
+                      <td className="border-b border-slate-200 px-3 py-2.5 tabular-nums text-slate-700">
+                        {row.unanswered}
+                      </td>
+                      <td className="border-b border-slate-200 px-3 py-2.5 tabular-nums text-slate-700">
+                        {row.penalty > 0 ? `−${formatScore(row.penalty)}` : '0'}
+                      </td>
+                      <td className="border-b border-slate-200 px-3 py-2.5 tabular-nums text-slate-700">
+                        {formatScore(row.accuracy, 1)}%
+                      </td>
+                      <td className="border-b border-slate-200 px-3 py-2.5 font-semibold tabular-nums text-slate-900">
+                        {signedScore(row.netMarks)}
+                        <span className="ml-1 text-[10px] font-normal text-slate-500">
+                          / {formatScore(row.marksAvailable)}
                         </span>
                       </td>
                     </tr>

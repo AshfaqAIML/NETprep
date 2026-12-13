@@ -18,8 +18,10 @@ import type {
   QuestionOutcome,
   QuestionPresentationType,
   ResponseType,
+  ResponseTypeScore,
   ResultConfig,
   ScoreCounts,
+  ScoringStrategyStamp,
   SectionScore,
   AccessibilityConfig,
 } from '../exam/types'
@@ -470,14 +472,25 @@ export interface CbtResult {
   submittedAt: string
   submittedReason: CbtSubmittedReason
   durationSec: number
+  /** NETPrep-derived: wall-clock time between start and submission. */
   timeSpentSec: number
   /** Languages the delivered paper offered, for the review language toggle. */
   language?: CbtPaperLanguage
+  /**
+   * The versioned scoring strategy that produced the official marks
+   * (Prompt 8 audit trail). Absent on results stored before Prompt 8, which
+   * were all scored by `netprep-standard@1`.
+   */
+  strategy?: ScoringStrategyStamp
+  /** Official total score (marking rules applied by the strategy). */
   totals: ScoreCounts
+  /** Official section-wise score, including nested group sections. */
   sections: SectionScore[]
-  /** Present for UGC attempts; empty for patterns without paper sections. */
+  /** Official question-type performance rollup (Prompt 8). */
+  responseTypes?: ResponseTypeScore[]
+  /** NETPrep-derived: present for UGC attempts; empty for patterns without paper sections. */
   papers?: CbtPaperPerformance[]
-  /** Official unit breakdown; present only for questions carrying a unit code. */
+  /** NETPrep-derived: official unit breakdown; present only for questions carrying a unit code. */
   units?: CbtUnitPerformance[]
   exact: {
     rawScore: { numerator: number; denominator: number }
