@@ -90,6 +90,46 @@ export async function listBanks() {
   return db.questionBank.findMany({ orderBy: { code: 'asc' } })
 }
 
+/**
+ * Audited bank lifecycle transitions (Prompt 9): active -> frozen ->
+ * retired, with unfreeze allowed while not retired. Retirement is terminal —
+ * retired banks keep their rows for audit and frozen-paper history.
+ */
+const BANK_TRANSITIONS: Record<string, readonly string[]> = {
+  active: ['frozen', 'retired'],
+  frozen: ['active', 'retired'],
+  retired: [],
+}
+
+export async function setBankStatus(
+  bankCode: string,
+  next: 'active' | 'frozen' | 'retired',
+  actorId = 'system',
+): Promise<{ code: string; status: string }> {
+  const bank = await db.questionBank.findUnique({ where: { code: bankCode } })
+  if (!bank) throw new Error(`Unknown question bank: ${bankCode}`)
+
+  const current = bank.status
+  if (current === next) return { code: bank.code, status: current }
+  if (!BANK_TRANSITIONS[current]?.includes(next)) {
+    throw new Error(`Illegal bank status transition ${current} -> ${next}`)
+  }
+
+  const updated = await db.questionBank.update({
+    where: { id: bank.id },
+    data: { status: next },
+  })
+  await recordExamAudit({
+    actorId,
+    actorRole: 'exam_admin',
+    action: `bank.${next === 'retired' ? 'retire' : next === 'frozen' ? 'freeze' : 'activate'}`,
+    entityType: 'QuestionBank',
+    entityId: bank.id,
+    payload: { code: bank.code, from: current, to: next },
+  })
+  return { code: updated.code, status: updated.status }
+}
+
 export async function bankStats(bankCode: string): Promise<BankStats> {
   const bank = await db.questionBank.findUnique({ where: { code: bankCode } })
   if (!bank) throw new Error(`Unknown question bank: ${bankCode}`)

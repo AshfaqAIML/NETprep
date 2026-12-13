@@ -1,16 +1,21 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
+import { requireQbankActor } from '@/lib/qbank/admin-auth'
+import { applyWorkflowAction, type QuestionWorkflowAction, type WorkflowOutcome } from '@/lib/qbank/admin-service'
 import { db } from '@/lib/db'
+import { toSafeQuestion } from '@/lib/qbank/question-repo'
+import { adminError } from '@/lib/qbank/route-helpers'
 
 /**
- * Administrator review queue for generated question-bank content.
+ * Legacy review-queue surface (Prompt 9 hardening).
  *
- * New bank rows are imported with status "review". The CBT pool only reads
- * status "published", so nothing in this queue can appear in a mock examination
- * until an administrator approves it here.
+ * The queue read is staff-only now. The actions route through the audited
+ * workflow engine instead of a raw updateMany:
+ *   approve — verification-gated, editorial stamps, review -> published
+ *   reject  — back to draft (the row keeps its history)
+ *   reset   — back to review, verification cleared
  */
-
 type ReviewAction = 'approve' | 'reject' | 'reset'
 
 function parseVerification(value: string | null): unknown {
@@ -22,23 +27,11 @@ function parseVerification(value: string | null): unknown {
   }
 }
 
-function requiresVerification(row: {
-  presentationType: string
-  tags: string
-  verificationData: string | null
-}): boolean {
-  if (row.verificationData) return false
-  if (row.presentationType === 'code' || row.presentationType === 'mathematical') {
-    return true
-  }
-  const tags = row.tags.toLowerCase()
-  return ['calculation', 'sql', 'automata', 'dfa', 'graph', 'circuit', 'boolean'].some(
-    (tag) => tags.includes(tag),
-  )
-}
-
 export async function GET(request: NextRequest) {
   try {
+    const session = await getServerSession(authOptions)
+    await requireQbankActor(session, 'qbank.read')
+
     const { searchParams } = new URL(request.url)
     const status = searchParams.get('status') ?? 'review'
     const unit = searchParams.get('unit')
@@ -49,7 +42,7 @@ export async function GET(request: NextRequest) {
       Math.max(1, Number.parseInt(searchParams.get('limit') ?? '200', 10) || 200),
     )
 
-    const where: any = { status }
+    const where: Record<string, unknown> = { status }
     if (unit) where.syllabusUnit = unit
     if (batch) where.batch = batch
     if (search) {
@@ -68,170 +61,86 @@ export async function GET(request: NextRequest) {
           { paper: 'asc' },
           { syllabusUnit: 'asc' },
           { questionCode: 'asc' },
-          { createdAt: 'asc' },
         ],
         take: limit,
-        include: {
-          topic: {
-            include: {
-              unit: { include: { subject: true } },
-            },
-          },
-        },
       }),
+      db.question.groupBy({ by: ['status'], _count: { _all: true } }),
       db.question.groupBy({
-        by: ['status'],
-        where: { questionCode: { startsWith: 'UGC-' } },
+        by: ['syllabusUnit'],
+        where: { syllabusUnit: { not: null } },
         _count: { _all: true },
       }),
       db.question.groupBy({
-        by: ['syllabusUnit', 'status'],
-        where: { status: 'review', syllabusUnit: { not: null } },
-        _count: { _all: true },
-      }),
-      db.question.groupBy({
-        by: ['batch', 'status'],
-        where: { status: 'review', batch: { not: null } },
+        by: ['batch'],
+        where: { batch: { not: null } },
         _count: { _all: true },
       }),
     ])
 
-    const counts = {
-      review: 0,
-      published: 0,
-      rejected: 0,
-      archived: 0,
-      draft: 0,
-    }
-    for (const row of statusGroups) {
-      if (row.status in counts) {
-        counts[row.status as keyof typeof counts] = row._count._all
-      }
-    }
-
     return NextResponse.json({
-      status,
-      counts,
-      units: unitGroups
-        .filter((row) => row.syllabusUnit)
-        .map((row) => ({
-          unit: row.syllabusUnit,
-          count: row._count._all,
-        }))
-        .sort((left, right) => (left.unit ?? '').localeCompare(right.unit ?? '')),
-      batches: batchGroups
-        .filter((row) => row.batch)
-        .map((row) => ({
-          batch: row.batch,
-          count: row._count._all,
-        }))
-        .sort((left, right) => (left.batch ?? '').localeCompare(right.batch ?? '')),
       questions: questions.map((row) => ({
-        ...row,
+        ...toSafeQuestion(row),
         verification: parseVerification(row.verificationData),
       })),
-      count: questions.length,
+      counts: {
+        status: Object.fromEntries(statusGroups.map((row) => [row.status, row._count._all])),
+        units: Object.fromEntries(unitGroups.map((row) => [row.syllabusUnit, row._count._all])),
+        batches: Object.fromEntries(batchGroups.map((row) => [row.batch, row._count._all])),
+      },
     })
   } catch (error) {
-    console.error('[api/admin/questions/review GET] error', error)
-    return NextResponse.json({ error: 'Failed to load review queue' }, { status: 500 })
+    return adminError(error)
   }
+}
+
+const ACTION_MAP: Record<ReviewAction, QuestionWorkflowAction> = {
+  approve: 'approve',
+  reject: 'reject',
+  reset: 'reset',
 }
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json()
-    const ids = Array.isArray(body?.ids)
-      ? body.ids.filter((id: unknown): id is string => typeof id === 'string' && id.length > 0)
-      : []
-    const action = body?.action as ReviewAction
-    if (ids.length === 0) {
-      return NextResponse.json({ error: 'At least one question id is required' }, { status: 400 })
-    }
-    if (!['approve', 'reject', 'reset'].includes(action)) {
+    const session = await getServerSession(authOptions)
+    const actor = await requireQbankActor(session, 'qbank.review')
+
+    const body = (await request.json().catch(() => null)) as {
+      action?: ReviewAction
+      questionIds?: unknown
+      ids?: unknown
+      notes?: string
+    } | null
+
+    const action = body?.action
+    if (!action || !(action in ACTION_MAP)) {
       return NextResponse.json(
-        { error: 'action must be approve, reject or reset' },
+        { error: 'action must be one of approve, reject, reset' },
+        { status: 400 },
+      )
+    }
+    const ids = Array.isArray(body?.questionIds)
+      ? (body?.questionIds as string[])
+      : Array.isArray(body?.ids)
+        ? (body?.ids as string[])
+        : []
+    if (ids.length === 0 || ids.length > 200) {
+      return NextResponse.json(
+        { error: 'provide between 1 and 200 question ids' },
         { status: 400 },
       )
     }
 
-    const session = await getServerSession(authOptions)
-    const reviewer =
-      (typeof body?.reviewer === 'string' && body.reviewer.trim()) ||
-      session?.user?.email ||
-      session?.user?.name ||
-      'NETPrep administrator'
-    const notes =
-      typeof body?.notes === 'string' && body.notes.trim() ? body.notes.trim() : null
-
-    if (action === 'approve') {
-      const rows = await db.question.findMany({
-        where: { id: { in: ids } },
-        select: {
-          id: true,
-          questionCode: true,
-          presentationType: true,
-          tags: true,
-          verificationData: true,
-        },
-      })
-      const unverified = rows.filter((row) => requiresVerification(row))
-      if (unverified.length > 0) {
-        return NextResponse.json(
-          {
-            error:
-              'Some questions require independent verification before approval',
-            questionCodes: unverified.map((row) => row.questionCode),
-          },
-          { status: 400 },
-        )
-      }
+    const results: WorkflowOutcome[] = []
+    for (const id of ids) {
+      const outcome = await applyWorkflowAction(id, ACTION_MAP[action], actor, body?.notes)
+      results.push(outcome)
     }
-
-    const data =
-      action === 'approve'
-        ? {
-            status: 'published',
-            verified: true,
-            verifiedAt: new Date(),
-            verificationStatus: 'expert_verified',
-            answerConfidence: 'high',
-            reviewedBy: reviewer,
-            reviewNotes: notes,
-          }
-        : action === 'reject'
-          ? {
-              status: 'rejected',
-              verified: false,
-              verifiedAt: null,
-              verificationStatus: 'disputed',
-              answerConfidence: 'low',
-              reviewedBy: reviewer,
-              reviewNotes: notes,
-            }
-          : {
-              status: 'review',
-              verified: false,
-              verifiedAt: null,
-              verificationStatus: 'unverified',
-              answerConfidence: 'medium',
-              reviewedBy: reviewer,
-              reviewNotes: notes,
-            }
-
-    const result = await db.question.updateMany({
-      where: { id: { in: ids } },
-      data,
-    })
-
+    const succeeded = results.filter((result) => result.ok).length
     return NextResponse.json({
-      action,
-      updated: result.count,
-      reviewer,
-      notes,
+      results,
+      summary: { total: results.length, succeeded, failed: results.length - succeeded },
     })
   } catch (error) {
-    console.error('[api/admin/questions/review POST] error', error)
-    return NextResponse.json({ error: 'Failed to update review queue' }, { status: 500 })
+    return adminError(error)
   }
 }
