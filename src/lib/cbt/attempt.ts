@@ -88,6 +88,14 @@ export interface SaveAttemptInput {
     currentSectionId: string
     currentQuestionId: string
   }
+  /**
+   * Prompt 7 — optimistic concurrency: the last save sequence the client
+   * has an acknowledgement for. When provided and older than the stored
+   * sequence, the write comes from a stale tab (or a replayed request) and
+   * is refused so it cannot overwrite a newer tab's answers. Omitted by
+   * legacy clients and the resume path.
+   */
+  baseSaveSeq?: number
 }
 
 export interface SubmitAttemptInput {
@@ -943,6 +951,23 @@ export async function saveAttempt(
   const snapshot = parseSnapshot(row)
   const questions = new Map(snapshot.questions.map((question) => [question.id, question]))
   let responses = parseResponses(row)
+
+  // Optimistic concurrency (Prompt 7): a save whose base sequence predates
+  // the stored one comes from a stale tab or a replayed request; refusing
+  // it prevents the older tab from overwriting a newer tab's answers.
+  const storedSaveSeq = parseIntegrityState(row.integrityJson)?.savedCount ?? 0
+  if (
+    typeof input.baseSaveSeq === 'number' &&
+    Number.isFinite(input.baseSaveSeq) &&
+    input.baseSaveSeq >= 0 &&
+    input.baseSaveSeq < storedSaveSeq
+  ) {
+    throw new CbtAttemptError(
+      409,
+      'STALE_SAVE_SEQ',
+      'This session was updated elsewhere; reload the examination to continue from the saved answers',
+    )
+  }
 
   // Interface configuration frozen with the paper drives server-side
   // enforcement (Prompt 6). Legacy snapshots without a block resolve to the

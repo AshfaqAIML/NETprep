@@ -16,3 +16,9 @@ export const CBT_HEARTBEAT_INTERVAL_MS = 30_000
 
 /** Show the timer in red at or below this many seconds. */
 export const CBT_CRITICAL_TIME_SEC = 300
+
+/**
+ * How often a mirroring tab re-reads the attempt from the server (read-only)
+ * so responses and counts stay honest even if broadcasts are missed.
+ */
+export const CBT_MIRROR_POLL_MS = 30_000

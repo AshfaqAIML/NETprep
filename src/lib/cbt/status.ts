@@ -143,3 +143,27 @@ export function signedScore(value: number, decimals = 2): string {
   if (!Number.isFinite(value) || value === 0) return '0'
   return `${value > 0 ? '+' : '−'}${formatScore(Math.abs(value), decimals)}`
 }
+
+/**
+ * Time the candidate has spent on one section (Prompt 7): the sum of the
+ * per-question seconds already recorded, plus the live elapsed time of the
+ * section's current question. Rendered only when the frozen configuration
+ * sets `showSectionTimer` (both shipped profiles currently configure false,
+ * so the chip is machinery exercised through verification, not shipped UI).
+ */
+export function sectionTimeSpentSec(
+  questionIds: readonly string[],
+  timeSpentById: Record<string, number>,
+  currentQuestionId: string | null,
+  liveElapsedSec: number,
+): number {
+  const ids = new Set(questionIds)
+  let total = 0
+  for (const [questionId, seconds] of Object.entries(timeSpentById)) {
+    if (ids.has(questionId) && seconds > 0) total += seconds
+  }
+  if (currentQuestionId !== null && ids.has(currentQuestionId)) {
+    total += Math.max(0, liveElapsedSec)
+  }
+  return total
+}

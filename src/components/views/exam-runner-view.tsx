@@ -36,6 +36,7 @@ import {
 } from '@/components/ui/sheet'
 import { Skeleton } from '@/components/ui/skeleton'
 import { CbtLanguageToggle, useCbtLanguage } from '@/components/cbt/language-toggle'
+import { CbtMultiTabBanner, useCbtMultiTabGuard } from '@/components/cbt/multi-tab-guard'
 import { QuestionPalette } from '@/components/cbt/palette'
 import {
   CbtAnswerOptions,
@@ -49,7 +50,7 @@ import {
   useCbtDisplaySettings,
 } from '@/components/cbt/display-settings'
 import { useAppStore } from '@/lib/store'
-import { api } from '@/lib/api'
+import { ApiError, api } from '@/lib/api'
 import { cn } from '@/lib/utils'
 import { toast } from 'sonner'
 import {
@@ -60,6 +61,7 @@ import {
   CBT_AUTOSAVE_DEBOUNCE_MS,
   CBT_CRITICAL_TIME_SEC,
   CBT_HEARTBEAT_INTERVAL_MS,
+  CBT_MIRROR_POLL_MS,
   CBT_TIME_WARNINGS_SEC,
 } from '@/lib/cbt/ui-config'
 import {
@@ -67,6 +69,7 @@ import {
   formatClock,
   formatDuration,
   questionStatus,
+  sectionTimeSpentSec,
   statusLabel,
 } from '@/lib/cbt/status'
 import {
@@ -83,6 +86,10 @@ import type {
 } from '@/lib/cbt/types'
 
 type LocalAnswerPatch = AnswerPatch & { markedForReview?: boolean }
+
+function isStaleSaveError(error: unknown): boolean {
+  return error instanceof ApiError && error.code === 'STALE_SAVE_SEQ'
+}
 
 interface ResponsePatch {
   questionId: string
@@ -185,14 +192,14 @@ function responsesForSubmit(
   return output
 }
 
-function savedTimeLabel(iso: string | null): string {
-  if (!iso) return 'Autosave on'
+function savedTimeLabel(iso: string | null, seq: number): string {
+  if (!iso) return seq > 0 ? `Autosave on · #${seq}` : 'Autosave on'
   const date = new Date(iso)
   if (Number.isNaN(date.getTime())) return 'Autosave on'
   return `Saved ${date.toLocaleTimeString([], {
     hour: '2-digit',
     minute: '2-digit',
-  })}`
+  })} · #${seq}`
 }
 
 export function ExamRunnerView() {
@@ -219,6 +226,8 @@ export function ExamRunnerView() {
 
   const [saveState, setSaveState] = React.useState<SaveState>('idle')
   const [lastSavedAt, setLastSavedAt] = React.useState<string | null>(null)
+  const [lastAckSeq, setLastAckSeq] = React.useState(0)
+  const [pendingSaves, setPendingSaves] = React.useState(0)
   const [submitting, setSubmitting] = React.useState(false)
   const [submitOpen, setSubmitOpen] = React.useState(false)
   const [submitError, setSubmitError] = React.useState<string | null>(null)
@@ -243,6 +252,9 @@ export function ExamRunnerView() {
   const timeSpentRef = React.useRef<Record<string, number>>({})
   const previousRemainingRef = React.useRef<number | null>(null)
   const saveErrorToastRef = React.useRef(false)
+  const lastAckSeqRef = React.useRef(0)
+  const lastSavedAtRef = React.useRef<string | null>(null)
+  const mirrorNoticeRef = React.useRef(false)
 
   const openResult = React.useCallback(
     (id: string) => {
@@ -254,6 +266,41 @@ export function ExamRunnerView() {
     [navigate],
   )
 
+  /**
+   * Prompt 7 — cross-tab session guard. The first tab that opens this
+   * attempt owns the session; further tabs mirror it read-only and take
+   * over only if the owner closes or crashes. Only the owner writes.
+   */
+  const guard = useCbtMultiTabGuard({
+    attemptId,
+    active: payload !== null && payload.attempt.status === 'in_progress',
+    onTakeover: () => setReloadKey((value) => value + 1),
+    onFinalized: () => {
+      if (attemptId && !submittedRef.current) {
+        submittedRef.current = true
+        openResult(attemptId)
+      }
+    },
+  })
+  const isMirror = guard.isMirror
+  const noteOwnerState = guard.noteOwnerState
+
+  const applySavedAt = React.useCallback((iso: string | null) => {
+    lastSavedAtRef.current = iso
+    setLastSavedAt(iso)
+  }, [])
+
+  const applyAckSeq = React.useCallback((seq: number) => {
+    lastAckSeqRef.current = seq
+    setLastAckSeq(seq)
+  }, [])
+
+  const syncPending = React.useCallback(() => {
+    setPendingSaves(
+      dirtyResponsesRef.current.size + (dirtyPositionRef.current ? 1 : 0),
+    )
+  }, [])
+
   const flushSave = React.useCallback((): Promise<void> => {
     if (debounceRef.current) {
       clearTimeout(debounceRef.current)
@@ -263,7 +310,7 @@ export function ExamRunnerView() {
     const run = flushPromiseRef.current
       .catch(() => {})
       .then(async () => {
-        if (submittedRef.current) return
+        if (submittedRef.current || isMirror) return
         if (
           dirtyResponsesRef.current.size === 0 &&
           dirtyPositionRef.current === null
@@ -274,12 +321,13 @@ export function ExamRunnerView() {
         }
 
         setSaveState('saving')
+        syncPending()
         let currentBody: SaveBody | null = null
 
         try {
-          let guard = 0
-          while (!submittedRef.current && guard < 500) {
-            guard += 1
+          let guardCounter = 0
+          while (!submittedRef.current && guardCounter < 500) {
+            guardCounter += 1
             const nextResponse = dirtyResponsesRef.current.entries().next()
             if (!nextResponse.done) {
               const [questionId, response] = nextResponse.value
@@ -292,7 +340,10 @@ export function ExamRunnerView() {
               break
             }
 
-            const saved = await api.saveExamResponse(attemptId, currentBody)
+            const saved = await api.saveExamResponse(attemptId, {
+              ...currentBody,
+              baseSaveSeq: lastAckSeqRef.current,
+            })
             currentBody = null
             if (submittedRef.current) return
             if (saved.attempt.status !== 'in_progress') {
@@ -300,12 +351,35 @@ export function ExamRunnerView() {
               openResult(saved.attempt.id)
               return
             }
-            setLastSavedAt(saved.attempt.lastSavedAt)
+            // Prompt 7: surface the server's save acknowledgement.
+            applySavedAt(saved.attempt.lastSavedAt)
+            applyAckSeq(saved.attempt.saveSeq)
+            syncPending()
+            noteOwnerState({
+              remainingSec: saved.attempt.remainingSec,
+              currentQuestionId: currentIdRef.current,
+              saveSeq: saved.attempt.saveSeq,
+              lastSavedAt: saved.attempt.lastSavedAt,
+            })
           }
 
           saveErrorToastRef.current = false
           setSaveState('saved')
+          syncPending()
         } catch (error) {
+          if (isStaleSaveError(error)) {
+            // Another tab saved newer answers: drop our stale queue and
+            // reload the authoritative state instead of overwriting it.
+            dirtyResponsesRef.current.clear()
+            dirtyPositionRef.current = null
+            syncPending()
+            setSaveState('saved')
+            setReloadKey((value) => value + 1)
+            toast.info(
+              'This session was updated elsewhere. The latest answers were reloaded.',
+            )
+            return
+          }
           if (currentBody?.response) {
             const questionId = currentBody.response.questionId
             if (!dirtyResponsesRef.current.has(questionId)) {
@@ -315,6 +389,7 @@ export function ExamRunnerView() {
             dirtyPositionRef.current = currentBody.position
           }
           setSaveState('error')
+          syncPending()
           if (!saveErrorToastRef.current) {
             saveErrorToastRef.current = true
             toast.error(
@@ -328,7 +403,7 @@ export function ExamRunnerView() {
 
     flushPromiseRef.current = run
     return run
-  }, [attemptId, openResult])
+  }, [attemptId, applyAckSeq, applySavedAt, isMirror, noteOwnerState, openResult, syncPending])
 
   const scheduleFlush = React.useCallback(() => {
     if (debounceRef.current) clearTimeout(debounceRef.current)
@@ -390,8 +465,21 @@ export function ExamRunnerView() {
     )
   }, [questionMap])
 
+  const mirrorNotice = React.useCallback(() => {
+    if (!mirrorNoticeRef.current) {
+      mirrorNoticeRef.current = true
+      toast.info(
+        'This examination is open in another tab. This tab is view-only until that tab closes.',
+      )
+    }
+  }, [])
+
   const applyPatch = React.useCallback(
     (question: CbtSanitizedQuestion, patch: LocalAnswerPatch) => {
+      if (isMirror) {
+        mirrorNotice()
+        return
+      }
       if (submitting || finalizingRef.current || submittedRef.current) return
       const existing = responsesRef.current[question.id] ?? {
         questionId: question.id,
@@ -416,14 +504,16 @@ export function ExamRunnerView() {
         question.id,
         responsePatchFor(question, next, live),
       )
+      syncPending()
       scheduleFlush()
     },
-    [scheduleFlush, submitting],
+    [isMirror, mirrorNotice, scheduleFlush, submitting, syncPending],
   )
 
   const finalize = React.useCallback(
     async (reason: 'manual' | 'timer_expired') => {
       if (!attemptId || submittedRef.current || finalizingRef.current) return
+      if (isMirror) return
       finalizingRef.current = true
       setSubmitting(true)
       setSubmitError(null)
@@ -437,6 +527,14 @@ export function ExamRunnerView() {
           responses: responsesForSubmit(questions, responsesRef.current),
         })
         submittedRef.current = true
+        // Tell any mirroring tab the attempt is over before leaving.
+        noteOwnerState({
+          remainingSec: 0,
+          currentQuestionId: currentIdRef.current,
+          saveSeq: lastAckSeqRef.current,
+          lastSavedAt: lastSavedAtRef.current,
+          status: 'submitted',
+        })
         openResult(attemptId)
       } catch (error) {
         finalizingRef.current = false
@@ -455,7 +553,7 @@ export function ExamRunnerView() {
         }
       }
     },
-    [attemptId, flushSave, openResult, queueCurrentTime, questions],
+    [attemptId, flushSave, isMirror, noteOwnerState, openResult, queueCurrentTime, questions],
   )
 
   /**
@@ -465,6 +563,7 @@ export function ExamRunnerView() {
    */
   const confirmExpiry = React.useCallback(async () => {
     if (!attemptId || submittedRef.current || finalizingRef.current) return
+    if (isMirror) return
     setExpiredOpen(true)
     setExpiredError(null)
     try {
@@ -495,10 +594,15 @@ export function ExamRunnerView() {
           : 'The examination could not be submitted automatically.',
       )
     }
-  }, [attemptId, finalize, flushSave, openResult, queueCurrentTime])
+  }, [attemptId, finalize, flushSave, isMirror, openResult, queueCurrentTime])
 
   const goToQuestion = React.useCallback(
     (questionId: string) => {
+      if (isMirror) {
+        mirrorNotice()
+        setPaletteOpen(false)
+        return
+      }
       if (submitting || finalizingRef.current || submittedRef.current) return
       const question = questionMap.get(questionId)
       if (!question) return
@@ -569,13 +673,24 @@ export function ExamRunnerView() {
         currentSectionId: question.sectionId,
         currentQuestionId: questionId,
       }
+      syncPending()
       void flushSave()
       setPaletteOpen(false)
       if (typeof window !== 'undefined') {
         window.scrollTo({ top: 0, behavior: 'auto' })
       }
     },
-    [captureElapsed, flushSave, navigation, questionMap, sections, submitting],
+    [
+      captureElapsed,
+      flushSave,
+      isMirror,
+      mirrorNotice,
+      navigation,
+      questionMap,
+      sections,
+      submitting,
+      syncPending,
+    ],
   )
 
   // Initial attempt load and resume.
@@ -621,7 +736,9 @@ export function ExamRunnerView() {
         previousRemainingRef.current = null
         setDeadline(Date.now() + loaded.attempt.remainingSec * 1000)
         setRemaining(loaded.attempt.remainingSec)
-        setLastSavedAt(loaded.attempt.lastSavedAt)
+        applySavedAt(loaded.attempt.lastSavedAt)
+        applyAckSeq(loaded.attempt.saveSeq)
+        setPendingSaves(0)
         setSaveState('saved')
         setLoading(false)
       })
@@ -665,6 +782,68 @@ export function ExamRunnerView() {
     return () => clearInterval(interval)
   }, [deadline])
 
+  // A mirroring tab follows the owner's clock, position and save
+  // acknowledgements instead of its own session logic (Prompt 7).
+  React.useEffect(() => {
+    if (!isMirror) return
+    const mirrored = guard.mirror
+    if (!mirrored) return
+    if (mirrored.submitted) {
+      if (!submittedRef.current) {
+        submittedRef.current = true
+        openResult(attemptId)
+      }
+      return
+    }
+    setDeadline(mirrored.deadlineAt)
+    setRemaining(Math.max(0, Math.ceil((mirrored.deadlineAt - Date.now()) / 1000)))
+    applySavedAt(mirrored.lastSavedAt ?? null)
+    applyAckSeq(mirrored.saveSeq)
+    const mirroredId = mirrored.currentQuestionId
+    if (
+      mirroredId &&
+      questionMap.has(mirroredId) &&
+      currentIdRef.current !== mirroredId
+    ) {
+      currentIdRef.current = mirroredId
+      setCurrentQuestionId(mirroredId)
+      questionStartedAtRef.current = Date.now()
+    }
+  }, [isMirror, guard.mirror, attemptId, applyAckSeq, applySavedAt, openResult, questionMap])
+
+  // Mirrors poll the server read-only so responses and counts stay honest
+  // even if broadcasts are missed (e.g. no BroadcastChannel support).
+  React.useEffect(() => {
+    if (!isMirror || loading || !attemptId) return
+    let cancelled = false
+    const refresh = () => {
+      api
+        .examAttempt(attemptId)
+        .then((loaded) => {
+          if (cancelled || submittedRef.current) return
+          if (loaded.attempt.status !== 'in_progress') {
+            submittedRef.current = true
+            openResult(loaded.attempt.id)
+            return
+          }
+          setPayload(loaded)
+          responsesRef.current = loaded.attempt.responses ?? {}
+          setResponses(loaded.attempt.responses ?? {})
+          applySavedAt(loaded.attempt.lastSavedAt)
+          applyAckSeq(loaded.attempt.saveSeq)
+        })
+        .catch(() => {
+          // The lease broadcasts keep the display alive; the next poll retries.
+        })
+    }
+    refresh()
+    const interval = setInterval(refresh, CBT_MIRROR_POLL_MS)
+    return () => {
+      cancelled = true
+      clearInterval(interval)
+    }
+  }, [isMirror, loading, attemptId, applyAckSeq, applySavedAt, openResult])
+
   // Threshold warnings based on crossing a configured boundary.
   React.useEffect(() => {
     const previous = previousRemainingRef.current
@@ -683,6 +862,7 @@ export function ExamRunnerView() {
   const sendHeartbeat = React.useCallback(async () => {
     if (
       !attemptId ||
+      isMirror ||
       submittedRef.current ||
       finalizingRef.current ||
       heartbeatInFlightRef.current
@@ -701,15 +881,22 @@ export function ExamRunnerView() {
       setDeadline(Date.now() + heartbeat.remainingSec * 1000)
       setRemaining(heartbeat.remainingSec)
       if (heartbeat.remainingSec <= 0) setExpired(true)
+      // Refresh the session lease so a mirroring tab knows we are alive.
+      noteOwnerState({
+        remainingSec: heartbeat.remainingSec,
+        currentQuestionId: currentIdRef.current,
+        saveSeq: lastAckSeqRef.current,
+        lastSavedAt: lastSavedAtRef.current,
+      })
     } catch {
       // The local countdown remains valid; the next heartbeat resynchronises it.
     } finally {
       heartbeatInFlightRef.current = false
     }
-  }, [attemptId, openResult])
+  }, [attemptId, isMirror, noteOwnerState, openResult])
 
   React.useEffect(() => {
-    if (!payload || loading) return
+    if (!payload || loading || isMirror) return
     const interval = setInterval(() => {
       void sendHeartbeat()
     }, CBT_HEARTBEAT_INTERVAL_MS)
@@ -731,14 +918,15 @@ export function ExamRunnerView() {
   }, [payload, loading, sendHeartbeat, flushSave, queueCurrentTime])
 
   // Automatic submission at expiry, confirmed against the server clock.
+  // A mirroring tab never finalizes: the owner (or the server sweep) does.
   React.useEffect(() => {
-    if (!expired || !payload || submittedRef.current) return
+    if (!expired || !payload || submittedRef.current || isMirror) return
     void confirmExpiry()
-  }, [expired, payload, confirmExpiry])
+  }, [expired, payload, isMirror, confirmExpiry])
 
-  // Warn before closing or refreshing during a live attempt.
+  // Warn before closing or refreshing during a live attempt (owner tab only).
   React.useEffect(() => {
-    if (!payload) return
+    if (!payload || isMirror) return
     const handler = (event: BeforeUnloadEvent) => {
       if (submittedRef.current) return
       event.preventDefault()
@@ -748,7 +936,7 @@ export function ExamRunnerView() {
     }
     window.addEventListener('beforeunload', handler)
     return () => window.removeEventListener('beforeunload', handler)
-  }, [payload])
+  }, [payload, isMirror])
 
   const counts = React.useMemo(
     () => computeAttemptCounts(questions, responses),
@@ -894,6 +1082,17 @@ export function ExamRunnerView() {
 
   const fontScale = fontScaleFor(display.settings)
 
+  // Prompt 7: per-section time chip, rendered only when the frozen
+  // configuration enables it (both shipped profiles currently set false).
+  const sectionTimeSec = navigation.showSectionTimer
+    ? sectionTimeSpentSec(
+        sectionQuestions.map((question) => question.id),
+        timeSpentRef.current,
+        currentQuestion.id,
+        Math.max(0, Math.round((Date.now() - questionStartedAtRef.current) / 1000)),
+      )
+    : 0
+
   const goPrevious = () => {
     const previous = questions[currentIndex - 1]
     if (previous) goToQuestion(previous.id)
@@ -903,7 +1102,7 @@ export function ExamRunnerView() {
     if (next) goToQuestion(next.id)
   }
   const saveAndNext = () => {
-    if (submitting) return
+    if (submitting || isMirror) return
     queueCurrentTime()
     void flushSave()
     const next = questions[currentIndex + 1]
@@ -911,7 +1110,7 @@ export function ExamRunnerView() {
     else toast.info('You are on the last question.')
   }
   const markAndNext = () => {
-    if (submitting) return
+    if (submitting || isMirror) return
     applyPatch(currentQuestion, { markedForReview: true })
     void flushSave()
     const next = questions[currentIndex + 1]
@@ -919,7 +1118,7 @@ export function ExamRunnerView() {
     else toast.info('Question marked for review. You are on the last question.')
   }
   const clearResponse = () => {
-    if (submitting) return
+    if (submitting || isMirror) return
     applyPatch(currentQuestion, {
       selectedOptionId: null,
       selectedOptionIds: null,
@@ -928,7 +1127,7 @@ export function ExamRunnerView() {
     void flushSave()
   }
   const toggleMark = () => {
-    if (submitting) return
+    if (submitting || isMirror) return
     applyPatch(currentQuestion, { markedForReview: !isMarked })
   }
   const jumpToSection = (sectionId: string) => {
@@ -943,6 +1142,14 @@ export function ExamRunnerView() {
         display.settings.highContrast ? 'bg-black cbt-high-contrast' : 'bg-slate-100',
       )}
     >
+      {isMirror && (
+        <CbtMultiTabBanner
+          savedLabel={savedTimeLabel(
+            guard.mirror?.lastSavedAt ?? null,
+            guard.mirror?.saveSeq ?? 0,
+          )}
+        />
+      )}
       <header className="cbt-header sticky top-0 z-40 border-b border-slate-300 bg-white">
         <div className="mx-auto max-w-[1600px] px-3 sm:px-5">
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-2.5">
@@ -988,10 +1195,15 @@ export function ExamRunnerView() {
                 )}
                 <span>
                   {saveState === 'saving'
-                    ? 'Saving…'
+                    ? `Saving…${pendingSaves > 1 ? ` · ${pendingSaves} in queue` : ''}`
                     : saveState === 'error'
                       ? 'Save failed'
-                      : savedTimeLabel(lastSavedAt)}
+                      : savedTimeLabel(
+                          lastSavedAt,
+                          isMirror
+                            ? guard.mirror?.saveSeq ?? lastAckSeq
+                            : lastAckSeq,
+                        )}
                 </span>
                 {saveState === 'error' && (
                   <button
@@ -1090,7 +1302,12 @@ export function ExamRunnerView() {
                   setSubmitError(null)
                   setSubmitOpen(true)
                 }}
-                disabled={submitting}
+                disabled={submitting || isMirror}
+                title={
+                  isMirror
+                    ? 'This examination is open in another tab — submit there'
+                    : undefined
+                }
                 className="gap-1.5 rounded-none bg-slate-900 text-white hover:bg-slate-800"
               >
                 <Send className="h-3.5 w-3.5" />
@@ -1183,13 +1400,23 @@ export function ExamRunnerView() {
                   {currentSection?.name ?? currentQuestion.sectionName} · Q
                   {currentSectionIndex} of {sectionQuestions.length}
                 </span>
+                {navigation.showSectionTimer && (
+                  <span
+                    className="inline-flex items-center gap-1 border border-slate-300 bg-slate-50 px-1.5 py-0.5 font-mono text-[10px] font-semibold tabular-nums text-slate-700"
+                    role="timer"
+                    aria-label={`Time spent on this section ${formatClock(sectionTimeSec)}`}
+                  >
+                    <Clock className="h-3 w-3" aria-hidden="true" />
+                    {formatClock(sectionTimeSec)}
+                  </span>
+                )}
               </div>
               {navigation.allowReviewMarking && (
                 <Button
                   variant="outline"
                   size="sm"
                   onClick={toggleMark}
-                  disabled={submitting}
+                  disabled={submitting || isMirror}
                   className={cn(
                     'gap-1.5 rounded-none',
                     isMarked
@@ -1216,7 +1443,7 @@ export function ExamRunnerView() {
                 question={currentQuestion}
                 value={responses[currentQuestion.id] ?? null}
                 onChange={(patch) => applyPatch(currentQuestion, patch)}
-                disabled={submitting || answerLocked}
+                disabled={submitting || answerLocked || isMirror}
                 language={language}
               />
               {answerLocked && (
@@ -1233,11 +1460,13 @@ export function ExamRunnerView() {
                   variant="outline"
                   size="sm"
                   onClick={clearResponse}
-                  disabled={submitting || answerLocked}
+                  disabled={submitting || answerLocked || isMirror}
                   title={
-                    answerLocked
-                      ? 'The saved answer is locked by the examination configuration'
-                      : undefined
+                    isMirror
+                      ? 'This examination is open in another tab'
+                      : answerLocked
+                        ? 'The saved answer is locked by the examination configuration'
+                        : undefined
                   }
                   className="cbt-outline rounded-none border-slate-400"
                 >
@@ -1250,7 +1479,7 @@ export function ExamRunnerView() {
                     variant="outline"
                     size="sm"
                     onClick={goPrevious}
-                    disabled={submitting || currentIndex === 0}
+                    disabled={submitting || isMirror || currentIndex === 0}
                     className="gap-1 rounded-none border-slate-400"
                   >
                     <ChevronLeft className="h-3.5 w-3.5" />
@@ -1261,7 +1490,7 @@ export function ExamRunnerView() {
                   variant="outline"
                   size="sm"
                   onClick={goNext}
-                  disabled={submitting || currentIndex >= questions.length - 1}
+                  disabled={submitting || isMirror || currentIndex >= questions.length - 1}
                   className="gap-1 rounded-none border-slate-400"
                 >
                   Next
@@ -1272,7 +1501,7 @@ export function ExamRunnerView() {
                     variant="outline"
                     size="sm"
                     onClick={markAndNext}
-                    disabled={submitting}
+                    disabled={submitting || isMirror}
                     className="gap-1.5 rounded-none border-violet-400 text-violet-800 hover:bg-violet-50"
                   >
                     <Flag className="h-3.5 w-3.5" />
@@ -1282,7 +1511,7 @@ export function ExamRunnerView() {
                 <Button
                   size="sm"
                   onClick={saveAndNext}
-                  disabled={submitting}
+                  disabled={submitting || isMirror}
                   className="gap-1.5 rounded-none bg-slate-900 text-white hover:bg-slate-800"
                 >
                   <Save className="h-3.5 w-3.5" />

@@ -10,11 +10,24 @@ import type {
   CbtSubmitResponse,
 } from '@/lib/cbt/types'
 
+/** Error carrying the API's machine-readable code (e.g. STALE_SAVE_SEQ). */
+export class ApiError extends Error {
+  readonly code?: string
+  readonly status?: number
+
+  constructor(message: string, code?: string, status?: number) {
+    super(message)
+    this.name = 'ApiError'
+    this.code = code
+    this.status = status
+  }
+}
+
 async function fetchJson<T>(url: string, init?: RequestInit): Promise<T> {
   const res = await fetch(url, { ...init, headers: { 'Content-Type': 'application/json', ...(init?.headers ?? {}) } })
   if (!res.ok) {
     const err = await res.json().catch(() => ({ error: res.statusText }))
-    throw new Error(err.error || `Request failed: ${res.status}`)
+    throw new ApiError(err.error || `Request failed: ${res.status}`, err.code, res.status)
   }
   return res.json()
 }
@@ -139,6 +152,7 @@ export const api = {
         timeSpentSec?: number
       }
       position?: { currentSectionId: string; currentQuestionId: string }
+      baseSaveSeq?: number
     },
   ) =>
     fetchJson<CbtAttemptPayload>(
