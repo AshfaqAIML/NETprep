@@ -19,7 +19,7 @@ import { useAppStore } from '@/lib/store'
 import { api } from '@/lib/api'
 import { cn } from '@/lib/utils'
 import { Breadcrumbs } from '@/components/shared/states'
-import { storeCbtRoute, writeExamHash } from '@/lib/cbt/client'
+import { storeCbtOrigin, storeCbtRoute, writeExamHash } from '@/lib/cbt/client'
 import { formatClock, formatDuration } from '@/lib/cbt/status'
 import type {
   CbtAvailability,
@@ -465,6 +465,7 @@ export function MockTestsView() {
 
   const openInstructions = React.useCallback(
     (profileCode: string) => {
+      storeCbtOrigin('mock-tests')
       const route = {
         kind: 'instructions' as const,
         id: profileCode,
@@ -479,6 +480,7 @@ export function MockTestsView() {
 
   const resumeAttempt = React.useCallback(
     (attemptId: string) => {
+      storeCbtOrigin('mock-tests')
       const route = { kind: 'runner' as const, id: attemptId }
       writeExamHash(route)
       storeCbtRoute(route)

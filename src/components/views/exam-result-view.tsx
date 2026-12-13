@@ -32,6 +32,7 @@ import { cn } from '@/lib/utils'
 import {
   clearCbtRoute,
   clearExamHash,
+  readCbtOrigin,
 } from '@/lib/cbt/client'
 import {
   formatClock,
@@ -152,7 +153,7 @@ export function ExamResultView() {
   const goBack = React.useCallback(() => {
     clearCbtRoute()
     clearExamHash()
-    navigate('mock-tests')
+    navigate(readCbtOrigin())
   }, [navigate])
 
   const reattempt = React.useCallback(() => {
@@ -213,7 +214,7 @@ export function ExamResultView() {
               className="gap-1.5 rounded-none"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              Back to Mock Tests
+              Back to {readCbtOrigin() === 'practice-tests' ? 'Practice Tests' : 'Mock Tests'}
             </Button>
           </div>
         </div>
@@ -295,7 +296,7 @@ export function ExamResultView() {
               className="gap-1.5 rounded-none"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              Back to Mock Tests
+              Back to {readCbtOrigin() === 'practice-tests' ? 'Practice Tests' : 'Mock Tests'}
             </Button>
             <Button
               size="sm"

@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getServerSession } from 'next-auth'
-import { authOptions, getCurrentUserId } from '@/lib/auth'
+import { getCurrentUserId, getServerSessionSafe } from '@/lib/auth'
 import { db } from '@/lib/db'
 
 /**
@@ -10,7 +9,7 @@ import { db } from '@/lib/db'
  */
 export async function GET(req: NextRequest) {
   try {
-    const session = await getServerSession(authOptions)
+    const session = await getServerSessionSafe()
     const userId = await getCurrentUserId(session) // §22 isolation — falls back to demo-user if no session
     const { searchParams } = new URL(req.url)
     const bookId = searchParams.get('bookId')
@@ -34,7 +33,7 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
-    const session = await getServerSession(authOptions)
+    const session = await getServerSessionSafe()
     const userId = await getCurrentUserId(session) // §22 isolation — falls back to demo-user if no session
     const body = await req.json()
     const { bookId, pageNumber, selectedText, color, positionData } = body

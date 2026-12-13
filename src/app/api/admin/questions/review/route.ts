@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getServerSession } from 'next-auth'
-import { authOptions } from '@/lib/auth'
+import { getServerSessionSafe } from '@/lib/auth'
 import { requireQbankActor } from '@/lib/qbank/admin-auth'
 import { applyWorkflowAction, type QuestionWorkflowAction, type WorkflowOutcome } from '@/lib/qbank/admin-service'
 import { db } from '@/lib/db'
@@ -29,7 +28,7 @@ function parseVerification(value: string | null): unknown {
 
 export async function GET(request: NextRequest) {
   try {
-    const session = await getServerSession(authOptions)
+    const session = await getServerSessionSafe()
     await requireQbankActor(session, 'qbank.read')
 
     const { searchParams } = new URL(request.url)
@@ -101,7 +100,7 @@ const ACTION_MAP: Record<ReviewAction, QuestionWorkflowAction> = {
 
 export async function POST(request: NextRequest) {
   try {
-    const session = await getServerSession(authOptions)
+    const session = await getServerSessionSafe()
     const actor = await requireQbankActor(session, 'qbank.review')
 
     const body = (await request.json().catch(() => null)) as {

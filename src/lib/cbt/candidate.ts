@@ -5,8 +5,7 @@
  * attempt shows the same roll number. It is not an authentication credential.
  */
 
-import { getServerSession } from 'next-auth'
-import { authOptions, getCurrentUserId } from '@/lib/auth'
+import { getCurrentUserId, getServerSessionSafe } from '@/lib/auth'
 import { db } from '@/lib/db'
 import type { CbtCandidate } from './types'
 
@@ -30,7 +29,7 @@ export interface CbtIdentity {
 }
 
 export async function getCbtIdentity(): Promise<CbtIdentity> {
-  const session = await getServerSession(authOptions)
+  const session = await getServerSessionSafe()
   const userId = await getCurrentUserId(session)
 
   let profileName: string | null = null

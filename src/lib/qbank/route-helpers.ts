@@ -5,8 +5,7 @@
 
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
-import { getServerSession } from 'next-auth'
-import { authOptions } from '@/lib/auth'
+import { getServerSessionSafe } from '@/lib/auth'
 import {
   QbankAdminError,
   requireQbankActor,
@@ -25,7 +24,7 @@ export async function requireActor(
   permission: QbankPermission,
 ): Promise<QbankActor | NextResponse> {
   try {
-    const session = await getServerSession(authOptions)
+    const session = await getServerSessionSafe()
     return await requireQbankActor(session, permission)
   } catch (error) {
     if (error instanceof QbankAdminError) {

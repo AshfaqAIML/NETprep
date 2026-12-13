@@ -37,6 +37,7 @@ import {
   submitAttempt,
 } from '../src/lib/cbt/attempt'
 import { computeResponsesHash } from '../src/lib/cbt/attempt-integrity'
+import { EXAM_PROFILES } from '../src/lib/exam/profiles'
 import type {
   CbtAttemptQuestion,
   CbtPaperNavigation,
@@ -49,6 +50,19 @@ const UGC_PROFILE = 'UGC-NET-DEC-2026-P1'
 const CANDIDATE = {
   name: 'Interface Verification Candidate',
   id: 'NETP-2026-000000',
+}
+
+/**
+ * Version of a profile as currently shipped in the code registry, so
+ * synthetic snapshots pin a profile code+version the engine resolves today
+ * instead of a hardcoded lineage version that may already be superseded.
+ */
+function resolveShippedVersion(code: string): string {
+  const profile = EXAM_PROFILES.find((entry) => entry.code === code)
+  if (!profile) {
+    throw new Error(`Shipped profile ${code} not found for verification`)
+  }
+  return profile.version
 }
 
 let passed = 0
@@ -142,7 +156,7 @@ function syntheticSnapshot(
     // sanitization) resolves; the synthetic questions below drive the
     // verification behaviour, not this profile's content.
     profileCode: 'GATE-CS-2027',
-    profileVersion: '1.1.0',
+    profileVersion: resolveShippedVersion('GATE-CS-2027'),
     profileName: 'Interface Verification Paper',
     profileFamily: 'GATE',
     subjectName: null,

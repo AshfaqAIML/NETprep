@@ -1,5 +1,5 @@
 import { PrismaAdapter } from '@auth/prisma-adapter'
-import { NextAuthOptions } from 'next-auth'
+import { getServerSession, NextAuthOptions } from 'next-auth'
 import CredentialsProvider from 'next-auth/providers/credentials'
 import GoogleProvider from 'next-auth/providers/google'
 import GitHubProvider from 'next-auth/providers/github'
@@ -99,6 +99,29 @@ export async function getCurrentUserId(session: any): Promise<string> {
     return session.user.id
   }
   return 'demo-user'
+}
+
+/**
+ * Session lookup that keeps the documented demo-user mode working in
+ * production when no AUTH_SECRET is configured.
+ *
+ * next-auth refuses to run in production without a secret
+ * (MissingSecretError) even for a read-only `getServerSession` call, which
+ * takes every session-dependent API route down with a 500. When no secret is
+ * configured the platform runs in demo-user mode by design: return `null` so
+ * callers fall back to the shared demo user instead of crashing.
+ *
+ * Configure AUTH_SECRET to enable real accounts.
+ */
+export function authSecretConfigured(): boolean {
+  return Boolean(process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET)
+}
+
+export async function getServerSessionSafe() {
+  if (!authSecretConfigured()) {
+    return null
+  }
+  return getServerSession(authOptions)
 }
 
 /**

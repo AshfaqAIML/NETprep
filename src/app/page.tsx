@@ -15,6 +15,7 @@ import { CheatSheetsView } from '@/components/views/cheat-sheets-view'
 import { CheatSheetReaderView } from '@/components/views/cheat-sheet-reader-view'
 import { BooksView } from '@/components/views/books-view'
 import { PracticeView } from '@/components/views/practice-view'
+import { PracticeTestsView } from '@/components/views/practice-tests-view'
 import { PyqsView } from '@/components/views/pyqs-view'
 import { MockTestsView } from '@/components/views/mock-tests-view'
 import { MockTestRunnerView } from '@/components/views/mock-test-runner-view'
@@ -191,6 +192,8 @@ function ViewRouter({ view }: { view: string }) {
       return <BookReaderProView />
     case 'practice':
       return <PracticeView />
+    case 'practice-tests':
+      return <PracticeTestsView />
     case 'pyqs':
       return <PyqsView />
     case 'mock-tests':

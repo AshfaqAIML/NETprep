@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getServerSession } from 'next-auth'
-import { authOptions, getCurrentUserId } from '@/lib/auth'
+import { getCurrentUserId, getServerSessionSafe } from '@/lib/auth'
 import { db } from '@/lib/db'
 
 /**
@@ -12,7 +11,7 @@ export async function DELETE(
   { params }: { params: Promise<{ id: string }> },
 ) {
   try {
-    const session = await getServerSession(authOptions)
+    const session = await getServerSessionSafe()
     const userId = await getCurrentUserId(session) // §22 isolation — falls back to demo-user if no session
     const { id } = await params
     // §22 isolation — ensure bookmark belongs to current user

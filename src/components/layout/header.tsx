@@ -24,6 +24,7 @@ import {
   StickyNote,
   X,
   User,
+  ClipboardCheck,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -52,6 +53,7 @@ const NAV_ITEMS: NavItem[] = [
   { key: 'articles', label: 'Articles', icon: PenTool, group: 'study' },
   { key: 'exam-info', label: 'Exam Info', icon: Info, group: 'study' },
   { key: 'practice', label: 'Practice', icon: FileQuestion, group: 'practice' },
+  { key: 'practice-tests', label: 'Practice Tests', icon: ClipboardCheck, group: 'practice' },
   { key: 'pyqs', label: 'PYQ Library', icon: FileText, group: 'practice' },
   { key: 'mock-tests', label: 'Mock Tests', icon: Timer, group: 'practice' },
   { key: 'revision', label: 'Revision', icon: RotateCcw, group: 'practice' },

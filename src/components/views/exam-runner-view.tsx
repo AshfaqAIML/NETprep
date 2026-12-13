@@ -54,6 +54,7 @@ import { ApiError, api } from '@/lib/api'
 import { cn } from '@/lib/utils'
 import { toast } from 'sonner'
 import {
+  readCbtOrigin,
   storeCbtRoute,
   writeExamHash,
 } from '@/lib/cbt/client'
@@ -981,11 +982,11 @@ export function ExamRunnerView() {
             <Button
               variant="outline"
               size="sm"
-              onClick={() => navigate('mock-tests')}
+              onClick={() => navigate(readCbtOrigin())}
               className="gap-1.5 rounded-none"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              Back to Mock Tests
+              Back to {readCbtOrigin() === 'practice-tests' ? 'Practice Tests' : 'Mock Tests'}
             </Button>
           </div>
         </div>
@@ -1010,10 +1011,10 @@ export function ExamRunnerView() {
           <Button
             variant="outline"
             size="sm"
-            onClick={() => navigate('mock-tests')}
+            onClick={() => navigate(readCbtOrigin())}
             className="mt-4 rounded-none"
           >
-            Back to Mock Tests
+            Back to {readCbtOrigin() === 'practice-tests' ? 'Practice Tests' : 'Mock Tests'}
           </Button>
         </div>
       </div>

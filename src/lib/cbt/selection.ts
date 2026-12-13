@@ -351,16 +351,32 @@ function poolForSection(
  * The dispatch is driven purely by the section's declared question rules and
  * selection settings — never by the exam family or profile code:
  *
- * 1. rules with fixed counts -> fixed-slot semantics (exact mark slots);
- * 2. a single denomination with declared topics -> topic-balanced semantics;
- * 3. a single denomination -> uniform single-response semantics;
- * 4. otherwise -> marks-fixed semantics (plannedCount, 1/2-mark derivation).
+ * 1. declared official topics (`selection.topicIds`) with a fixed question
+ *    count -> topic-balanced semantics (an equal share per official unit);
+ * 2. rules with fixed counts -> fixed-slot semantics (exact mark slots);
+ * 3. a single denomination with declared topics -> topic-balanced semantics;
+ * 4. a single denomination -> uniform single-response semantics;
+ * 5. otherwise -> marks-fixed semantics (plannedCount, 1/2-mark derivation).
+ *
+ * Topic-balanced selection is checked before fixed-slot semantics: a section
+ * that names its official topics (e.g. UGC NET papers) must receive an equal
+ * share from every unit, and its question rules legitimately carry counts to
+ * fix the mark denomination. A section without `topicIds` (e.g. GATE General
+ * Aptitude) still takes fixed-slot semantics.
  */
 function selectLeafSection(
   profile: ExamProfile,
   section: ExamSection,
   pool: CbtQuestionCandidate[],
 ): CbtSelectionAssignment[] {
+  const topicBalanced =
+    section.selection?.topicIds !== undefined &&
+    section.selection.topicIds.length > 0 &&
+    section.questionCount !== null
+  if (topicBalanced) {
+    return selectTopicBalancedSection(profile, section, pool)
+  }
+
   if (fixedMarksForSection(section).length > 0) {
     return selectFixedSlotSection(section, pool)
   }
@@ -371,9 +387,6 @@ function selectLeafSection(
   const count = section.questionCount ?? section.selection?.plannedCount ?? null
 
   if (denominations.length === 1) {
-    if (section.selection?.topicIds?.length && section.questionCount !== null) {
-      return selectTopicBalancedSection(profile, section, pool)
-    }
     if (count !== null) {
       return selectSingleSection(profile, section.id, pool, count)
     }

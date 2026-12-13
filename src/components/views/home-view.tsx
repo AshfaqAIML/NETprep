@@ -3,6 +3,7 @@
 import * as React from 'react'
 import { motion } from 'framer-motion'
 import {
+  ClipboardCheck,
   GraduationCap,
   Search,
   ArrowRight,
@@ -33,6 +34,7 @@ import { cn } from '@/lib/utils'
 import { GetAppButton } from '@/components/apk/get-app-button'
 
 const QUICK_ACCESS = [
+  { label: 'Practice Test', icon: ClipboardCheck, view: 'practice-tests' as const, color: 'from-indigo-500 to-blue-600' },
   { label: 'Paper I', icon: GraduationCap, view: 'notes' as const, params: { paper: 'I', kind: 'long' }, color: 'from-emerald-500 to-teal-600' },
   { label: 'Paper II', icon: Library, view: 'notes' as const, params: { paper: 'II', kind: 'long' }, color: 'from-violet-500 to-purple-600' },
   { label: 'UGC NET PYQs', icon: FileText, view: 'pyq-dashboard' as const, color: 'from-lime-500 to-emerald-600', featured: true },

@@ -1303,3 +1303,68 @@ bun scripts/verify-cbt-content.ts
 bun test tests/unit/
 bun run lint
 ```
+
+## Task ID: 21 — Practice Test home option + production wiring fixes
+
+### What was requested
+Add a "Practice Test" option at the top of the home page, wired to the CBT
+system (follow-up to wiring the Mock Test option to the CBT catalogue).
+
+### Delivered
+- New `practice-tests` view (`src/components/views/practice-tests-view.tsx`):
+  the 20 official-unit sectional practice profiles (Paper I U01–U10,
+  Paper II U01–U10) grouped by paper, with start/resume buttons, in-preparation
+  cards with requirement bars, cross-links to question-bank practice and the
+  full-length mock catalogue. Start/resume follow the standard candidate flow
+  (instructions -> runner -> result) on the same server-timed engine.
+- Home Quick Access: "Practice Test" card added at the TOP position;
+  header nav gains "Practice Tests" in the practice group; store/page routing
+  for the new `practice-tests` ViewKey.
+- Origin-aware back navigation: `storeCbtOrigin`/`readCbtOrigin`
+  (sessionStorage) so the exam shell's back buttons return to Practice Tests
+  or Mock Tests depending on which catalogue launched the flow.
+
+### Production wiring bugs found and fixed (root causes of live 500s)
+1. **next-auth MissingSecretError in production.** Every session-dependent
+   API route (`/api/exams`, `/api/questions`, `/api/dashboard`, books, admin)
+   called `getServerSession(authOptions)`, which throws in production when
+   no AUTH_SECRET is set — reproducing the live site's 500s exactly (verified
+   locally: same error, same endpoints). Fix: `getServerSessionSafe()` in
+   `src/lib/auth/index.ts` returns null when no secret is configured,
+   preserving the documented demo-user mode; all 23 call sites across 14
+   files converted. `/api/auth/*` now answers 503 with a clear
+   "set AUTH_SECRET" message instead of a cryptic error. No fallback secret is
+   generated (that would allow session forgery).
+2. **Unit-balanced selection bypass.** UGC paper sections declare official
+   `selection.topicIds` (equal share per unit), but `selectLeafSection`
+   dispatched fixed-count rules to fixed-slot semantics first, so full papers
+   were assembled round-robin by content topic — Paper I delivered
+   7/19/12/1/4/1/1/1/2/2 questions per unit instead of 5/5/.../5. Fix:
+   topic-balanced dispatch is checked first when a section declares topicIds
+   with a fixed question count; GATE sections (no topicIds) are unaffected.
+3. **verify-cbt-interface.ts pinned GATE-CS-2027@1.1.0** (superseded by the
+   1.3.0 lineage), failing the suite at step 2/4. Fix: the synthetic snapshot
+   now resolves the shipped version from the code registry.
+
+### Verification
+- 82/82 flow checks; 42/42 interface checks; 38/38 session checks; 180/180
+  scoring checks; content + profile suites; 272/272 unit tests; tsc clean;
+  production build OK.
+- End-to-end browser verification on the production build (demo-user mode,
+  no AUTH_SECRET): home "Practice Test" card (first position) -> practice
+  catalogue (20 tests) -> instructions ("Back to Practice Tests") -> runner
+  (server timer, palette, autosave, bilingual) -> submit -> result (score,
+  "Take again") -> back returns to Practice Tests; Mock Tests catalogue
+  unaffected.
+
+### Production deployment notes (netprep-sandy.vercel.app)
+The deployed code already contains the CBT system; the live 500s come from
+the missing AUTH_SECRET env var (fixed in code by the demo-user fallback).
+After this deploy:
+- The Mock Test and Practice Test options will work immediately in
+  demo-user mode IF the production database has the CBT migration applied.
+- If `/api/exams` still 500s after this deploy, the production DB lacks the
+  CBT tables: run `DATABASE_URL=<prod> npx prisma migrate deploy` then
+  `DATABASE_URL=<prod> bun scripts/sync-exam-profiles.ts` and
+  `DATABASE_URL=<prod> bun scripts/seed-cbt-content.ts`.
+- Recommended: set a real `AUTH_SECRET` on Vercel to enable accounts.

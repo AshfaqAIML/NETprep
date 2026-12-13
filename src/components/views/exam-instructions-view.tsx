@@ -24,6 +24,7 @@ import { useAppStore } from '@/lib/store'
 import { api } from '@/lib/api'
 import { cn } from '@/lib/utils'
 import {
+  readCbtOrigin,
   storeCbtRoute,
   writeExamHash,
 } from '@/lib/cbt/client'
@@ -214,8 +215,10 @@ export function ExamInstructionsView() {
   }, [load])
 
   const goBack = React.useCallback(() => {
-    navigate('mock-tests')
+    navigate(readCbtOrigin())
   }, [navigate])
+
+  const backLabel = readCbtOrigin() === 'practice-tests' ? 'Back to Practice Tests' : 'Back to Mock Tests'
 
   const start = React.useCallback(async () => {
     if (!detail || starting || !detail.availability.available) return
@@ -269,7 +272,7 @@ export function ExamInstructionsView() {
           <div className="mt-5 flex flex-wrap gap-2">
             <Button variant="outline" size="sm" onClick={goBack} className="gap-1.5">
               <ArrowLeft className="h-3.5 w-3.5" />
-              Back to Mock Tests
+              {backLabel}
             </Button>
             <Button size="sm" onClick={load}>
               Try again
@@ -302,7 +305,7 @@ export function ExamInstructionsView() {
           </div>
           <Button variant="outline" size="sm" onClick={goBack} className="gap-1.5">
             <ArrowLeft className="h-3.5 w-3.5" />
-            Back to Mock Tests
+            {backLabel}
           </Button>
         </div>
       </header>

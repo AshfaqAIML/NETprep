@@ -104,3 +104,31 @@ export function clearCbtRoute(): void {
     // Ignore storage failures.
   }
 }
+
+/**
+ * Which catalogue view launched the current examination flow, so "back"
+ * buttons inside the exam shell return to the right list (mock tests or
+ * practice tests). Defaults to the mock-test catalogue.
+ */
+export type CbtOriginView = 'mock-tests' | 'practice-tests'
+
+const ORIGIN_KEY = 'netprep:cbt:origin'
+
+export function storeCbtOrigin(origin: CbtOriginView): void {
+  if (typeof window === 'undefined') return
+  try {
+    window.sessionStorage.setItem(ORIGIN_KEY, origin)
+  } catch {
+    // Storage can be unavailable in private mode; fall back to the default.
+  }
+}
+
+export function readCbtOrigin(): CbtOriginView {
+  if (typeof window === 'undefined') return 'mock-tests'
+  try {
+    const raw = window.sessionStorage.getItem(ORIGIN_KEY)
+    return raw === 'practice-tests' ? 'practice-tests' : 'mock-tests'
+  } catch {
+    return 'mock-tests'
+  }
+}
