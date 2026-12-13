@@ -1282,3 +1282,88 @@ export async function listActiveAttempts(
   }
   return active
 }
+
+/**
+ * How long an attempt whose configuration disables auto-submission may wait
+ * for the candidate's manual confirmation after the clock reached zero
+ * before the sweeper finalizes it as abandoned (Prompt 7).
+ *
+ * This is a uniform platform policy, not an exam-specific rule: it applies
+ * identically to every profile and never overrides the frozen configuration
+ * of a live session — it only bounds how long a dead session can stay open.
+ */
+export const EXPIRY_CONFIRMATION_GRACE_MS = 24 * 60 * 60 * 1000
+
+export interface SweepSummary {
+  /** Expired `in_progress` rows examined by this sweep. */
+  scanned: number
+  /** Rows this sweep finalized (auto-submit at zero, or past the grace). */
+  finalized: number
+  /** `autoSubmitOnExpiry: false` rows inside the confirmation grace. */
+  awaitingConfirmation: number
+  /** Rows the sweep could not finalize (damaged snapshot / failed chain). */
+  failed: number
+}
+
+/**
+ * Automatic-finalization resilience (Prompt 7).
+ *
+ * Every read and mutation of a single attempt already finalizes it when its
+ * clock has run out, but that lazy path only helps candidates who return.
+ * This sweeper closes the remaining gap for the whole table — the candidate
+ * may never open the browser again:
+ *
+ * - `autoSubmitOnExpiry: true` (the default) — finalize at expiry, exactly
+ *   like the lazy path, with reason `timer_expired`;
+ * - `autoSubmitOnExpiry: false` — leave the attempt inside the confirmation
+ *   grace (the candidate may still be staring at the confirmation dialog);
+ *   once the grace has passed the row is finalized as `timer_expired`.
+ *
+ * Finalization itself is the same idempotent compare-and-set used by the
+ * lazy path, so re-running the sweep (or racing a returning candidate)
+ * is safe: the winner finalizes, the loser observes `submitted`.
+ *
+ * A row that fails to finalize — a corrupt snapshot, or a response state
+ * that no longer matches its integrity chain — is counted in `failed` and
+ * skipped: one damaged row must never abort the sweep. Integrity failures
+ * are audited inside the finalizer exactly as on the interactive path.
+ * Nothing here relies on browser JavaScript or in-memory state; the
+ * scheduled caller (cron endpoint / CLI) only needs the database.
+ */
+export async function sweepExpiredAttempts(
+  input: { now?: Date; limit?: number } = {},
+): Promise<SweepSummary> {
+  const now = input.now ?? new Date()
+  const limit = Math.max(1, Math.min(input.limit ?? 200, 1000))
+
+  const expired = await db.examAttempt.findMany({
+    where: { status: 'in_progress', expiresAt: { lte: now } },
+    orderBy: { expiresAt: 'asc' },
+    take: limit,
+  })
+
+  const summary: SweepSummary = {
+    scanned: expired.length,
+    finalized: 0,
+    awaitingConfirmation: 0,
+    failed: 0,
+  }
+
+  for (const row of expired) {
+    try {
+      const navigation = navigationForSnapshot(parseSnapshot(row))
+      const pastGrace =
+        now.getTime() - row.expiresAt.getTime() >= EXPIRY_CONFIRMATION_GRACE_MS
+      if (navigation.autoSubmitOnExpiry || pastGrace) {
+        await finalizeWithResponses(row, 'timer_expired', parseResponses(row), now)
+        summary.finalized += 1
+      } else {
+        summary.awaitingConfirmation += 1
+      }
+    } catch {
+      summary.failed += 1
+    }
+  }
+
+  return summary
+}
