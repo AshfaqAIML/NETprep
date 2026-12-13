@@ -280,6 +280,14 @@ export interface CbtAttemptState {
   responses: CbtResponses
   lastSavedAt: string
   lastHeartbeatAt: string
+  /**
+   * Monotonic save sequence number (Prompt 7). Every acknowledged save
+   * advances the integrity chain's `savedCount`, so each save response
+   * carries a strictly increasing acknowledgement the runner can surface
+   * and a second tab can mirror. Rows stored before the chain exists
+   * report 0 until their first save backfills it.
+   */
+  saveSeq: number
   score: number | null
   maxMarks: number | null
   resultAvailable: boolean

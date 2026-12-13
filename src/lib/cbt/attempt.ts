@@ -44,6 +44,7 @@ import { computePoolStats, loadCbtQuestionPool } from './question-pool'
 import {
   advanceResponsesChain,
   computeResponsesHash,
+  parseIntegrityState,
   reportIntegrityFailure,
   verifyResponsesChain,
 } from './attempt-integrity'
@@ -448,6 +449,15 @@ function remainingSeconds(row: ExamAttemptRow, now: Date): number {
   return Math.max(0, Math.ceil((row.expiresAt.getTime() - now.getTime()) / 1000))
 }
 
+/**
+ * A heartbeat longer than this gap after the previous one is recorded in the
+ * integrity telemetry (Prompt 7 session lifecycle). Browser sleep,
+ * hibernation and connection loss all produce gaps; the counter is audit
+ * telemetry only and is never punitive on a practice platform. Three times
+ * the 30-second client cadence tolerates one or two lost beats.
+ */
+export const CBT_HEARTBEAT_GAP_MS = 90_000
+
 function attemptState(
   row: ExamAttemptRow,
   snapshot: CbtPaperSnapshot,
@@ -477,6 +487,7 @@ function attemptState(
     responses,
     lastSavedAt: row.lastSavedAt.toISOString(),
     lastHeartbeatAt: row.lastHeartbeatAt.toISOString(),
+    saveSeq: parseIntegrityState(row.integrityJson)?.savedCount ?? 0,
     score: row.status === 'submitted' ? row.score : null,
     maxMarks: row.maxMarks,
     resultAvailable: row.status === 'submitted' && row.resultJson !== null,
@@ -1140,9 +1151,26 @@ export async function heartbeat(
   if (row.status === 'in_progress' && now.getTime() >= row.expiresAt.getTime()) {
     row = await finalizeExpired(row, now)
   } else if (row.status === 'in_progress') {
+    // Session telemetry (Prompt 7): a gap longer than CBT_HEARTBEAT_GAP_MS
+    // since the previous heartbeat is counted inside the same update, so
+    // the telemetry never races a concurrent save. Legacy rows without an
+    // integrity chain are skipped until their next save backfills it.
+    const gapMs = now.getTime() - row.lastHeartbeatAt.getTime()
+    const integrity = parseIntegrityState(row.integrityJson)
+    const noteGap = gapMs > CBT_HEARTBEAT_GAP_MS && integrity !== null
     row = await db.examAttempt.update({
       where: { id: row.id },
-      data: { lastHeartbeatAt: now },
+      data: {
+        lastHeartbeatAt: now,
+        ...(noteGap && integrity
+          ? {
+              integrityJson: JSON.stringify({
+                ...integrity,
+                heartbeatGaps: integrity.heartbeatGaps + 1,
+              }),
+            }
+          : {}),
+      },
     })
   }
 
