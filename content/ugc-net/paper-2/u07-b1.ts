@@ -98,7 +98,7 @@ export const questions: UgcQuestion[] = [
     cognitiveSkill: 'apply',
     presentationType: 'mathematical',
     questionText:
-      'In a circular queue of capacity 5, the front pointer is at index 1 and the rear pointer is at index 3, where both pointers refer to stored elements (0-based indexing). How many elements are currently stored?',
+      'In a circular queue of capacity $5$, the front pointer is at index $1$ and the rear pointer is at index $3$, where both pointers refer to stored elements (0-based indexing). How many elements are currently stored?',
     options: {
       A: '2',
       B: '4',
@@ -179,7 +179,7 @@ export const questions: UgcQuestion[] = [
     cognitiveSkill: 'apply',
     presentationType: 'mathematical',
     questionText:
-      'A perfect binary tree contains 15 nodes. What is its height measured in edges?',
+      'A perfect binary tree contains $15$ nodes. What is its height measured in edges?',
     options: {
       A: '3',
       B: '2',
@@ -195,7 +195,7 @@ export const questions: UgcQuestion[] = [
       'Original binary-tree question; the height was independently evaluated by the bank validator.',
     verification: {
       kind: 'math',
-      expression: 'Math.floor(Math.log2(15))',
+      expression: 'log(16) / log(2) - 1',
       expected: 3,
     },
     tags: ['trees', 'binary-tree', 'calculation'],
@@ -218,7 +218,7 @@ export const questions: UgcQuestion[] = [
     cognitiveSkill: 'apply',
     presentationType: 'mathematical',
     questionText:
-      'In a 1-indexed array representation of a binary heap, what is the parent index of the node stored at index 7?',
+      'In a 1-indexed array representation of a binary heap, what is the parent index of the node stored at index $7$?',
     options: {
       A: '2',
       B: '3',
@@ -234,7 +234,7 @@ export const questions: UgcQuestion[] = [
       'Original heap-indexing question; the parent index was independently evaluated by the bank validator.',
     verification: {
       kind: 'math',
-      expression: 'Math.floor(7 / 2)',
+      expression: '(7 - 1) / 2',
       expected: 3,
     },
     tags: ['heaps', 'heap', 'calculation'],
@@ -294,13 +294,13 @@ export const questions: UgcQuestion[] = [
       'Consider the undirected graph with edges A-B, A-C, B-D, B-E, C-E. Starting a breadth-first search at A and visiting neighbours in alphabetical order, which vertex sequence is produced?',
     options: {
       A: 'A, B, C, E, D',
-      B: 'A, B, C, D, E',
+      B: 'A, B, D, C, E',
       C: 'A, C, B, D, E',
       D: 'A, B, C, D, E',
     },
     correctAnswer: 'D',
     explanation:
-      'BFS from A visits A first, then its neighbours B and C. From B it discovers D and E (C is already visited), and C has no new neighbour. The queue order is therefore A, B, C, D, E. Option A lists E before D, violating the order in which B discovers them; B is the same set but written to tempt a careless match; C starts with the wrong neighbour order.',
+      'BFS from A visits A first, then its neighbours B and C. From B it discovers D and E (C is already visited), and C has no new neighbour. The queue order is therefore A, B, C, D, E. Option A lists E before D, violating the order in which B discovers them; option B abandons the FIFO queue by visiting D before C; option C starts with the wrong neighbour order.',
     source: 'NETPrep original practice bank',
     sourceType: 'practice',
     provenance:
