@@ -292,11 +292,11 @@ describe('acceptance 5: correct marking-rule references', () => {
 describe('acceptance 6: historical version resolution', () => {
   test('registry resolves the current published version and honours the effective window', () => {
     const registry = createDefaultExamRegistry()
-    const resolved = registry.resolve('GATE-CS-2027', { at: '2026-12-12' })
-    expect(resolved?.version).toBe('1.1.0')
-    // Before v1.1.0 took effect nothing is in effect (v1.0.0 lives in the
-    // persisted store, not in the shipped seeds).
-    expect(registry.resolve('GATE-CS-2027', { at: '2026-11-15' })).toBeNull()
+    const resolved = registry.resolve('GATE-CS-2027', { at: '2026-12-13' })
+    expect(resolved?.version).toBe('1.2.0')
+    // Before v1.2.0 took effect nothing is in effect (older versions live in
+    // the persisted store, not in the shipped seeds).
+    expect(registry.resolve('GATE-CS-2027', { at: '2026-12-12' })).toBeNull()
     expect(registry.resolve('GATE-CS-2027', { at: '2025-01-01' })).toBeNull()
   })
 
@@ -310,26 +310,26 @@ describe('acceptance 6: historical version resolution', () => {
     historical.supersedes = null
     registry.register(historical)
 
-    // Current: 1.1.0. Historical: 1.0.0, still retrievable by version.
-    expect(registry.get('GATE-CS-2027')?.version).toBe('1.1.0')
+    // Current: 1.2.0. Historical: 1.0.0, still retrievable by version.
+    expect(registry.get('GATE-CS-2027')?.version).toBe('1.2.0')
     expect(registry.get('GATE-CS-2027', '1.0.0')?.version).toBe('1.0.0')
     expect(registry.versions('GATE-CS-2027').map((p) => p.version)).toEqual([
-      '1.1.0',
+      '1.2.0',
       '1.0.0',
     ])
   })
 
-  test('a revision that supersedes v1.1.0 becomes effective on its date', () => {
+  test('a revision that supersedes v1.2.0 becomes effective on its date', () => {
     const registry = createDefaultExamRegistry()
     const revision = cloneExamProfile(GATE_CS_2027)
-    revision.version = '1.2.0'
-    revision.supersedes = 'GATE-CS-2027@1.1.0'
+    revision.version = '1.3.0'
+    revision.supersedes = 'GATE-CS-2027@1.2.0'
     revision.publishedAt = '2026-12-13'
     revision.effectiveFrom = '2027-02-01'
     registry.register(revision)
 
-    expect(registry.resolve('GATE-CS-2027', { at: '2027-01-31' })?.version).toBe('1.1.0')
-    expect(registry.resolve('GATE-CS-2027', { at: '2027-02-01' })?.version).toBe('1.2.0')
+    expect(registry.resolve('GATE-CS-2027', { at: '2027-01-31' })?.version).toBe('1.2.0')
+    expect(registry.resolve('GATE-CS-2027', { at: '2027-02-01' })?.version).toBe('1.3.0')
   })
 })
 
