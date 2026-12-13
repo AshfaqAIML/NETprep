@@ -206,6 +206,40 @@ export interface AssignBanksResult {
 }
 
 /**
+ * Audited bulk move of questions into a bank regardless of their current
+ * membership (unlike assignQuestionsToBank, which only fills the legacy
+ * pool). Used by the unify rule in scripts/assign-banks.ts so a bank can
+ * become the single owner of a question family without hand-written SQL.
+ */
+export async function moveQuestionsToBank(
+  bankCode: string,
+  where: Record<string, unknown>,
+  actorId = 'system',
+): Promise<{ bankCode: string; moved: number }> {
+  const bank = await db.questionBank.findUnique({ where: { code: bankCode } })
+  if (!bank) throw new Error(`Unknown question bank: ${bankCode}`)
+  if (bank.status !== 'active') {
+    throw new Error(`Bank ${bankCode} is ${bank.status}; move refused`)
+  }
+
+  const result = await db.question.updateMany({
+    where: { ...where, bankId: { not: bank.id } } as never,
+    data: { bankId: bank.id },
+  })
+  if (result.count > 0) {
+    await recordExamAudit({
+      actorId,
+      actorRole: 'exam_admin',
+      action: 'bank.unify',
+      entityType: 'QuestionBank',
+      entityId: bank.id,
+      payload: { bankCode: bank.code, moved: result.count },
+    })
+  }
+  return { bankCode: bank.code, moved: result.count }
+}
+
+/**
  * Audited, idempotent bulk assignment of legacy-pool questions into a bank.
  * Re-runs never move questions that already belong to another bank.
  */

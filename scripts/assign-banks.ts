@@ -15,7 +15,7 @@
  * always agree with what the engine would deliver.
  */
 
-import { assignQuestionsToBank, ensureBank } from '../src/lib/qbank/banks'
+import { assignQuestionsToBank, ensureBank, moveQuestionsToBank } from '../src/lib/qbank/banks'
 
 const BANKS = [
   {
@@ -99,6 +99,32 @@ const ASSIGNMENT_RULES: AssignmentRule[] = [
   },
 ]
 
+/**
+ * Unification rule (Prompt 10): every UGC-authored question belongs to the
+ * ugc-net-original bank, regardless of earlier membership. The GATE profiles
+ * draw UGC practice content through the shared-pool model (their bankCodes
+ * include ugc-net-original), so the per-family GATE banks are reserved for
+ * GATE-authored content (Prompt 11/12) and the classification rules below
+ * only apply to future gate-authored rows.
+ */
+async function unifyUgcBank(dryRun: boolean): Promise<void> {
+  if (dryRun) {
+    const candidates = await (await import('../src/lib/db')).db.question.count({
+      where: {
+        OR: [{ questionCode: { startsWith: 'UGC-' } }, { examName: 'UGC NET' }],
+      },
+    })
+    console.log(`[assign-banks] unify ugc-net-original: would move up to ${candidates} UGC question(s)`)
+    return
+  }
+  const result = await moveQuestionsToBank(
+    'ugc-net-original',
+    { OR: [{ questionCode: { startsWith: 'UGC-' } }, { examName: 'UGC NET' }] },
+    'system',
+  )
+  console.log(`[assign-banks] unify ugc-net-original: ${result.moved} UGC question(s) moved in`)
+}
+
 async function main() {
   const dryRun = process.argv.includes('--dry-run')
   console.log(`[assign-banks] ${dryRun ? 'DRY RUN' : 'live'} backfill`)
@@ -107,6 +133,8 @@ async function main() {
     const ensured = await ensureBank(bank, 'system')
     console.log(`[assign-banks] bank ${bank.code}: ${ensured.created ? 'created' : 'present'}`)
   }
+
+  await unifyUgcBank(dryRun)
 
   for (const rule of ASSIGNMENT_RULES) {
     const result = await assignQuestionsToBank({

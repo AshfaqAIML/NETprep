@@ -41,7 +41,7 @@ export const GATE_CS_2027 = deepFreeze<ExamProfile>({
   subjectName: 'Computer Science and Information Technology',
   examYear: 2027,
   session: null,
-  version: '1.2.0',
+  version: '1.3.0',
   status: 'published',
   publishedAt: '2026-12-13',
   effectiveFrom: '2026-12-13',
@@ -90,7 +90,7 @@ export const GATE_CS_2027 = deepFreeze<ExamProfile>({
     subjectQuestions: 55,
     // Bank-scoped delivery (doc 07 §3). The legacy global pool (bankId =
     // null) remains available to every profile, so this is additive.
-    bankCodes: ['gate-general-aptitude', 'gate-cs-original'],
+    bankCodes: ['gate-general-aptitude', 'gate-cs-original', 'ugc-net-original'],
     sourceCheckedAt: SOURCE_CHECKED_AT,
   },
 })

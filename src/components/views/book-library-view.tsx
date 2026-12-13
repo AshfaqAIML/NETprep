@@ -224,7 +224,7 @@ function SubjectCard({ subject, index, onClick }: { subject: any; index: number;
             {subject.books.slice(0, 4).map((book: any) => (
               <div key={book.id} className="relative group/cover transition-transform duration-200 group-hover:scale-[1.02] hover:-translate-y-0.5">
                 {book.coverUrl ? (
-                  // eslint-disable-next-line @next/next/no-img-element
+                   
                   <img src={book.coverUrl} alt={book.title} className="h-28 w-20 rounded-md object-cover border border-border shadow-sm" />
                 ) : (
                   <BookCover title={book.title} author={book.author} color={subject.color} />
@@ -283,7 +283,7 @@ function SubjectBookSelector({ subject, onBack, onOpenBook }: { subject: any; on
               <CardContent className="p-5">
                 <div className="flex items-start gap-3.5 mb-4">
                   {book.coverUrl ? (
-                    // eslint-disable-next-line @next/next/no-img-element
+                     
                     <img src={book.coverUrl} alt={book.title} className="h-24 w-16 rounded-md object-cover border border-border shadow-sm shrink-0" />
                   ) : (
                     <div className="h-24 w-16 shrink-0 rounded-md bg-gradient-to-br from-amber-500 to-orange-600 border border-amber-600/20 flex flex-col items-center justify-center p-2 text-center text-white shadow-md">

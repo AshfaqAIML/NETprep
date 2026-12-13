@@ -58,9 +58,13 @@ export function useCbtMultiTabGuard(
   const syncRef = React.useRef<CbtSessionSync | null>(null)
   const onTakeoverRef = React.useRef(options.onTakeover)
   const onFinalizedRef = React.useRef(options.onFinalized)
-  onTakeoverRef.current = options.onTakeover
-  onFinalizedRef.current = options.onFinalized
   const lastRoleRef = React.useRef<'owner' | 'mirror' | 'pending'>('pending')
+
+  // Keep the latest callbacks without re-subscribing the guard effects.
+  React.useEffect(() => {
+    onTakeoverRef.current = options.onTakeover
+    onFinalizedRef.current = options.onFinalized
+  }, [options.onTakeover, options.onFinalized])
 
   React.useEffect(() => {
     if (!options.active || typeof window === 'undefined') return

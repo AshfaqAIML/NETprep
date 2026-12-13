@@ -663,14 +663,14 @@ if (files.length === 0) {
 }
 
 for (const file of files) {
-  const module = (await import(pathToFileURL(join(contentDir, file)).href)) as {
+  const bankModule = (await import(pathToFileURL(join(contentDir, file)).href)) as {
     questions?: UgcQuestion[]
   }
-  if (!Array.isArray(module.questions)) {
+  if (!Array.isArray(bankModule.questions)) {
     fail(`${file}: must export a named questions array`)
     continue
   }
-  for (const question of module.questions) {
+  for (const question of bankModule.questions) {
     if (unitFilter && question.unit !== unitFilter) continue
     questions.push({ question, file })
     validateStructure(question, file)

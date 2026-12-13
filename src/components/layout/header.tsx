@@ -138,7 +138,7 @@ export function Header() {
                 className="hidden sm:flex items-center gap-2 rounded-full border border-border bg-muted/30 px-2 py-1 text-sm hover:bg-muted transition-colors"
               >
                 {session.user.image ? (
-                  // eslint-disable-next-line @next/next/no-img-element
+                   
                   <img src={session.user.image} alt={session.user.name ?? 'User'} className="h-6 w-6 rounded-full" />
                 ) : (
                   <div className="h-6 w-6 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white text-[10px] font-bold">
@@ -229,7 +229,7 @@ export function Header() {
                 <div className="mt-4 rounded-lg border bg-card p-3">
                   <div className="flex items-center gap-2 mb-2">
                     {session.user.image ? (
-                      // eslint-disable-next-line @next/next/no-img-element
+                       
                       <img src={session.user.image} alt={session.user.name ?? 'User'} className="h-8 w-8 rounded-full" />
                     ) : (
                       <div className="h-8 w-8 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white text-xs font-bold">

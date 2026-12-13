@@ -370,8 +370,8 @@ describe('versioned profile registry', () => {
     // in-memory registry ships only the current version — the historical
     // versions live in the persisted ExamProfileRecord store — so earlier
     // dates resolve to null.
-    expect(registry.resolve('GATE-CS-2027', { at: '2026-11-15' })).toBeNull()
-    expect(registry.resolve('GATE-CS-2027', { at: '2026-12-13' })?.version).toBe('1.2.0')
+    expect(registry.resolve('GATE-CS-2027', { at: '2026-12-12' })).toBeNull()
+    expect(registry.resolve('GATE-CS-2027', { at: GATE_CS_2027.effectiveFrom ?? '2026-12-13' })?.version).toBe(GATE_CS_2027.version)
     expect(registry.resolve('UGC-NET-DEC-2026', { at: '2026-12-13' })?.code).toBe(
       'UGC-NET-DEC-2026',
     )
@@ -408,16 +408,16 @@ describe('versioned profile registry', () => {
   test('resolves the latest effective version after an admin registers a revision', () => {
     const registry = createDefaultExamRegistry()
     const revision = cloneExamProfile(GATE_CS_2027)
-    revision.version = '1.3.0'
-    revision.supersedes = 'GATE-CS-2027@1.2.0'
+    revision.version = '9.9.1'
+    revision.supersedes = `GATE-CS-2027@${GATE_CS_2027.version}`
     revision.publishedAt = '2026-12-13'
     revision.effectiveFrom = '2027-01-01'
-    revision.instructions = [...revision.instructions, 'Revision 1.3']
+    revision.instructions = [...revision.instructions, 'Revision 9.9.1']
     registry.register(revision)
 
-    expect(registry.get('GATE-CS-2027')?.version).toBe('1.3.0')
-    expect(registry.resolve('GATE-CS-2027', { at: '2026-12-31' })?.version).toBe('1.2.0')
-    expect(registry.resolve('GATE-CS-2027', { at: '2027-01-01' })?.version).toBe('1.3.0')
+    expect(registry.get('GATE-CS-2027')?.version).toBe('9.9.1')
+    expect(registry.resolve('GATE-CS-2027', { at: '2026-12-31' })?.version).toBe(GATE_CS_2027.version)
+    expect(registry.resolve('GATE-CS-2027', { at: '2027-01-01' })?.version).toBe('9.9.1')
   })
 
   test('deep-freezes registered profiles and their nested sections', () => {

@@ -1250,3 +1250,56 @@ package.json, tsconfig.json, next.config.ts, tailwind.config.ts, postcss.config.
 3. Install real @aws-sdk/client-s3 for S3 storage in production
 4. Add integration tests for API routes
 5. Add CI/CD pipeline (GitHub Actions)
+
+---
+
+## Task ID: 20 — Prompt 9 restoration + Prompt 10: UGC NET question banks
+
+**Date:** 2026-12-13
+
+### Environment incident and recovery
+- Two sandbox rebuilds (03:28 UTC, 04:15 UTC) destroyed the working repository
+  twice, including a first round of authored bank content and the Prompt 9
+  implementation.
+- Recovery: GitHub clone (d187474, 88 commits) + the prompt-6-8 bundle
+  (f3c5ebb); PostgreSQL recovered from the surviving pgdata with WAL replay.
+- Standing protection: work mirrored to `download/netprep-work-mirror/` and
+  git bundles refreshed in `download/github-push-bundle/` after every commit.
+
+### Prompt 9 (restored)
+- `src/lib/qbank/`: verification.ts (structural + executable harness),
+  admin-auth.ts (staff authorization), admin-service.ts (audited workflow
+  engine), route-helpers.ts, spreadsheet.ts (CSV + SpreadsheetML),
+  banks.ts lifecycle extensions.
+- `/api/admin/qbank/**` (15 routes) + hardened legacy review route.
+- `scripts/verify-qbank-admin.ts` (42 checks), `scripts/promote-admin.ts`,
+  staff-auth + registry-resolution unit tests; profile seeds re-versioned to
+  1.2.0 to repair the seed-immutability drift.
+- Gates: 42/42 verification checks; 272/272 unit tests; lint clean.
+
+### Prompt 10 (UGC NET question banks)
+- 615 original questions authored across all 20 official units (Paper I
+  337, Paper II 278) in 59 validated batch files; every computed answer
+  carries executable verification evidence (math/code/sql/dfa/graph/boolean).
+- Pipeline: validator (615/615, 20/20 units) → import (615 staged) →
+  audited approval (615 published, verification evidence re-run per
+  question) → bank unification (`bank.unify`, all 764 published questions
+  in ugc-net-original; 149 pre-existing rows preserved untouched).
+- Deliverability fix: UGC questions unified into ugc-net-original; GATE
+  profiles (1.3.0) draw UGC practice content via the shared-pool model;
+  verify-cbt-content.ts now loads profile-scoped pools (the global-pool
+  check could hide bank-scoped regressions).
+- Gates: verify-ugc-bank.ts 162/162; verify-cbt-content.ts 124 PASS
+  (UGC 150/50/100-question papers, 20 unit profiles, GATE-CS 65);
+  bun test 272/272; lint clean.
+- Reports: docs/cbt/ugc-bank-reports/ (coverage, validation, source
+  register) mirrored in download/ugc-bank/.
+
+**Commands (final gates):**
+```
+bun scripts/validate-ugc-bank.ts
+bun scripts/verify-ugc-bank.ts
+bun scripts/verify-cbt-content.ts
+bun test tests/unit/
+bun run lint
+```

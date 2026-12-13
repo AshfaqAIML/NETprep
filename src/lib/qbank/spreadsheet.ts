@@ -241,7 +241,6 @@ function xmlEscape(value: string): string {
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&apos;')
     // strip control characters that are illegal in XML 1.0
-    // eslint-disable-next-line no-control-regex
     .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '')
 }
 

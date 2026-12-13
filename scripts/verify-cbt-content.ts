@@ -48,7 +48,11 @@ function allCorrectResponses(
   })
 }
 
-async function verifyProfile(profile: ExamProfile, pool: Awaited<ReturnType<typeof loadCbtQuestionPool>>): Promise<void> {
+async function verifyProfile(profile: ExamProfile): Promise<void> {
+  // Profile-scoped pool: exactly what the runtime loads for this profile
+  // (bankCodes membership plus the legacy pool). Verifying against the
+  // global pool instead would give false greens for bank-scoped profiles.
+  const pool = await loadCbtQuestionPool(profile)
   const availability = availabilityForProfile(profile, computePoolStats(pool))
   console.log(`\n${profile.code} (${profile.version})`)
   for (const requirement of availability.requirements) {
@@ -112,7 +116,7 @@ async function main(): Promise<void> {
   for (const shipped of EXAM_PROFILES) {
     const profile = registry.get(shipped.code, shipped.version)
     if (!profile) throw new Error(`Profile ${shipped.code} is not registered`)
-    await verifyProfile(profile, pool)
+    await verifyProfile(profile)
   }
 
   console.log('\nCBT content verification complete.')

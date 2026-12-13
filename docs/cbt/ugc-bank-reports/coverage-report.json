@@ -1,0 +1,879 @@
+{
+  "generatedAt": "2026-12-13T05:36:49.248Z",
+  "bank": "ugc-net-original",
+  "totals": {
+    "questions": 764,
+    "authoredBank": 615,
+    "legacyPreserved": 149,
+    "published": 755
+  },
+  "units": [
+    {
+      "unit": "P1-U01",
+      "name": "Paper I",
+      "total": 34,
+      "published": 34,
+      "inBank": 34,
+      "requiredForFullPapers": 5,
+      "byStatus": {
+        "published": 34
+      },
+      "byDifficulty": {
+        "easy": 10,
+        "medium": 18,
+        "hard": 6
+      },
+      "byQuestionType": {
+        "mcq": 29,
+        "sequence": 1,
+        "match": 1,
+        "case-based": 2,
+        "assertion-reason": 1
+      },
+      "byCognitiveSkill": {
+        "none": 5,
+        "understand": 8,
+        "apply": 7,
+        "analyse": 8,
+        "remember": 1,
+        "evaluate": 5
+      },
+      "byPresentationType": {
+        "text": 30,
+        "table": 1,
+        "passage": 3
+      },
+      "answerKeyDistribution": {
+        "C": 12,
+        "B": 8,
+        "A": 8,
+        "D": 6
+      },
+      "verifiedCount": 31
+    },
+    {
+      "unit": "P1-U02",
+      "name": "Paper I",
+      "total": 35,
+      "published": 35,
+      "inBank": 35,
+      "requiredForFullPapers": 5,
+      "byStatus": {
+        "published": 35
+      },
+      "byDifficulty": {
+        "easy": 9,
+        "medium": 18,
+        "hard": 8
+      },
+      "byQuestionType": {
+        "mcq": 23,
+        "match": 4,
+        "case-based": 3,
+        "assertion-reason": 3,
+        "sequence": 2
+      },
+      "byCognitiveSkill": {
+        "none": 5,
+        "analyse": 7,
+        "understand": 8,
+        "remember": 3,
+        "apply": 7,
+        "evaluate": 5
+      },
+      "byPresentationType": {
+        "text": 26,
+        "table": 4,
+        "passage": 3,
+        "mathematical": 2
+      },
+      "answerKeyDistribution": {
+        "B": 12,
+        "C": 9,
+        "A": 7,
+        "D": 7
+      },
+      "verifiedCount": 31
+    },
+    {
+      "unit": "P1-U03",
+      "name": "Paper I",
+      "total": 40,
+      "published": 40,
+      "inBank": 40,
+      "requiredForFullPapers": 5,
+      "byStatus": {
+        "published": 40
+      },
+      "byDifficulty": {
+        "medium": 21,
+        "hard": 9,
+        "easy": 10
+      },
+      "byQuestionType": {
+        "mcq": 35,
+        "assertion-reason": 2,
+        "case-based": 1,
+        "match": 1,
+        "sequence": 1
+      },
+      "byCognitiveSkill": {
+        "understand": 12,
+        "analyse": 10,
+        "none": 5,
+        "remember": 8,
+        "apply": 2,
+        "evaluate": 3
+      },
+      "byPresentationType": {
+        "passage": 37,
+        "text": 3
+      },
+      "answerKeyDistribution": {
+        "D": 9,
+        "B": 13,
+        "C": 7,
+        "A": 11
+      },
+      "verifiedCount": 40
+    },
+    {
+      "unit": "P1-U04",
+      "name": "Paper I",
+      "total": 38,
+      "published": 38,
+      "inBank": 38,
+      "requiredForFullPapers": 5,
+      "byStatus": {
+        "published": 38
+      },
+      "byDifficulty": {
+        "easy": 11,
+        "medium": 20,
+        "hard": 7
+      },
+      "byQuestionType": {
+        "mcq": 27,
+        "match": 3,
+        "sequence": 2,
+        "assertion-reason": 2,
+        "case-based": 4
+      },
+      "byCognitiveSkill": {
+        "none": 5,
+        "apply": 9,
+        "understand": 9,
+        "remember": 7,
+        "analyse": 5,
+        "evaluate": 3
+      },
+      "byPresentationType": {
+        "text": 31,
+        "table": 3,
+        "passage": 4
+      },
+      "answerKeyDistribution": {
+        "B": 15,
+        "A": 10,
+        "D": 6,
+        "C": 7
+      },
+      "verifiedCount": 34
+    },
+    {
+      "unit": "P1-U05",
+      "name": "Paper I",
+      "total": 40,
+      "published": 40,
+      "inBank": 40,
+      "requiredForFullPapers": 5,
+      "byStatus": {
+        "published": 40
+      },
+      "byDifficulty": {
+        "easy": 14,
+        "medium": 17,
+        "hard": 9
+      },
+      "byQuestionType": {
+        "mcq": 36,
+        "match": 1,
+        "assertion-reason": 1,
+        "case-based": 1,
+        "sequence": 1
+      },
+      "byCognitiveSkill": {
+        "none": 5,
+        "analyse": 6,
+        "apply": 26,
+        "remember": 2,
+        "evaluate": 1
+      },
+      "byPresentationType": {
+        "text": 12,
+        "table": 1,
+        "mathematical": 26,
+        "passage": 1
+      },
+      "answerKeyDistribution": {
+        "B": 14,
+        "A": 11,
+        "D": 7,
+        "C": 8
+      },
+      "verifiedCount": 39
+    },
+    {
+      "unit": "P1-U06",
+      "name": "Paper I",
+      "total": 37,
+      "published": 37,
+      "inBank": 37,
+      "requiredForFullPapers": 5,
+      "byStatus": {
+        "published": 37
+      },
+      "byDifficulty": {
+        "medium": 17,
+        "easy": 11,
+        "hard": 9
+      },
+      "byQuestionType": {
+        "mcq": 29,
+        "assertion-reason": 2,
+        "sequence": 1,
+        "case-based": 3,
+        "match": 2
+      },
+      "byCognitiveSkill": {
+        "none": 5,
+        "analyse": 8,
+        "remember": 5,
+        "apply": 8,
+        "understand": 10,
+        "evaluate": 1
+      },
+      "byPresentationType": {
+        "text": 32,
+        "passage": 3,
+        "table": 2
+      },
+      "answerKeyDistribution": {
+        "B": 11,
+        "A": 12,
+        "D": 7,
+        "C": 7
+      },
+      "verifiedCount": 33
+    },
+    {
+      "unit": "P1-U07",
+      "name": "Paper I",
+      "total": 40,
+      "published": 40,
+      "inBank": 40,
+      "requiredForFullPapers": 5,
+      "byStatus": {
+        "published": 40
+      },
+      "byDifficulty": {
+        "medium": 18,
+        "easy": 13,
+        "hard": 9
+      },
+      "byQuestionType": {
+        "mcq": 32,
+        "assertion-reason": 2,
+        "case-based": 3,
+        "match": 2,
+        "sequence": 1
+      },
+      "byCognitiveSkill": {
+        "analyse": 7,
+        "remember": 8,
+        "understand": 3,
+        "none": 5,
+        "evaluate": 1,
+        "apply": 16
+      },
+      "byPresentationType": {
+        "table": 13,
+        "text": 10,
+        "data-interpretation": 16,
+        "passage": 1
+      },
+      "answerKeyDistribution": {
+        "B": 13,
+        "A": 10,
+        "C": 9,
+        "D": 8
+      },
+      "verifiedCount": 37
+    },
+    {
+      "unit": "P1-U08",
+      "name": "Paper I",
+      "total": 40,
+      "published": 40,
+      "inBank": 40,
+      "requiredForFullPapers": 5,
+      "byStatus": {
+        "published": 40
+      },
+      "byDifficulty": {
+        "easy": 14,
+        "medium": 18,
+        "hard": 8
+      },
+      "byQuestionType": {
+        "mcq": 33,
+        "sequence": 1,
+        "match": 3,
+        "assertion-reason": 2,
+        "case-based": 1
+      },
+      "byCognitiveSkill": {
+        "none": 5,
+        "apply": 12,
+        "understand": 14,
+        "remember": 8,
+        "analyse": 1
+      },
+      "byPresentationType": {
+        "text": 30,
+        "mathematical": 6,
+        "table": 3,
+        "passage": 1
+      },
+      "answerKeyDistribution": {
+        "B": 13,
+        "C": 8,
+        "A": 11,
+        "D": 8
+      },
+      "verifiedCount": 36
+    },
+    {
+      "unit": "P1-U09",
+      "name": "Paper I",
+      "total": 40,
+      "published": 40,
+      "inBank": 40,
+      "requiredForFullPapers": 5,
+      "byStatus": {
+        "published": 40
+      },
+      "byDifficulty": {
+        "easy": 13,
+        "medium": 19,
+        "hard": 8
+      },
+      "byQuestionType": {
+        "mcq": 30,
+        "assertion-reason": 4,
+        "match": 3,
+        "sequence": 3
+      },
+      "byCognitiveSkill": {
+        "none": 5,
+        "analyse": 6,
+        "remember": 7,
+        "understand": 11,
+        "apply": 9,
+        "evaluate": 2
+      },
+      "byPresentationType": {
+        "text": 32,
+        "table": 4,
+        "passage": 4
+      },
+      "answerKeyDistribution": {
+        "B": 13,
+        "C": 10,
+        "A": 9,
+        "D": 8
+      },
+      "verifiedCount": 38
+    },
+    {
+      "unit": "P1-U10",
+      "name": "Paper I",
+      "total": 40,
+      "published": 40,
+      "inBank": 40,
+      "requiredForFullPapers": 5,
+      "byStatus": {
+        "published": 40
+      },
+      "byDifficulty": {
+        "easy": 11,
+        "medium": 21,
+        "hard": 8
+      },
+      "byQuestionType": {
+        "mcq": 30,
+        "assertion-reason": 4,
+        "sequence": 3,
+        "match": 3
+      },
+      "byCognitiveSkill": {
+        "none": 5,
+        "remember": 8,
+        "understand": 12,
+        "evaluate": 2,
+        "analyse": 5,
+        "apply": 8
+      },
+      "byPresentationType": {
+        "text": 32,
+        "passage": 3,
+        "table": 5
+      },
+      "answerKeyDistribution": {
+        "B": 12,
+        "C": 10,
+        "A": 10,
+        "D": 8
+      },
+      "verifiedCount": 38
+    },
+    {
+      "unit": "P2-U01",
+      "name": "Paper II",
+      "total": 38,
+      "published": 38,
+      "inBank": 38,
+      "requiredForFullPapers": 10,
+      "byStatus": {
+        "published": 38
+      },
+      "byDifficulty": {
+        "medium": 19,
+        "easy": 10,
+        "hard": 9
+      },
+      "byQuestionType": {
+        "mcq": 31,
+        "msq": 1,
+        "nat": 1,
+        "case-based": 2,
+        "assertion-reason": 1,
+        "match": 1,
+        "sequence": 1
+      },
+      "byCognitiveSkill": {
+        "none": 8,
+        "analyse": 7,
+        "apply": 15,
+        "understand": 5,
+        "remember": 3
+      },
+      "byPresentationType": {
+        "text": 17,
+        "mathematical": 15,
+        "passage": 1,
+        "diagram": 3,
+        "table": 2
+      },
+      "answerKeyDistribution": {
+        "C": 10,
+        "B": 10,
+        "A": 10,
+        "D": 8
+      },
+      "verifiedCount": 37
+    },
+    {
+      "unit": "P2-U02",
+      "name": "Paper II",
+      "total": 36,
+      "published": 36,
+      "inBank": 36,
+      "requiredForFullPapers": 10,
+      "byStatus": {
+        "published": 36
+      },
+      "byDifficulty": {
+        "medium": 17,
+        "easy": 10,
+        "hard": 9
+      },
+      "byQuestionType": {
+        "mcq": 31,
+        "assertion-reason": 1,
+        "match": 1,
+        "sequence": 1,
+        "case-based": 2
+      },
+      "byCognitiveSkill": {
+        "none": 7,
+        "remember": 4,
+        "apply": 11,
+        "analyse": 5,
+        "understand": 9
+      },
+      "byPresentationType": {
+        "text": 19,
+        "mathematical": 13,
+        "diagram": 1,
+        "table": 1,
+        "passage": 2
+      },
+      "answerKeyDistribution": {
+        "B": 13,
+        "A": 9,
+        "D": 6,
+        "C": 8
+      },
+      "verifiedCount": 35
+    },
+    {
+      "unit": "P2-U03",
+      "name": "Paper II",
+      "total": 39,
+      "published": 39,
+      "inBank": 39,
+      "requiredForFullPapers": 10,
+      "byStatus": {
+        "published": 39
+      },
+      "byDifficulty": {
+        "easy": 12,
+        "medium": 18,
+        "hard": 9
+      },
+      "byQuestionType": {
+        "mcq": 31,
+        "assertion-reason": 2,
+        "match": 3,
+        "case-based": 2,
+        "sequence": 1
+      },
+      "byCognitiveSkill": {
+        "none": 9,
+        "analyse": 9,
+        "remember": 7,
+        "understand": 3,
+        "apply": 11
+      },
+      "byPresentationType": {
+        "text": 20,
+        "mathematical": 9,
+        "code": 5,
+        "table": 3,
+        "passage": 2
+      },
+      "answerKeyDistribution": {
+        "B": 10,
+        "C": 10,
+        "A": 11,
+        "D": 8
+      },
+      "verifiedCount": 38
+    },
+    {
+      "unit": "P2-U04",
+      "name": "Paper II",
+      "total": 36,
+      "published": 36,
+      "inBank": 36,
+      "requiredForFullPapers": 10,
+      "byStatus": {
+        "published": 36
+      },
+      "byDifficulty": {
+        "medium": 16,
+        "easy": 11,
+        "hard": 9
+      },
+      "byQuestionType": {
+        "mcq": 30,
+        "assertion-reason": 2,
+        "match": 1,
+        "case-based": 2,
+        "sequence": 1
+      },
+      "byCognitiveSkill": {
+        "none": 9,
+        "apply": 10,
+        "remember": 4,
+        "analyse": 7,
+        "understand": 6
+      },
+      "byPresentationType": {
+        "text": 24,
+        "code": 4,
+        "table": 2,
+        "mathematical": 4,
+        "passage": 2
+      },
+      "answerKeyDistribution": {
+        "B": 15,
+        "C": 12,
+        "A": 7,
+        "D": 2
+      },
+      "verifiedCount": 33
+    },
+    {
+      "unit": "P2-U05",
+      "name": "Paper II",
+      "total": 35,
+      "published": 35,
+      "inBank": 35,
+      "requiredForFullPapers": 10,
+      "byStatus": {
+        "published": 35
+      },
+      "byDifficulty": {
+        "easy": 8,
+        "medium": 19,
+        "hard": 8
+      },
+      "byQuestionType": {
+        "mcq": 26,
+        "match": 2,
+        "sequence": 2,
+        "assertion-reason": 5
+      },
+      "byCognitiveSkill": {
+        "none": 10,
+        "apply": 9,
+        "analyse": 5,
+        "remember": 5,
+        "understand": 5,
+        "evaluate": 1
+      },
+      "byPresentationType": {
+        "table": 3,
+        "text": 25,
+        "mathematical": 6,
+        "code": 1
+      },
+      "answerKeyDistribution": {
+        "C": 12,
+        "B": 10,
+        "A": 11,
+        "D": 2
+      },
+      "verifiedCount": 32
+    },
+    {
+      "unit": "P2-U06",
+      "name": "Paper II",
+      "total": 38,
+      "published": 38,
+      "inBank": 38,
+      "requiredForFullPapers": 10,
+      "byStatus": {
+        "published": 38
+      },
+      "byDifficulty": {
+        "easy": 12,
+        "medium": 18,
+        "hard": 8
+      },
+      "byQuestionType": {
+        "mcq": 29,
+        "match": 3,
+        "sequence": 2,
+        "assertion-reason": 4
+      },
+      "byCognitiveSkill": {
+        "none": 8,
+        "remember": 5,
+        "understand": 9,
+        "apply": 8,
+        "evaluate": 3,
+        "analyse": 5
+      },
+      "byPresentationType": {
+        "text": 31,
+        "mathematical": 3,
+        "code": 2,
+        "table": 2
+      },
+      "answerKeyDistribution": {
+        "B": 14,
+        "D": 7,
+        "A": 8,
+        "C": 9
+      },
+      "verifiedCount": 38
+    },
+    {
+      "unit": "P2-U07",
+      "name": "Paper II",
+      "total": 35,
+      "published": 35,
+      "inBank": 35,
+      "requiredForFullPapers": 10,
+      "byStatus": {
+        "published": 35
+      },
+      "byDifficulty": {
+        "easy": 11,
+        "hard": 6,
+        "medium": 18
+      },
+      "byQuestionType": {
+        "mcq": 28,
+        "match": 2,
+        "case-based": 2,
+        "sequence": 2,
+        "assertion-reason": 1
+      },
+      "byCognitiveSkill": {
+        "none": 12,
+        "apply": 13,
+        "understand": 4,
+        "analyse": 3,
+        "remember": 2,
+        "evaluate": 1
+      },
+      "byPresentationType": {
+        "text": 17,
+        "mathematical": 10,
+        "diagram": 1,
+        "code": 5,
+        "passage": 2
+      },
+      "answerKeyDistribution": {
+        "B": 11,
+        "C": 11,
+        "D": 6,
+        "A": 7
+      },
+      "verifiedCount": 30
+    },
+    {
+      "unit": "P2-U08",
+      "name": "Paper II",
+      "total": 37,
+      "published": 37,
+      "inBank": 37,
+      "requiredForFullPapers": 10,
+      "byStatus": {
+        "published": 37
+      },
+      "byDifficulty": {
+        "medium": 22,
+        "easy": 8,
+        "hard": 7
+      },
+      "byQuestionType": {
+        "mcq": 27,
+        "nat": 1,
+        "assertion-reason": 4,
+        "match": 3,
+        "sequence": 2
+      },
+      "byCognitiveSkill": {
+        "none": 8,
+        "understand": 6,
+        "apply": 8,
+        "analyse": 7,
+        "evaluate": 3,
+        "remember": 5
+      },
+      "byPresentationType": {
+        "text": 29,
+        "mathematical": 4,
+        "table": 2,
+        "code": 2
+      },
+      "answerKeyDistribution": {
+        "C": 10,
+        "B": 11,
+        "A": 9,
+        "D": 7
+      },
+      "verifiedCount": 35
+    },
+    {
+      "unit": "P2-U09",
+      "name": "Paper II",
+      "total": 38,
+      "published": 38,
+      "inBank": 38,
+      "requiredForFullPapers": 10,
+      "byStatus": {
+        "published": 38
+      },
+      "byDifficulty": {
+        "medium": 18,
+        "easy": 13,
+        "hard": 7
+      },
+      "byQuestionType": {
+        "mcq": 29,
+        "assertion-reason": 4,
+        "msq": 1,
+        "match": 2,
+        "sequence": 2
+      },
+      "byCognitiveSkill": {
+        "none": 10,
+        "analyse": 5,
+        "understand": 8,
+        "apply": 8,
+        "remember": 5,
+        "evaluate": 2
+      },
+      "byPresentationType": {
+        "text": 32,
+        "table": 3,
+        "mathematical": 3
+      },
+      "answerKeyDistribution": {
+        "A": 10,
+        "B": 11,
+        "C": 10,
+        "D": 7
+      },
+      "verifiedCount": 35
+    },
+    {
+      "unit": "P2-U10",
+      "name": "Paper II",
+      "total": 39,
+      "published": 39,
+      "inBank": 39,
+      "requiredForFullPapers": 10,
+      "byStatus": {
+        "published": 39
+      },
+      "byDifficulty": {
+        "medium": 21,
+        "easy": 11,
+        "hard": 7
+      },
+      "byQuestionType": {
+        "mcq": 30,
+        "match": 3,
+        "assertion-reason": 4,
+        "sequence": 2
+      },
+      "byCognitiveSkill": {
+        "none": 9,
+        "understand": 9,
+        "apply": 8,
+        "analyse": 5,
+        "evaluate": 3,
+        "remember": 5
+      },
+      "byPresentationType": {
+        "text": 33,
+        "mathematical": 4,
+        "table": 2
+      },
+      "answerKeyDistribution": {
+        "B": 15,
+        "C": 8,
+        "A": 9,
+        "D": 7
+      },
+      "verifiedCount": 39
+    }
+  ]
+}

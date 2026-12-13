@@ -68,13 +68,13 @@ if (files.length === 0) {
 
 const questions: UgcQuestion[] = []
 for (const file of files) {
-  const module = (await import(pathToFileURL(join(contentDir, file)).href)) as {
+  const bankModule = (await import(pathToFileURL(join(contentDir, file)).href)) as {
     questions?: UgcQuestion[]
   }
-  if (!Array.isArray(module.questions)) {
+  if (!Array.isArray(bankModule.questions)) {
     throw new Error(`${file}: must export a named questions array`)
   }
-  for (const question of module.questions) {
+  for (const question of bankModule.questions) {
     if (unitFilter && question.unit !== unitFilter) continue
     assertImportable(question)
     questions.push(question)
