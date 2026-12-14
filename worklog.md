@@ -1474,3 +1474,125 @@ tsc --noEmit (src)                      # clean
 - The ≥ 100-per-topic planning target stays deferred to Prompt 13; areas
   are sized for a ~2x assembly buffer with meaningful review capacity.
 - GATE-DA (Prompt 12) untouched and still correctly unavailable.
+
+## Task ID: 23 — Prompt 12: GATE Data Science & AI question bank
+
+**Date:** 2026-12-14
+
+### Session start
+- User asked to commit and push the latest code, then move to the next
+  prompt. Working tree was clean and `main` already matched `origin/main`
+  at `146a771` (Prompt 11 report) — nothing to commit or push, so work
+  proceeded directly to Prompt 12 per `CBT NET & GATE.pdf` (pp. 33–36).
+- Environment: the dbtest-harness PostgreSQL was running but the sandbox
+  shell exports a platform `DATABASE_URL` (sqlite file URL) that overrides
+  `.env` in the Bun process environment; fixed for the session by exporting
+  the `.env` value in the shell (never printed). All gates re-verified.
+
+### What was requested (Prompt 12, from CBT NET & GATE.pdf)
+Complete question bank for GATE Data Science and Artificial Intelligence
+(DA) using the latest official syllabus with its exact structure (GA plus
+the seven DA sections); MCQ/MSQ/NAT formats; numerical-accuracy discipline
+(tolerance, rounding, notation, multi-step calculations, validated ranges);
+machine-learning questions with conceptual vs numerical kept distinct and
+covering leakage, overfitting, bias-variance, regularisation, evaluation
+metrics, optimisation, feature engineering and model assumptions; a
+year-wise PYQ collection using verified official papers (DA is a new paper
+— indicate available historical coverage rather than inventing earlier
+years); independent verification of every numerical/mathematical/algorithmic
+answer with executable cases where feasible; syllabus taxonomy, coverage
+reports, verification reports, import-ready data and automated validation;
+approved-only publication.
+
+### Delivered
+- **content/gate-da/**: typed bank format (types.ts), 7-area coverage plan
+  with tag floors (manifest.ts), and 13 editorial batches with 98 original
+  questions — PS 16, LA 14, CO 10, PDA 16, DBW 12, ML 16, AI 14. Format
+  mix: 67 MCQ / 14 MSQ / 17 NAT. General Aptitude is NOT re-authored: the
+  profile draws its 10 GA questions from the shared Prompt-11
+  gate-general-aptitude bank (rule GC-07).
+- **73 executable evidence objects** (math 41, code 25, sql 3, boolean 3,
+  graph 1) — Bayes posterior, erf-based normal tail, candidate-key closure
+  enumeration, chi-squared expected counts, alpha-beta pruning trace,
+  minimax, OLS slope, information gain, k-means updates, SQL result sets,
+  Dijkstra via the harness graph engine. Authored programs run only in the
+  CLI validator; the workflow records code evidence as CLI-only.
+- **Editorial syllabus taxonomy**: the importer creates (idempotently) the
+  editorial subject "Data Science & Artificial Intelligence" with seven
+  units named exactly after the official sections GATE-DA-S01…S07; every
+  topic resolves under its section's unit.
+- **Pipelines**: validate-gate-da-bank.ts (structure, evidence, tag floors,
+  distributions, cross-bank dedupe against UGC + GATE-CS, provenance
+  discipline, cross-bank uniqueness), import-gate-da-bank.ts (taxonomy
+  ensure + review staging into gate-da-original), publish-gate-da-bank.ts
+  (98/98 approved through the workflow engine with evidence re-runs),
+  verify-gate-da-bank.ts (213-check DB suite: composition, taxonomy,
+  evidence re-run, registry lineage, pools, paper purity — all 65 delivered
+  questions GATE-authored (55 GDA + 10 shared GCS-GA), official structure
+  GA 10/15 + DA 55/85, 31 special-format questions, negative-marking
+  config, UGC/GATE-CS non-interference).
+- **Profile GATE-DA-2027 v1.4.0** (supersedes 1.3.0, record preserved):
+  bankCodes now ['gate-general-aptitude', 'gate-da-original'] exclusively;
+  availability note removed; availability green (98 subject rows for a
+  55-slot draw). sync-exam-profiles created 1.4.0 with zero immutable
+  drift.
+- **Validator working as designed**: it caught duplicate-after-normalisation
+  logic options, missing evidence ties for sql/boolean/graph evidence, and
+  the publish-time structural rule requiring displayed math notation for
+  mathematical presentations (10 word-problem rows reclassified `text`; the
+  rest now carry $…$ KaTeX fragments per the GATE-CS convention). The `tree`
+  tag floor forced an honest batch 3 (linked list + BST) instead of a
+  lowered floor.
+- **PYQ register**: docs/cbt/gate-da-bank-reports/pyq-register.md — DA was
+  introduced in GATE 2024 (IISc); the register lists the three existing
+  administrations (2024 IISc, 2025 IIT Roorkee with QP + key URLs, 2026 IIT
+  Guwahati) and the 2027 target, links official sources, and states plainly
+  that no DA papers exist before 2024. No PYQ content is reproduced.
+- **Reports**: docs/cbt/24-gate-da-question-banks.md plus
+  docs/cbt/gate-da-bank-reports/ (coverage, validation, source register,
+  PYQ register); machine-readable summary in
+  download/gate-da-bank/bank-verification.json.
+
+### Suite maintenance (third authored bank)
+- verify-ugc-bank.ts: published-total invariant generalized —
+  615 UGC + 120 GATE-CS + 98 GATE-DA + 149 preserved (the 149-preservation
+  invariant unchanged).
+- verify-gate-cs-bank.ts: the "DA unavailable until Prompt 12" check flipped
+  to assert GATE-DA-2027@1.4.0 availability and a >=55 data-science pool.
+- tests/unit/exam-config-engine.test.ts: DA note test became a two-state
+  availability-flip test (empty -> unavailable; authored -> green, no note).
+- verify-exam-profiles.ts: repaired two stale assertion classes that were
+  already failing at 146a771 (pre-dating this task): date resolution now
+  resolves each profile at its own effectiveFrom (all shipped profiles moved
+  to 2026-12-13/14 by the verified-profile revisions), and the P2-CS
+  language check now matches the 1.2.0 repair (reviewed Hindi presentation
+  with English fallback). exam:verify is green again.
+
+### Verification (final gates)
+```
+bun scripts/validate-gate-da-bank.ts     # 98 questions, 73 evidence objects
+bun scripts/import-gate-da-bank.ts      # 98 staged (taxonomy ensured)
+bun scripts/publish-gate-da-bank.ts     # 98/98 approved
+bun scripts/sync-exam-profiles.ts        # GATE-DA-2027@1.4.0 created
+bun scripts/verify-gate-da-bank.ts      # 213/213
+bun scripts/verify-gate-cs-bank.ts      # 185/185 (DA check flipped)
+bun scripts/verify-ugc-bank.ts          # 162/162
+bun scripts/verify-cbt-content.ts       # complete (DA 65q/100m from GATE banks)
+bun scripts/verify-cbt-flow.ts          # 82/82
+bun scripts/verify-cbt-interface.ts     # 42/42
+bun scripts/verify-cbt-session.ts       # 38/38
+bun scripts/verify-cbt-scoring.ts       # 182/182
+bun scripts/verify-cbt-data-foundation.ts # 77/77
+bun test                                # 307/307 (with DATABASE_URL in env)
+bun run exam:verify                     # all profiles verified
+bun run lint                            # clean
+```
+
+### Not claimed
+- No GATE PYQ content is included or indexed (rights); the register points
+  to official sources. PYQ ingestion remains Prompt 13 work.
+- The >=100-per-topic planning target stays deferred to Prompt 13; the DA
+  areas are sized at ~1.8x the 55-slot draw with a healthy review buffer.
+- Depth gaps for a next batch are documented in the coverage report
+  (dedicated CI-margin row, deeper distribution-shape rows, tuple-calculus
+  row, numeric k-medoids iteration).
