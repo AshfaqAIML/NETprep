@@ -128,16 +128,21 @@ for (const entry of unitIndex.values()) {
 }
 
 const totalPublished = await db.question.count({ where: { status: 'published' } })
-// Multi-bank era (Prompt 11+): the GATE-CS bank adds its own authored rows on
-// top of the UGC bank and the preserved pre-existing population. The invariant
-// is that no other rows appear and the pre-existing 149 remain untouched.
-const gateAuthored = await db.question.count({
+// Multi-bank era (Prompt 11+): the GATE-CS and GATE-DA banks add their own
+// authored rows on top of the UGC bank and the preserved pre-existing
+// population. The invariant is that no other rows appear and the pre-existing
+// 149 remain untouched.
+const gateCsAuthored = await db.question.count({
   where: { status: 'published', questionCode: { startsWith: 'GCS-' } },
 })
-const legacyPreserved = totalPublished - 615 - gateAuthored
+const gateDaAuthored = await db.question.count({
+  where: { status: 'published', questionCode: { startsWith: 'GDA-' } },
+})
+const legacyPreserved =
+  totalPublished - 615 - gateCsAuthored - gateDaAuthored
 check(
-  totalPublished === 615 + gateAuthored + 149,
-  `the database holds ${totalPublished} published questions — 615 authored UGC bank + ${gateAuthored} GATE-CS bank + 149 pre-existing preserved`,
+  totalPublished === 615 + gateCsAuthored + gateDaAuthored + 149,
+  `the database holds ${totalPublished} published questions — 615 authored UGC bank + ${gateCsAuthored} GATE-CS bank + ${gateDaAuthored} GATE-DA bank + 149 pre-existing preserved`,
 )
 check(
   legacyPreserved === 149,

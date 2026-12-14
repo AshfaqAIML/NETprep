@@ -34,12 +34,12 @@ export const GATE_DA_2027 = deepFreeze<ExamProfile>({
   subjectName: 'Data Science and Artificial Intelligence',
   examYear: 2027,
   session: null,
-  version: '1.3.0',
+  version: '1.4.0',
   status: 'published',
-  publishedAt: '2026-12-13',
-  effectiveFrom: '2026-12-13',
+  publishedAt: '2026-12-14',
+  effectiveFrom: '2026-12-14',
   effectiveTo: null,
-  supersedes: 'GATE-DA-2027@1.1.0',
+  supersedes: 'GATE-DA-2027@1.3.0',
   durationMinutes: 180,
   totalQuestions: 65,
   totalMarks: 100,
@@ -70,10 +70,11 @@ export const GATE_DA_2027 = deepFreeze<ExamProfile>({
     generalAptitudeMarks: 15,
     dataScienceQuestions: 55,
     dataScienceMarks: 85,
-    availabilityNote:
-      'GATE DA content is in preparation. The official pattern is configured, but no Data Science & AI questions are available yet.',
-    // Bank-scoped delivery (doc 07 §3); legacy pool stays available.
-    bankCodes: ['gate-general-aptitude', 'gate-da-original', 'ugc-net-original'],
+    // Bank-scoped delivery (doc 07 §3): with 98 verified GATE-DA-authored
+    // subject questions published (Prompt 12), the delivered paper draws
+    // exclusively from the GATE-authored banks — GA from the shared
+    // Prompt-11 aptitude bank, subject questions from gate-da-original.
+    bankCodes: ['gate-general-aptitude', 'gate-da-original'],
     sourceCheckedAt: SOURCE_CHECKED_AT,
   },
 })

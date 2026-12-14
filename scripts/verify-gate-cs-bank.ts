@@ -306,13 +306,17 @@ async function main(): Promise<void> {
     ugcPaper.snapshot.questions.length === 150,
     `the UGC combined paper still assembles in full (${ugcPaper.snapshot.questions.length} questions)`,
   )
-  const daProfile = registry.get('GATE-DA-2027', '1.3.0')
+  const daProfile = registry.get('GATE-DA-2027', '1.4.0')
   if (daProfile) {
     const daStats = computePoolStats(await loadCbtQuestionPool(daProfile))
     const daAvailability = availabilityForProfile(daProfile, daStats)
     check(
-      !daAvailability.available,
-      'GATE-DA-2027 remains correctly unavailable until Prompt 12 authors its bank',
+      daAvailability.available,
+      'GATE-DA-2027@1.4.0 is available now that Prompt 12 authored its bank',
+    )
+    check(
+      daStats.dataScience >= 55,
+      `GATE-DA-2027 data-science pool holds enough deliverable rows (${daStats.dataScience})`,
     )
   }
 

@@ -654,13 +654,23 @@ describe('configuration-driven availability', () => {
     expect(byLabel['Computer Science and Information Technology questions']?.required).toBe(45)
   })
 
-  test('GATE DA reports its configured content-readiness note', () => {
-    const availability = availabilityForProfile(
+  test('GATE DA availability flips once its bank is authored (Prompt 12)', () => {
+    // With no data-science content the profile cannot assemble: the engine
+    // reports the unmet subject requirement.
+    const empty = availabilityForProfile(
       GATE_DA_2027,
       statsFor({ generalAptitude: 10, dataScience: 0 }),
     )
-    expect(availability.available).toBe(false)
-    expect(availability.note).toContain('GATE DA content is in preparation')
+    expect(empty.available).toBe(false)
+    // With the Prompt-12 bank published (98 subject rows in gate-da-original),
+    // the same configuration-driven check turns green — the shipped profile
+    // no longer carries a preparation note.
+    const ready = availabilityForProfile(
+      GATE_DA_2027,
+      statsFor({ generalAptitude: 10, dataScience: 98 }),
+    )
+    expect(ready.available).toBe(true)
+    expect(ready.note).toBeUndefined()
   })
 
   test('sectional practice profiles report the single-unit requirement', () => {

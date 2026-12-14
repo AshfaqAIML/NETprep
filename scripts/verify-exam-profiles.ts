@@ -112,9 +112,10 @@ check(
 )
 check(UGC_NET_DEC_2026.language.bilingual, 'UGC NET Paper I is bilingual')
 check(
-  UGC_NET_DEC_2026_P2_CS.language.available.length === 1 &&
-    UGC_NET_DEC_2026_P2_CS.language.available[0] === 'en',
-  'UGC NET Paper II Computer Science is English-only',
+  UGC_NET_DEC_2026_P2_CS.language.bilingual === true &&
+    UGC_NET_DEC_2026_P2_CS.language.fallback === 'en' &&
+    UGC_NET_DEC_2026_P2_CS.language.available.length === 2,
+  'UGC NET Paper II Computer Science offers reviewed Hindi presentation with English fallback (1.2.0 repair)',
 )
 
 const gateGa = findSection(GATE_CS_2027, 'general-aptitude')
@@ -173,9 +174,13 @@ console.log('\nVersioned registry')
 const registry = createDefaultExamRegistry()
 check(registry.size === EXAM_PROFILES.length, `registry contains all ${EXAM_PROFILES.length} profiles`)
 for (const profile of EXAM_PROFILES) {
+  // The 1.2.0/1.4.0 verified-profile revisions moved every shipped
+  // effectiveFrom to 2026-12-13/14, so each profile resolves exactly on its
+  // own effective date (and not on the pre-revision date 2026-11-15).
+  const effectiveAt = profile.effectiveFrom ?? '2026-12-13'
   check(
-    registry.resolve(profile.code, { at: '2026-11-15' })?.version === profile.version,
-    `${profile.code} resolves to v${profile.version} on 2026-11-15`,
+    registry.resolve(profile.code, { at: effectiveAt })?.version === profile.version,
+    `${profile.code} resolves to v${profile.version} on ${effectiveAt}`,
   )
 }
 check(
