@@ -206,8 +206,12 @@ async function main() {
   check(fetchedHistorical?.version === '1.0.0',
     'an attempt stored against v1.0.0 can still be explained by exact version')
   const allVersions = await historyRegistry.versions(UGC_NET_DEC_2026.code)
-  check(allVersions.length === 2 && allVersions[0].version === UGC_NET_DEC_2026.version,
-    'both stored versions are retrievable, newest first')
+  check(
+    allVersions.length >= 2 &&
+      allVersions[0].version === UGC_NET_DEC_2026.version &&
+      allVersions.some((profile) => profile.version === '1.0.0'),
+    'both stored versions are retrievable, newest first (plus any preserved historical lineage)',
+  )
   await db.examProfileRecord.deleteMany({
     where: { code: UGC_NET_DEC_2026.code, version: '1.0.0' },
   })
