@@ -709,18 +709,30 @@ export function validateQuestionStructure(
   if (!question.questionText || question.questionText.trim().length < 3) {
     fail('questionText', 'the stem is required and must be meaningful')
   }
-  for (const key of ['A', 'B', 'C', 'D'] as const) {
-    const option = question[`option${key}` as const]
-    if (!option || !option.trim()) fail(`option${key}`, `option ${key} is empty`)
-  }
-  if (
-    new Set(
-      [question.optionA, question.optionB, question.optionC, question.optionD].map((value) =>
-        normalizeVerificationText(value ?? ''),
-      ),
-    ).size < 4
-  ) {
-    fail('options', 'options must be distinct after normalisation')
+  const isNumeric = question.responseType === 'numeric'
+  if (!isNumeric) {
+    for (const key of ['A', 'B', 'C', 'D'] as const) {
+      const option = question[`option${key}` as const]
+      if (!option || !option.trim()) fail(`option${key}`, `option ${key} is empty`)
+    }
+    if (
+      new Set(
+        [question.optionA, question.optionB, question.optionC, question.optionD].map((value) =>
+          normalizeVerificationText(value ?? ''),
+        ),
+      ).size < 4
+    ) {
+      fail('options', 'options must be distinct after normalisation')
+    }
+  } else {
+    // GATE-style numeric-answer (NAT) questions present a value box, not
+    // options; blank option columns are the authored representation.
+    for (const key of ['A', 'B', 'C', 'D'] as const) {
+      const option = question[`option${key}` as const]
+      if (option && option.trim()) {
+        fail(`option${key}`, 'numeric-answer questions must not carry option text')
+      }
+    }
   }
 
   if (question.responseType === 'single') {
@@ -799,7 +811,12 @@ export function validateQuestionStructure(
   }
 
   if (question.paper === 'I' || question.paper === 'II') {
-    if (!question.syllabusUnit || !UGC_UNITS.has(question.syllabusUnit)) {
+    // A GATE-authored row maps its syllabus through the official GATE section
+    // tag instead of a UGC unit code; the editorial bank family is recorded
+    // by the importer, so no UGC syllabusUnit is expected on those rows.
+    const gateAuthored =
+      question.gateSection !== null && GATE_SECTIONS.has(question.gateSection)
+    if (!gateAuthored && (!question.syllabusUnit || !UGC_UNITS.has(question.syllabusUnit))) {
       fail('syllabusUnit', 'UGC questions must map to an official syllabus unit code')
     }
   } else if (question.gateSection !== null && !GATE_SECTIONS.has(question.gateSection)) {
