@@ -1368,3 +1368,109 @@ After this deploy:
   `DATABASE_URL=<prod> bun scripts/sync-exam-profiles.ts` and
   `DATABASE_URL=<prod> bun scripts/seed-cbt-content.ts`.
 - Recommended: set a real `AUTH_SECRET` on Vercel to enable accounts.
+
+## Task ID: 22 — Prompt 11: GATE CS & IT question bank
+
+**Date:** 2026-12-14
+
+### Environment recovery (third recycle)
+- The sandbox was recycled again on 2026-12-14: `/home/z/my-project/NETprep`
+  was reset to an empty skeleton. Recovery: fresh clone from GitHub
+  (main @ c756159 — all Prompt 1-10 work plus the Practice Test option were
+  intact on the remote), `bun install`, recreated `.env`.
+- PostgreSQL 17.5: the dbtest-harness `pgdata` survived; repaired
+  directory permissions (0700) and re-created the empty runtime
+  directories the recycle dropped (pg_notify, pg_serial, …), then
+  restarted via pg_ctl. The database recovered fully: 764 published
+  questions, all banks, all profile records through GATE-CS-2027@1.3.0.
+- Baseline gates re-run green before any new work: verify-ugc-bank
+  162/162, verify-cbt-content 124 PASS, unit tests 272/272.
+
+### What was requested (Prompt 11, from CBT NET & GATE.pdf)
+Comprehensive GATE CS & IT question bank aligned with the official GATE
+2027 syllabus: General Aptitude, Engineering Mathematics and the ten CS
+subject clusters; MCQ/MSQ/NAT formats; independent technical verification
+for algorithmic, mathematical, SQL, automata and code answers; controlled
+difficulty mix; import-ready data; automated validation; approved-only
+publication. No actual previous-year questions (GATE papers carry reuse
+restrictions — the bank is entirely original practice material).
+
+### Delivered
+- **content/gate-cs/**: typed bank format (types.ts), 11-area coverage
+  plan with tag floors (manifest.ts), and 13 batch files with 120 original
+  questions — GA 20 (MCQ only, 10x1-mark + 10x2-mark), EM 20, and 80 CS
+  subject questions across Digital Logic, COA, PDS, Algorithms, TOC,
+  Compiler Design, OS, DBMS, Networks. Format mix: 88 MCQ / 16 MSQ / 16 NAT.
+- **63 executable evidence objects** (math 38, code 11, boolean 5, sql 3,
+  graph 3, dfa 3) — every computable answer is machine-recomputed before
+  import. The validator forced correction of two genuinely wrong authored
+  answers during the build (a recurrence value T(16)=80, not 64; a
+  recursion call count 15, not 31) — the independent-verification rule
+  working as designed.
+- **Bank-generic validation**: scripts/validate-gate-cs-bank.ts runs the
+  shared editorial harness (src/lib/qbank/verification.ts) instead of
+  duplicating the UGC CLI logic (roadmap 2b). Harness extensions: NAT
+  questions keep blank option columns; GATE-authored paper I/II rows map
+  their syllabus through the official gateSection tag (UGC rows keep
+  requiring UGC unit codes).
+- **Audited pipeline**: import-gate-cs-bank.ts stages 120 rows in review
+  status and places them directly into their banks (GA -> gate-general-
+  aptitude, EM+CS -> gate-cs-original); publish-gate-cs-bank.ts approves
+  all 120 through the workflow engine with per-row evidence re-runs.
+- **Bank hygiene**: five synthetic FLOW-EM fixture rows left by an
+  interrupted older flow-suite run were reclassified (not deleted) into
+  the dedicated gate-cs-em-complement bank, so gate-cs-original holds only
+  editorial content (100 rows).
+- **Profile GATE-CS-2027 v1.4.0** (supersedes 1.3.0): bankCodes now draw
+  exclusively from the GATE-authored banks — the delivered paper no longer
+  borrows UGC practice content. sync-exam-profiles registered 1.4.0 with
+  zero immutable drift; the 1.3.0 record is preserved.
+- **scripts/verify-gate-cs-bank.ts**: 184-check DB verification suite —
+  composition, placement, provenance discipline, evidence re-run, registry
+  lineage, pool classification, paper purity (all 65 delivered questions
+  are GCS-authored), official section structure (GA 10/15, EM 10/13,
+  CS 45/72), 32 special-format questions in the paper, negative-marking
+  configuration, and UGC non-interference.
+- **tests/unit/qbank-verification.test.ts**: 14 new unit tests for the
+  extended harness paths (NAT blank options, MSQ keys, GATE-section
+  mapping, evidence ties).
+- **Reports**: docs/cbt/23-gate-cs-question-banks.md (Prompt 11 report) and
+  docs/cbt/gate-cs-bank-reports/ (coverage, validation, source register),
+  mirrored in download/gate-cs-bank/ with the machine-readable
+  bank-verification.json.
+
+### Suite maintenance (multi-bank era)
+- verify-ugc-bank.ts: the two exact-total checks (764 published / 149
+  preserved) were generalized — the database now legitimately holds
+  615 UGC-authored + 120 GATE-CS-authored + 149 preserved pre-existing
+  rows; the 149-preservation invariant itself is unchanged and still
+  enforced.
+- verify-cbt-data-foundation.ts: one stale exact-count assertion
+  (versions(code).length === 2) generalized to assert retrieval and
+  newest-first ordering, tolerating preserved historical lineage records.
+
+### Verification (final gates)
+```
+bun scripts/validate-gate-cs-bank.ts    # 120 questions, 63 evidence objects
+bun scripts/import-gate-cs-bank.ts     # 120 staged
+bun scripts/publish-gate-cs-bank.ts     # 120/120 approved
+bun scripts/verify-gate-cs-bank.ts      # 184/184
+bun scripts/verify-ugc-bank.ts         # 162/162
+bun scripts/verify-cbt-content.ts      # 124 PASS (GATE-CS 65q/100m from GATE banks)
+bun scripts/verify-cbt-flow.ts         # 82/82
+bun scripts/verify-cbt-interface.ts    # 42/42
+bun scripts/verify-cbt-session.ts      # 38/38
+bun scripts/verify-cbt-scoring.ts      # 181/181
+bun scripts/verify-cbt-data-foundation.ts # 77/77
+bun run exam:verify                    # registry green, GATE-CS -> 1.4.0
+bun test tests/unit/                   # 286/286 (272 + 14 new)
+bun run lint                           # clean
+tsc --noEmit (src)                      # clean
+```
+
+### Not claimed
+- No GATE PYQs are included or indexed (rights); the PYQ collection is
+  future work under Prompt 13.
+- The ≥ 100-per-topic planning target stays deferred to Prompt 13; areas
+  are sized for a ~2x assembly buffer with meaningful review capacity.
+- GATE-DA (Prompt 12) untouched and still correctly unavailable.
