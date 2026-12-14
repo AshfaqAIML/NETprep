@@ -1596,3 +1596,64 @@ bun run lint                            # clean
 - Depth gaps for a next batch are documented in the coverage report
   (dedicated CI-margin row, deeper distribution-shape rows, tuple-calculus
   row, numeric k-medoids iteration).
+
+## Task ID: 24 — Homepage redesign: multi-exam positioning (UGC NET · GATE CS&IT · GATE DS&AI)
+
+**Date:** 2026-12-14
+
+### Session start
+- User asked (as UI/UX designer + full-stack engineer) to redesign the home
+  page: the current hero only mentioned UGC NET and confined its copy to the
+  left ~40% of the viewport, leaving the right side empty. The page had to
+  span the whole width and mention all three exams the unified CBT module
+  serves: UGC NET, GATE CS&IT and GATE DS&AI.
+
+### Changes
+- src/components/views/home-view.tsx (full rewrite):
+  - Hero is now a full-width 12-column split: left column carries the
+    headline ("Prepare smarter for UGC NET, GATE CS&IT & GATE DS&AI" with
+    per-exam brand gradients: emerald for UGC NET, indigo for GATE CS&IT,
+    violet for GATE DS&AI), CTAs (Start a Mock Test / Explore Study
+    Materials / Get the App) and the search bar; right column carries a new
+    "Exam-Real CBT Console" glass card listing the three full papers with
+    live catalogue data (questions/marks/minutes, Ready status) — each row
+    starts the mock directly via the exact CBT routing contract
+    (storeCbtOrigin + writeExamHash + storeCbtRoute + exam-instructions).
+  - Full-width platform stats band under the hero, live from
+    /api/exams + /api/pyqs/stats: 3 exam tracks, 3 official-pattern mock
+    papers, 22 sectional practice tests, 53 UGC NET PYQs (fallbacks mirror
+    the frozen profiles if the catalogue API is unreachable).
+  - New "Choose Your Exam" section: three rich track cards (live paper
+    stats, accurate feature bullets, bottom-aligned dual CTAs — UGC NET gets
+    Sectional Practice, GATE cards get Mock Library). GATE cards state
+    MCQ/MSQ/NAT + virtual calculator + official 2027 pattern; no GATE
+    practice tests are claimed (they don't exist yet — Prompt 13+).
+  - Quick Access grid widened to 5 columns; UGC NET-only sections
+    retitled honestly ("UGC NET Paper II Subjects", "UGC NET Study
+    Resources"); personal progress chips moved out of the hero into the
+    existing "Your Preparation" section.
+  - Mobile fixes after visual review: badge wraps instead of truncating at
+    the right edge; card buttons share one baseline via flex column +
+    mt-auto.
+- src/app/layout.tsx + src/app/manifest.ts: title/description/keywords/
+  OpenGraph/manifest updated from "UGC NET Preparation Platform" to
+  "UGC NET, GATE CS&IT & GATE DS&AI Preparation Platform" (adds GATE CS,
+  GATE DA, CBT keywords).
+
+### Verification (final gates)
+```
+npx tsc --noEmit                       # clean for src/ (scripts/ pre-existing Bun errors unchanged)
+npx eslint <changed files>             # clean
+curl /api/exams                        # 200, 3 full papers, 22 practice entries
+agent-browser visual checks            # desktop 1600px + mobile 390px: PASS on all items
+                                      # console-row click -> #/exam/instructions/GATE-DA-2027 verified
+                                      # hero CTA -> Mock Tests view verified; zero page errors
+preview-check.mjs                      # {"status":"ready"}
+bun test tests/unit/                   # 278 pass / 8 fail — identical with changes stashed (pre-existing on main)
+```
+
+### Not claimed
+- The 8 registry-test failures pre-date this task (verified via git stash:
+  same 278/8 split without my changes) and are untouched by it.
+- Study-material ecosystem (books/notes/cheat sheets/PYQs) remains
+  UGC NET-specific; only the CBT tracks span all three exams.

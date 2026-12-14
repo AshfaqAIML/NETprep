@@ -19,9 +19,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "NETPrep Hub — UGC NET Preparation Platform",
+  title: "NETPrep Hub — UGC NET, GATE CS&IT & GATE DS&AI Preparation Platform",
   description:
-    "Books, notes, cheat sheets, PYQs, MCQ practice, mock tests, study planner and progress tracking — everything you need for UGC NET preparation in one place.",
+    "Exam-real CBT mock tests and sectional practice for UGC NET, GATE CS&IT and GATE DS&AI — plus books, notes, cheat sheets, PYQs and progress tracking in one unified platform.",
   keywords: [
     "UGC NET",
     "NET preparation",
@@ -29,6 +29,12 @@ export const metadata: Metadata = {
     "Assistant Professor",
     "Paper I",
     "Paper II",
+    "GATE CS",
+    "GATE IT",
+    "GATE DA",
+    "GATE Data Science",
+    "GATE Artificial Intelligence",
+    "CBT mock test",
     "Mock Test",
     "PYQ",
     "NETPrep Hub",
@@ -44,9 +50,9 @@ export const metadata: Metadata = {
     apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180" }],
   },
   openGraph: {
-    title: "NETPrep Hub — UGC NET Preparation Platform",
+    title: "NETPrep Hub — UGC NET, GATE CS&IT & GATE DS&AI Preparation Platform",
     description:
-      "Prepare smarter for UGC NET. Notes, cheat sheets, PYQs, mock tests, analytics & study planner in one place.",
+      "Prepare smarter for UGC NET, GATE CS&IT and GATE DS&AI. Exam-real CBT mock tests, sectional practice, PYQs, notes and analytics in one place.",
     siteName: "NETPrep Hub",
     type: "website",
   },

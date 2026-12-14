@@ -20,11 +20,16 @@ import {
   Clock,
   ChevronRight,
   RotateCcw,
-  Info,
   BookMarked,
+  Cpu,
+  BrainCircuit,
+  MonitorPlay,
+  ShieldCheck,
+  Check,
+  Layers,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Progress } from '@/components/ui/progress'
@@ -32,6 +37,114 @@ import { useAppStore } from '@/lib/store'
 import { api } from '@/lib/api'
 import { cn } from '@/lib/utils'
 import { GetAppButton } from '@/components/apk/get-app-button'
+import { storeCbtOrigin, storeCbtRoute, writeExamHash } from '@/lib/cbt/client'
+import type { CbtCatalogueResponse, CbtProfileSummary } from '@/lib/cbt/types'
+
+/* ------------------------------------------------------------------ */
+/* Exam-track presentation config. Live paper data is merged from the  */
+/* CBT catalogue at render time; the numbers below are the frozen       */
+/* profile values used only if the catalogue API is unreachable.       */
+/* ------------------------------------------------------------------ */
+
+interface ExamTrackConfig {
+  key: 'UGC_NET' | 'GATE_CS' | 'GATE_DA'
+  title: string
+  subject: string
+  authorityTag: string
+  icon: React.ElementType
+  gradient: string
+  softText: string
+  /** GATE tracks: the official-pattern syllabus bullet (UGC NET builds its own list). */
+  coreBullet?: string
+  fallback: { profileCode: string; questions: number; marks: number; minutes: number }
+}
+
+const EXAM_TRACKS: ExamTrackConfig[] = [
+  {
+    key: 'UGC_NET',
+    title: 'UGC NET',
+    subject: 'Computer Science & Applications',
+    authorityTag: 'NTA · Dec 2026',
+    icon: GraduationCap,
+    gradient: 'from-emerald-500 to-teal-600',
+    softText: 'text-emerald-600 dark:text-emerald-400',
+    fallback: { profileCode: 'UGC-NET-DEC-2026', questions: 150, marks: 300, minutes: 180 },
+  },
+  {
+    key: 'GATE_CS',
+    title: 'GATE CS&IT',
+    subject: 'Computer Science & Information Technology',
+    authorityTag: 'IIT Madras · 2027',
+    icon: Cpu,
+    gradient: 'from-indigo-500 to-blue-600',
+    softText: 'text-indigo-600 dark:text-indigo-400',
+    coreBullet: 'Official 2027 pattern: General Aptitude, Engineering Math & core CS-IT topics',
+    fallback: { profileCode: 'GATE-CS-2027', questions: 65, marks: 100, minutes: 180 },
+  },
+  {
+    key: 'GATE_DA',
+    title: 'GATE DS&AI',
+    subject: 'Data Science & Artificial Intelligence',
+    authorityTag: 'IIT Madras · 2027',
+    icon: BrainCircuit,
+    gradient: 'from-violet-500 to-purple-600',
+    softText: 'text-violet-600 dark:text-violet-400',
+    coreBullet: 'Official 2027 pattern: General Aptitude, Engineering Math & core DS-AI topics',
+    fallback: { profileCode: 'GATE-DA-2027', questions: 65, marks: 100, minutes: 180 },
+  },
+]
+
+function entryMatchesTrack(
+  entry: { profile: CbtProfileSummary },
+  key: ExamTrackConfig['key'],
+): boolean {
+  const profile = entry.profile
+  if (key === 'UGC_NET') return profile.family === 'UGC_NET'
+  if (key === 'GATE_CS') return profile.family === 'GATE' && profile.subjectCode === 'CS'
+  return profile.family === 'GATE' && profile.subjectCode === 'DA'
+}
+
+interface TrackPaper {
+  profileCode: string
+  questions: number
+  marks: number
+  minutes: number
+  available: boolean
+}
+
+function paperForTrack(
+  catalogue: CbtCatalogueResponse | null,
+  track: ExamTrackConfig,
+): TrackPaper {
+  const fullPapers = (catalogue?.entries ?? []).filter(
+    (entry) => entry.profile.officialPattern,
+  )
+  const available = fullPapers.find((entry) => entryMatchesTrack(entry, track.key))
+  if (available) {
+    const p = available.profile
+    return {
+      profileCode: p.code,
+      questions: p.totalQuestions,
+      marks: p.totalMarks,
+      minutes: p.durationMinutes,
+      available: available.availability.available,
+    }
+  }
+  const upcoming = (catalogue?.upcoming ?? []).find((entry) =>
+    entryMatchesTrack(entry, track.key),
+  )
+  if (upcoming) {
+    const p = upcoming.profile
+    return {
+      profileCode: p.code,
+      questions: p.totalQuestions,
+      marks: p.totalMarks,
+      minutes: p.durationMinutes,
+      available: false,
+    }
+  }
+  return { ...track.fallback, available: true }
+}
 
 const QUICK_ACCESS = [
   { label: 'Practice Test', icon: ClipboardCheck, view: 'practice-tests' as const, color: 'from-indigo-500 to-blue-600' },
@@ -54,6 +167,7 @@ export function HomeView() {
   const [cheatSheets, setCheatSheets] = React.useState<any[]>([])
   const [progress, setProgress] = React.useState<any>(null)
   const [pyqStats, setPyqStats] = React.useState<any>(null)
+  const [catalogue, setCatalogue] = React.useState<CbtCatalogueResponse | null>(null)
   const [loading, setLoading] = React.useState(true)
 
   // Hide Commerce/Management/English per request — keep only Paper I + Computer Science for now
@@ -65,91 +179,176 @@ export function HomeView() {
       api.cheatSheets(),
       api.progress().catch(() => null),
       api.pyqStats().catch(() => null),
+      api.exams().catch(() => null),
     ])
-      .then(([s, n, c, p, pyqS]) => {
+      .then(([s, n, c, p, pyqS, cat]) => {
         setSubjects(s.subjects.filter((sub: any) => !HIDDEN_SUBJECTS.includes(sub.slug)))
         setNotes(n.notes)
         setCheatSheets(c.cheatSheets)
         setProgress(p)
         setPyqStats(pyqS)
+        setCatalogue(cat)
       })
       .finally(() => setLoading(false))
   }, [])
 
+  /* Open the CBT instructions page for a full mock paper, following the
+     exact same routing contract as the Mock Tests view. */
+  const openExamInstructions = React.useCallback(
+    (profileCode: string) => {
+      storeCbtOrigin('mock-tests')
+      const route = {
+        kind: 'instructions' as const,
+        id: profileCode,
+        profileCode,
+      }
+      writeExamHash(route)
+      storeCbtRoute(route)
+      navigate('exam-instructions', { profileCode })
+    },
+    [navigate],
+  )
+
+  // Catalogue-derived platform numbers (fallbacks mirror the frozen profiles).
+  const catalogueEntries = catalogue?.entries ?? []
+  const officialMockCount =
+    catalogueEntries.filter((entry) => entry.profile.officialPattern).length || EXAM_TRACKS.length
+  const practiceCount =
+    catalogueEntries.filter((entry) => entry.profile.derivedPractice).length || 22
+  const pyqTotal = pyqStats?.totalPyqs ?? 53
+
   return (
     <div>
-      {/* Hero */}
+      {/* ============================ HERO ============================ */}
       <section className="relative overflow-hidden border-b border-border">
         <div className="absolute inset-0 bg-grid-pattern opacity-30 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" />
-        <div className="absolute -top-24 left-1/2 -translate-x-1/2 h-[400px] w-[800px] bg-gradient-to-r from-emerald-500/10 via-teal-500/10 to-amber-500/10 blur-3xl rounded-full pointer-events-none" />
+        {/* Full-width tri-exam ambient glows */}
+        <div className="absolute -top-32 left-0 h-[420px] w-[560px] rounded-full bg-emerald-500/10 blur-3xl pointer-events-none" />
+        <div className="absolute -top-40 left-1/3 h-[420px] w-[520px] rounded-full bg-indigo-500/10 blur-3xl pointer-events-none" />
+        <div className="absolute -top-24 right-0 h-[380px] w-[480px] rounded-full bg-violet-500/10 blur-3xl pointer-events-none" />
 
-        <div className="relative mx-auto max-w-[1800px] px-4 sm:px-6 py-16 sm:py-24">
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="max-w-3xl"
-          >
-            <Badge variant="outline" className="mb-4 bg-background/60 backdrop-blur">
-              <Sparkles className="h-3 w-3 mr-1 text-primary" />
-              Complete UGC NET preparation ecosystem
-            </Badge>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-balance">
-              Prepare smarter for{' '}
-              <span className="bg-gradient-to-r from-emerald-600 via-teal-600 to-amber-600 bg-clip-text text-transparent">
-                UGC NET
-              </span>
-            </h1>
-            <p className="mt-5 text-base sm:text-lg text-muted-foreground text-balance max-w-2xl">
-              Books, notes, cheat sheets, previous-year questions, quizzes, mock tests, study plans and progress tracking — everything you need for your UGC NET preparation in one place.
-            </p>
-
-            <div className="mt-6 flex flex-col sm:flex-row gap-3">
-              <Button size="lg" onClick={() => navigate('onboarding')} className="gap-2">
-                Start Preparing
-                <ArrowRight className="h-4 w-4" />
-              </Button>
-              <Button size="lg" variant="outline" onClick={() => navigate('subjects')} className="gap-2">
-                <BookOpen className="h-4 w-4" />
-                Explore Study Materials
-              </Button>
-              <GetAppButton size="lg" variant="outline" className="gap-2" />
-            </div>
-
-            {/* Search bar */}
-            <button
-              onClick={() => setSearchOpen(true)}
-              className="mt-8 group flex w-full max-w-xl items-center gap-2 rounded-lg border border-border bg-background/80 px-3 py-2.5 text-sm text-muted-foreground hover:border-primary/50 hover:bg-background transition-colors backdrop-blur"
-            >
-              <Search className="h-4 w-4" />
-              <span>Search books, notes, topics, questions, subjects...</span>
-              <kbd className="ml-auto hidden sm:inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] text-muted-foreground">
-                ⌘K
-              </kbd>
-            </button>
-          </motion.div>
-
-          {/* Stats row */}
-          {progress && (
+        <div className="relative mx-auto max-w-[1800px] px-4 sm:px-6 py-14 sm:py-20">
+          {/* Full-width split: message on the left, live exam console on the right */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* ---- Left: headline, copy, CTAs, search ---- */}
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-3"
+              transition={{ duration: 0.5 }}
+              className="lg:col-span-7"
             >
-              <StatChip icon={Target} label="Completion" value={`${progress.summary.completionPct}%`} accent="text-emerald-600" />
-              <StatChip icon={Flame} label="Day Streak" value={`${progress.summary.streak}`} accent="text-amber-600" />
-              <StatChip icon={FileQuestion} label="Questions Solved" value={progress.summary.totalAttempts.toLocaleString()} accent="text-violet-600" />
-              <StatChip icon={TrendingUp} label="Accuracy" value={`${progress.summary.accuracy}%`} accent="text-rose-600" />
+              <Badge variant="outline" className="mb-4 max-w-full whitespace-normal leading-relaxed bg-background/60 backdrop-blur">
+                <Sparkles className="h-3 w-3 mr-1 text-primary" />
+                One unified CBT platform · UGC NET · GATE CS&amp;IT · GATE DS&amp;AI
+              </Badge>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-balance">
+                Prepare smarter for{' '}
+                <span className="bg-gradient-to-r from-emerald-600 to-teal-500 bg-clip-text text-transparent">
+                  UGC NET
+                </span>
+                ,{' '}
+                <span className="bg-gradient-to-r from-indigo-600 to-blue-500 bg-clip-text text-transparent">
+                  GATE CS&amp;IT
+                </span>{' '}
+                &amp;{' '}
+                <span className="bg-gradient-to-r from-violet-600 to-purple-500 bg-clip-text text-transparent">
+                  GATE DS&amp;AI
+                </span>
+              </h1>
+              <p className="mt-5 text-base sm:text-lg text-muted-foreground text-balance max-w-2xl">
+                Full-length, exam-real computer-based mock tests built on the official{' '}
+                <span className="text-foreground font-medium">NTA</span> and{' '}
+                <span className="text-foreground font-medium">IIT Madras</span> paper
+                patterns — sectional practice tests, PYQs, books, notes and progress
+                tracking, all in one platform.
+              </p>
+
+              <div className="mt-6 flex flex-col sm:flex-row flex-wrap gap-3">
+                <Button size="lg" onClick={() => navigate('mock-tests')} className="gap-2">
+                  <Timer className="h-4 w-4" />
+                  Start a Mock Test
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+                <Button size="lg" variant="outline" onClick={() => navigate('subjects')} className="gap-2">
+                  <BookOpen className="h-4 w-4" />
+                  Explore Study Materials
+                </Button>
+                <GetAppButton size="lg" variant="outline" className="gap-2" />
+              </div>
+
+              {/* Search bar */}
+              <button
+                onClick={() => setSearchOpen(true)}
+                className="mt-8 group flex w-full max-w-xl items-center gap-2 rounded-lg border border-border bg-background/80 px-3 py-2.5 text-sm text-muted-foreground hover:border-primary/50 hover:bg-background transition-colors backdrop-blur"
+              >
+                <Search className="h-4 w-4" />
+                <span>Search books, notes, topics, questions, subjects...</span>
+                <kbd className="ml-auto hidden sm:inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] text-muted-foreground">
+                  ⌘K
+                </kbd>
+              </button>
             </motion.div>
-          )}
+
+            {/* ---- Right: live exam console ---- */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.15 }}
+              className="lg:col-span-5"
+            >
+              <ExamConsole
+                catalogue={catalogue}
+                onStart={openExamInstructions}
+                onBrowseAll={() => navigate('mock-tests')}
+              />
+            </motion.div>
+          </div>
+
+          {/* Full-width platform stats band */}
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.3 }}
+            className="mt-12 sm:mt-14 grid grid-cols-2 lg:grid-cols-4 gap-3"
+          >
+            <StatChip icon={Layers} label="Exam tracks" value="3" accent="text-emerald-600" hint="UGC NET · GATE CS&IT · GATE DS&AI" />
+            <StatChip icon={Timer} label="Official-pattern mock papers" value={officialMockCount} accent="text-indigo-600" hint="NTA & IIT Madras patterns" />
+            <StatChip icon={ClipboardCheck} label="Sectional practice tests" value={practiceCount} accent="text-violet-600" hint="Paper-wise & unit-wise" />
+            <StatChip icon={FileText} label="UGC NET PYQs" value={pyqTotal} accent="text-lime-600" hint={`Latest: ${pyqStats?.latestYear ?? '2024'}`} />
+          </motion.div>
         </div>
       </section>
 
-      {/* Quick Access */}
+      {/* ======================= CHOOSE YOUR EXAM ======================= */}
       <section className="mx-auto max-w-[1800px] px-4 sm:px-6 py-12">
-        <SectionHeader title="Quick Access" subtitle="Jump straight to what you need" />
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+        <SectionHeader
+          title="Choose Your Exam"
+          subtitle="Three complete exam tracks running on one exam-real CBT engine"
+          action={{ label: 'All mock tests', onClick: () => navigate('mock-tests') }}
+        />
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          {EXAM_TRACKS.map((track, index) => (
+            <ExamTrackCard
+              key={track.key}
+              track={track}
+              paper={paperForTrack(catalogue, track)}
+              practiceCount={practiceCount}
+              pyqTotal={pyqTotal}
+              onStart={openExamInstructions}
+              onSecondary={() =>
+                navigate(track.key === 'UGC_NET' ? 'practice-tests' : 'mock-tests')
+              }
+              secondaryLabel={track.key === 'UGC_NET' ? 'Sectional Practice' : 'Mock Library'}
+              index={index}
+            />
+          ))}
+        </div>
+      </section>
+
+      {/* ========================= QUICK ACCESS ========================= */}
+      <section className="mx-auto max-w-[1800px] px-4 sm:px-6 pb-12">
+        <SectionHeader title="Quick Access" subtitle="Jump straight to what you need across all three exams" />
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
           {QUICK_ACCESS.map((qa) => {
             const Icon = qa.icon
             const isPyq = qa.label === 'UGC NET PYQs'
@@ -195,7 +394,7 @@ export function HomeView() {
           <div className="mt-4 rounded-lg border border-lime-500/20 bg-lime-500/5 p-4">
             <div className="flex items-center gap-2 mb-3">
               <FileText className="h-4 w-4 text-lime-600" />
-              <span className="text-sm font-semibold">PYQs available by subject</span>
+              <span className="text-sm font-semibold">UGC NET PYQs available by subject</span>
             </div>
             <div className="flex flex-wrap gap-2">
               {pyqStats.subjectBreakdown.map((s: any) => (
@@ -213,11 +412,11 @@ export function HomeView() {
         )}
       </section>
 
-      {/* Popular Subjects */}
+      {/* ===================== UGC NET SUBJECTS ===================== */}
       <section className="mx-auto max-w-[1800px] px-4 sm:px-6 py-6">
         <SectionHeader
-          title="Popular Subjects"
-          subtitle="Choose your UGC NET Paper II subject"
+          title="UGC NET Paper II Subjects"
+          subtitle="Deep-dive study materials for UGC NET Computer Science & Applications"
           action={{ label: 'View all', onClick: () => navigate('subjects') }}
         />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -229,10 +428,10 @@ export function HomeView() {
         </div>
       </section>
 
-      {/* Featured notes */}
+      {/* ===================== STUDY RESOURCES ===================== */}
       <section className="mx-auto max-w-[1800px] px-4 sm:px-6 py-12">
         <SectionHeader
-          title="Study Resources"
+          title="UGC NET Study Resources"
           subtitle="Featured notes and cheat sheets curated for serious aspirants"
           action={{ label: 'Browse all notes', onClick: () => navigate('notes') }}
         />
@@ -249,7 +448,7 @@ export function HomeView() {
         </div>
       </section>
 
-      {/* Your Preparation block */}
+      {/* ===================== YOUR PREPARATION ===================== */}
       {progress && (
         <section className="mx-auto max-w-[1800px] px-4 sm:px-6 py-6">
           <SectionHeader
@@ -299,6 +498,234 @@ export function HomeView() {
   )
 }
 
+/* ------------------------------------------------------------------ */
+/* Right-hand hero panel: the three exam tracks with live paper data. */
+/* ------------------------------------------------------------------ */
+
+function ExamConsole({
+  catalogue,
+  onStart,
+  onBrowseAll,
+}: {
+  catalogue: CbtCatalogueResponse | null
+  onStart: (profileCode: string) => void
+  onBrowseAll: () => void
+}) {
+  return (
+    <div className="relative overflow-hidden rounded-2xl border border-border bg-card/80 backdrop-blur shadow-xl shadow-black/5">
+      {/* Console header */}
+      <div className="flex items-center justify-between gap-3 border-b border-border bg-muted/40 px-5 py-3.5">
+        <div className="flex items-center gap-3">
+          <div className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-500 via-indigo-500 to-violet-600 text-white shadow-sm">
+            <MonitorPlay className="h-4 w-4" />
+          </div>
+          <div>
+            <div className="text-sm font-bold leading-tight">Exam-Real CBT Console</div>
+            <div className="text-[11px] text-muted-foreground">Official patterns · server-timed · resume anytime</div>
+          </div>
+        </div>
+        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">
+          <span className="relative flex h-1.5 w-1.5">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-60" />
+            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
+          </span>
+          Live
+        </span>
+      </div>
+
+      {/* Exam rows */}
+      <div className="divide-y divide-border">
+        {EXAM_TRACKS.map((track) => {
+          const paper = paperForTrack(catalogue, track)
+          const Icon = track.icon
+          return (
+            <button
+              key={track.key}
+              type="button"
+              disabled={!paper.available}
+              onClick={() => onStart(paper.profileCode)}
+              className={cn(
+                'group flex w-full items-center gap-4 px-5 py-4 text-left transition-colors',
+                paper.available ? 'hover:bg-muted/50' : 'cursor-not-allowed opacity-60',
+              )}
+            >
+              <div
+                className={cn(
+                  'inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-md',
+                  track.gradient,
+                )}
+              >
+                <Icon className="h-5 w-5" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-2">
+                  <span className="font-semibold">{track.title}</span>
+                  <Badge variant="secondary" className="hidden sm:inline-flex text-[9px] h-4 px-1.5">
+                    {track.authorityTag}
+                  </Badge>
+                </div>
+                <div className="truncate text-xs text-muted-foreground">{track.subject}</div>
+                <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] tabular-nums text-muted-foreground">
+                  <span>{paper.questions} questions</span>
+                  <span aria-hidden>·</span>
+                  <span>{paper.marks} marks</span>
+                  <span aria-hidden>·</span>
+                  <span>{paper.minutes} min</span>
+                </div>
+              </div>
+              <div className="flex shrink-0 flex-col items-end gap-1">
+                <span
+                  className={cn(
+                    'inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[9px] font-semibold',
+                    paper.available
+                      ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+                      : 'bg-muted text-muted-foreground',
+                  )}
+                >
+                  {paper.available ? 'Ready' : 'Preparing'}
+                </span>
+                <span className="inline-flex items-center gap-0.5 text-xs font-semibold text-primary">
+                  Start
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </div>
+            </button>
+          )
+        })}
+      </div>
+
+      {/* Console footer */}
+      <div className="flex items-center justify-between gap-3 border-t border-border bg-muted/40 px-5 py-3">
+        <span className="inline-flex items-center gap-1.5 text-[11px] text-muted-foreground">
+          <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
+          Same engine as the real exam — palettes, timers, review marking
+        </span>
+        <button
+          type="button"
+          onClick={onBrowseAll}
+          className="inline-flex shrink-0 items-center gap-0.5 text-[11px] font-semibold hover:underline"
+        >
+          All mock tests
+          <ChevronRight className="h-3 w-3" />
+        </button>
+      </div>
+    </div>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* "Choose Your Exam" card: rich per-exam detail with live paper data. */
+/* ------------------------------------------------------------------ */
+
+function ExamTrackCard({
+  track,
+  paper,
+  practiceCount,
+  pyqTotal,
+  onStart,
+  onSecondary,
+  secondaryLabel,
+  index,
+}: {
+  track: ExamTrackConfig
+  paper: TrackPaper
+  practiceCount: number
+  pyqTotal: number
+  onStart: (profileCode: string) => void
+  onSecondary: () => void
+  secondaryLabel: string
+  index: number
+}) {
+  const Icon = track.icon
+
+  const features =
+    track.key === 'UGC_NET'
+      ? [
+          `Full mock: Paper I + Paper II CS — ${paper.questions} questions · ${paper.marks} marks`,
+          `${practiceCount} sectional practice tests — paper-wise & unit-wise`,
+          `${pyqTotal} previous-year questions · books · notes · cheat sheets`,
+        ]
+      : [
+          track.coreBullet ?? '',
+          'MCQ · multiple-select (MSQ) · numerical-answer (NAT) questions',
+          'Virtual calculator & 180-minute server-timed session',
+        ]
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.4, delay: 0.1 + index * 0.08 }}
+      className="group relative flex flex-col overflow-hidden rounded-xl border border-border bg-card p-6 transition-all hover:shadow-lg hover:-translate-y-0.5"
+    >
+      <div className={cn('absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r', track.gradient)} />
+      <div
+        className={cn(
+          'absolute -right-20 -top-20 h-48 w-48 rounded-full bg-gradient-to-br opacity-10 blur-2xl pointer-events-none',
+          track.gradient,
+        )}
+      />
+
+      <div className="flex items-start justify-between gap-3">
+        <div
+          className={cn(
+            'inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-md',
+            track.gradient,
+          )}
+        >
+          <Icon className="h-6 w-6" />
+        </div>
+        <Badge variant="outline" className="text-[10px] shrink-0">{track.authorityTag}</Badge>
+      </div>
+
+      <h3 className="mt-4 text-xl font-bold tracking-tight">{track.title}</h3>
+      <p className="mt-0.5 text-xs text-muted-foreground">{track.subject}</p>
+
+      {/* Live paper stats */}
+      <div className="mt-4 grid grid-cols-3 gap-2">
+        <MiniStat value={paper.questions} label="Questions" />
+        <MiniStat value={paper.marks} label="Marks" />
+        <MiniStat value={paper.minutes} label="Minutes" />
+      </div>
+
+      {/* What you get */}
+      <ul className="mt-4 flex-1 space-y-2.5">
+        {features.map((feature) => (
+          <li key={feature} className="flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
+            <Check className={cn('mt-0.5 h-3.5 w-3.5 shrink-0', track.softText)} />
+            <span>{feature}</span>
+          </li>
+        ))}
+      </ul>
+
+      {/* Actions */}
+      <div className="mt-5 flex gap-2">
+        <Button
+          size="sm"
+          disabled={!paper.available}
+          onClick={() => onStart(paper.profileCode)}
+          className="flex-1 gap-1.5"
+        >
+          <Timer className="h-3.5 w-3.5" />
+          Start Mock Test
+        </Button>
+        <Button size="sm" variant="outline" onClick={onSecondary} className="flex-1">
+          {secondaryLabel}
+        </Button>
+      </div>
+    </motion.div>
+  )
+}
+
+function MiniStat({ value, label }: { value: string | number; label: string }) {
+  return (
+    <div className="rounded-lg border border-border bg-muted/40 px-2.5 py-2 text-center">
+      <div className="text-base font-bold tabular-nums leading-none">{value}</div>
+      <div className="mt-1 text-[10px] text-muted-foreground">{label}</div>
+    </div>
+  )
+}
+
 function SectionHeader({
   title,
   subtitle,
@@ -329,11 +756,13 @@ function StatChip({
   label,
   value,
   accent,
+  hint,
 }: {
   icon: React.ElementType
   label: string
   value: string | number
   accent?: string
+  hint?: string
 }) {
   return (
     <div className="rounded-lg border border-border bg-card/60 backdrop-blur px-4 py-3">
@@ -341,7 +770,8 @@ function StatChip({
         <Icon className={cn('h-3.5 w-3.5', accent)} />
         {label}
       </div>
-      <div className={cn('mt-1 text-xl font-bold', accent)}>{value}</div>
+      <div className={cn('mt-1 text-xl font-bold tabular-nums', accent)}>{value}</div>
+      {hint && <div className="mt-0.5 text-[10px] text-muted-foreground truncate">{hint}</div>}
     </div>
   )
 }

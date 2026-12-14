@@ -8,10 +8,10 @@ import type { MetadataRoute } from "next";
  */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "NETPrep Hub — UGC NET Preparation Platform",
+    name: "NETPrep Hub — UGC NET, GATE CS&IT & GATE DS&AI Preparation Platform",
     short_name: "NETPrep",
     description:
-      "Books, notes, cheat sheets, PYQs, MCQ practice, mock tests, study planner and progress tracking — everything you need for UGC NET preparation in one place.",
+      "Exam-real CBT mock tests and sectional practice for UGC NET, GATE CS&IT and GATE DS&AI — plus books, notes, cheat sheets, PYQs and progress tracking in one unified platform.",
     start_url: "/",
     display: "standalone",
     background_color: "#ffffff",
