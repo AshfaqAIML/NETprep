@@ -8,6 +8,7 @@
 
 import { db } from '@/lib/db'
 import { ugcUnitByCode } from '../exam/ugc-units'
+import { cachedValue, metadataCacheTtlMs, poolCacheKey } from './metadata-cache'
 import type {
   NumericToleranceMode,
   QuestionPresentationType,
@@ -149,11 +150,7 @@ function toCandidate(row: any): CbtQuestionCandidate | null {
   const hasAllOptions = options.every((value) => value !== '')
   const correctOptionId = normalizeOptionId(row.correctAnswer)
 
-  if (responseType === 'single' && (!hasAllOptions || !correctOptionId)) return null
-  if (responseType === 'multiple' && (!hasAllOptions || !correctOptions || correctOptions.length === 0)) {
-    return null
-  }
-  if (responseType === 'numeric' && numericAnswer === null) return null
+  if (!isDeliverableRow(row)) return null
 
   const syllabusUnit = ugcUnitByCode(row.syllabusUnit)
   return {
@@ -221,18 +218,92 @@ export interface CbtPoolStats {
   totalDeliverable: number
 }
 
-export function isEngineeringMathematicsCandidate(question: CbtQuestionCandidate): boolean {
+/**
+ * The deliverability gate shared by the full pool loader and the slim
+ * statistics loader (Prompt 20). Both paths MUST apply the identical rule
+ * set — catalogue availability may never claim questions the allocator
+ * would reject, or vice versa — so the predicate exists exactly once.
+ */
+function isDeliverableRow(row: any): boolean {
+  const responseType: ResponseType = RESPONSE_TYPES.has(row.responseType)
+    ? row.responseType
+    : 'single'
+  const correctOptions = parseCorrectOptions({ ...row, responseType })
+  const numericAnswerRaw =
+    row.numericAnswer ??
+    (responseType === 'numeric' ? Number(row.correctAnswer) : null)
+  const numericAnswer =
+    numericAnswerRaw !== null && Number.isFinite(Number(numericAnswerRaw))
+      ? Number(numericAnswerRaw)
+      : null
+  const options = [row.optionA, row.optionB, row.optionC, row.optionD].map((value) =>
+    typeof value === 'string' ? value.trim() : '',
+  )
+  const hasAllOptions = options.every((value) => value !== '')
+  const correctOptionId = normalizeOptionId(row.correctAnswer)
+  if (responseType === 'single') return hasAllOptions && correctOptionId !== null
+  if (responseType === 'multiple') {
+    return hasAllOptions && correctOptions !== null && correctOptions.length > 0
+  }
+  return numericAnswer !== null
+}
+
+const OPTION_IDS_SET = OPTION_IDS
+
+/** The question fields pool statistics depend on (a deliberate subset). */
+export type CbtPoolStatFields = Pick<
+  CbtQuestionCandidate,
+  'paper' | 'responseType' | 'gateSection' | 'unitName' | 'syllabusUnit'
+>
+
+function toStatCandidate(row: any): CbtPoolStatFields | null {
+  if (!isDeliverableRow(row)) return null
+  const responseType: ResponseType = RESPONSE_TYPES.has(row.responseType)
+    ? row.responseType
+    : 'single'
+  const syllabusUnit = ugcUnitByCode(row.syllabusUnit)
+  return {
+    paper: row.paper === 'II' ? 'II' : 'I',
+    responseType,
+    gateSection: row.gateSection ?? null,
+    unitName: row.topic?.unit?.name ?? null,
+    syllabusUnit: syllabusUnit?.code ?? null,
+  }
+}
+
+const POOL_STAT_SELECT = {
+  paper: true,
+  responseType: true,
+  gateSection: true,
+  syllabusUnit: true,
+  topicId: true,
+  optionA: true,
+  optionB: true,
+  optionC: true,
+  optionD: true,
+  correctAnswer: true,
+  correctOptions: true,
+  numericAnswer: true,
+  topic: {
+    select: {
+      name: true,
+      unit: { select: { name: true } },
+    },
+  },
+} as const
+
+export function isEngineeringMathematicsCandidate(question: CbtPoolStatFields): boolean {
   return (
     question.gateSection === 'engineering-mathematics' ||
     question.unitName === 'Discrete Structures & Optimization'
   )
 }
 
-export function isDataScienceCandidate(question: CbtQuestionCandidate): boolean {
+export function isDataScienceCandidate(question: CbtPoolStatFields): boolean {
   return question.gateSection === 'data-science-ai'
 }
 
-export function isGeneralAptitudeCandidate(question: CbtQuestionCandidate): boolean {
+export function isGeneralAptitudeCandidate(question: CbtPoolStatFields): boolean {
   return (
     question.paper === 'I' &&
     question.responseType === 'single' &&
@@ -240,7 +311,7 @@ export function isGeneralAptitudeCandidate(question: CbtQuestionCandidate): bool
   )
 }
 
-export function isComputerScienceCandidate(question: CbtQuestionCandidate): boolean {
+export function isComputerScienceCandidate(question: CbtPoolStatFields): boolean {
   return (
     question.paper === 'II' &&
     !isEngineeringMathematicsCandidate(question) &&
@@ -254,7 +325,7 @@ export function isComputerScienceCandidate(question: CbtQuestionCandidate): bool
  * count towards the paper-level totals.
  */
 export function computeUnitSingleCounts(
-  pool: CbtQuestionCandidate[],
+  pool: readonly CbtPoolStatFields[],
 ): Record<string, number> {
   const counts: Record<string, number> = {}
   for (const question of pool) {
@@ -264,7 +335,7 @@ export function computeUnitSingleCounts(
   return counts
 }
 
-export function computePoolStats(pool: CbtQuestionCandidate[]): CbtPoolStats {
+export function computePoolStats(pool: readonly CbtPoolStatFields[]): CbtPoolStats {
   return {
     paperOneSingle: pool.filter(
       (question) => question.paper === 'I' && question.responseType === 'single',
@@ -293,9 +364,30 @@ export function computePoolStats(pool: CbtQuestionCandidate[]): CbtPoolStats {
   }
 }
 
-export async function loadCbtQuestionPool(
+// ---------------------------------------------------------------------------
+// Prompt 20 — efficient allocation + cached safe metadata
+//
+// `buildPoolFilter` is the single source of the published-bank predicate so
+// the full loader, the slim statistics loader and the metadata cache share
+// identical semantics. `poolBankSignature` is the cache-key input: bank
+// CODES (stable identifiers), not bank row ids — cache entries survive
+// re-imports and stay valid across environments.
+// ---------------------------------------------------------------------------
+
+export function poolBankSignature(
   profile?: { metadata?: Record<string, unknown> } | null,
-): Promise<CbtQuestionCandidate[]> {
+): string {
+  return bankCodesForProfile(profile)?.join('|') ?? 'global'
+}
+
+interface PoolFilter {
+  where: { status: string; AND?: Array<Record<string, unknown>> }
+  bankSignature: string
+}
+
+async function buildPoolFilter(
+  profile?: { metadata?: Record<string, unknown> } | null,
+): Promise<PoolFilter> {
   const bankCodes = bankCodesForProfile(profile)
   let bankIds: string[] | null = null
   if (bankCodes) {
@@ -315,8 +407,67 @@ export async function loadCbtQuestionPool(
     ? { OR: [{ bankId: { in: bankIds } }, { bankId: null }] }
     : undefined
 
-  const rows = await db.question.findMany({
+  return {
     where: { status: 'published', ...(bankFilter ? { AND: [bankFilter] } : {}) },
+    bankSignature: poolBankSignature(profile),
+  }
+}
+
+/**
+ * Full pool candidates behind the metadata cache (Prompt 20). Paper
+ * allocation reads the published bank through this function: under a burst
+ * of starts at most ONE full-bank query runs per TTL window, with
+ * single-flight collapsing concurrent cold misses.
+ */
+export async function loadCbtQuestionPoolCached(
+  profile?: { metadata?: Record<string, unknown> } | null,
+): Promise<CbtQuestionCandidate[]> {
+  const bankSignature = poolBankSignature(profile)
+  return cachedValue(
+    poolCacheKey(bankSignature, 'pool'),
+    metadataCacheTtlMs(),
+    () => loadCbtQuestionPool(profile),
+  )
+}
+
+/**
+ * Pool statistics behind the metadata cache (Prompt 20). The catalogue loads
+ * this per profile render; the slim select fetches ONLY the columns the
+ * deliverability gate and the statistics need — no question text, passages,
+ * code snippets, tables or translations — and `toStatCandidate` applies the
+ * exact same deliverability gate as the full loader, so availability numbers
+ * can never diverge from what allocation would actually deliver.
+ */
+export async function computePoolStatsCached(
+  profile?: { metadata?: Record<string, unknown> } | null,
+): Promise<CbtPoolStats> {
+  const { where, bankSignature } = await buildPoolFilter(profile)
+  return cachedValue(
+    poolCacheKey(bankSignature, 'pool-stats'),
+    metadataCacheTtlMs(),
+    async () => {
+      const rows = await db.question.findMany({
+        where: where as never,
+        select: POOL_STAT_SELECT as never,
+        orderBy: [{ paper: 'asc' }, { topicId: 'asc' }, { id: 'asc' }],
+      })
+      const candidates: CbtPoolStatFields[] = []
+      for (const row of rows as unknown as any[]) {
+        const candidate = toStatCandidate(row)
+        if (candidate) candidates.push(candidate)
+      }
+      return computePoolStats(candidates)
+    },
+  )
+}
+
+export async function loadCbtQuestionPool(
+  profile?: { metadata?: Record<string, unknown> } | null,
+): Promise<CbtQuestionCandidate[]> {
+  const { where } = await buildPoolFilter(profile)
+
+  const rows = await db.question.findMany({
+    where,
     include: {
       topic: {
         include: { unit: true },

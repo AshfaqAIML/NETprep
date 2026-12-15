@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { startAttempt } from '@/lib/cbt/attempt'
 import { getCbtIdentity } from '@/lib/cbt/candidate'
 import { cbtErrorResponse } from '@/lib/cbt/http'
+import { withHttpMetrics } from '@/lib/cbt/metrics'
 import { cbtStartSchema } from '@/lib/cbt/schemas'
 import { startManagedAttempt } from '@/lib/exam-builder/managed-attempt'
 import { resolveStaffActor } from '@/lib/qbank/admin-auth'
@@ -18,7 +19,7 @@ import { guardRequest, readJsonBody } from '@/lib/security'
  * a strict body schema and size cap, the session-concurrency rule inside
  * both start services, and an audit event for every started attempt.
  */
-export async function POST(request: Request) {
+async function POST_start(request: Request) {
   try {
     const guard = await guardRequest(request, {
       rateLimit: 'cbt.attempt.start',
@@ -57,4 +58,10 @@ export async function POST(request: Request) {
   } catch (error) {
     return cbtErrorResponse(error)
   }
+}
+
+// Prompt 20: paper allocation latency (cache-backed pool + paper build +
+// insert) is reported under cbt.attempt.start for the load-test report.
+export async function POST(request: Request): Promise<Response> {
+  return withHttpMetrics('cbt.attempt.start', () => POST_start(request))
 }

@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { getCbtIdentity } from '@/lib/cbt/candidate'
 import { cbtErrorResponse } from '@/lib/cbt/http'
+import { withHttpMetrics } from '@/lib/cbt/metrics'
 import { getCandidateDashboard } from '@/lib/cbt/dashboard'
 
 /**
@@ -10,7 +11,7 @@ import { getCandidateDashboard } from '@/lib/cbt/dashboard'
  * user id attempts are keyed by — so the dashboard can only ever display
  * data belonging to the requesting user.
  */
-export async function GET() {
+async function GET_dashboard() {
   try {
     const identity = await getCbtIdentity()
     const dashboard = await getCandidateDashboard(identity)
@@ -18,4 +19,8 @@ export async function GET() {
   } catch (error) {
     return cbtErrorResponse(error)
   }
+}
+
+export async function GET(): Promise<Response> {
+  return withHttpMetrics('cbt.dashboard', GET_dashboard)
 }

@@ -1,0 +1,503 @@
+{
+  "capturedAt": "2026-12-15T12:52:05.514Z",
+  "database": "PostgreSQL 17.5 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit",
+  "tables": [
+    {
+      "table": "SecurityAuditLog",
+      "rowEstimate": 20175,
+      "totalSizeBytes": 7897088
+    },
+    {
+      "table": "ExamAttempt",
+      "rowEstimate": 3,
+      "totalSizeBytes": 7012352
+    },
+    {
+      "table": "Question",
+      "rowEstimate": 982,
+      "totalSizeBytes": 3997696
+    },
+    {
+      "table": "QuestionRevision",
+      "rowEstimate": 896,
+      "totalSizeBytes": 2891776
+    },
+    {
+      "table": "User",
+      "rowEstimate": 5009,
+      "totalSizeBytes": 1875968
+    },
+    {
+      "table": "ExamAuditEvent",
+      "rowEstimate": 1703,
+      "totalSizeBytes": 1236992
+    },
+    {
+      "table": "ExamProfileRecord",
+      "rowEstimate": 50,
+      "totalSizeBytes": 720896
+    },
+    {
+      "table": "Topic",
+      "rowEstimate": 388,
+      "totalSizeBytes": 196608
+    },
+    {
+      "table": "GenerationCandidate",
+      "rowEstimate": 0,
+      "totalSizeBytes": 188416
+    },
+    {
+      "table": "ExamDefinition",
+      "rowEstimate": 0,
+      "totalSizeBytes": 172032
+    },
+    {
+      "table": "QuestionTranslation",
+      "rowEstimate": -1,
+      "totalSizeBytes": 147456
+    },
+    {
+      "table": "QuestionBank",
+      "rowEstimate": -1,
+      "totalSizeBytes": 106496
+    },
+    {
+      "table": "Note",
+      "rowEstimate": -1,
+      "totalSizeBytes": 98304
+    },
+    {
+      "table": "GenerationBatch",
+      "rowEstimate": 0,
+      "totalSizeBytes": 98304
+    },
+    {
+      "table": "UserProfile",
+      "rowEstimate": 9,
+      "totalSizeBytes": 81920
+    }
+  ],
+  "indexes": [
+    {
+      "table": "CbtJob",
+      "name": "CbtJob_pkey",
+      "definition": "CREATE UNIQUE INDEX \"CbtJob_pkey\" ON public.\"CbtJob\" USING btree (id)"
+    },
+    {
+      "table": "CbtJob",
+      "name": "CbtJob_status_nextRunAt_idx",
+      "definition": "CREATE INDEX \"CbtJob_status_nextRunAt_idx\" ON public.\"CbtJob\" USING btree (status, \"nextRunAt\")"
+    },
+    {
+      "table": "CbtJob",
+      "name": "CbtJob_type_status_idx",
+      "definition": "CREATE INDEX \"CbtJob_type_status_idx\" ON public.\"CbtJob\" USING btree (type, status)"
+    },
+    {
+      "table": "ExamAttempt",
+      "name": "ExamAttempt_examDefinitionId_userId_idx",
+      "definition": "CREATE INDEX \"ExamAttempt_examDefinitionId_userId_idx\" ON public.\"ExamAttempt\" USING btree (\"examDefinitionId\", \"userId\")"
+    },
+    {
+      "table": "ExamAttempt",
+      "name": "ExamAttempt_pkey",
+      "definition": "CREATE UNIQUE INDEX \"ExamAttempt_pkey\" ON public.\"ExamAttempt\" USING btree (id)"
+    },
+    {
+      "table": "ExamAttempt",
+      "name": "ExamAttempt_status_expiresAt_idx",
+      "definition": "CREATE INDEX \"ExamAttempt_status_expiresAt_idx\" ON public.\"ExamAttempt\" USING btree (status, \"expiresAt\")"
+    },
+    {
+      "table": "ExamAttempt",
+      "name": "ExamAttempt_userId_createdAt_idx",
+      "definition": "CREATE INDEX \"ExamAttempt_userId_createdAt_idx\" ON public.\"ExamAttempt\" USING btree (\"userId\", \"createdAt\")"
+    },
+    {
+      "table": "ExamAttempt",
+      "name": "ExamAttempt_userId_profileCode_status_idx",
+      "definition": "CREATE INDEX \"ExamAttempt_userId_profileCode_status_idx\" ON public.\"ExamAttempt\" USING btree (\"userId\", \"profileCode\", status)"
+    },
+    {
+      "table": "ExamAttempt",
+      "name": "ExamAttempt_userId_status_startedAt_idx",
+      "definition": "CREATE INDEX \"ExamAttempt_userId_status_startedAt_idx\" ON public.\"ExamAttempt\" USING btree (\"userId\", status, \"startedAt\")"
+    },
+    {
+      "table": "Question",
+      "name": "Question_bankId_status_idx",
+      "definition": "CREATE INDEX \"Question_bankId_status_idx\" ON public.\"Question\" USING btree (\"bankId\", status)"
+    },
+    {
+      "table": "Question",
+      "name": "Question_batch_idx",
+      "definition": "CREATE INDEX \"Question_batch_idx\" ON public.\"Question\" USING btree (batch)"
+    },
+    {
+      "table": "Question",
+      "name": "Question_fingerprint_key",
+      "definition": "CREATE UNIQUE INDEX \"Question_fingerprint_key\" ON public.\"Question\" USING btree (fingerprint)"
+    },
+    {
+      "table": "Question",
+      "name": "Question_gateSection_idx",
+      "definition": "CREATE INDEX \"Question_gateSection_idx\" ON public.\"Question\" USING btree (\"gateSection\")"
+    },
+    {
+      "table": "Question",
+      "name": "Question_paper_idx",
+      "definition": "CREATE INDEX \"Question_paper_idx\" ON public.\"Question\" USING btree (paper)"
+    },
+    {
+      "table": "Question",
+      "name": "Question_paper_responseType_idx",
+      "definition": "CREATE INDEX \"Question_paper_responseType_idx\" ON public.\"Question\" USING btree (paper, \"responseType\")"
+    },
+    {
+      "table": "Question",
+      "name": "Question_paper_syllabusUnit_idx",
+      "definition": "CREATE INDEX \"Question_paper_syllabusUnit_idx\" ON public.\"Question\" USING btree (paper, \"syllabusUnit\")"
+    },
+    {
+      "table": "Question",
+      "name": "Question_pkey",
+      "definition": "CREATE UNIQUE INDEX \"Question_pkey\" ON public.\"Question\" USING btree (id)"
+    },
+    {
+      "table": "Question",
+      "name": "Question_pyqPaperId_idx",
+      "definition": "CREATE INDEX \"Question_pyqPaperId_idx\" ON public.\"Question\" USING btree (\"pyqPaperId\")"
+    },
+    {
+      "table": "Question",
+      "name": "Question_pyqYear_pyqSession_idx",
+      "definition": "CREATE INDEX \"Question_pyqYear_pyqSession_idx\" ON public.\"Question\" USING btree (\"pyqYear\", \"pyqSession\")"
+    },
+    {
+      "table": "Question",
+      "name": "Question_questionCode_key",
+      "definition": "CREATE UNIQUE INDEX \"Question_questionCode_key\" ON public.\"Question\" USING btree (\"questionCode\")"
+    },
+    {
+      "table": "Question",
+      "name": "Question_sourceType_idx",
+      "definition": "CREATE INDEX \"Question_sourceType_idx\" ON public.\"Question\" USING btree (\"sourceType\")"
+    },
+    {
+      "table": "Question",
+      "name": "Question_status_paper_idx",
+      "definition": "CREATE INDEX \"Question_status_paper_idx\" ON public.\"Question\" USING btree (status, paper)"
+    },
+    {
+      "table": "Question",
+      "name": "Question_topicId_idx",
+      "definition": "CREATE INDEX \"Question_topicId_idx\" ON public.\"Question\" USING btree (\"topicId\")"
+    },
+    {
+      "table": "SecurityAuditLog",
+      "name": "SecurityAuditLog_actorId_createdAt_idx",
+      "definition": "CREATE INDEX \"SecurityAuditLog_actorId_createdAt_idx\" ON public.\"SecurityAuditLog\" USING btree (\"actorId\", \"createdAt\")"
+    },
+    {
+      "table": "SecurityAuditLog",
+      "name": "SecurityAuditLog_category_outcome_createdAt_idx",
+      "definition": "CREATE INDEX \"SecurityAuditLog_category_outcome_createdAt_idx\" ON public.\"SecurityAuditLog\" USING btree (category, outcome, \"createdAt\")"
+    },
+    {
+      "table": "SecurityAuditLog",
+      "name": "SecurityAuditLog_createdAt_idx",
+      "definition": "CREATE INDEX \"SecurityAuditLog_createdAt_idx\" ON public.\"SecurityAuditLog\" USING btree (\"createdAt\")"
+    },
+    {
+      "table": "SecurityAuditLog",
+      "name": "SecurityAuditLog_pkey",
+      "definition": "CREATE UNIQUE INDEX \"SecurityAuditLog_pkey\" ON public.\"SecurityAuditLog\" USING btree (id)"
+    }
+  ],
+  "hotQueryPlans": {
+    "attemptRead": {
+      "plan": [
+        "Limit  (cost=0.00..4.04 rows=1 width=866) (actual time=0.009..0.009 rows=0 loops=1)",
+        "  Buffers: shared hit=4",
+        "  ->  Seq Scan on \"ExamAttempt\"  (cost=0.00..4.04 rows=1 width=866) (actual time=0.008..0.008 rows=0 loops=1)",
+        "        Filter: ((id = 'audit-probe-attempt-id'::text) AND (\"userId\" = 'audit-probe-user'::text))",
+        "        Rows Removed by Filter: 3",
+        "        Buffers: shared hit=4",
+        "Planning:",
+        "  Buffers: shared hit=136",
+        "Planning Time: 0.253 ms",
+        "Execution Time: 0.019 ms"
+      ]
+    },
+    "activeAttempts": {
+      "plan": [
+        "Sort  (cost=4.05..4.06 rows=1 width=111) (actual time=0.013..0.013 rows=0 loops=1)",
+        "  Sort Key: \"startedAt\" DESC",
+        "  Sort Method: quicksort  Memory: 25kB",
+        "  Buffers: shared hit=4",
+        "  ->  Seq Scan on \"ExamAttempt\"  (cost=0.00..4.04 rows=1 width=111) (actual time=0.009..0.009 rows=0 loops=1)",
+        "        Filter: ((\"userId\" = 'cbt-load-user-1'::text) AND (status = 'in_progress'::text))",
+        "        Rows Removed by Filter: 3",
+        "        Buffers: shared hit=4",
+        "Planning:",
+        "  Buffers: shared hit=11",
+        "Planning Time: 0.085 ms",
+        "Execution Time: 0.022 ms"
+      ]
+    },
+    "dashboardHistoryPage": {
+      "plan": [
+        "Limit  (cost=4.05..4.05 rows=1 width=166) (actual time=0.012..0.013 rows=0 loops=1)",
+        "  Buffers: shared hit=4",
+        "  ->  Sort  (cost=4.05..4.05 rows=1 width=166) (actual time=0.012..0.012 rows=0 loops=1)",
+        "        Sort Key: \"startedAt\" DESC, id DESC",
+        "        Sort Method: quicksort  Memory: 25kB",
+        "        Buffers: shared hit=4",
+        "        ->  Seq Scan on \"ExamAttempt\"  (cost=0.00..4.04 rows=1 width=166) (actual time=0.009..0.009 rows=0 loops=1)",
+        "              Filter: (\"userId\" = 'cbt-load-user-1'::text)",
+        "              Rows Removed by Filter: 3",
+        "              Buffers: shared hit=4",
+        "Planning:",
+        "  Buffers: shared hit=5",
+        "Planning Time: 0.066 ms",
+        "Execution Time: 0.031 ms"
+      ]
+    },
+    "expirySweep": {
+      "plan": [
+        "Limit  (cost=4.06..4.07 rows=1 width=866) (actual time=0.010..0.010 rows=0 loops=1)",
+        "  Buffers: shared hit=4",
+        "  ->  Sort  (cost=4.06..4.07 rows=1 width=866) (actual time=0.009..0.009 rows=0 loops=1)",
+        "        Sort Key: \"expiresAt\"",
+        "        Sort Method: quicksort  Memory: 25kB",
+        "        Buffers: shared hit=4",
+        "        ->  Seq Scan on \"ExamAttempt\"  (cost=0.00..4.05 rows=1 width=866) (actual time=0.007..0.007 rows=0 loops=1)",
+        "              Filter: ((status = 'in_progress'::text) AND (\"expiresAt\" <= now()))",
+        "              Rows Removed by Filter: 3",
+        "              Buffers: shared hit=4",
+        "Planning:",
+        "  Buffers: shared hit=3",
+        "Planning Time: 0.090 ms",
+        "Execution Time: 0.032 ms"
+      ]
+    },
+    "jobClaim": {
+      "plan": [
+        "Limit  (cost=1.01..1.01 rows=1 width=40) (actual time=0.007..0.007 rows=0 loops=1)",
+        "  Buffers: shared hit=1",
+        "  ->  Sort  (cost=1.01..1.01 rows=1 width=40) (actual time=0.006..0.006 rows=0 loops=1)",
+        "        Sort Key: \"nextRunAt\"",
+        "        Sort Method: quicksort  Memory: 25kB",
+        "        Buffers: shared hit=1",
+        "        ->  Seq Scan on \"CbtJob\"  (cost=0.00..1.00 rows=1 width=40) (actual time=0.004..0.004 rows=0 loops=1)",
+        "              Filter: ((status = 'queued'::text) AND (\"nextRunAt\" <= now()))",
+        "              Buffers: shared hit=1",
+        "Planning:",
+        "  Buffers: shared hit=13",
+        "Planning Time: 0.076 ms",
+        "Execution Time: 0.014 ms"
+      ]
+    },
+    "publishedPool": {
+      "plan": [
+        "Sort  (cost=430.08..432.53 rows=982 width=233) (actual time=2.283..2.332 rows=982 loops=1)",
+        "  Sort Key: paper, \"topicId\", id",
+        "  Sort Method: quicksort  Memory: 243kB",
+        "  Buffers: shared hit=369",
+        "  ->  Seq Scan on \"Question\"  (cost=0.00..381.27 rows=982 width=233) (actual time=0.007..1.059 rows=982 loops=1)",
+        "        Filter: (status = 'published'::text)",
+        "        Buffers: shared hit=369",
+        "Planning:",
+        "  Buffers: shared hit=82",
+        "Planning Time: 0.251 ms",
+        "Execution Time: 2.375 ms"
+      ]
+    }
+  },
+  "indexVerificationPlans": {
+    "attemptRead": {
+      "plan": [
+        "Limit  (cost=0.13..80.29 rows=1 width=866) (actual time=0.015..0.015 rows=0 loops=1)",
+        "  ->  Index Scan using \"ExamAttempt_userId_createdAt_idx\" on \"ExamAttempt\"  (cost=0.13..80.29 rows=1 width=866) (actual time=0.014..0.015 rows=0 loops=1)",
+        "        Index Cond: (\"userId\" = 'audit-probe-user'::text)",
+        "        Filter: (id = 'audit-probe-attempt-id'::text)",
+        "Planning Time: 0.071 ms",
+        "Execution Time: 0.026 ms"
+      ]
+    },
+    "activeAttempts": {
+      "plan": [
+        "Sort  (cost=80.30..80.31 rows=1 width=111) (actual time=0.008..0.008 rows=0 loops=1)",
+        "  Sort Key: \"startedAt\" DESC",
+        "  Sort Method: quicksort  Memory: 25kB",
+        "  ->  Index Scan using \"ExamAttempt_userId_createdAt_idx\" on \"ExamAttempt\"  (cost=0.13..80.29 rows=1 width=111) (actual time=0.006..0.006 rows=0 loops=1)",
+        "        Index Cond: (\"userId\" = 'cbt-load-user-1'::text)",
+        "        Filter: (status = 'in_progress'::text)",
+        "Planning Time: 0.066 ms",
+        "Execution Time: 0.018 ms"
+      ]
+    },
+    "dashboardHistoryPage": {
+      "plan": [
+        "Limit  (cost=80.30..80.30 rows=1 width=166) (actual time=0.009..0.010 rows=0 loops=1)",
+        "  ->  Sort  (cost=80.30..80.30 rows=1 width=166) (actual time=0.009..0.009 rows=0 loops=1)",
+        "        Sort Key: \"startedAt\" DESC, id DESC",
+        "        Sort Method: quicksort  Memory: 25kB",
+        "        ->  Index Scan using \"ExamAttempt_userId_createdAt_idx\" on \"ExamAttempt\"  (cost=0.13..80.29 rows=1 width=166) (actual time=0.006..0.006 rows=0 loops=1)",
+        "              Index Cond: (\"userId\" = 'cbt-load-user-1'::text)",
+        "Planning Time: 0.067 ms",
+        "Execution Time: 0.020 ms"
+      ]
+    },
+    "expirySweep": {
+      "plan": [
+        "Limit  (cost=0.26..52.42 rows=1 width=866) (actual time=0.028..0.028 rows=0 loops=1)",
+        "  ->  Index Scan using \"ExamAttempt_status_expiresAt_idx\" on \"ExamAttempt\"  (cost=0.26..52.42 rows=1 width=866) (actual time=0.027..0.027 rows=0 loops=1)",
+        "        Index Cond: ((status = 'in_progress'::text) AND (\"expiresAt\" <= now()))",
+        "Planning Time: 0.078 ms",
+        "Execution Time: 0.040 ms"
+      ]
+    },
+    "jobClaim": {
+      "plan": [
+        "Limit  (cost=0.13..8.15 rows=1 width=40) (actual time=0.008..0.008 rows=0 loops=1)",
+        "  ->  Index Scan using \"CbtJob_status_nextRunAt_idx\" on \"CbtJob\"  (cost=0.13..8.15 rows=1 width=40) (actual time=0.007..0.007 rows=0 loops=1)",
+        "        Index Cond: ((status = 'queued'::text) AND (\"nextRunAt\" <= now()))",
+        "Planning Time: 0.048 ms",
+        "Execution Time: 0.016 ms"
+      ]
+    },
+    "publishedPool": {
+      "plan": [
+        "Sort  (cost=461.96..464.42 rows=982 width=233) (actual time=2.139..2.177 rows=982 loops=1)",
+        "  Sort Key: paper, \"topicId\", id",
+        "  Sort Method: quicksort  Memory: 243kB",
+        "  ->  Bitmap Heap Scan on \"Question\"  (cost=31.89..413.16 rows=982 width=233) (actual time=0.110..0.895 rows=982 loops=1)",
+        "        Recheck Cond: (status = 'published'::text)",
+        "        Heap Blocks: exact=326",
+        "        ->  Bitmap Index Scan on \"Question_bankId_status_idx\"  (cost=0.00..31.64 rows=982 width=0) (actual time=0.070..0.070 rows=985 loops=1)",
+        "              Index Cond: (status = 'published'::text)",
+        "Planning Time: 0.075 ms",
+        "Execution Time: 2.218 ms"
+      ]
+    }
+  },
+  "indexScans": [
+    {
+      "table": "CbtJob",
+      "index": "CbtJob_status_nextRunAt_idx",
+      "scans": 81
+    },
+    {
+      "table": "CbtJob",
+      "index": "CbtJob_type_status_idx",
+      "scans": 44
+    },
+    {
+      "table": "CbtJob",
+      "index": "CbtJob_pkey",
+      "scans": 36
+    },
+    {
+      "table": "ExamAttempt",
+      "index": "ExamAttempt_userId_status_startedAt_idx",
+      "scans": 65922
+    },
+    {
+      "table": "ExamAttempt",
+      "index": "ExamAttempt_pkey",
+      "scans": 42402
+    },
+    {
+      "table": "ExamAttempt",
+      "index": "ExamAttempt_userId_createdAt_idx",
+      "scans": 186
+    },
+    {
+      "table": "ExamAttempt",
+      "index": "ExamAttempt_examDefinitionId_userId_idx",
+      "scans": 78
+    },
+    {
+      "table": "ExamAttempt",
+      "index": "ExamAttempt_status_expiresAt_idx",
+      "scans": 12
+    },
+    {
+      "table": "ExamAttempt",
+      "index": "ExamAttempt_userId_profileCode_status_idx",
+      "scans": 0
+    },
+    {
+      "table": "Question",
+      "index": "Question_bankId_status_idx",
+      "scans": 298
+    },
+    {
+      "table": "Question",
+      "index": "Question_pkey",
+      "scans": 172
+    },
+    {
+      "table": "Question",
+      "index": "Question_paper_syllabusUnit_idx",
+      "scans": 49
+    },
+    {
+      "table": "Question",
+      "index": "Question_sourceType_idx",
+      "scans": 38
+    },
+    {
+      "table": "Question",
+      "index": "Question_questionCode_key",
+      "scans": 35
+    },
+    {
+      "table": "Question",
+      "index": "Question_fingerprint_key",
+      "scans": 27
+    },
+    {
+      "table": "Question",
+      "index": "Question_status_paper_idx",
+      "scans": 22
+    },
+    {
+      "table": "Question",
+      "index": "Question_topicId_idx",
+      "scans": 16
+    },
+    {
+      "table": "Question",
+      "index": "Question_paper_responseType_idx",
+      "scans": 11
+    },
+    {
+      "table": "Question",
+      "index": "Question_pyqYear_pyqSession_idx",
+      "scans": 6
+    },
+    {
+      "table": "Question",
+      "index": "Question_gateSection_idx",
+      "scans": 6
+    },
+    {
+      "table": "Question",
+      "index": "Question_pyqPaperId_idx",
+      "scans": 0
+    },
+    {
+      "table": "Question",
+      "index": "Question_batch_idx",
+      "scans": 0
+    },
+    {
+      "table": "Question",
+      "index": "Question_paper_idx",
+      "scans": 0
+    }
+  ]
+}

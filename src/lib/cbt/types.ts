@@ -305,6 +305,16 @@ export interface CbtAttemptPayload {
   paper: CbtSanitizedPaper
 }
 
+/**
+ * Prompt 20: the candidate autosave envelope. Deliberately paper-free —
+ * the client already holds the frozen paper it was started with, so the
+ * hottest write path answers with the acknowledged state only. The paper
+ * still travels on navigation reads (GET) and stale-session resyncs.
+ */
+export interface CbtSaveResponse {
+  attempt: CbtAttemptState
+}
+
 export interface CbtStartResponse extends CbtAttemptPayload {
   resumed: boolean
 }

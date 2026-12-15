@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { db } from '@/lib/db'
+import { invalidateCbtPoolCache } from '@/lib/cbt/metadata-cache'
 
 /**
  * GET /api/admin/questions — List all questions with filters
@@ -103,6 +104,11 @@ export async function POST(req: NextRequest) {
         status: 'published',
       },
     })
+
+    // Prompt 20: a freshly published question changes the pool the metadata
+    // cache serves (allocation + catalogue stats) — invalidate this instance's
+    // cached pool immediately so the next start/catalogue load sees it.
+    invalidateCbtPoolCache()
 
     return NextResponse.json({ question }, { status: 201 })
   } catch (e) {

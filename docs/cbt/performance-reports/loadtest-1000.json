@@ -1,0 +1,244 @@
+{
+  "scenario": {
+    "tag": "1000",
+    "candidates": 1000,
+    "profile": "GATE-CS-2027",
+    "steadySec": 90,
+    "saveSec": 20,
+    "navSec": 80,
+    "heartbeatSec": 15,
+    "startedAttempts": 1000,
+    "missingSessions": 0
+  },
+  "host": {
+    "cpus": 2,
+    "cpuModel": "Intel(R) Xeon(R) Processor",
+    "totalMemBytes": 4237889536,
+    "node": "v24.3.0",
+    "platform": "Linux 5.10.134-013.15.kangaroo.al8.x86_64"
+  },
+  "setup": {
+    "login": {
+      "count": 1000,
+      "p50": 285,
+      "p95": 2035,
+      "p99": 4802,
+      "max": 4857,
+      "avg": 470.7
+    },
+    "loginWallSec": 4.865,
+    "startWallSec": 11.676,
+    "startThroughputPerSec": 85.64576909900651,
+    "submitWallSec": 15.319,
+    "steadyRequests": 11625,
+    "steadyRps": 129.2
+  },
+  "endpoints": {
+    "phase.start": {
+      "count": 1000,
+      "p50": 1907,
+      "p95": 5436,
+      "p99": 10400,
+      "max": 10721,
+      "avg": 2196.7,
+      "ok": 1000,
+      "errors": 0,
+      "errorDetail": {}
+    },
+    "steady.save": {
+      "count": 4500,
+      "p50": 16,
+      "p95": 104,
+      "p99": 163,
+      "max": 253,
+      "avg": 28,
+      "ok": 4500,
+      "errors": 0,
+      "errorDetail": {}
+    },
+    "steady.heartbeat": {
+      "count": 5989,
+      "p50": 16,
+      "p95": 106,
+      "p99": 165,
+      "max": 253,
+      "avg": 28,
+      "ok": 5989,
+      "errors": 0,
+      "errorDetail": {}
+    },
+    "steady.navigate": {
+      "count": 1136,
+      "p50": 10,
+      "p95": 58,
+      "p99": 110,
+      "max": 217,
+      "avg": 17.4,
+      "ok": 1136,
+      "errors": 0,
+      "errorDetail": {}
+    },
+    "phase.submit": {
+      "count": 1000,
+      "p50": 1407,
+      "p95": 2853,
+      "p99": 7488,
+      "max": 8909,
+      "avg": 1491,
+      "ok": 1000,
+      "errors": 0,
+      "errorDetail": {}
+    }
+  },
+  "serverMetrics": {
+    "beforeSteady": {
+      "ok": true,
+      "metrics": {
+        "capturedAt": "2026-12-15T12:37:19.749Z",
+        "processUptimeMs": 11682,
+        "counters": {
+          "http:status:2xx": 1000
+        },
+        "gauges": {
+          "http:inflight": 0
+        },
+        "histograms": {
+          "http:cbt.attempt.start": {
+            "count": 1000,
+            "sum": 1550218,
+            "avg": 1550.22,
+            "max": 2381,
+            "p50": 1564,
+            "p95": 2084,
+            "p99": 2204
+          }
+        }
+      },
+      "queue": {
+        "queued": 0,
+        "running": 0,
+        "dead": 0,
+        "queuedDue": 0
+      },
+      "database": {
+        "reachable": true,
+        "latencyMs": 2
+      },
+      "cache": {
+        "entries": 1,
+        "inflight": 0,
+        "hits": 931,
+        "misses": 69,
+        "loads": 1,
+        "failedLoads": 0,
+        "hitRate": 93.1,
+        "ttlMs": 30000,
+        "poolCacheTtlMs": 30000
+      }
+    },
+    "afterSteady": {
+      "ok": true,
+      "metrics": {
+        "capturedAt": "2026-12-15T12:40:09.788Z",
+        "processUptimeMs": 181721,
+        "counters": {
+          "http:status:2xx": 12625
+        },
+        "gauges": {
+          "cbt:queue:dead": 0,
+          "cbt:queue:queued": 0,
+          "cbt:queue:running": 0,
+          "http:inflight": 0
+        },
+        "histograms": {
+          "http:cbt.attempt.heartbeat": {
+            "count": 5989,
+            "sum": 135506,
+            "avg": 22.63,
+            "max": 186,
+            "p50": 14,
+            "p95": 80,
+            "p99": 120
+          },
+          "http:cbt.attempt.read": {
+            "count": 1136,
+            "sum": 13777,
+            "avg": 12.13,
+            "max": 116,
+            "p50": 7,
+            "p95": 40,
+            "p99": 73
+          },
+          "http:cbt.attempt.save": {
+            "count": 4500,
+            "sum": 102436,
+            "avg": 22.76,
+            "max": 180,
+            "p50": 14,
+            "p95": 83,
+            "p99": 126
+          },
+          "http:cbt.attempt.start": {
+            "count": 1000,
+            "sum": 1550218,
+            "avg": 1550.22,
+            "max": 2381,
+            "p50": 1564,
+            "p95": 2084,
+            "p99": 2204
+          }
+        }
+      },
+      "queue": {
+        "queued": 0,
+        "running": 0,
+        "dead": 0,
+        "queuedDue": 0
+      },
+      "database": {
+        "reachable": true,
+        "latencyMs": 4
+      },
+      "cache": {
+        "entries": 1,
+        "inflight": 0,
+        "hits": 931,
+        "misses": 69,
+        "loads": 1,
+        "failedLoads": 0,
+        "hitRate": 93.1,
+        "ttlMs": 30000,
+        "poolCacheTtlMs": 30000
+      }
+    }
+  },
+  "database": {
+    "before": {
+      "connectionsActive": 1,
+      "connectionsIdle": 2,
+      "connectionsTotal": 3,
+      "xactCommit": 55170,
+      "xactRollback": 6,
+      "databaseSizeBytes": 55045267
+    },
+    "afterStart": {
+      "connectionsActive": 2,
+      "connectionsIdle": 40,
+      "connectionsTotal": 42,
+      "xactCommit": 66247,
+      "xactRollback": 6,
+      "databaseSizeBytes": 87010451
+    },
+    "afterSteady": {
+      "connectionsActive": 1,
+      "connectionsIdle": 41,
+      "connectionsTotal": 42,
+      "xactCommit": 110985,
+      "xactRollback": 6,
+      "databaseSizeBytes": 87772307
+    },
+    "xactCommitDelta": 44738,
+    "sizeAfterSteadyBytes": 87772307
+  },
+  "capturedAt": "2026-12-15T12:40:25.132Z"
+}

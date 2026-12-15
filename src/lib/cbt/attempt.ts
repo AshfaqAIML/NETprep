@@ -27,6 +27,7 @@ import type {
   CbtResponses,
   CbtResult,
   CbtReviewQuestion,
+  CbtSaveResponse,
   CbtSanitizedPaper,
   CbtSanitizedQuestion,
   CbtStartResponse,
@@ -46,7 +47,10 @@ import {
 import { deriveProfileForManagedExam } from '../exam-builder/derived-profile'
 import type { ExamBlueprint } from '../exam-builder/blueprint'
 import { buildCbtPaper, numericPrecision } from './paper-builder'
-import { computePoolStats, loadCbtQuestionPool } from './question-pool'
+import { computePoolStats, loadCbtQuestionPoolCached, poolBankSignature } from './question-pool'
+import { enqueueResultBackfill } from './jobs-core'
+import { cbtLogger } from './logger'
+import { cbtMetrics } from './metrics'
 import {
   advanceResponsesChain,
   computeResponsesHash,
@@ -72,6 +76,11 @@ export class CbtAttemptError extends Error {
     this.code = code
   }
 }
+
+const log = cbtLogger('cbt.attempt')
+
+/** Concurrency retries for a save that lost the compare-and-set race. */
+const SAVE_CONCURRENCY_RETRIES = 3
 
 // ---------------------------------------------------------------------------
 // Session concurrency rule (Prompt 19 — abuse prevention)
@@ -541,7 +550,10 @@ function sanitizePaper(
   }
 }
 
-function remainingSeconds(row: ExamAttemptRow, now: Date): number {
+function remainingSeconds(
+  row: Pick<ExamAttemptRow, 'status' | 'expiresAt'>,
+  now: Date,
+): number {
   if (row.status !== 'in_progress') return 0
   return Math.max(0, Math.ceil((row.expiresAt.getTime() - now.getTime()) / 1000))
 }
@@ -853,8 +865,16 @@ async function finalizeWithResponses(
   })
 
   if (updated.count === 0) {
+    // Lost the compare-and-set race: another submit or the sweeper already
+    // finalized this attempt. Re-read so the caller observes the winner.
     return loadAttemptRow(row.id, row.userId)
   }
+  log.info('attempt.finalized', {
+    attemptId: row.id,
+    reason,
+    score: score.totals.finalScore,
+    answered: counts.answered + counts.answeredMarked,
+  })
   return loadAttemptRow(row.id, row.userId)
 }
 
@@ -976,7 +996,11 @@ export async function startAttempt(
   // New-start gates (Prompt 19): concurrency cap across all live sessions.
   await assertSessionConcurrency(input.userId)
 
-  const pool = await loadCbtQuestionPool(profile)
+  // Cached pool (Prompt 20): paper allocation reads the published bank
+  // through the metadata cache — a burst of 5 000 starts triggers at most one
+  // full-bank query per TTL window instead of 5 000. The frozen paper is
+  // still written per attempt, so cache staleness never mutates a live exam.
+  const pool = await loadCbtQuestionPoolCached(profile)
   const availability = availabilityForProfile(profile, computePoolStats(pool))
   if (!availability.available) {
     throw new CbtAttemptError(
@@ -1039,17 +1063,41 @@ export async function startAttempt(
   return { ...(await payloadForRow(row, now)), resumed: false }
 }
 
-export async function saveAttempt(
+async function saveAttemptOnce(
   attemptId: string,
   userId: string,
   input: SaveAttemptInput,
   now: Date = new Date(),
-): Promise<CbtAttemptPayload> {
+): Promise<{
+  conflict: boolean
+  row: ExamAttemptRow
+  state: CbtAttemptState
+  snapshot: CbtPaperSnapshot
+  responses: CbtResponses
+}> {
   let row = await loadAttemptRow(attemptId, userId)
-  if (row.status === 'submitted') return await payloadForRow(row, now)
+  if (row.status === 'submitted') {
+    const snapshot = parseSnapshot(row)
+    const responses = parseResponses(row)
+    return {
+      conflict: false,
+      row,
+      state: attemptState(row, snapshot, responses, now),
+      snapshot,
+      responses,
+    }
+  }
   if (now.getTime() >= row.expiresAt.getTime()) {
     row = await finalizeExpired(row, now)
-    return await payloadForRow(row, now)
+    const snapshot = parseSnapshot(row)
+    const responses = parseResponses(row)
+    return {
+      conflict: false,
+      row,
+      state: attemptState(row, snapshot, responses, now),
+      snapshot,
+      responses,
+    }
   }
 
   const profile = await resolveAttemptProfile(
@@ -1191,8 +1239,19 @@ export async function saveAttempt(
     )
   }
 
-  const updated = await db.examAttempt.update({
-    where: { id: row.id },
+  // Controlled concurrent writes (Prompt 20): the write is a compare-and-set
+  // on the integrity chain hash. Two overlapping saves read the same base
+  // sequence; without the guard both would acknowledge different states
+  // with the same savedSeq and one acknowledged answer would be silently
+  // lost. With the guard, exactly one write lands; the loser retries against
+  // the fresh row (where the Prompt 7 stale-sequence protocol resolves it).
+  const updated = await db.examAttempt.updateMany({
+    where: {
+      id: row.id,
+      status: 'in_progress',
+      // null (legacy rows before the integrity chain) matches IS NULL.
+      responsesHash: row.responsesHash,
+    },
     data: {
       responsesJson: JSON.stringify(responses),
       responsesHash: chain.responsesHash,
@@ -1207,7 +1266,129 @@ export async function saveAttempt(
     },
   })
 
-  return await payloadForRow(updated, now)
+  if (updated.count === 0) {
+    return {
+      conflict: true,
+      row,
+      state: attemptState(row, snapshot, parseResponses(row), now),
+      snapshot,
+      responses,
+    }
+  }
+
+  // Reflect the write locally (updateMany returns no row): the
+  // acknowledgement must report the sequence this save actually produced,
+  // not the pre-write state — the client tracks the acked saveSeq as its
+  // next base sequence.
+  const reflected: ExamAttemptRow = {
+    ...row,
+    responsesJson: JSON.stringify(responses),
+    responsesHash: chain.responsesHash,
+    integrityJson: chain.integrityJson,
+    currentSectionId,
+    currentQuestionId,
+    answeredCount: counts.answered + counts.answeredMarked,
+    markedCount,
+    visitedCount: counts.visited,
+    lastSavedAt: now,
+    lastHeartbeatAt: now,
+  }
+  log.debug('attempt.saved', { attemptId: row.id, saveSeq: parseIntegrityState(chain.integrityJson)?.savedCount ?? null })
+
+  return {
+    conflict: false,
+    row: reflected,
+    state: attemptState(reflected, snapshot, responses, now),
+    snapshot,
+    responses,
+  }
+}
+
+interface SaveOutcome {
+  conflict: boolean
+  row: ExamAttemptRow
+  state: CbtAttemptState
+  snapshot: CbtPaperSnapshot
+  responses: CbtResponses
+}
+
+/**
+ * The shared autosave engine: CAS + bounded retries + honest conflict
+ * resolution. Used by both response shapes — the slim candidate envelope
+ * (`saveCandidateResponse`) and the full payload (`saveAttempt`, kept for
+ * the v1 portable API whose documented contract includes the paper).
+ */
+async function runSaveWithRetries(
+  attemptId: string,
+  userId: string,
+  input: SaveAttemptInput,
+  now: Date,
+): Promise<SaveOutcome> {
+  for (let round = 1; round <= SAVE_CONCURRENCY_RETRIES; round += 1) {
+    const outcome = await saveAttemptOnce(attemptId, userId, input, now)
+    if (!outcome.conflict) return outcome
+    cbtMetrics().incr('cbt:save:cas-conflict')
+    log.debug('attempt.save-conflict-retry', { attemptId, round })
+  }
+
+  // Three CAS losses in a row means genuine multi-writer contention.
+  // Resolve it honestly instead of guessing: a stale base sequence reports
+  // the stale-tab error the client already knows how to handle; anything
+  // else is a retryable conflict.
+  const row = await loadAttemptRow(attemptId, userId)
+  const storedSaveSeq = parseIntegrityState(row.integrityJson)?.savedCount ?? 0
+  if (
+    typeof input.baseSaveSeq === 'number' &&
+    Number.isFinite(input.baseSaveSeq) &&
+    input.baseSaveSeq >= 0 &&
+    input.baseSaveSeq < storedSaveSeq
+  ) {
+    throw new CbtAttemptError(
+      409,
+      'STALE_SAVE_SEQ',
+      'This session was updated elsewhere; reload the examination to continue from the saved answers',
+    )
+  }
+  throw new CbtAttemptError(
+    503,
+    'SAVE_CONFLICT',
+    'The examination state changed repeatedly while saving; retry the save',
+  )
+}
+
+/**
+ * Autosave a response or a position change (candidate interface shape).
+ *
+ * Prompt 20: the autosave response carries ONLY the acknowledged attempt
+ * state (~1.5 KB) — the candidate's client already holds the frozen paper
+ * it was started with, so re-sending the ~60-100 KB paper on every save
+ * was pure serialization cost on the hottest write path. The paper still
+ * travels on every navigation read (GET) and after every stale-session
+ * resync, so no client can ever run a stale paper.
+ */
+export async function saveCandidateResponse(
+  attemptId: string,
+  userId: string,
+  input: SaveAttemptInput,
+  now: Date = new Date(),
+): Promise<CbtSaveResponse> {
+  const outcome = await runSaveWithRetries(attemptId, userId, input, now)
+  return { attempt: outcome.state }
+}
+
+/**
+ * Autosave with the full `{ attempt, paper }` payload. Kept for the v1
+ * portable API (Prompt 18) whose documented contract embeds the paper in
+ * save responses, and for service-level callers that rely on it.
+ */
+export async function saveAttempt(
+  attemptId: string,
+  userId: string,
+  input: SaveAttemptInput,
+  now: Date = new Date(),
+): Promise<CbtAttemptPayload> {
+  const outcome = await runSaveWithRetries(attemptId, userId, input, now)
+  return payloadForRow(outcome.row, now)
 }
 
 export async function submitAttempt(
@@ -1221,6 +1402,11 @@ export async function submitAttempt(
   if (row.status === 'submitted') {
     const result = parseResult(row)
     if (!result) {
+      // Failed result generation (Prompt 20): the stored result did not
+      // survive (corrupt or missing). Queue a repair instead of failing
+      // forever — the candidate gets a clear error now and a working result
+      // after the retryable job lands.
+      await enqueueResultBackfill(row.id).catch(() => undefined)
       throw new CbtAttemptError(
         409,
         'RESULT_UNAVAILABLE',
@@ -1248,6 +1434,7 @@ export async function submitAttempt(
     }
     const result = parseResult(row)
     if (!result) {
+      await enqueueResultBackfill(row.id).catch(() => undefined)
       throw new CbtAttemptError(500, 'RESULT_UNAVAILABLE', 'The result could not be stored')
     }
     return {
@@ -1268,12 +1455,100 @@ export async function submitAttempt(
   row = await finalizeWithResponses(row, reason, responses, now)
   const result = parseResult(row)
   if (!result) {
+    await enqueueResultBackfill(row.id).catch(() => undefined)
     throw new CbtAttemptError(500, 'RESULT_UNAVAILABLE', 'The result could not be stored')
   }
+  log.info('attempt.submitted', {
+    attemptId: row.id,
+    userId,
+    reason,
+    score: row.score,
+    answered: row.answeredCount,
+  })
   return {
     attempt: attemptState(row, parseSnapshot(row), parseResponses(row), now),
     result,
   }
+}
+
+/**
+ * Regenerate and store a submitted attempt's result (job handler for
+ * `result_backfill`, Prompt 20 — failed result generation must heal).
+ *
+ * The repair is conservative: it only runs for `submitted` rows whose stored
+ * result does not parse, verifies the stored responses against their
+ * integrity chain exactly like a live submission, recomputes the score from
+ * the frozen snapshot and stores the result atomically behind a
+ * status CAS. An in-progress attempt needs no backfill (its read paths
+ * finalize it); a tampered chain is NOT auto-repaired — it throws so the
+ * job retries and finally dead-letters for human inspection.
+ *
+ * @returns true when a result is present and parses after the call.
+ */
+export async function backfillAttemptResult(
+  attemptId: string,
+  now: Date = new Date(),
+): Promise<boolean> {
+  const row = await db.examAttempt.findUnique({ where: { id: attemptId } })
+  if (!row) return false
+  if (row.status !== 'submitted') return false
+  if (parseResult(row)) return true
+
+  const verification = verifyResponsesChain({
+    attemptId: row.id,
+    responses: parseResponses(row),
+    storedHash: row.responsesHash,
+    integrityRaw: row.integrityJson,
+  })
+  if (!verification.ok) {
+    throw new CbtAttemptError(
+      409,
+      'EXAM_INTEGRITY',
+      `The stored responses of attempt ${attemptId} fail the integrity chain; refusing to auto-repair`,
+    )
+  }
+
+  const profile = await resolveAttemptProfile(
+    row.profileCode,
+    row.profileVersion,
+    row.examDefinitionId,
+  )
+  const snapshot = parseSnapshot(row)
+  const responses = parseResponses(row)
+  const submittedAt = row.submittedAt ?? now
+  const reason: CbtSubmittedReason = (row.submittedReason as CbtSubmittedReason | null) ?? 'manual'
+  const score = scoreExam(profile, examPaperFromSnapshot(snapshot), responses, {
+    now: submittedAt,
+  })
+  const result = buildResult(row, profile, snapshot, responses, score, submittedAt, reason)
+  const counts = countAttempt(snapshot, responses)
+
+  const updated = await db.examAttempt.updateMany({
+    where: { id: row.id, status: 'submitted' },
+    data: {
+      resultJson: JSON.stringify(result),
+      score: score.totals.finalScore,
+      maxMarks: score.totals.maxMarks,
+      correctCount: score.totals.correct,
+      incorrectCount: score.totals.incorrect,
+      unansweredCount: score.totals.unanswered,
+      penalty: score.totals.penalty,
+      answeredCount: counts.answered + counts.answeredMarked,
+      markedCount: counts.marked + counts.answeredMarked,
+      visitedCount: counts.visited,
+    },
+  })
+  log.info('attempt.result-backfilled', {
+    attemptId: row.id,
+    repaired: updated.count > 0,
+    score: score.totals.finalScore,
+  })
+  if (updated.count === 0) {
+    // Someone changed the row between read and write — the next retry
+    // re-evaluates from scratch.
+    throw new Error(`Backfill for attempt ${attemptId} lost its write race; retrying`)
+  }
+  return true
 }
 
 export async function heartbeat(
@@ -1289,23 +1564,36 @@ export async function heartbeat(
     // since the previous heartbeat is counted inside the same update, so
     // the telemetry never races a concurrent save. Legacy rows without an
     // integrity chain are skipped until their next save backfills it.
+    // Prompt 20: the update is guarded on the last-seen heartbeat (CAS),
+    // so two racing beats cannot count the same gap twice — the loser
+    // simply refreshes nothing (audit-only telemetry, best effort).
     const gapMs = now.getTime() - row.lastHeartbeatAt.getTime()
     const integrity = parseIntegrityState(row.integrityJson)
     const noteGap = gapMs > CBT_HEARTBEAT_GAP_MS && integrity !== null
-    row = await db.examAttempt.update({
-      where: { id: row.id },
+    const nextIntegrity =
+      noteGap && integrity
+        ? JSON.stringify({ ...integrity, heartbeatGaps: integrity.heartbeatGaps + 1 })
+        : row.integrityJson
+    const beat = await db.examAttempt.updateMany({
+      where: {
+        id: row.id,
+        status: 'in_progress',
+        lastHeartbeatAt: row.lastHeartbeatAt,
+      },
       data: {
         lastHeartbeatAt: now,
-        ...(noteGap && integrity
-          ? {
-              integrityJson: JSON.stringify({
-                ...integrity,
-                heartbeatGaps: integrity.heartbeatGaps + 1,
-              }),
-            }
-          : {}),
+        ...(nextIntegrity !== row.integrityJson ? { integrityJson: nextIntegrity } : {}),
       },
     })
+    if (beat.count > 0) {
+      // Common path: reflect the write locally — no extra query per beat.
+      row = { ...row, lastHeartbeatAt: now, integrityJson: nextIntegrity }
+    } else {
+      // CAS lost (a concurrent beat/save/finalize advanced the row) — one
+      // re-read keeps the status reply truthful.
+      const refreshed = await db.examAttempt.findUnique({ where: { id: row.id } })
+      if (refreshed) row = refreshed
+    }
   }
 
   return {
@@ -1357,6 +1645,9 @@ export async function getAttemptResult(
   }
   const result = parseResult(row)
   if (!result) {
+    // Queue the repair job (Prompt 20): a damaged stored result must not
+    // require a human to notice — the retryable queue regenerates it.
+    await enqueueResultBackfill(row.id).catch(() => undefined)
     throw new CbtAttemptError(
       409,
       'RESULT_UNAVAILABLE',
@@ -1378,8 +1669,15 @@ export interface ActiveAttemptSummary {
   maxMarks: number | null
 }
 
+/** The fields `activeAttemptSummary` reads — deliberately free of the wide paperJson column. */
+export type CbtActiveAttemptRow = Pick<
+  ExamAttemptRow,
+  | 'id' | 'profileCode' | 'status' | 'startedAt' | 'expiresAt' | 'submittedAt'
+  | 'submittedReason' | 'score' | 'maxMarks'
+>
+
 export function activeAttemptSummary(
-  row: ExamAttemptRow,
+  row: CbtActiveAttemptRow,
   now: Date = new Date(),
 ): ActiveAttemptSummary {
   return {
@@ -1399,15 +1697,45 @@ export async function listActiveAttempts(
   userId: string,
   now: Date = new Date(),
 ): Promise<Record<string, ActiveAttemptSummary>> {
+  // Prompt 20 query efficiency: the catalogue calls this on every load, and
+  // the old full-row query dragged the wide frozen paper along for every
+  // live attempt. The slim select plus the new [userId, status, startedAt]
+  // index serves the hot path; the full row loads lazily only for rows that
+  // actually expired and need finalization.
   const rows = await db.examAttempt.findMany({
     where: { userId, status: 'in_progress' },
     orderBy: { startedAt: 'desc' },
+    select: {
+      id: true,
+      profileCode: true,
+      status: true,
+      startedAt: true,
+      expiresAt: true,
+      submittedAt: true,
+      submittedReason: true,
+      score: true,
+      maxMarks: true,
+    },
   })
   const active: Record<string, ActiveAttemptSummary> = {}
   for (const row of rows) {
-    const refreshed = await finalizeExpired(row, now)
-    if (refreshed.status === 'in_progress' && !active[refreshed.profileCode]) {
-      active[refreshed.profileCode] = activeAttemptSummary(refreshed, now)
+    if (now.getTime() >= row.expiresAt.getTime()) {
+      // Expiry finalization needs the frozen paper (it drives the
+      // auto-submit-on-expiry policy), so reload the full row. A row that
+      // fails to finalize must not break the whole catalogue.
+      try {
+        const full = await loadAttemptRow(row.id, userId)
+        const refreshed = await finalizeExpired(full, now)
+        if (refreshed.status === 'in_progress' && !active[refreshed.profileCode]) {
+          active[refreshed.profileCode] = activeAttemptSummary(refreshed, now)
+        }
+      } catch {
+        log.warn('attempt.expiry-finalize-failed', { attemptId: row.id, userId })
+      }
+      continue
+    }
+    if (!active[row.profileCode]) {
+      active[row.profileCode] = activeAttemptSummary(row, now)
     }
   }
   return active

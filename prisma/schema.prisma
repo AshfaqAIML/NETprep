@@ -675,6 +675,10 @@ model ExamAttempt {
   @@index([status, expiresAt])
   @@index([userId, createdAt])
   @@index([examDefinitionId, userId])
+  // Prompt 20: serves the catalogue's active-attempt lookup — equality on
+  // (userId, status) ordered by startedAt — without a sort over the wide
+  // paperJson rows the composite [userId, profileCode, status] cannot help.
+  @@index([userId, status, startedAt])
 }
 
 // ---------------------------------------------------------------------------
@@ -1206,4 +1210,44 @@ model SecurityAuditLog {
   @@index([createdAt])
   @@index([actorId, createdAt])
   @@index([category, outcome, createdAt])
+}
+
+// ---------------------------------------------------------------------------
+// Retryable background job queue (Prompt 20 — performance, reliability and
+// resilience engineering)
+//
+// The CBT platform's synchronous hot paths stay fast by design: results are
+// computed at submit time in milliseconds and expiry is finalized lazily on
+// access. This queue carries the work that must survive failures anyway —
+// regenerating a result whose write was lost (result_backfill), running the
+// expired-attempt sweeper on schedule (expiry_sweep) — so a transient fault
+// is repaired by a retry with exponential backoff instead of a lost record.
+//
+// Claiming is compare-and-set: a worker atomically flips a due `queued` row to
+// `running` (status + nextRunAt filter in one UPDATE ... WHERE), so multiple
+// workers can share the queue safely. A `running` row whose lock has exceeded
+// CBT_JOB_STALE_MS is re-queued by the next pass, so a crashed worker cannot
+// wedge the queue. Attempts exhaust maxAttempts and land in `dead` for manual
+// inspection instead of looping forever.
+// ---------------------------------------------------------------------------
+
+model CbtJob {
+  id          String   @id @default(cuid())
+  type        String // result_backfill | expiry_sweep
+  status      String   @default("queued") // queued | running | succeeded | dead
+  payloadJson String    @db.Text // JSON object typed per job type
+  attempts    Int       @default(0)
+  maxAttempts Int       @default(5)
+  nextRunAt   DateTime  @default(now())
+  lastError   String?   @db.Text
+  lockedBy    String? // worker id that flipped the row to running
+  lockedAt    DateTime?
+  finishedAt  DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  // The worker's due-job scan: equality on status, range on nextRunAt.
+  @@index([status, nextRunAt])
+  // Type-scoped operational queries (queue depth per type, backoff audits).
+  @@index([type, status])
 }

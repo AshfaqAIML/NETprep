@@ -2,6 +2,7 @@
 import type { ViewKey } from '@/lib/store'
 import type {
   CbtAttemptPayload,
+  CbtSaveResponse,
   CbtCatalogueResponse,
   CbtCandidateDashboardResponse,
   CbtHeartbeatResponse,
@@ -172,7 +173,7 @@ export const api = {
       baseSaveSeq?: number
     },
   ) =>
-    fetchJson<CbtAttemptPayload>(
+    fetchJson<CbtSaveResponse>(
       `/api/exams/attempts/${encodeURIComponent(attemptId)}`,
       { method: 'PATCH', body: JSON.stringify(body) },
     ),

@@ -2,8 +2,9 @@ import { NextResponse } from 'next/server'
 import { getAttemptResult } from '@/lib/cbt/attempt'
 import { getCbtIdentity } from '@/lib/cbt/candidate'
 import { cbtErrorResponse } from '@/lib/cbt/http'
+import { withHttpMetrics } from '@/lib/cbt/metrics'
 
-export async function GET(
+async function GET_result(
   _request: Request,
   { params }: { params: Promise<{ id: string }> },
 ) {
@@ -15,4 +16,11 @@ export async function GET(
   } catch (error) {
     return cbtErrorResponse(error)
   }
+}
+
+export async function GET(
+  request: Request,
+  context: { params: Promise<{ id: string }> },
+): Promise<Response> {
+  return withHttpMetrics('cbt.attempt.result', () => GET_result(request, context))
 }

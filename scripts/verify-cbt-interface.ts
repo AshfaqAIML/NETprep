@@ -44,6 +44,13 @@ import type {
   CbtPaperSnapshot,
 } from '../src/lib/cbt/types'
 
+// This suite drives Prompt 6 interface semantics (frozen papers,
+// sanitization, navigation policy) through several deliberately unfinished
+// attempts under one test user. The Prompt 19 session-concurrency rule caps
+// live sessions per candidate to stop abuse — orthogonal to what is being
+// verified here — so the suite lifts it for its own runs only.
+process.env.CBT_SESSION_CONCURRENCY ??= '0'
+
 const USER_ID = 'cbt-interface-verification'
 const GATE_PROFILE = 'GATE-CS-2027'
 const UGC_PROFILE = 'UGC-NET-DEC-2026-P1'

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { setBankStatus } from '@/lib/qbank/banks'
+import { invalidateCbtPoolCache } from '@/lib/cbt/metadata-cache'
 import { requireActor, isActor, adminError, parseBody } from '@/lib/qbank/route-helpers'
 
 /**
@@ -22,6 +23,10 @@ export async function POST(request: NextRequest) {
     if (body instanceof NextResponse) return body
 
     const result = await setBankStatus(body.code, body.status, actor.userId)
+    // Prompt 20: a bank lifecycle transition changes which published
+    // questions the pool can deliver — drop the cached pool on this instance
+    // so availability statistics cannot serve stale counts for 30 s.
+    invalidateCbtPoolCache()
     return NextResponse.json(result)
   } catch (error) {
     return adminError(error)

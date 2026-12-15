@@ -61,7 +61,55 @@ export const DASHBOARD_HISTORY_LIMIT = 25
 /** Maximum attempts scanned per dashboard load (protects pathological users). */
 export const ROW_SCAN_LIMIT = 200
 
-type ExamAttemptRow = ExamAttempt
+/**
+ * The dashboard never parses the wide frozen-paper / stored-response columns
+ * — history and analytics read the persisted resultJson snapshot (Prompt
+ * 15) and summary counters. Prompt 20: both dashboard queries select exactly
+ * these columns, so a 200-attempt scan no longer drags ~40 MB of paperJson
+ * through Postgres and the JSON parser.
+ */
+type ExamAttemptRow = Omit<
+  ExamAttempt,
+  'paperJson' | 'responsesJson' | 'integrityJson' | 'allocationJson' | 'responsesHash'
+>
+
+const DASHBOARD_ATTEMPT_SELECT = {
+  id: true,
+  userId: true,
+  profileCode: true,
+  profileVersion: true,
+  profileName: true,
+  profileFamily: true,
+  subjectName: true,
+  candidateName: true,
+  candidateId: true,
+  status: true,
+  startedAt: true,
+  expiresAt: true,
+  acknowledgedAt: true,
+  submittedAt: true,
+  submittedReason: true,
+  durationSec: true,
+  currentSectionId: true,
+  currentQuestionId: true,
+  totalQuestions: true,
+  answeredCount: true,
+  markedCount: true,
+  visitedCount: true,
+  score: true,
+  maxMarks: true,
+  correctCount: true,
+  incorrectCount: true,
+  unansweredCount: true,
+  penalty: true,
+  examDefinitionId: true,
+  resultJson: true,
+  accommodationApplied: true,
+  lastHeartbeatAt: true,
+  lastSavedAt: true,
+  createdAt: true,
+  updatedAt: true,
+} as const
 
 function iso(value: Date): string {
   return value.toISOString()
@@ -217,6 +265,7 @@ async function loadUserAttempts(userId: string): Promise<ExamAttemptRow[]> {
     where: { userId },
     orderBy: [{ startedAt: 'desc' }, { id: 'desc' }],
     take: ROW_SCAN_LIMIT,
+    select: DASHBOARD_ATTEMPT_SELECT,
   })
 }
 
@@ -546,6 +595,7 @@ export async function getExaminationHistory(
       orderBy: [{ startedAt: 'desc' }, { id: 'desc' }],
       skip: Math.max(0, offset),
       take: Math.max(1, Math.min(limit, ROW_SCAN_LIMIT)),
+      select: DASHBOARD_ATTEMPT_SELECT,
     }),
   ])
   const gates = await releaseStates(rows, now)

@@ -2202,3 +2202,123 @@ bun run build                                   # production build
 - Registration 409 message intentionally reveals account existence
   (rate-limited, documented trade-off).
 - docs/cbt/31-security-hardening.md is the deliverable report.
+
+## Task ID: 32 — Prompt 20: performance, reliability and resilience engineering
+
+**Prompt 20 — Prepare the CBT platform for real simultaneous examination
+usage.** Measurable service objectives, four realistic load scenarios
+against the real production build, database optimization, a retryable job
+queue, monitoring and structured logging — with honest reliability
+testing. Deliverable report: `docs/cbt/32-performance-reliability.md`;
+scenario data in `docs/cbt/performance-reports/`.
+
+### Performance targets (measured, client-observed, production build)
+- Navigation p95: 11 ms @ 100, 16 ms @ 500, 58 ms @ 1 000 candidates
+  (target < 300 ms) — met.
+- Answer-save p95: 16 ms @ 100, 24 ms @ 500, 104 ms @ 1 000 candidates
+  (target < 500 ms) — met. Before this prompt's fix the autosave response
+  re-serialized the whole frozen paper per save: save p95 was 686 ms at
+  just 100 candidates.
+- No lost acknowledged responses: enforced by compare-and-set saves with
+  bounded retries (`responsesHash` as the version token); racing saves
+  acknowledge exactly one write, every ack is durable, and the integrity
+  chain's saved count equals the API's acked count (67-check gate).
+- Server-authoritative timing: survives SIGKILL restarts and DB freezes
+  (clock ticks through downtime, never resets).
+- 5 000-candidate scale-readiness scenario: single 2-vCPU instance
+  sustains ~160 RPS OK (~270 RPS server-side completions); handlers
+  stayed at 210–446 ms p95 while demand (480 RPS) queued — the finding
+  and the §7 scaling actions (≈3 instances, or heartbeat-cadence relief)
+  are documented, not papered over.
+
+### Engineering
+- Indexing: `ExamAttempt [userId, status, startedAt]` (catalogue scan)
+  + `CbtJob [status, nextRunAt]`, `[type, status]` — migration
+  `20261215120217_cbt_job_queue`; EXPLAIN audit proves an index path for
+  all six hot queries (seqscan-off verification pass).
+- Efficient queries: slim selects for `listActiveAttempts` (no more
+  100 KB paperJson per catalogue load) and both dashboard scans; shared
+  `isDeliverableRow` deliverability gate so slim stats can never drift
+  from the allocator's pool (asserted).
+- Caching for safe public metadata: TTL + single-flight cache
+  (`metadata-cache.ts`) behind allocation and catalogue statistics;
+  explicit invalidation on the in-app publication surfaces.
+- Controlled concurrent writes: CAS saves + CAS heartbeat telemetry;
+  acked payloads reflect the written state (a bug the resilience gate
+  caught pre-delivery).
+- Slim autosave envelope (`CbtSaveResponse { attempt }`, ~1.5 KB) for the
+  candidate interface; v1 portable API keeps its documented full
+  envelope.
+- Connection pooling: opt-in `CBT_PG_CONNECTION_LIMIT`/`pool_timeout`
+  URL tuner (unit-tested); load runs pinned 40 connections for 5 000
+  candidates — Postgres never moved (42 conns steady, 0 growth in
+  rollbacks).
+- Background result processing + retryable jobs: `CbtJob` queue (CAS
+  claims, deterministic 1 s→15 min backoff, dead-lettering, stale-lock
+  recovery, duplicate-pending refusal); `result_backfill` auto-enqueued
+  on RESULT_UNAVAILABLE and re-scores from the frozen snapshot;
+  `expiry_sweep` as a queue job. Drives: `scripts/worker/cbt-worker.ts`
+  (persistent) or `/api/cbt/jobs/process` (CRON_SECRET).
+- Monitoring: per-route p50/p95/p99 histograms + counters + gauges on the
+  hot CBT routes; `/api/cbt/ops/health` (public, thin, 503 on DB loss)
+  and `/api/cbt/ops/metrics` (secret-gated 403 in production, verified).
+- Structured logging: single-line JSON with deep credential redaction
+  (unit tests caught a nested-key redaction gap), `CBT_LOG_LEVEL`
+  filtering, business events at `info`, degradation at `warn`+stderr.
+- UI on lower-end devices: virtual calculator split into a lazy 24 KB
+  chunk; autosave now ships ~1.5 KB instead of ~100 KB per save.
+
+### Reliability (chaos suite 26/26 against the production build)
+- App restart mid-exam: cookie reconnects, saveSeq survives, clock ticks
+  through downtime, saving continues from the pre-crash ack.
+- DB interruption: full-process-tree SIGSTOP freeze (no false
+  acknowledgements, clean recovery) and pg_terminate_backend of every
+  app connection (pool re-establishes, acks durable).
+- Network instability: storm of aborted saves + duplicate sends — every
+  ack durable, no phantom answers, chain verifies.
+- Multiple submissions: six concurrent submits → one result, identical
+  scores, single submittedAt.
+- Job retry: exact backoff schedule, dead-letter at maxAttempts,
+  stale-lock recovery, enqueue idempotency; failed result generation
+  heals through the queue with the identical regenerated score.
+
+### Load-test scripts (deliverables)
+`scripts/loadtest/{lib,run-loadtest,run-chaos,db-optimization-audit}.ts`,
+`scripts/worker/cbt-worker.ts`, `scripts/verify-cbt-resilience.ts`,
+`tests/unit/cbt-performance.test.ts`. Scenario reports:
+`docs/cbt/performance-reports/loadtest-{100,500,1000,5000}.json`,
+`reliability-chaos.json`, `db-optimization-audit.json`.
+
+### Verification (final gates)
+```
+bun test tests/unit/                       492 pass / 0 fail (21 new)
+bun scripts/verify-cbt-security.ts          98/98  (live server audit)
+bun scripts/verify-cbt-resilience.ts        67    (new)
+bun scripts/loadtest/run-chaos.ts           26/26 (new, production build)
+bun scripts/verify-cbt-flow.ts              82    (regression)
+bun scripts/verify-cbt-session.ts           38    (regression)
+bun scripts/verify-cbt-dashboard.ts          79/79 (regression)
+bun scripts/verify-cbt-result-analytics.ts   41/41 (regression)
+bun scripts/verify-cbt-scoring.ts            182   (regression)
+bun scripts/verify-cbt-simulator.ts          83    (regression)
+bun scripts/verify-cbt-interface.ts          42    (env fix, see below)
+bun scripts/verify-cbt-portable-api.ts        37/37 (regression)
+bun scripts/verify-cbt-data-foundation.ts     77    (regression)
+bun scripts/verify-exam-builder.ts            75/75 (regression)
+bun scripts/verify-qbank-admin.ts             42    (regression)
+bun scripts/worker/cbt-worker.ts --once       green
+npx tsc --noEmit                             src/ clean
+bun run build                                 production build
+```
+
+### Notes
+- `verify-cbt-interface.ts` now sets `CBT_SESSION_CONCURRENCY=0` for its
+  own runs: it deliberately leaves several attempts in progress to test
+  Prompt 6 semantics, and the (orthogonal) Prompt 19 concurrency cap had
+  been failing it since that prompt — the suite was outside Prompt 19's
+  gate list, which is why nobody noticed.
+- docs/cbt/32-performance-reliability.md is the deliverable report;
+  the remaining bottleneck analysis (§8) lists the single-instance CPU
+  ceiling, heartbeat cadence lever, v1 save envelope, dashboard scan
+  bound, per-instance cache on serverless, and the 1.7 MB vendor chunk
+  explicitly as future work with owners/mechanisms named.

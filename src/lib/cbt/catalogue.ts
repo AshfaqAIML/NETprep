@@ -14,8 +14,8 @@ import { availabilityForProfile } from './availability'
 import type { CbtIdentity } from './candidate'
 import {
   bankCodesForProfile,
-  computePoolStats,
-  loadCbtQuestionPool,
+  computePoolStatsCached,
+  loadCbtQuestionPoolCached,
 } from './question-pool'
 import {
   blueprintRequirements,
@@ -102,17 +102,10 @@ export async function getCbtCatalogue(
 ): Promise<CbtCatalogueResponse> {
   // Availability must reflect each profile's own bank-scoped pool: a profile
   // listing bankCodes may see fewer deliverable questions than the global
-  // pool. Profiles without bankCodes share the same (legacy) pool, so the
-  // pool is loaded once per distinct bank-code signature and reused.
-  const poolCache = new Map<string, ReturnType<typeof computePoolStats>>()
-  const statsFor = async (profile: ExamProfile) => {
-    const codes = bankCodesForProfile(profile)?.join('|') ?? ''
-    const cached = poolCache.get(codes)
-    if (cached) return cached
-    const stats = computePoolStats(await loadCbtQuestionPool(profile))
-    poolCache.set(codes, stats)
-    return stats
-  }
+  // pool. Prompt 20: the statistics come from the metadata cache — a slim
+  // column select behind a TTL with single-flight — instead of re-reading
+  // the whole question bank on every catalogue load.
+  const statsFor = (profile: ExamProfile) => computePoolStatsCached(profile)
 
   const active = await listActiveAttempts(identity.userId, now)
 
@@ -218,7 +211,7 @@ export async function getManagedExamDetail(
     blueprint,
     base,
   })
-  const pool = await loadCbtQuestionPool(derived)
+  const pool = await loadCbtQuestionPoolCached(derived)
   const report = blueprintRequirements(blueprint, pool)
   const card = await managedExamCardFor(row, identity.userId, now)
 
@@ -264,8 +257,7 @@ export async function getCbtProfileDetail(
     )
   }
 
-  const pool = await loadCbtQuestionPool(profile)
-  const stats = computePoolStats(pool)
+  const stats = await computePoolStatsCached(profile)
   const active = await listActiveAttempts(identity.userId, now)
 
   return {

@@ -44,12 +44,12 @@ import {
   responseTypeLabel,
   type AnswerPatch,
 } from '@/components/cbt/question-content'
-import { CbtCalculator } from '@/components/cbt/calculator'
 import {
   CbtDisplaySettingsControl,
   useCbtDisplaySettings,
 } from '@/components/cbt/display-settings'
 import { useAppStore } from '@/lib/store'
+import dynamic from 'next/dynamic'
 import { ApiError, api } from '@/lib/api'
 import { cn } from '@/lib/utils'
 import { toast } from 'sonner'
@@ -88,6 +88,15 @@ import type {
 } from '@/lib/cbt/types'
 
 type LocalAnswerPatch = AnswerPatch & { markedForReview?: boolean }
+
+// Prompt 20 (responsive UI on lower-end devices): the virtual calculator is
+// a rarely-needed, non-critical chunk (engine + keypad + dialog primitives).
+// Loading it lazily keeps it out of the runner's first JavaScript payload —
+// the code path every navigation and re-render pays for — and it is fetched
+// only when the profile permits a calculator AND the candidate opens it.
+const CbtCalculator = dynamic(() =>
+  import('@/components/cbt/calculator').then((mod) => mod.CbtCalculator),
+)
 
 function isStaleSaveError(error: unknown): boolean {
   return error instanceof ApiError && error.code === 'STALE_SAVE_SEQ'

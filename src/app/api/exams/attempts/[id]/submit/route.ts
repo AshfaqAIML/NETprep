@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { submitAttempt, type SubmitAttemptInput } from '@/lib/cbt/attempt'
 import { getCbtIdentity } from '@/lib/cbt/candidate'
 import { cbtErrorResponse } from '@/lib/cbt/http'
+import { withHttpMetrics } from '@/lib/cbt/metrics'
 import { cbtSubmitSchema } from '@/lib/cbt/schemas'
 import { guardRequest, readJsonBody } from '@/lib/security'
 
@@ -15,7 +16,7 @@ import { guardRequest, readJsonBody } from '@/lib/security'
  * double click or a replayed request returns the stored result instead of
  * scoring twice (concurrent conflicting finals collapse to one winner).
  */
-export async function POST(
+async function POST_submit(
   request: Request,
   { params }: { params: Promise<{ id: string }> },
 ) {
@@ -38,4 +39,11 @@ export async function POST(
   } catch (error) {
     return cbtErrorResponse(error)
   }
+}
+
+export async function POST(
+  request: Request,
+  context: { params: Promise<{ id: string }> },
+): Promise<Response> {
+  return withHttpMetrics('cbt.attempt.submit', () => POST_submit(request, context))
 }

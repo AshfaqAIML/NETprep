@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { getCbtIdentity } from '@/lib/cbt/candidate'
 import { cbtErrorResponse } from '@/lib/cbt/http'
+import { withHttpMetrics } from '@/lib/cbt/metrics'
 import { getExaminationHistory } from '@/lib/cbt/dashboard'
 
 /**
@@ -8,7 +9,7 @@ import { getExaminationHistory } from '@/lib/cbt/dashboard'
  * result details. Paginates with ?limit=&offset=; ownership is enforced by
  * the identity-scoped query.
  */
-export async function GET(request: Request) {
+async function GET_history(request: Request) {
   try {
     const identity = await getCbtIdentity()
     const url = new URL(request.url)
@@ -24,4 +25,8 @@ export async function GET(request: Request) {
   } catch (error) {
     return cbtErrorResponse(error)
   }
+}
+
+export async function GET(request: Request): Promise<Response> {
+  return withHttpMetrics('cbt.history', () => GET_history(request))
 }
