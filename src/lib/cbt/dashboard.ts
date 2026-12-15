@@ -70,7 +70,7 @@ export const ROW_SCAN_LIMIT = 200
  */
 type ExamAttemptRow = Omit<
   ExamAttempt,
-  'paperJson' | 'responsesJson' | 'integrityJson' | 'allocationJson' | 'responsesHash'
+  'paperJson' | 'responsesJson' | 'integrityJson' | 'allocationJson' | 'responsesHash' | 'resultFlaggedAt' | 'resultFlagReason'
 >
 
 const DASHBOARD_ATTEMPT_SELECT = {

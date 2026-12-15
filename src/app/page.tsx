@@ -40,6 +40,7 @@ import { AnalyticsView } from '@/components/views/analytics-view'
 import { PyqDashboardView } from '@/components/views/pyq-dashboard-view'
 import { CoverageMatrixView } from '@/components/views/coverage-matrix-view'
 import { AdminView } from '@/components/views/admin-view'
+import { AdminCbtView } from '@/components/views/admin-cbt-view'
 import { OnboardingView } from '@/components/views/onboarding-view'
 import { BookReaderView } from '@/components/views/book-reader-view'
 import { BookLibraryView } from '@/components/views/book-library-view'
@@ -242,6 +243,8 @@ function ViewRouter({ view }: { view: string }) {
       return <CoverageMatrixView />
     case 'admin':
       return <AdminView />
+    case 'admin-cbt':
+      return <AdminCbtView />
     case 'onboarding':
       return <OnboardingView />
     case 'book-reader':

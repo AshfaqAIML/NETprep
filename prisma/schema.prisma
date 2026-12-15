@@ -670,6 +670,13 @@ model ExamAttempt {
   lastSavedAt          DateTime  @default(now())
   createdAt            DateTime  @default(now())
   updatedAt            DateTime  @updatedAt
+  // --- Result review flags (Prompt 21 — administration dashboard) ---
+  // An examination administrator may flag a submitted result for review
+  // (defective question, incident investigation). Flagging NEVER changes the
+  // stored result — it marks the row for the review queue, and every flag /
+  // unflag is written to the examination audit trail.
+  resultFlaggedAt      DateTime?
+  resultFlagReason     String?
 
   @@index([userId, profileCode, status])
   @@index([status, expiresAt])
@@ -679,6 +686,8 @@ model ExamAttempt {
   // (userId, status) ordered by startedAt — without a sort over the wide
   // paperJson rows the composite [userId, profileCode, status] cannot help.
   @@index([userId, status, startedAt])
+  // Prompt 21: the flagged-results review queue scans this first.
+  @@index([resultFlaggedAt])
 }
 
 // ---------------------------------------------------------------------------

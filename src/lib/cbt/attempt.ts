@@ -176,7 +176,7 @@ function resolveProfile(code: string, version?: string): ExamProfile {
  * snapshot and the captured base-profile version, so marking, navigation and
  * result rules stay exactly what the published configuration declared.
  */
-async function resolveAttemptProfile(
+export async function resolveAttemptProfile(
   code: string,
   version?: string,
   examDefinitionId?: string | null,
@@ -217,7 +217,7 @@ async function resolveAttemptProfile(
   )
 }
 
-function parseSnapshot(row: ExamAttemptRow): CbtPaperSnapshot {
+export function parseSnapshot(row: ExamAttemptRow): CbtPaperSnapshot {
   try {
     const parsed = JSON.parse(row.paperJson) as CbtPaperSnapshot
     if (!parsed || !Array.isArray(parsed.questions) || !Array.isArray(parsed.sections)) {
@@ -233,7 +233,7 @@ function parseSnapshot(row: ExamAttemptRow): CbtPaperSnapshot {
   }
 }
 
-function parseResponses(row: ExamAttemptRow): CbtResponses {
+export function parseResponses(row: ExamAttemptRow): CbtResponses {
   try {
     const parsed = JSON.parse(row.responsesJson || '{}') as CbtResponses
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {}
@@ -252,7 +252,7 @@ function parseResult(row: ExamAttemptRow): CbtResult | null {
   }
 }
 
-function examPaperFromSnapshot(snapshot: CbtPaperSnapshot): ExamPaper {
+export function examPaperFromSnapshot(snapshot: CbtPaperSnapshot): ExamPaper {
   return {
     id: snapshot.id,
     profileCode: snapshot.profileCode,
@@ -691,7 +691,7 @@ function unitPerformances(review: CbtReviewQuestion[]): CbtUnitPerformance[] {
   })
 }
 
-function buildResult(
+export function buildResult(
   row: ExamAttemptRow,
   profile: ExamProfile,
   snapshot: CbtPaperSnapshot,

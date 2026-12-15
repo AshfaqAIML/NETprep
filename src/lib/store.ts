@@ -41,6 +41,7 @@ export type ViewKey =
   | 'pyq-dashboard'
   | 'coverage-matrix'
   | 'admin'
+  | 'admin-cbt'
   | 'book-reader'
   | 'auth'
   | 'book-library'

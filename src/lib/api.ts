@@ -352,6 +352,66 @@ export const api = {
       body: JSON.stringify(body),
     }),
 
+  // CBT administration dashboard (Prompt 21)
+  cbtAdminDashboard: () =>
+    fetchJson<any>('/api/admin/cbt/dashboard'),
+  cbtAdminAttempts: (
+    params?: { status?: string; family?: string; flagged?: boolean; search?: string; limit?: number; offset?: number },
+  ) => {
+    const qs = new URLSearchParams()
+    if (params?.status) qs.set('status', params.status)
+    if (params?.family) qs.set('family', params.family)
+    if (params?.flagged) qs.set('flagged', 'true')
+    if (params?.search) qs.set('search', params.search)
+    if (params?.limit) qs.set('limit', String(params.limit))
+    if (params?.offset) qs.set('offset', String(params.offset))
+    const suffix = qs.toString() ? `?${qs.toString()}` : ''
+    return fetchJson<any>(`/api/admin/cbt/attempts${suffix}`)
+  },
+  cbtAdminAttemptDetail: (id: string) =>
+    fetchJson<any>(`/api/admin/cbt/attempts/${encodeURIComponent(id)}`),
+  cbtAdminFlagAttempt: (id: string, reason: string) =>
+    fetchJson<{ flagged: boolean }>(
+      `/api/admin/cbt/attempts/${encodeURIComponent(id)}/flag`,
+      { method: 'POST', body: JSON.stringify({ reason }) },
+    ),
+  cbtAdminUnflagAttempt: (id: string) =>
+    fetchJson<{ unflagged: boolean }>(
+      `/api/admin/cbt/attempts/${encodeURIComponent(id)}/flag`,
+      { method: 'DELETE' },
+    ),
+  cbtAdminRecalculateAttempt: (id: string) =>
+    fetchJson<{
+      attemptId: string
+      recalculated: boolean
+      scoreBefore: number
+      scoreAfter: number
+      changed: boolean
+      auditEventId: string | null
+    }>(`/api/admin/cbt/attempts/${encodeURIComponent(id)}/recalculate`, {
+      method: 'POST',
+      body: JSON.stringify({}),
+    }),
+  cbtAdminFlagDefectAttempts: (reportId: string, reason?: string, limit?: number) =>
+    fetchJson<{ scanned: number; flagged: number }>(
+      `/api/admin/cbt/defect-reports/${encodeURIComponent(reportId)}/flag-attempts`,
+      { method: 'POST', body: JSON.stringify({ ...(reason ? { reason } : {}), ...(limit ? { limit } : {}) }) },
+    ),
+  cbtAdminDisableQuestion: (id: string, reason: string) =>
+    fetchJson<{ disabled: boolean; previouslyDelivered: number }>(
+      `/api/admin/cbt/questions/${encodeURIComponent(id)}/disable`,
+      { method: 'POST', body: JSON.stringify({ reason }) },
+    ),
+  cbtAdminAudit: (feed: 'exam' | 'security', params?: { limit?: number; offset?: number }) => {
+    const qs = new URLSearchParams({ feed })
+    if (params?.limit) qs.set('limit', String(params.limit))
+    if (params?.offset) qs.set('offset', String(params.offset))
+    return fetchJson<any>(`/api/admin/cbt/audit?${qs.toString()}`)
+  },
+  cbtAdminSystem: () => fetchJson<any>('/api/admin/cbt/system'),
+  cbtAdminProcessJobs: () =>
+    fetchJson<any>('/api/admin/cbt/system', { method: 'POST', body: JSON.stringify({}) }),
+
   // Question-bank expansion pipeline (Prompt 13)
   expansionCatalog: () => fetchJson<any>('/api/admin/qbank/expansion/catalog'),
   expansionBatches: (limit = 40) => fetchJson<{ batches: any[] }>(`/api/admin/qbank/expansion/batches?limit=${limit}`),

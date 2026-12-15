@@ -67,6 +67,12 @@ export type PlatformPermission =
   | 'examdef.publish'
   | 'examdef.results.release'
   | 'accommodation.manage'
+  // CBT operations (Prompt 21 — administration dashboard): examination
+  // incident investigation and result governance stay separated from
+  // content permissions and from each other — investigating an attempt
+  // must not imply the right to change scores.
+  | 'cbt.attempts.admin'
+  | 'cbt.results.recalculate'
   // question bank
   | 'qbank.read'
   | 'qbank.answerKeys'
@@ -147,6 +153,12 @@ export const ROLE_PERMISSIONS: Record<PlatformRole, readonly PlatformPermission[
     'accommodation.manage',
     'analytics.read',
     'qbank.read',
+    'cbt.attempts.admin',
+    'cbt.results.recalculate',
+    // The administration control centre (Prompt 21) exposes the examination
+    // audit trail; the examination administrator needs to read it to govern
+    // results (module 11 of the control centre).
+    'audit.read',
     // administrators may test-drive the papers they administer
     'attempt.create',
     'attempt.read',

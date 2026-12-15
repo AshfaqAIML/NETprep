@@ -108,6 +108,15 @@ export function AdminView() {
         <p className="text-sm text-muted-foreground">
           Manage questions, notes, articles, reports, and platform content. No source-code editing required.
         </p>
+        <div className="flex items-center gap-2 mt-2">
+          <Button variant="outline" size="sm" onClick={() => navigate('admin-cbt')}>
+            <ShieldCheck className="h-3.5 w-3.5 mr-1.5" />
+            CBT Control Centre
+          </Button>
+          <span className="text-xs text-muted-foreground">
+            Examination operations: sessions, incidents, result governance, audit (Prompt 21).
+          </span>
+        </div>
       </div>
 
       {/* Stats grid */}

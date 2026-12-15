@@ -19,6 +19,9 @@ export type AuditEntityType =
   | 'GenerationCandidate'
   | 'ExamDefinition'
   | 'ExamRegistration'
+  // Prompt 21: platform-level administrative actions (data exports, queue
+  // operations) audit against the system itself.
+  | 'System'
 
 export interface ExamAuditInput {
   actorId: string

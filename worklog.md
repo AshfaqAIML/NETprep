@@ -2322,3 +2322,81 @@ bun run build                                 production build
   ceiling, heartbeat cadence lever, v1 save envelope, dashboard scan
   bound, per-instance cache on serverless, and the 1.7 MB vendor chunk
   explicitly as future work with owners/mechanisms named.
+
+## Task ID: 33 — Prompt 21: CBT super administration dashboard
+
+**Prompt 21 — Build a comprehensive administrative control centre.** A
+distinct examination-operations workspace (`/admin-cbt`, view
+`admin-cbt-view.tsx`) over the Prompt 19 RBAC matrix: operational metrics,
+incident investigation, result governance, audit feeds, system controls
+and audited data exports. Deliverable report:
+`docs/cbt/33-admin-dashboard.md`.
+
+### Dashboard (new `src/lib/cbt/admin-dashboard.ts`)
+Total registered candidates (with attempt counts), active sessions split
+live/expired-open, managed + profile examination counts with published
+totals, question-bank totals with status/verification splits, attempts and
+completion rates, per-family average scores and percentages, question
+quality statistics (defect reports by status/category, verified vs
+unverified, revision count) and system health indicators (DB ping, queue
+depth, cache hit rate, expired-open warnings, healthy/degraded/attention
+verdict with operator notes).
+
+### Operational capabilities (all audited; none can silently change history)
+- Attempt register + incident investigation: filterable/paginated
+  `GET /api/admin/cbt/attempts` and a read-only detail view joining the
+  integrity-chain verdict, heartbeat telemetry, audit events and defect
+  reports (`cbt.attempts.admin`).
+- Result review flags: `resultFlaggedAt`/`resultFlagReason` columns
+  (migration `20261215130048_cbt_result_flags`); per-attempt and bulk
+  from-defect-report flagging with a bounded scan; byte-identical stored
+  results before/after — verified.
+- Authorized, audited recalculation
+  (`POST /api/admin/cbt/attempts/:id/recalculate`,
+  `cbt.results.recalculate`): re-scores the frozen snapshot with the
+  stored, integrity-verified responses; refuses tampered chains (with its
+  own refusal audit event); before/after diff audited on every call even
+  when nothing changes.
+- Defective-question disabling (`qbank.lifecycle`): archives for future
+  allocation, reports previously delivered attempts, invalidates the pool
+  cache, never touches frozen papers.
+- Audited CSV exports: coverage / attempts / defects.
+- System panel: effective configuration, queue state, dead jobs, and a
+  `users.manage`-gated one-click queue pass (reuses the Prompt 20
+  `processCbtJobs`).
+- Dual audit feeds (ExamAuditEvent + SecurityAuditLog) —
+  `audit.read`, extended to exam_admin for the control centre.
+
+### Authorization
+Two new granular permissions — `cbt.attempts.admin` (investigation +
+flags) and `cbt.results.recalculate` — deliberately separated (investigating
+must not imply changing scores); super_admin + exam_admin hold both;
+candidates never resolve. All routes ride the existing `requireActor`
+guard (origin checks, size caps, mutation throttle, audited denials).
+
+### Verification (final gates)
+```
+bun scripts/verify-cbt-admin-dashboard.ts    57/57 (new — includes live HTTP)
+bun test tests/unit/                         492 pass / 0 fail
+bun scripts/verify-cbt-security.ts           98/98  (roles extended)
+bun scripts/verify-cbt-session.ts             38
+bun scripts/verify-cbt-flow.ts                82
+bun scripts/verify-cbt-dashboard.ts           79/79
+bun scripts/verify-cbt-resilience.ts          67
+bun scripts/verify-qbank-admin.ts            42
+bun scripts/verify-cbt-portable-api.ts        37/37
+bun scripts/verify-cbt-scoring.ts             182
+npx tsc --noEmit                              src/ clean
+bun run build                                  production build
+```
+
+### Notes
+- The gate's HTTP section caught a real key-mismatch class of bug before
+  delivery: the in-process gate verified integrity chains under the
+  dev-default secret while the standalone server signed with its
+  AUTH_SECRET — both sides now pin the same key (same fix as the Prompt 20
+  chaos suite).
+- The question row disabled during the gate is restored by the harness
+  afterwards; examination audit events from gate runs intentionally
+  remain (append-only governance record).
+- docs/cbt/33-admin-dashboard.md is the deliverable report.
