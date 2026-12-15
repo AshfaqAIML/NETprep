@@ -12,6 +12,7 @@ import {
   Flag,
   Grid3X3,
   Info,
+  Keyboard,
   Loader2,
   RotateCcw,
   Save,
@@ -79,6 +80,12 @@ import {
   navigationForPaper,
   responseHasAnswer,
 } from '@/lib/cbt/navigation'
+import {
+  CBT_SHORTCUT_HELP,
+  resolveCbtShortcut,
+  type CbtShortcut,
+  type CbtShortcutContext,
+} from '@/lib/cbt/keyboard'
 import { fontScaleFor } from '@/lib/cbt/display-settings'
 import type {
   CbtAttemptPayload,
@@ -245,6 +252,9 @@ export function ExamRunnerView() {
   const [paletteOpen, setPaletteOpen] = React.useState(false)
   const [calculatorOpen, setCalculatorOpen] = React.useState(false)
   const [instructionsOpen, setInstructionsOpen] = React.useState(false)
+  const [shortcutsOpen, setShortcutsOpen] = React.useState(false)
+  /** Polite screen-reader announcements (question moves, option picks). */
+  const [announcement, setAnnouncement] = React.useState('')
 
   const display = useCbtDisplaySettings(
     payload?.paper.profileFamily ?? undefined,
@@ -687,6 +697,12 @@ export function ExamRunnerView() {
       syncPending()
       void flushSave()
       setPaletteOpen(false)
+      // Prompt 22: announce the new position to screen-reader users.
+      setAnnouncement(
+        `Question ${question.number} of ${questions.length}. ${statusLabel(
+          questionStatus(question, responsesRef.current[question.id] ?? null),
+        )}.`,
+      )
       if (typeof window !== 'undefined') {
         window.scrollTo({ top: 0, behavior: 'auto' })
       }
@@ -698,11 +714,148 @@ export function ExamRunnerView() {
       mirrorNotice,
       navigation,
       questionMap,
+      questions,
       sections,
       submitting,
       syncPending,
     ],
   )
+
+  // --- Prompt 22: keyboard navigation ---------------------------------------
+  // The window listener is attached once; a context ref refreshed after every
+  // render feeds it the live interface state (the countdown re-renders twice a
+  // second, and re-attaching the listener on each tick would be wasteful).
+  const shortcutCtxRef = React.useRef<CbtShortcutContext | null>(null)
+  const shortcutDispatchRef = React.useRef<
+    ((shortcut: CbtShortcut) => void) | null
+  >(null)
+
+  React.useEffect(() => {
+    const question = currentQuestionId
+      ? questionMap.get(currentQuestionId) ?? null
+      : null
+    const index = currentQuestionId
+      ? questionIndex.get(currentQuestionId) ?? 0
+      : 0
+    const response = question ? responses[question.id] ?? null : null
+    const answerLocked =
+      question !== null &&
+      !navigation.allowAnswerChange &&
+      responseHasAnswer(response)
+
+    shortcutCtxRef.current = {
+      optionCount: question?.options.length ?? 0,
+      responseType: question?.responseType ?? 'single',
+      canPrevious:
+        question !== null &&
+        navigation.allowBackwardNavigation &&
+        index > 0 &&
+        !submitting &&
+        !isMirror,
+      canNext:
+        question !== null &&
+        index < questions.length - 1 &&
+        !submitting &&
+        !isMirror,
+      allowReviewMarking: navigation.allowReviewMarking,
+      canAnswer:
+        question !== null &&
+        payload?.attempt.status === 'in_progress' &&
+        !submitting &&
+        !answerLocked &&
+        !isMirror,
+      modalOpen:
+        paletteOpen ||
+        calculatorOpen ||
+        instructionsOpen ||
+        submitOpen ||
+        expiredOpen ||
+        shortcutsOpen,
+    }
+
+    shortcutDispatchRef.current = (shortcut) => {
+      if (shortcut.action === 'shortcuts-help') {
+        setShortcutsOpen(true)
+        return
+      }
+      if (!question) return
+      switch (shortcut.action) {
+        case 'previous': {
+          const previous = questions[index - 1]
+          if (previous) goToQuestion(previous.id)
+          return
+        }
+        case 'next': {
+          const next = questions[index + 1]
+          if (next) goToQuestion(next.id)
+          return
+        }
+        case 'save-next': {
+          if (submitting || isMirror) return
+          queueCurrentTime()
+          void flushSave()
+          const next = questions[index + 1]
+          if (next) goToQuestion(next.id)
+          else setAnnouncement('Answer saved. You are on the last question.')
+          return
+        }
+        case 'mark-toggle': {
+          applyPatch(question, {
+            markedForReview: !(response?.markedForReview === true),
+          })
+          setAnnouncement(
+            response?.markedForReview === true
+              ? 'Removed the review mark.'
+              : 'Marked for review.',
+          )
+          return
+        }
+        case 'clear-response': {
+          applyPatch(question, {
+            selectedOptionId: null,
+            selectedOptionIds: null,
+            numericValue: null,
+          })
+          setAnnouncement('Response cleared.')
+          return
+        }
+        case 'select-option': {
+          const option = question.options[shortcut.optionIndex ?? -1]
+          if (!option) return
+          if (question.responseType === 'multiple') {
+            const set = new Set(response?.selectedOptionIds ?? [])
+            if (set.has(option.id)) set.delete(option.id)
+            else set.add(option.id)
+            applyPatch(question, {
+              selectedOptionIds: Array.from(set).sort(),
+            })
+            setAnnouncement(
+              `Option ${option.label} ${
+                set.has(option.id) ? 'selected' : 'deselected'
+              }.`,
+            )
+          } else {
+            applyPatch(question, { selectedOptionId: option.id })
+            setAnnouncement(`Option ${option.label} selected.`)
+          }
+          return
+        }
+      }
+    }
+  })
+
+  React.useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      const context = shortcutCtxRef.current
+      if (!context) return
+      const shortcut = resolveCbtShortcut(event, context)
+      if (!shortcut) return
+      event.preventDefault()
+      shortcutDispatchRef.current?.(shortcut)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [])
 
   // Initial attempt load and resume.
   React.useEffect(() => {
@@ -1092,6 +1245,7 @@ export function ExamRunnerView() {
     : computeAttemptCounts(paletteQuestions, responses)
 
   const fontScale = fontScaleFor(display.settings)
+  const accommodationSec = payload.attempt.accommodation?.compensatorySec ?? 0
 
   // Prompt 7: per-section time chip, rendered only when the frozen
   // configuration enables it (both shipped profiles currently set false).
@@ -1153,6 +1307,19 @@ export function ExamRunnerView() {
         display.settings.highContrast ? 'bg-black cbt-high-contrast' : 'bg-slate-100',
       )}
     >
+      {/* WCAG 2.4.1: bypass the long header button row straight to the
+          question. Visually hidden until it receives keyboard focus. */}
+      <a
+        href="#cbt-question-area"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-[60] focus:bg-slate-900 focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+      >
+        Skip to question
+      </a>
+      {/* Polite announcements for screen-reader users (question moves,
+          option picks, keyboard actions). */}
+      <div role="status" aria-live="polite" className="sr-only">
+        {announcement}
+      </div>
       {isMirror && (
         <CbtMultiTabBanner
           savedLabel={savedTimeLabel(
@@ -1253,6 +1420,24 @@ export function ExamRunnerView() {
                 </div>
               </div>
 
+              {/* Prompt 22: official compensatory-time entitlement. This is
+                  an authorized examination entitlement granted by an
+                  administrator under the profile's accessibility policy —
+                  distinct from the platform's cosmetic display settings, and
+                  already included in the clock above. */}
+              {accommodationSec > 0 && (
+                <div
+                  className="flex items-center gap-1.5 border border-emerald-700 bg-emerald-50 px-2.5 py-1.5 text-[11px] font-semibold text-emerald-900"
+                  title="Authorized compensatory time granted by an examination administrator under this exam's accessibility policy. It is an official examination entitlement — not a platform display setting — and is already included in the time remaining."
+                >
+                  <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span className="hidden sm:inline">
+                    +{formatDuration(accommodationSec)} compensatory time
+                  </span>
+                  <span className="sm:hidden">+{formatClock(accommodationSec)}</span>
+                </div>
+              )}
+
               <CbtLanguageToggle
                 language={language}
                 onChange={setLanguage}
@@ -1306,6 +1491,18 @@ export function ExamRunnerView() {
                   Palette
                 </Button>
               )}
+
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => setShortcutsOpen(true)}
+                className="gap-1.5 rounded-none"
+                aria-label="View keyboard shortcuts"
+                title="Keyboard shortcuts (?)"
+              >
+                <Keyboard className="h-3.5 w-3.5" />
+                <span className="hidden lg:inline">Shortcuts</span>
+              </Button>
 
               <Button
                 size="sm"
@@ -1383,7 +1580,11 @@ export function ExamRunnerView() {
 
       <div className="mx-auto grid max-w-[1600px] gap-4 px-3 py-4 sm:px-5 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="min-w-0">
-          <div className="cbt-surface border border-slate-300 bg-white">
+          <div
+            id="cbt-question-area"
+            tabIndex={-1}
+            className="cbt-surface border border-slate-300 bg-white"
+          >
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 px-4 py-2.5">
               <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
                 <h1 className="text-sm font-bold text-slate-900">
@@ -1623,7 +1824,10 @@ export function ExamRunnerView() {
             </ul>
             <p className="mt-4 border-t border-slate-200 pt-3 text-[11px] leading-5 text-slate-500">
               These are the instructions of this examination profile. The
-              server-set clock remains authoritative at all times.
+              server-set clock remains authoritative at all times. Every
+              action is also available from the keyboard — press{' '}
+              <kbd className="border border-slate-300 bg-slate-50 px-1 font-mono text-[10px] font-bold">?</kbd>{' '}
+              for the shortcut reference.
             </p>
           </div>
         </SheetContent>
@@ -1654,6 +1858,47 @@ export function ExamRunnerView() {
           </div>
         </SheetContent>
       </Sheet>
+
+      {/* Prompt 22: keyboard shortcut reference (?). */}
+      <Dialog open={shortcutsOpen} onOpenChange={setShortcutsOpen}>
+        <DialogContent
+          animated={false}
+          className="max-w-md rounded-none border-slate-300 bg-white text-slate-900"
+        >
+          <DialogHeader>
+            <DialogTitle>Keyboard shortcuts</DialogTitle>
+            <DialogDescription className="text-slate-600">
+              Every action also has a button — the keys are only an
+              accelerator. Shortcuts pause while a dialog, the palette or the
+              calculator is open, and keys typed into the numerical answer box
+              are never intercepted.
+            </DialogDescription>
+          </DialogHeader>
+          <ul className="max-h-[50vh] space-y-2.5 overflow-y-auto">
+            {CBT_SHORTCUT_HELP.map((entry) => (
+              <li
+                key={entry.action}
+                className="flex items-start gap-3 text-[13px] leading-6"
+              >
+                <span className="flex shrink-0 gap-1">
+                  {entry.keys.map((keycap) => (
+                    <kbd
+                      key={keycap}
+                      className="min-w-6 border border-slate-300 bg-slate-50 px-1.5 py-0.5 text-center font-mono text-[11px] font-bold text-slate-800"
+                    >
+                      {keycap}
+                    </kbd>
+                  ))}
+                </span>
+                <span className="min-w-0">
+                  <span className="font-semibold">{entry.action}.</span>{' '}
+                  <span className="text-slate-600">{entry.description}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </DialogContent>
+      </Dialog>
 
       <Dialog
         open={submitOpen}
@@ -1695,7 +1940,10 @@ export function ExamRunnerView() {
           </div>
 
           {submitError && (
-            <div className="border border-red-300 bg-red-50 px-3 py-2 text-xs text-red-800">
+            <div
+              role="alert"
+              className="border border-red-300 bg-red-50 px-3 py-2 text-xs text-red-800"
+            >
               {submitError}
             </div>
           )}
@@ -1745,7 +1993,10 @@ export function ExamRunnerView() {
           </DialogHeader>
           {expiredError ? (
             <div className="space-y-3">
-              <div className="border border-red-300 bg-red-50 px-3 py-2 text-xs text-red-800">
+              <div
+                role="alert"
+                className="border border-red-300 bg-red-50 px-3 py-2 text-xs text-red-800"
+              >
                 {expiredError}
               </div>
               <Button

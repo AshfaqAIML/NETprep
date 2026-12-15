@@ -18,7 +18,7 @@ import { recordExamAudit } from '../cbt/audit'
 import {
   assertSessionConcurrency,
   CbtAttemptError,
-  compensatoryTimeSec,
+  resolveCompensatoryTime,
   getAttemptPayload,
 } from '../cbt/attempt'
 import { computeResponsesHash } from '../cbt/attempt-integrity'
@@ -292,7 +292,8 @@ async function createManagedAttemptRow(
   const initialResponses: CbtResponses = first
     ? { [first.id]: { questionId: first.id, visited: true } }
     : {}
-  const extraSec = await compensatoryTimeSec(derived, input.userId)
+  const appliedAccommodation = await resolveCompensatoryTime(derived, input.userId)
+  const extraSec = appliedAccommodation.compensatorySec
   const expiresAt = new Date(
     now.getTime() + (derived.durationMinutes * 60 + extraSec) * 1000,
   )
@@ -312,6 +313,10 @@ async function createManagedAttemptRow(
       expiresAt,
       acknowledgedAt: now,
       durationSec: derived.durationMinutes * 60 + extraSec,
+      // Prompt 22: snapshot the authorized grants behind any extra time so
+      // managed attempts explain their clock the same way profile attempts do.
+      accommodationApplied:
+        appliedAccommodation.compensatorySec > 0 ? appliedAccommodation : undefined,
       paperJson: JSON.stringify(snapshot),
       responsesJson: JSON.stringify(initialResponses),
       responsesHash: computeResponsesHash(initialResponses, null, attemptId),

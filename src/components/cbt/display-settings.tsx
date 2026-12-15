@@ -61,7 +61,7 @@ export function CbtDisplaySettingsControl({
           disabled={!fontScaling}
           onClick={() => onChange(stepFont(settings, 'decrease'))}
           aria-label="Decrease question text size"
-          className="h-6 w-6 border border-slate-400 bg-white text-xs font-bold text-slate-800 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-slate-900 disabled:cursor-not-allowed"
+          className="h-7 w-7 border border-slate-400 bg-white text-xs font-bold text-slate-800 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-slate-900 disabled:cursor-not-allowed"
         >
           A−
         </button>
@@ -73,7 +73,7 @@ export function CbtDisplaySettingsControl({
           disabled={!fontScaling}
           onClick={() => onChange(stepFont(settings, 'increase'))}
           aria-label="Increase question text size"
-          className="h-6 w-6 border border-slate-400 bg-white text-xs font-bold text-slate-800 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-slate-900 disabled:cursor-not-allowed"
+          className="h-7 w-7 border border-slate-400 bg-white text-xs font-bold text-slate-800 hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-slate-900 disabled:cursor-not-allowed"
         >
           A+
         </button>

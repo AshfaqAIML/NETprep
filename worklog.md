@@ -2400,3 +2400,81 @@ bun run build                                  production build
   afterwards; examination audit events from gate runs intentionally
   remain (append-only governance record).
 - docs/cbt/33-admin-dashboard.md is the deliverable report.
+
+## Task ID: 34 — Prompt 22: accessibility and inclusive CBT design
+
+**Prompt 22 — Improve the CBT for candidates with different accessibility
+requirements.** WCAG 2.2 AA audit + remediation of the candidate examination
+interface, with authorized compensatory-time transparency. Deliverable report:
+`docs/cbt/34-accessibility-inclusive-design.md`.
+
+### Front-end accessibility layer
+- Keyboard navigation: `src/lib/cbt/keyboard.ts` — a pure shortcut resolver
+  (digits pick/toggle options, arrows/N/P move, S save&next, M mark, C clear,
+  ? reference), wired into the runner via one window listener reading a
+  render-refreshed context ref. Never hijacks text entry, suspends behind
+  modals, ignores modifier combos, and honours the frozen paper configuration
+  (no backward keys, no M when marking is off, nothing while the answer is
+  locked or the tab is a mirror). Shortcuts button + `?` reference dialog in
+  the header; instructions sheet points at them.
+- Screen readers: polite live region announcing question moves
+  ("Question 12 of 150. Not answered."), option picks, toggles and clears;
+  `role="alert"` on submission and timer-expiry error boxes.
+- Semantic controls: named `radiogroup`/`group` answer groups, NAT hint +
+  MSQ rule wired via `aria-describedby`, `lang="hi"` on Hindi-delivered
+  question blocks and per-option where a reviewed translation exists
+  (WCAG 3.1.2).
+- Focus: global `:focus-visible` baseline that skips elements already drawing
+  a Tailwind ring (no double indicators); `.cbt-option:has(input:focus-visible)`
+  moves the indicator onto the styled label (yellow in high contrast).
+- Reduced motion: global `prefers-reduced-motion` block in globals.css.
+- Text resizing: A−/A+ ladder extended 0.85→2.0 (WCAG 1.4.4), corrupt
+  persisted values fall back to 100%; A−/A+ targets enlarged 24→28px.
+- Contrast: `src/lib/cbt/contrast.ts` pins the audited 26-pair contract
+  (standard + high-contrast scheme); weakest text pair 4.55:1, weakest
+  non-text 4.70:1 — all AA, recomputed by the gates on every run.
+- Math: rehype-katex pinned to `output: 'htmlAndMathml'` (hidden MathML for
+  assistive technology, `throwOnError: false` keeps live exams unbreakable).
+- Skip link ("Skip to question") bypassing the header to `#cbt-question-area`.
+
+### Authorized compensatory time (bug fix + transparency)
+- Bug: `startAttempt` computed compensatory seconds but never wrote
+  `ExamAttempt.accommodationApplied` — the timing-explanation snapshot was
+  always null. Both start paths (profile attempts and managed exams) now
+  snapshot `{ compensatorySec, grants }` via the new `resolveCompensatoryTime`
+  (which returns the applied grants alongside the seconds).
+- The attempt payload now exposes `accommodation: CbtAppliedAccommodation |
+  null`; the runner renders a "+Xm compensatory time" chip beside the clock,
+  labelled as an official examination entitlement (admin-granted under the
+  profile policy) and distinct from the platform's cosmetic display settings.
+- Proven by the gate: starting an attempt never creates a
+  CandidateAccommodation row (no automatic assignment); 20% grant → +2160s on
+  the UGC 180-minute paper, snapshotted + exposed; 50% grant capped at
+  maxPercent 20; minutes-kind and scribe grants never change a percent-basis
+  clock; revoked grants stop applying; unsupported-policy profiles grant
+  nothing even with an active row.
+
+### Verification (final gates)
+```
+bun scripts/verify-cbt-accessibility.ts   55/55 (new — npm exam:verify:accessibility)
+bun test tests/unit/                      515 pass / 0 fail (23 new in cbt-accessibility.test.ts)
+bun scripts/verify-cbt-security.ts        98/98
+bun scripts/verify-cbt-admin-dashboard.ts  57
+bun scripts/verify-cbt-interface.ts        42
+bun scripts/verify-cbt-session.ts          38
+bun scripts/verify-cbt-flow.ts              82
+bun scripts/verify-cbt-scoring.ts         182
+bun scripts/verify-cbt-dashboard.ts       79/79
+bun scripts/verify-cbt-resilience.ts       67
+npx tsc --noEmit                          src/ clean
+bun run build                              production build
+```
+
+### Notes
+- The security/admin-dashboard gates spawn their own `next dev` on port 3210;
+  both share the project's `.next/dev` lock with a long-running preview
+  server, so they were re-run with the preview briefly stopped.
+- docs/cbt/34-accessibility-inclusive-design.md is the deliverable report
+  (audit table, per-requirement remediations, residual recommendations:
+  manual screen-reader pass on target devices; extending the shortcut layer
+  to the Prompt 17 simulator as a drop-in follow-up).

@@ -264,6 +264,27 @@ export interface CbtActiveAttempt {
   maxMarks?: number | null
 }
 
+/**
+ * Official examination entitlement recorded on an attempt (Prompt 22).
+ *
+ * Compensatory time is an authorized entitlement: an administrator granted it
+ * under the examination profile's `accessibility.compensatoryTime` policy, and
+ * it extends the server-authoritative clock. It is deliberately distinct from
+ * platform accessibility preferences (text size, high contrast, reduced
+ * motion), which are cosmetic, always available and never change timing or
+ * scoring.
+ */
+export interface CbtAppliedAccommodation {
+  /** Extra seconds added to `durationSec` beyond the profile's base duration. */
+  compensatorySec: number
+  /** The administrator grants that produced the extra time (audit trail). */
+  grants: Array<{
+    kind: string
+    value: number
+    profileFamily: string | null
+  }>
+}
+
 export interface CbtAttemptState {
   id: string
   status: CbtAttemptStatus
@@ -298,6 +319,12 @@ export interface CbtAttemptState {
   score: number | null
   maxMarks: number | null
   resultAvailable: boolean
+  /**
+   * Authorized compensatory time applied to this attempt's clock (Prompt
+   * 22). `null` when no accommodation was granted — the clock then equals
+   * the profile's base duration exactly.
+   */
+  accommodation: CbtAppliedAccommodation | null
 }
 
 export interface CbtAttemptPayload {

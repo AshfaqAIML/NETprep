@@ -17,7 +17,15 @@ export function Markdown({ content, className }: MarkdownProps) {
     <div className={cn('prose-netprep', className)}>
       <ReactMarkdown
         remarkPlugins={[remarkGfm, remarkMath]}
-        rehypePlugins={[[rehypeKatex, { strict: false, throwOnError: false }]]}
+        rehypePlugins={[
+          // 'htmlAndMathml' is KaTeX's default, pinned explicitly (Prompt 22):
+          // alongside the visual layout every formula ships a visually-hidden
+          // MathML copy that assistive technology reads aloud, so mathematical
+          // content is never an image-of-text for screen-reader users.
+          // throwOnError: false keeps a malformed formula from breaking a
+          // live examination — it renders the raw TeX instead.
+          [rehypeKatex, { strict: false, throwOnError: false, output: 'htmlAndMathml' }],
+        ]}
         components={{
           a: ({ node, ...props }) => <a target="_blank" rel="noopener noreferrer" {...props} />,
           code: ({ inline, className: cls, children, ...props }: any) => {

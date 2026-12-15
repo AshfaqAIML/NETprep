@@ -13,6 +13,7 @@ import { getDefaultExamRegistry } from '../exam/profiles'
 import { scoreExam } from '../exam/scoring'
 import { ugcUnitByCode } from '../exam/ugc-units'
 import type {
+  CbtAppliedAccommodation,
   CbtSubmittedReason,
   CbtAttemptCounts,
   CbtAttemptPayload,
@@ -598,6 +599,7 @@ function attemptState(
     lastHeartbeatAt: row.lastHeartbeatAt.toISOString(),
     saveSeq: parseIntegrityState(row.integrityJson)?.savedCount ?? 0,
     score: row.status === 'submitted' ? row.score : null,
+    accommodation: parseAppliedAccommodation(row.accommodationApplied),
     maxMarks: row.maxMarks,
     resultAvailable: row.status === 'submitted' && row.resultJson !== null,
   }
@@ -932,13 +934,28 @@ export async function getAttemptPayload(
  * - scribe/screen-reader grants never affect timing.
  *
  * Grants scoped to the profile's family or to all families (null) both apply.
+ *
+ * Prompt 22: the resolver also returns the exact grants that contributed, so
+ * `startAttempt` can snapshot them into `ExamAttempt.accommodationApplied`
+ * (explaining the attempt's timing post-hoc) without a second query.
  */
-export async function compensatoryTimeSec(
+export interface CompensatoryGrantSnapshot {
+  kind: string
+  value: number
+  profileFamily: string | null
+}
+
+export interface CompensatoryTimeApplication {
+  compensatorySec: number
+  grants: CompensatoryGrantSnapshot[]
+}
+
+export async function resolveCompensatoryTime(
   profile: ExamProfile,
   userId: string,
-): Promise<number> {
+): Promise<CompensatoryTimeApplication> {
   const policy = profile.accessibility?.compensatoryTime
-  if (!policy?.supported) return 0
+  if (!policy?.supported) return { compensatorySec: 0, grants: [] }
 
   const grants = await db.candidateAccommodation.findMany({
     where: {
@@ -949,19 +966,67 @@ export async function compensatoryTimeSec(
   })
 
   let extraSec = 0
+  const applied: CompensatoryGrantSnapshot[] = []
   for (const grant of grants) {
     if (grant.kind === 'compensatory_time_pct' && policy.basis === 'percent') {
       const cap = policy.maxPercent
       const percent = cap === null ? grant.value : Math.min(grant.value, cap)
-      extraSec += Math.round((profile.durationMinutes * 60 * percent) / 100)
+      const seconds = Math.round((profile.durationMinutes * 60 * percent) / 100)
+      extraSec += seconds
+      applied.push({
+        kind: grant.kind,
+        value: grant.value,
+        profileFamily: grant.profileFamily,
+      })
     } else if (
       grant.kind === 'compensatory_time_min' &&
       policy.basis === 'minutes'
     ) {
-      extraSec += Math.round(grant.value * 60)
+      const seconds = Math.round(grant.value * 60)
+      extraSec += seconds
+      applied.push({
+        kind: grant.kind,
+        value: grant.value,
+        profileFamily: grant.profileFamily,
+      })
     }
   }
-  return extraSec
+  return { compensatorySec: extraSec, grants: applied }
+}
+
+/** Seconds of authorized compensatory time for one candidate + profile. */
+export async function compensatoryTimeSec(
+  profile: ExamProfile,
+  userId: string,
+): Promise<number> {
+  return (await resolveCompensatoryTime(profile, userId)).compensatorySec
+}
+
+/**
+ * Parse the `accommodationApplied` snapshot of an attempt row (Prompt 22).
+ * Rows written before the snapshot existed, or with an unexpected shape,
+ * resolve to `null` — the clock then simply equals `durationSec`.
+ */
+export function parseAppliedAccommodation(
+  raw: ExamAttemptRow['accommodationApplied'],
+): CbtAppliedAccommodation | null {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null
+  const record = raw as Record<string, unknown>
+  const compensatorySec =
+    typeof record.compensatorySec === 'number' && Number.isFinite(record.compensatorySec)
+      ? Math.max(0, Math.round(record.compensatorySec))
+      : 0
+  const grants = Array.isArray(record.grants)
+    ? record.grants.filter(
+        (grant): grant is CompensatoryGrantSnapshot =>
+          Boolean(grant) &&
+          typeof grant === 'object' &&
+          typeof (grant as Record<string, unknown>).kind === 'string' &&
+          typeof (grant as Record<string, unknown>).value === 'number',
+      )
+    : []
+  if (compensatorySec <= 0 && grants.length === 0) return null
+  return { compensatorySec, grants }
 }
 
 export async function startAttempt(
@@ -1016,8 +1081,11 @@ export async function startAttempt(
     ? { [first.id]: { questionId: first.id, visited: true } }
     : {}
   // Accessibility: granted compensatory time extends the server-authoritative
-  // deadline (and durationSec) according to the profile's policy.
-  const extraSec = await compensatoryTimeSec(profile, input.userId)
+  // deadline (and durationSec) according to the profile's policy. The applied
+  // grants are snapshotted onto the attempt row (Prompt 22) so the duration is
+  // explainable post-hoc and the runner can label it for the candidate.
+  const appliedAccommodation = await resolveCompensatoryTime(profile, input.userId)
+  const extraSec = appliedAccommodation.compensatorySec
   const expiresAt = new Date(
     now.getTime() + (profile.durationMinutes * 60 + extraSec) * 1000,
   )
@@ -1040,6 +1108,11 @@ export async function startAttempt(
       expiresAt,
       acknowledgedAt: now,
       durationSec: profile.durationMinutes * 60 + extraSec,
+      // Snapshot of the authorized grants that produced any extra time.
+      // Only written when extra time was actually granted — a null value
+      // means the clock equals the profile's base duration (Prompt 22).
+      accommodationApplied:
+        appliedAccommodation.compensatorySec > 0 ? appliedAccommodation : undefined,
       paperJson: JSON.stringify(snapshot),
       responsesJson: JSON.stringify(initialResponses),
       responsesHash: initialHash,

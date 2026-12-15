@@ -81,9 +81,13 @@ export function CbtQuestionBody({
   const questionText = hindi?.questionText ?? question.questionText
   const codeSnippet = hindi?.codeSnippet ?? question.codeSnippet
   const tableMarkdown = hindi?.tableMarkdown ?? question.tableMarkdown
+  // WCAG 3.1.2 (Language of Parts): mark the delivered block as Hindi only
+  // when the reviewed Hindi translation actually exists — the fallback
+  // banner case keeps the default document language.
+  const showingHindi = language === 'hi' && Boolean(question.hindi)
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4" lang={showingHindi ? 'hi' : undefined}>
       {language === 'hi' && !question.hindi && (
         <p className="border border-amber-300 bg-amber-50 px-3 py-2 text-[12px] leading-5 text-amber-900">
           इस प्रश्न का समीक्षित हिंदी अनुवाद उपलब्ध नहीं है। अंग्रेज़ी पाठ दिखाया
@@ -204,6 +208,7 @@ export function CbtAnswerOptions({
       value?.numericValue === null || value?.numericValue === undefined
         ? ''
         : String(value.numericValue)
+    const hintId = `numeric-hint-${question.id}`
     return (
       <div className="mt-5 space-y-3">
         <label
@@ -221,12 +226,13 @@ export function CbtAnswerOptions({
           disabled={disabled || reviewing}
           onChange={(event) => onChange?.({ numericValue: event.target.value })}
           placeholder={language === 'hi' ? 'संख्या दर्ज करें' : 'Enter a number'}
+          aria-describedby={hintId}
           className={cn(
             'h-11 w-full max-w-xs border-2 border-slate-400 bg-white px-3 font-mono text-base text-slate-900 outline-none',
             'focus:border-slate-900 disabled:bg-slate-100 disabled:text-slate-700',
           )}
         />
-        <p className="text-xs text-slate-600">
+        <p id={hintId} className="text-xs text-slate-600">
           {language === 'hi'
             ? `केवल संख्यात्मक मान दर्ज करें। उत्तर ${review?.numericPrecision ?? 2} दशमलव स्थान तक मूल्यांकित किए जाएंगे।`
             : `Enter the numerical value only. Answers are evaluated to ${
@@ -244,13 +250,31 @@ export function CbtAnswerOptions({
   }
 
   const multiple = question.responseType === 'multiple'
+  const groupHintId = `cbt-answer-hint-${question.id}`
 
   return (
-    <div className="mt-5 space-y-2.5" role={multiple ? 'group' : 'radiogroup'}>
+    <div
+      className="mt-5 space-y-2.5"
+      role={multiple ? 'group' : 'radiogroup'}
+      aria-label={
+        multiple
+          ? 'Answer options (select all that apply)'
+          : 'Answer options'
+      }
+      aria-describedby={multiple ? groupHintId : undefined}
+    >
       {options.map((option: CbtOption) => {
         const selected = selectedIds.has(option.id)
         const correct = correctIds ? correctIds.has(option.id) : null
         const wrongSelected = reviewing && selected && correct === false
+        // WCAG 3.1.2: mark the option as Hindi only when the reviewed
+        // translation for this specific option exists.
+        const optionHindi =
+          language === 'hi' && question.hindi
+            ? (question.hindi[
+                `option${option.id}` as keyof typeof question.hindi
+              ] as string | undefined)
+            : undefined
         return (
           <label
             key={option.id}
@@ -293,7 +317,10 @@ export function CbtAnswerOptions({
                 option.label
               )}
             </span>
-            <span className="min-w-0 flex-1 text-[14px] leading-6 text-slate-900">
+            <span
+              className="min-w-0 flex-1 text-[14px] leading-6 text-slate-900"
+              lang={optionHindi ? 'hi' : undefined}
+            >
               <Markdown content={option.text} />
             </span>
             {reviewing && correct && (
@@ -310,7 +337,7 @@ export function CbtAnswerOptions({
         )
       })}
       {multiple && (
-        <p className="text-xs text-slate-600">
+        <p id={groupHintId} className="text-xs text-slate-600">
           {language === 'hi'
             ? 'सभी सही विकल्प चुनें। MSQ उत्तर तभी अंकित होते हैं जब सही संयोजन चुना गया हो।'
             : 'Select all correct options. MSQ answers are marked only when the exact combination is selected.'}

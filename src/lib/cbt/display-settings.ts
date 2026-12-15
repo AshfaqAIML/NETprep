@@ -22,8 +22,12 @@ export interface CbtDisplaySettings {
   highContrast: boolean
 }
 
-/** Zoom factors offered by the A− / A+ controls. */
-export const CBT_FONT_STEPS = [0.85, 1, 1.15, 1.3] as const
+/**
+ * Zoom factors offered by the A− / A+ controls. The ladder reaches 2.0 so a
+ * candidate can double the question size in-app (WCAG 1.4.4 resize text:
+ * 200% without loss of content); the browser zoom covers everything else.
+ */
+export const CBT_FONT_STEPS = [0.85, 1, 1.15, 1.3, 1.5, 2] as const
 
 export const DEFAULT_DISPLAY_SETTINGS: CbtDisplaySettings = {
   fontStepIndex: 1,

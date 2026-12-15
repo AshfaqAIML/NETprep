@@ -323,3 +323,41 @@
   border-color: #69b1ff;
   color: #ffffff;
 }
+
+/* ---------------------------------------------------------------------------
+   Accessibility baseline (Prompt 22 — WCAG 2.2 AA)
+   1. Reduced motion: honour the operating-system preference globally.
+      Decorative animation and transitions collapse to an instant state
+      change; essential state (the visible UI itself) is unaffected.
+--------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* 2. Visible focus baseline (WCAG 2.4.7 / 2.4.11 / 1.4.11). Components that
+      already draw their own Tailwind focus-visible ring are skipped through
+      the class-attribute guard so the two indicators never stack. Everything
+      else — custom buttons, prose links, section tabs, tabs inside the
+      markdown question content — receives a 2px ring-coloured outline. */
+*:focus-visible:not([class*="focus-visible:ring"]):not([class*="focus:ring"]) {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* 3. CBT answer options: the native radio/checkbox is screen-reader-only
+      inside the styled label, so the keyboard focus indicator must move to
+      the label itself. `:focus-visible` keeps mouse clicks clean. */
+.cbt-option:has(input:focus-visible) {
+  outline: 2px solid #0f172a;
+  outline-offset: 2px;
+}
+.cbt-high-contrast .cbt-option:has(input:focus-visible) {
+  outline-color: #ffd400;
+}

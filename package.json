@@ -36,7 +36,8 @@
     "cbt:loadtest": "bun scripts/loadtest/run-loadtest.ts",
     "cbt:chaos": "bun scripts/loadtest/run-chaos.ts",
     "cbt:worker": "bun scripts/worker/cbt-worker.ts",
-    "exam:verify:admin-dashboard": "bun scripts/verify-cbt-admin-dashboard.ts"
+    "exam:verify:admin-dashboard": "bun scripts/verify-cbt-admin-dashboard.ts",
+    "exam:verify:accessibility": "bun scripts/verify-cbt-accessibility.ts"
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.11.3",
