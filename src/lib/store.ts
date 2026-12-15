@@ -17,6 +17,7 @@ export type ViewKey =
   | 'practice-tests'
   | 'pyqs'
   | 'mock-tests'
+  | 'cbt-simulator'
   | 'mock-test-runner'
   | 'mock-test-result'
   | 'exam-instructions'

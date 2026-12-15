@@ -24,6 +24,7 @@ import { useAppStore } from '@/lib/store'
 import { api } from '@/lib/api'
 import { cn } from '@/lib/utils'
 import {
+  cbtOriginLabel,
   readCbtOrigin,
   storeCbtRoute,
   writeExamHash,
@@ -218,7 +219,7 @@ export function ExamInstructionsView() {
     navigate(readCbtOrigin())
   }, [navigate])
 
-  const backLabel = readCbtOrigin() === 'practice-tests' ? 'Back to Practice Tests' : readCbtOrigin() === 'exam-dashboard' ? 'Back to Exam Dashboard' : 'Back to Mock Tests'
+  const backLabel = `Back to ${cbtOriginLabel(readCbtOrigin())}`
 
   const start = React.useCallback(async () => {
     if (!detail || starting || !detail.availability.available) return

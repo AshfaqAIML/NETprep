@@ -9,6 +9,8 @@ import type {
   CbtProfileDetailResponse,
   CbtResult,
   CbtResultAnalytics,
+  CbtSimulatorCatalogueResponse,
+  CbtSimulatorProfileDetail,
   CbtStartResponse,
   CbtSubmitResponse,
 } from '@/lib/cbt/types'
@@ -135,6 +137,13 @@ export const api = {
   exams: () => fetchJson<CbtCatalogueResponse>('/api/exams'),
   examProfile: (code: string) =>
     fetchJson<CbtProfileDetailResponse>(`/api/exams/${encodeURIComponent(code)}`),
+  /** Simulation mode (Prompt 17) — pre-exam landing and gate data. */
+  simulatorCatalogue: () =>
+    fetchJson<CbtSimulatorCatalogueResponse>('/api/exams/simulator'),
+  simulatorProfile: (code: string) =>
+    fetchJson<CbtSimulatorProfileDetail>(
+      `/api/exams/simulator?code=${encodeURIComponent(code)}`,
+    ),
   /** Candidate self-registration for an admin-built exam (Prompt 14). */
   registerExam: (code: string) =>
     fetchJson<{ managed: any }>(`/api/exams/${encodeURIComponent(code)}/register`, {

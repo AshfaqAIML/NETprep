@@ -2004,3 +2004,61 @@ bun run build                                     # compiled; routes present
   demo-user mode); CBT defect reports are properly per-user.
 - "Practice similar" deep links only for topics with a bank topic id.
 - docs/cbt/28-result-analytics.md is the deliverable report.
+
+## Task ID: 29 — Prompt 17: full-length CBT simulator
+
+**Prompt 17 — Exam-centre-style CBT simulator.** A dedicated simulation
+mode reproducing the authentic examination experience, with the hard
+constraint that it runs on the same actual engine, session model, answer
+persistence and evaluator as production mock exams (no disconnected
+frontend demonstration), under NETPrep's own branding without claiming
+to be an official NTA or GATE environment.
+
+### Approach
+- The simulator is a **pre-examination gate**, not a parallel engine. The
+  engine already owns everything during and after the paper (Prompts 5–8,
+  14–16); the mode adds the exam-centre choreography before the start.
+- `src/lib/cbt/simulator.ts` — simulation catalogue + gate detail over the
+  three frozen full-length profiles (UGC-NET-DEC-2026, GATE-CS-2027,
+  GATE-DA-2027); facts (pattern, time & marks) derived from the profile
+  objects so cards cannot drift; fixed NETPrep disclaimer text; unknown
+  and sectional practice codes rejected (full-length only).
+- `src/lib/cbt/system-check.ts` — browser probe (viewport, connectivity,
+  cookies, storage, CSS support, server-clock skew via /api/health Date
+  header) + a pure pass/warn/fail decision table; blocking checks
+  (viewport, connectivity, cookies, storage) disable Start, advisory
+  checks (clock, browser) never do because the server owns the timer.
+- `GET /api/exams/simulator[?code=]` — landing + gate data. Starting a
+  simulation deliberately posts to the existing /api/exams/attempts.
+- `src/components/views/simulator-view.tsx` — landing (welcome screen,
+  candidate greeting, disclaimer, three profile cards with honest
+  availability + resume) and a five-step gate (instructions → exam
+  pattern → time & marks → system check → confirmation) with the
+  acknowledgement checkbox and start blocking.
+- Wiring: `cbt-simulator` view key, header Practice-group entry,
+  Mock Tests banner, `CbtOriginView` extended with a shared
+  `cbtOriginLabel` so every shell back-button returns to the simulator.
+
+### Verification (final gates)
+```
+bun test tests/unit/cbt-simulator.test.ts       # 14/14
+bun test tests/unit/                            # 420 pass / 0 fail (with DB)
+bun scripts/verify-cbt-simulator.ts            # 83/83
+bun scripts/verify-cbt-dashboard.ts            # 79/79 (regression)
+bun scripts/verify-cbt-flow.ts                  # 82 passed (regression)
+bun scripts/verify-cbt-interface.ts            # 42 passed (regression)
+bun scripts/verify-cbt-session.ts              # 38 passed (regression)
+bun scripts/verify-cbt-scoring.ts              # 182 passed (regression)
+npx tsc --noEmit                                # src/ clean
+npx eslint <changed files>                     # clean
+bun run build                                   # compiled; /api/exams/simulator present
+```
+
+### Not claimed
+- No biometric/admit-card/kiosk simulation; the compatibility check only
+  covers what a browser can honestly verify.
+- Clock-sync warns on drift but never blocks (server-controlled timer);
+  HTTP Date resolution is seconds.
+- During-exam fidelity (workspace, palette, calculator, connection
+  status, summary) is the verified Prompt 5–7 interface, reused as-is.
+- docs/cbt/29-cbt-simulator.md is the deliverable report.

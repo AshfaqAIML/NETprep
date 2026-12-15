@@ -107,11 +107,15 @@ export function clearCbtRoute(): void {
 
 /**
  * Which catalogue view launched the current examination flow, so "back"
- * buttons inside the exam shell return to the right list (the candidate
- * dashboard, mock tests or practice tests). Defaults to the mock-test
- * catalogue.
+ * buttons inside the exam shell return to the right list (the CBT
+ * simulator, the candidate dashboard, mock tests or practice tests).
+ * Defaults to the mock-test catalogue.
  */
-export type CbtOriginView = 'mock-tests' | 'practice-tests' | 'exam-dashboard'
+export type CbtOriginView =
+  | 'mock-tests'
+  | 'practice-tests'
+  | 'exam-dashboard'
+  | 'cbt-simulator'
 
 const ORIGIN_KEY = 'netprep:cbt:origin'
 
@@ -130,8 +134,23 @@ export function readCbtOrigin(): CbtOriginView {
     const raw = window.sessionStorage.getItem(ORIGIN_KEY)
     if (raw === 'practice-tests') return 'practice-tests'
     if (raw === 'exam-dashboard') return 'exam-dashboard'
+    if (raw === 'cbt-simulator') return 'cbt-simulator'
     return 'mock-tests'
   } catch {
     return 'mock-tests'
+  }
+}
+
+/** Human label for the origin view, used by back buttons in the shell. */
+export function cbtOriginLabel(origin: CbtOriginView): string {
+  switch (origin) {
+    case 'practice-tests':
+      return 'Practice Tests'
+    case 'exam-dashboard':
+      return 'Exam Dashboard'
+    case 'cbt-simulator':
+      return 'CBT Simulator'
+    default:
+      return 'Mock Tests'
   }
 }

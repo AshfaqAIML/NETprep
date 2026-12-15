@@ -54,6 +54,7 @@ import { ApiError, api } from '@/lib/api'
 import { cn } from '@/lib/utils'
 import { toast } from 'sonner'
 import {
+  cbtOriginLabel,
   readCbtOrigin,
   storeCbtRoute,
   writeExamHash,
@@ -986,7 +987,7 @@ export function ExamRunnerView() {
               className="gap-1.5 rounded-none"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              Back to {readCbtOrigin() === 'practice-tests' ? 'Practice Tests' : readCbtOrigin() === 'exam-dashboard' ? 'Exam Dashboard' : 'Mock Tests'}
+              Back to {cbtOriginLabel(readCbtOrigin())}
             </Button>
           </div>
         </div>
@@ -1014,7 +1015,7 @@ export function ExamRunnerView() {
             onClick={() => navigate(readCbtOrigin())}
             className="mt-4 rounded-none"
           >
-            Back to {readCbtOrigin() === 'practice-tests' ? 'Practice Tests' : readCbtOrigin() === 'exam-dashboard' ? 'Exam Dashboard' : 'Mock Tests'}
+            Back to {cbtOriginLabel(readCbtOrigin())}
           </Button>
         </div>
       </div>

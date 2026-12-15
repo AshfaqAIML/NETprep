@@ -440,6 +440,119 @@ export interface CbtProfileDetailResponse {
   activeAttempt: CbtActiveAttempt | null
 }
 
+/* ------------------------------------------------------------------ */
+/* Simulation mode (Prompt 17) — exam-centre-style full-length papers. */
+/* ------------------------------------------------------------------ */
+
+/** One labelled fact on the pre-exam pattern / time-and-marks steps. */
+export interface CbtSimulatorFact {
+  label: string
+  value: string
+}
+
+/** A paper component of a simulation profile (e.g. UGC NET Paper I). */
+export interface CbtSimulatorPaperPart {
+  code: string
+  name: string
+  questionCount: number
+  marks: number
+}
+
+/** Card-level view of one simulation profile on the simulator landing. */
+export interface CbtSimulatorProfileCard {
+  /** The same engine start code used by ordinary mock examinations. */
+  code: string
+  title: string
+  shortTitle: string
+  family: ExamFamily
+  authority: 'NTA' | 'IIT_MADRAS'
+  tagline: string
+  durationMinutes: number
+  totalQuestions: number
+  totalMarks: number
+  questionTypes: ResponseType[]
+  negativeMarking: boolean
+  papers: CbtSimulatorPaperPart[]
+  availability: CbtAvailability
+  activeAttempt: CbtActiveAttempt | null
+}
+
+export interface CbtSimulatorWelcome {
+  title: string
+  intro: string[]
+  /**
+   * Branding fidelity: NETPrep presents its own simulator and must never
+   * claim to be an official NTA or GATE examination environment.
+   */
+  disclaimer: string[]
+}
+
+export interface CbtSimulatorCatalogueResponse {
+  welcome: CbtSimulatorWelcome
+  profiles: CbtSimulatorProfileCard[]
+  candidate: CbtCandidate
+}
+
+/**
+ * Full simulation gate for one profile: everything the candidate sees
+ * between the welcome screen and the start confirmation. `detail` is the
+ * ordinary profile detail (the same engine payload the mock-test
+ * instructions screen consumes), extended with simulator-only facts.
+ */
+export interface CbtSimulatorProfileDetail {
+  code: string
+  welcome: CbtSimulatorWelcome
+  patternFacts: CbtSimulatorFact[]
+  timeAndMarksFacts: CbtSimulatorFact[]
+  /** The profile's own instruction list (frozen, official-pattern text). */
+  instructions: string[]
+  detail: CbtProfileDetailResponse
+}
+
+/* ------------------------------------------------------------------ */
+/* System compatibility check (Prompt 17 pre-exam step).               */
+/* ------------------------------------------------------------------ */
+
+/** Raw capabilities probed in the browser. */
+export interface CbtSystemCheckFacts {
+  viewportWidth: number
+  viewportHeight: number
+  online: boolean
+  cookiesEnabled: boolean
+  storageWritable: boolean
+  /** Local-clock offset vs the server clock, seconds; null when unknown. */
+  clockSkewSec: number | null
+  /** False until the clock probe has finished (successfully or not). */
+  clockProbed: boolean
+  /** Modern layout engine detected (CSS grid + flexbox). */
+  modernLayout: boolean
+}
+
+export type CbtSystemCheckStatus = 'pass' | 'warn' | 'fail'
+
+export interface CbtSystemCheckResult {
+  id:
+    | 'viewport'
+    | 'connectivity'
+    | 'cookies'
+    | 'storage'
+    | 'clock-sync'
+    | 'browser'
+  label: string
+  status: CbtSystemCheckStatus
+  detail: string
+  /** Fail on this check blocks the start; warnings do not. */
+  required: boolean
+}
+
+export interface CbtSystemCheckReport {
+  checks: CbtSystemCheckResult[]
+  /** False when any required check failed. */
+  canStart: boolean
+  /** True while any check is still unresolved (null facts). */
+  pending: boolean
+}
+
 export interface CbtReviewQuestion {
   id: string
   number: number

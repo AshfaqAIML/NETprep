@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   Clock,
   FileQuestion,
+  MonitorPlay,
   RotateCcw,
   ShieldCheck,
   Timer,
@@ -718,6 +719,33 @@ export function MockTestsView() {
         </p>
       </div>
 
+      <section className="mb-8">
+        <button
+          type="button"
+          onClick={() => navigate('cbt-simulator')}
+          className="group flex w-full flex-wrap items-center justify-between gap-3 rounded-lg border border-blue-200 bg-gradient-to-r from-blue-50 to-indigo-50 px-5 py-4 text-left transition-colors hover:border-blue-400"
+        >
+          <span className="flex items-center gap-3">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-blue-900 text-white">
+              <MonitorPlay className="h-5 w-5" />
+            </span>
+            <span>
+              <span className="block text-sm font-semibold text-slate-900">
+                NETPrep CBT Simulator — exam-centre-style full-length practice
+              </span>
+              <span className="block text-xs text-slate-600">
+                Candidate welcome screen, examination instructions, system
+                compatibility check and a start confirmation before the same
+                timed engine takes over.
+              </span>
+            </span>
+          </span>
+          <span className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-900">
+            Open simulator
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+          </span>
+        </button>
+      </section>
       <section aria-labelledby="cbt-catalogue-heading" className="mb-12">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <div>

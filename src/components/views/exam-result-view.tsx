@@ -61,6 +61,7 @@ import { cn } from '@/lib/utils'
 import {
   clearCbtRoute,
   clearExamHash,
+  cbtOriginLabel,
   readCbtOrigin,
 } from '@/lib/cbt/client'
 import {
@@ -407,7 +408,7 @@ export function ExamResultView() {
               className="gap-1.5 rounded-none"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              Back to {readCbtOrigin() === 'practice-tests' ? 'Practice Tests' : readCbtOrigin() === 'exam-dashboard' ? 'Exam Dashboard' : 'Mock Tests'}
+              Back to {cbtOriginLabel(readCbtOrigin())}
             </Button>
           </div>
         </div>
@@ -489,7 +490,7 @@ export function ExamResultView() {
               className="gap-1.5 rounded-none"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              Back to {readCbtOrigin() === 'practice-tests' ? 'Practice Tests' : readCbtOrigin() === 'exam-dashboard' ? 'Exam Dashboard' : 'Mock Tests'}
+              Back to {cbtOriginLabel(readCbtOrigin())}
             </Button>
             <Button
               size="sm"

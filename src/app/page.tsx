@@ -18,6 +18,7 @@ import { PracticeView } from '@/components/views/practice-view'
 import { PracticeTestsView } from '@/components/views/practice-tests-view'
 import { PyqsView } from '@/components/views/pyqs-view'
 import { MockTestsView } from '@/components/views/mock-tests-view'
+import { CbtSimulatorView } from '@/components/views/simulator-view'
 import { MockTestRunnerView } from '@/components/views/mock-test-runner-view'
 import { MockTestResultView } from '@/components/views/mock-test-result-view'
 import { ExamInstructionsView } from '@/components/views/exam-instructions-view'
@@ -199,6 +200,8 @@ function ViewRouter({ view }: { view: string }) {
       return <PyqsView />
     case 'mock-tests':
       return <MockTestsView />
+    case 'cbt-simulator':
+      return <CbtSimulatorView />
     case 'mock-test-runner':
       return <MockTestRunnerView />
     case 'mock-test-result':
