@@ -8,6 +8,7 @@ import type {
   CbtHistoryEntry,
   CbtProfileDetailResponse,
   CbtResult,
+  CbtResultAnalytics,
   CbtStartResponse,
   CbtSubmitResponse,
 } from '@/lib/cbt/types'
@@ -186,6 +187,20 @@ export const api = {
     fetchJson<{ result: CbtResult }>(
       `/api/exams/attempts/${encodeURIComponent(attemptId)}/result`,
     ),
+  /** Advanced per-attempt analysis (Prompt 16), release-gated like the result. */
+  examAttemptAnalysis: (attemptId: string) =>
+    fetchJson<{ analytics: CbtResultAnalytics }>(
+      `/api/exams/attempts/${encodeURIComponent(attemptId)}/analysis`,
+    ),
+  /** File a defect report from the result review screen (Prompt 16). */
+  reportExamQuestion: (
+    attemptId: string,
+    body: { questionId: string; category: string; detail?: string },
+  ) =>
+    fetchJson<{ report: { id: string; status: string; category: string } }>(
+      `/api/exams/attempts/${encodeURIComponent(attemptId)}/report`,
+      { method: 'POST', body: JSON.stringify(body) },
+    ),
 
   // Candidate dashboard and examination history (Prompt 15)
   examDashboard: () =>
@@ -309,6 +324,23 @@ export const api = {
   adminReports: () => fetchJson<any>('/api/admin/reports'),
   adminUpdateReport: (id: string, status: string) =>
     fetchJson<any>(`/api/admin/reports`, { method: 'PATCH', body: JSON.stringify({ id, status }) }),
+
+  // Candidate defect reports (Prompt 16)
+  adminDefectReports: (params?: { status?: string; questionId?: string }) => {
+    const qs = new URLSearchParams()
+    if (params?.status) qs.set('status', params.status)
+    if (params?.questionId) qs.set('questionId', params.questionId)
+    const suffix = qs.toString() ? `?${qs.toString()}` : ''
+    return fetchJson<any>(`/api/admin/qbank/defect-reports${suffix}`)
+  },
+  adminResolveDefectReport: (
+    id: string,
+    body: { status: 'resolved' | 'dismissed'; resolution?: string },
+  ) =>
+    fetchJson<any>(`/api/admin/qbank/defect-reports/${encodeURIComponent(id)}/resolve`, {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
 
   // Question-bank expansion pipeline (Prompt 13)
   expansionCatalog: () => fetchJson<any>('/api/admin/qbank/expansion/catalog'),

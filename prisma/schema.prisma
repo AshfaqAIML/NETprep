@@ -411,6 +411,7 @@ model Question {
   attempts             Attempt[]
   translations         QuestionTranslation[]
   revisions            QuestionRevision[]
+  defectReports        QuestionDefectReport[]
   createdAt            DateTime              @default(now())
   updatedAt            DateTime              @updatedAt
 
@@ -1139,5 +1140,39 @@ model GenerationCandidate {
 
   @@unique([batchId, ordinal])
   @@index([status])
+  @@index([questionId])
+}
+
+// ---------------------------------------------------------------------------
+// Candidate defect reports (Prompt 16 — revision workflow).
+//
+// Filed from the result review screen by the candidate who received the
+// question. The report is metadata only: it never mutates the frozen
+// attempt snapshot or the stored result (result immutability), it routes
+// editorial attention to the live bank row. The referenced question may
+// later be revised or retired by the editorial workflow — the report keeps
+// its own snapshot of what was complained about for auditability.
+// ---------------------------------------------------------------------------
+
+model QuestionDefectReport {
+  id            String    @id @default(cuid())
+  userId        String
+  questionId    String // live bank row the candidate saw
+  question      Question  @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  questionCode  String? // editorial code if known at report time
+  attemptId     String? // frozen attempt the question was delivered in
+  profileCode   String? // exam/profile or managed start code
+  category      String // wrong_answer | typo | ambiguous | outdated | broken_image | broken_code | other
+  detail        String    @default("")
+  questionText  String    @default("") // snapshot of the text as delivered
+  status        String    @default("open") // open | resolved | dismissed
+  resolution    String?
+  resolvedBy    String?
+  resolvedAt    DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@unique([userId, questionId, attemptId])
+  @@index([status, createdAt])
   @@index([questionId])
 }

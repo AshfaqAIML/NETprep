@@ -1917,3 +1917,90 @@ bun run build                               # compiled; all 3 routes present
   registrations; there is no partial-draft exam state by design.
 - No cross-candidate percentile comparisons (self-referential figures).
 - docs/cbt/27-candidate-dashboard.md is the deliverable report.
+
+## Task ID: 28 — Prompt 16: advanced result analysis and solution analytics
+
+**Date:** 2026-12-15
+
+### What was requested (Prompt 16, from CBT NET & GATE.pdf, pp. 43–45)
+The full examination result and analysis experience: result summary (already
+present from Prompt 8), question-by-question analysis including question
+source and difficulty, release-policy-gated answer reveal, advanced
+analytics (topic/unit/difficulty/type performance, time per question,
+attempt-vs-accuracy, strength/weakness classification, historical progress,
+previous-attempt comparison), charts (performance over time, subject bars,
+accuracy distribution, attempt distribution, time allocation, topic
+proficiency), and a revision workflow (bookmark, report defective questions,
+review wrong answers, personal revision lists, restart similar practice) —
+all while maintaining result immutability, score auditability and
+privacy-safe (non-fabricated) comparisons.
+
+### Changes
+- prisma/schema.prisma + migrations 20261215043803_defect_reports and
+  20261215051002_defect_report_question_relation: QuestionDefectReport
+  (user, question relation, attempt, category, detail, delivered-text
+  snapshot, status open/resolved/dismissed, resolution + audit fields).
+- src/lib/cbt/types.ts: topicId/isPYQ/pyqYear on CbtAttemptQuestion and
+  CbtReviewQuestion (null-tolerant for legacy snapshots) + the
+  CbtResultAnalytics contract (topic/unit/difficulty/section rollups, time
+  allocation, classification, comparison, historical progress, defect
+  request types).
+- src/lib/cbt/paper-builder.ts + attempt.ts: freeze source metadata at
+  attempt build; thread through buildResult review rows.
+- src/lib/cbt/result-analytics.ts (new): pure rollups (proficiency with
+  half-credit partials, ≥3-question engagement gate, strength ≥70% /
+  weakness ≤50%, easy→hard ordering, attempt-rate vs accuracy, time
+  allocation) + getResultAnalysis (reuses getAttemptResult as the
+  ownership/release gate; self-comparison excludes the current row by id)
+  + fileDefectReport (delivered-question validation, upsert per
+  user/question/attempt, questionCode lookup, audit event).
+- API: GET /api/exams/attempts/[id]/analysis; POST .../[id]/report;
+  staff GET /api/admin/qbank/defect-reports + POST .../[id]/resolve
+  (qbank.read / qbank.review, audited).
+- src/lib/api.ts: examAttemptAnalysis, reportExamQuestion,
+  adminDefectReports, adminResolveDefectReport.
+- exam-result-view.tsx: difficulty/source/reported badges per row; topic +
+  source·difficulty cells; per-question Bookmark / Add to revision list /
+  Practice similar / Report defective actions with dialog; new Advanced
+  analysis panel (strengths & weaknesses chips with engagement note,
+  vs-previous card with exact deltas, performance-over-time line chart,
+  difficulty bars, per-section attempt distribution, time allocation,
+  topic proficiency bars, attempt-vs-accuracy table, privacy note,
+  practice-weakest-topic deep link).
+- admin-view.tsx + admin-defect-reports.tsx (new): "Defect Reports" tab
+  with status filters, bank-row context and resolve/dismiss triage.
+
+### Bugs the verifier caught before they could ship
+- The previous-attempts query matched the attempt's own row (startedAt <
+  its own submittedAt), so a first attempt counted itself as its
+  predecessor — fixed by excluding the current row by id.
+- First draft of the analysis panel referenced `analysis` instead of the
+  `analytics` prop (caught by tsc).
+- Audit entityType needed the canonical 'Question' spelling.
+
+### Verification (final gates)
+```
+bun test tests/unit/cbt-result-analytics.test.ts  # 7/7
+bun test tests/unit/                              # 406 pass / 0 fail
+bun scripts/verify-cbt-result-analytics.ts        # 41/41 checks passed
+bun scripts/verify-cbt-dashboard.ts               # 79/79
+bun scripts/verify-cbt-flow.ts                    # 82 passed
+bun scripts/verify-cbt-scoring.ts                 # 182 passed
+bun scripts/verify-cbt-session.ts                 # 38 passed
+bun scripts/verify-cbt-interface.ts               # 42 passed
+bun scripts/verify-cbt-data-foundation.ts         # 77 passed
+bun scripts/verify-exam-builder.ts                # 75/75
+bun scripts/verify-expansion-pipeline.ts          # 48/48
+bun scripts/verify-qbank-admin.ts                 # 42 passed
+npx tsc --noEmit                                  # src/ clean
+npx eslint <changed files>                        # clean
+bun run build                                     # compiled; routes present
+```
+
+### Not claimed
+- No cohort comparisons, percentile, AIR or official cut-off estimation —
+  comparisons are strictly self-referential and the UI disclaims it.
+- Legacy core bookmark storage keeps its existing conventions (incl.
+  demo-user mode); CBT defect reports are properly per-user.
+- "Practice similar" deep links only for topics with a bank topic id.
+- docs/cbt/28-result-analytics.md is the deliverable report.

@@ -6,18 +6,47 @@ import {
   ArrowLeft,
   Award,
   BarChart3,
+  Bookmark,
+  BookmarkCheck,
   CheckCircle2,
   ChevronDown,
   ChevronUp,
   Clock,
+  Flag,
+  GraduationCap,
+  ListChecks,
   RotateCcw,
+  ShieldCheck,
   Target,
+  TrendingDown,
+  TrendingUp,
   XCircle,
 } from 'lucide-react'
+import {
+  Bar,
+  BarChart,
+  CartesianGrid,
+  Cell,
+  Legend,
+  Line,
+  LineChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Markdown } from '@/components/shared/markdown'
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog'
 import { CbtLanguageToggle, useCbtLanguage } from '@/components/cbt/language-toggle'
 import {
   CbtAnswerOptions,
@@ -43,10 +72,12 @@ import {
 import type {
   CbtPaperPerformance,
   CbtResult,
+  CbtResultAnalytics,
   CbtReviewQuestion,
   CbtUnitPerformance,
 } from '@/lib/cbt/types'
 import type { ExamLanguage, QuestionOutcome } from '@/lib/exam/types'
+import { toast } from 'sonner'
 
 type ReviewFilter = 'all' | 'correct' | 'incorrect' | 'unanswered' | 'marked'
 
@@ -57,6 +88,35 @@ const OUTCOME_LABEL: Record<QuestionOutcome, string> = {
   unanswered: 'Unanswered',
   'dropped-bonus': 'Dropped — bonus',
   dropped: 'Dropped',
+}
+
+const DEFECT_CATEGORIES = [
+  { value: 'wrong_answer', label: 'Wrong answer key' },
+  { value: 'typo', label: 'Typo / wording' },
+  { value: 'ambiguous', label: 'Ambiguous options' },
+  { value: 'outdated', label: 'Outdated content' },
+  { value: 'broken_image', label: 'Broken image' },
+  { value: 'broken_code', label: 'Broken code snippet' },
+  { value: 'other', label: 'Other' },
+] as const
+
+function sourceLabel(question: CbtReviewQuestion): string {
+  if (question.isPYQ == null) return 'NETPrep bank'
+  if (question.isPYQ) {
+    return question.pyqYear ? `PYQ ${question.pyqYear}` : 'Previous year question'
+  }
+  return 'NETPrep original'
+}
+
+function difficultyTone(difficulty?: string | null): string {
+  switch (difficulty) {
+    case 'easy':
+      return 'border-emerald-300 bg-emerald-50 text-emerald-800'
+    case 'hard':
+      return 'border-red-300 bg-red-50 text-red-800'
+    default:
+      return 'border-amber-300 bg-amber-50 text-amber-800'
+  }
 }
 
 function outcomeTone(outcome: QuestionOutcome): string {
@@ -117,6 +177,42 @@ export function ExamResultView() {
   const [reloadKey, setReloadKey] = React.useState(0)
   const [filter, setFilter] = React.useState<ReviewFilter>('all')
   const [expanded, setExpanded] = React.useState<Set<string>>(new Set())
+  // --- Prompt 16: analysis + revision workflow state ---
+  const [analysis, setAnalysis] = React.useState<CbtResultAnalytics | null>(null)
+  const [bookmarkedIds, setBookmarkedIds] = React.useState<Set<string>>(new Set())
+  const [revisionIds, setRevisionIds] = React.useState<Set<string>>(new Set())
+  const [reportedIds, setReportedIds] = React.useState<Set<string>>(new Set())
+  const [reportQuestionId, setReportQuestionId] = React.useState<string | null>(null)
+  const [reportCategory, setReportCategory] = React.useState<string>('wrong_answer')
+  const [reportDetail, setReportDetail] = React.useState('')
+  const [reportSubmitting, setReportSubmitting] = React.useState(false)
+
+  // Question bookmarks + revision lists, so the review rows can toggle them.
+  React.useEffect(() => {
+    let cancelled = false
+    api
+      .bookmarks()
+      .then((response) => {
+        if (cancelled) return
+        const questions = (response.bookmarks as Array<{
+          itemType: string
+          itemId: string
+          folder: string
+        }>).filter((row) => row.itemType === 'question')
+        setBookmarkedIds(new Set(questions.map((row) => row.itemId)))
+        setRevisionIds(
+          new Set(
+            questions
+              .filter((row) => row.folder === 'Revise Later')
+              .map((row) => row.itemId),
+          ),
+        )
+      })
+      .catch(() => {})
+    return () => {
+      cancelled = true
+    }
+  }, [])
 
   React.useEffect(() => {
     if (!attemptId) {
@@ -128,12 +224,23 @@ export function ExamResultView() {
     let cancelled = false
     setLoading(true)
     setError(null)
+    setAnalysis(null)
     api
       .examResult(attemptId)
       .then((response) => {
         if (cancelled) return
         setResult(response.result)
         setLoading(false)
+        // The analysis bundle rides along once the result is releasable;
+        // a withheld release (423) simply leaves it hidden.
+        api
+          .examAttemptAnalysis(attemptId)
+          .then((analysisResponse) => {
+            if (!cancelled) setAnalysis(analysisResponse.analytics)
+          })
+          .catch(() => {
+            if (!cancelled) setAnalysis(null)
+          })
       })
       .catch((loadError: unknown) => {
         if (cancelled) return
@@ -170,6 +277,92 @@ export function ExamResultView() {
       return next
     })
   }, [])
+
+  // --- Prompt 16 revision workflow actions ---
+
+  const toggleQuestionBookmark = React.useCallback(async (questionId: string) => {
+    try {
+      const response = await api.toggleBookmark({
+        itemType: 'question',
+        itemId: questionId,
+      })
+      setBookmarkedIds((current) => {
+        const next = new Set(current)
+        if (response.bookmarked) next.add(questionId)
+        else next.delete(questionId)
+        return next
+      })
+      toast[response.bookmarked ? 'success' : 'message'](
+        response.bookmarked ? 'Question bookmarked' : 'Bookmark removed',
+      )
+    } catch {
+      toast.error('The bookmark could not be saved')
+    }
+  }, [])
+
+  const addToRevisionList = React.useCallback(async (questionId: string) => {
+    if (revisionIds.has(questionId)) {
+      toast.message('Already on your revision list')
+      return
+    }
+    try {
+      const response = await api.toggleBookmark({
+        itemType: 'question',
+        itemId: questionId,
+        folder: 'Revise Later',
+        note: 'Added from exam review',
+      })
+      if (response.bookmarked) {
+        setRevisionIds((current) => new Set(current).add(questionId))
+        setBookmarkedIds((current) => new Set(current).add(questionId))
+        toast.success('Added to your revision list')
+      } else {
+        // A bookmark existed in another folder and was toggled off.
+        setBookmarkedIds((current) => {
+          const next = new Set(current)
+          next.delete(questionId)
+          return next
+        })
+        toast.message('Removed the existing bookmark')
+      }
+    } catch {
+      toast.error('The revision list could not be updated')
+    }
+  }, [revisionIds])
+
+  const practiceSimilar = React.useCallback(
+    (topicId: string | null, topicName: string) => {
+      if (topicId) {
+        navigate('practice', { topicId })
+      } else {
+        toast.message(`Practice for "${topicName}" is not mapped yet`)
+      }
+    },
+    [navigate],
+  )
+
+  const submitDefectReport = React.useCallback(async () => {
+    if (!result || !reportQuestionId) return
+    setReportSubmitting(true)
+    try {
+      await api.reportExamQuestion(result.attemptId, {
+        questionId: reportQuestionId,
+        category: reportCategory,
+        detail: reportDetail,
+      })
+      setReportedIds((current) => new Set(current).add(reportQuestionId))
+      toast.success('Report filed — our question team will review it')
+      setReportQuestionId(null)
+      setReportDetail('')
+      setReportCategory('wrong_answer')
+    } catch (reportError) {
+      toast.error(
+        reportError instanceof Error ? reportError.message : 'The report could not be filed',
+      )
+    } finally {
+      setReportSubmitting(false)
+    }
+  }, [result, reportQuestionId, reportCategory, reportDetail])
 
   if (loading) {
     return (
@@ -602,6 +795,13 @@ export function ExamResultView() {
           </section>
         )}
 
+        {analysis && (
+          <ResultAnalyticsPanel
+            analytics={analysis}
+            onPracticeTopic={practiceSimilar}
+          />
+        )}
+
         <section className="border border-slate-300 bg-white">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-300 px-4 py-3">
             <div>
@@ -609,7 +809,8 @@ export function ExamResultView() {
                 Question review
               </h2>
               <p className="mt-0.5 text-[11px] text-slate-500">
-                Answer keys and explanations are shown after submission.
+                Answer keys and explanations are shown after the applicable
+                release policy permits the result.
               </p>
             </div>
             <div className="flex flex-wrap gap-1.5">
@@ -672,6 +873,33 @@ export function ExamResultView() {
                           >
                             {OUTCOME_LABEL[question.outcome]}
                           </Badge>
+                          {question.difficulty && (
+                            <Badge
+                              variant="outline"
+                              className={cn(
+                                'rounded-none text-[10px] capitalize',
+                                difficultyTone(question.difficulty),
+                              )}
+                            >
+                              {question.difficulty}
+                            </Badge>
+                          )}
+                          {question.isPYQ != null && (
+                            <Badge
+                              variant="outline"
+                              className="rounded-none border-slate-400 text-[10px] text-slate-600"
+                            >
+                              {sourceLabel(question)}
+                            </Badge>
+                          )}
+                          {reportedIds.has(question.id) && (
+                            <Badge
+                              variant="outline"
+                              className="rounded-none border-blue-300 bg-blue-50 text-[10px] text-blue-800"
+                            >
+                              Reported
+                            </Badge>
+                          )}
                           <span className="text-[11px] text-slate-500">
                             {question.sectionName} ·{' '}
                             {responseTypeLabel(question.responseType)} ·{' '}
@@ -732,7 +960,7 @@ export function ExamResultView() {
                           }}
                         />
 
-                        <div className="mt-4 grid gap-2 border border-slate-300 bg-white p-3 text-xs sm:grid-cols-2">
+                        <div className="mt-4 grid gap-2 border border-slate-300 bg-white p-3 text-xs sm:grid-cols-3">
                           <div>
                             <div className="font-semibold uppercase tracking-wider text-slate-500">
                               Your answer
@@ -781,6 +1009,28 @@ export function ExamResultView() {
                               {formatClock(question.timeSpentSec)}
                             </div>
                           </div>
+                          <div>
+                            <div className="font-semibold uppercase tracking-wider text-slate-500">
+                              Topic
+                            </div>
+                            <div className="mt-1 text-slate-800">
+                              {question.topicName ??
+                                question.unitName ??
+                                question.syllabusUnitName ??
+                                '—'}
+                            </div>
+                          </div>
+                          <div>
+                            <div className="font-semibold uppercase tracking-wider text-slate-500">
+                              Source · difficulty
+                            </div>
+                            <div className="mt-1 text-slate-800">
+                              {sourceLabel(question)} ·{' '}
+                              <span className="capitalize">
+                                {question.difficulty ?? 'unlabelled'}
+                              </span>
+                            </div>
+                          </div>
                         </div>
 
                         {localizedExplanation && (
@@ -793,6 +1043,67 @@ export function ExamResultView() {
                             </div>
                           </div>
                         )}
+
+                        {/* Prompt 16 revision workflow */}
+                        <div className="mt-3 flex flex-wrap items-center gap-2">
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            className="h-7 gap-1.5 rounded-none px-2 text-[11px]"
+                            onClick={() => toggleQuestionBookmark(question.id)}
+                          >
+                            {bookmarkedIds.has(question.id) ? (
+                              <>
+                                <BookmarkCheck className="h-3 w-3 text-emerald-700" />
+                                Bookmarked
+                              </>
+                            ) : (
+                              <>
+                                <Bookmark className="h-3 w-3" />
+                                Bookmark
+                              </>
+                            )}
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            className="h-7 gap-1.5 rounded-none px-2 text-[11px]"
+                            onClick={() => addToRevisionList(question.id)}
+                          >
+                            <ListChecks className="h-3 w-3" />
+                            {revisionIds.has(question.id)
+                              ? 'On revision list'
+                              : 'Add to revision list'}
+                          </Button>
+                          {question.topicId && (
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              className="h-7 gap-1.5 rounded-none px-2 text-[11px]"
+                              onClick={() =>
+                                practiceSimilar(
+                                  question.topicId ?? null,
+                                  question.topicName ?? 'this topic',
+                                )
+                              }
+                            >
+                              <GraduationCap className="h-3 w-3" />
+                              Practice similar
+                            </Button>
+                          )}
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            className="h-7 gap-1.5 rounded-none px-2 text-[11px] text-red-800 hover:text-red-900"
+                            disabled={reportedIds.has(question.id)}
+                            onClick={() => setReportQuestionId(question.id)}
+                          >
+                            <Flag className="h-3 w-3" />
+                            {reportedIds.has(question.id)
+                              ? 'Reported'
+                              : 'Report defective'}
+                          </Button>
+                        </div>
                       </div>
                     )}
                   </article>
@@ -809,6 +1120,77 @@ export function ExamResultView() {
           <span>Submitted {dateTimeLabel(result.submittedAt)}</span>
         </div>
       </main>
+
+      {/* Prompt 16: report-defective-question dialog */}
+      <Dialog
+        open={reportQuestionId !== null}
+        onOpenChange={(open) => {
+          if (!open) {
+            setReportQuestionId(null)
+            setReportDetail('')
+            setReportCategory('wrong_answer')
+          }
+        }}
+      >
+        <DialogContent className="max-w-lg rounded-none border border-slate-300 bg-white text-slate-900">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2 text-base">
+              <Flag className="h-4 w-4 text-red-700" />
+              Report a defective question
+            </DialogTitle>
+            <DialogDescription className="text-xs text-slate-600">
+              Your report goes to the NETPrep question team. The examination,
+              its result and your score are never modified — the report only
+              flags the bank question for editorial review.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-3">
+            <div className="grid grid-cols-2 gap-2">
+              {DEFECT_CATEGORIES.map((category) => (
+                <button
+                  key={category.value}
+                  type="button"
+                  onClick={() => setReportCategory(category.value)}
+                  className={cn(
+                    'border px-2.5 py-1.5 text-left text-[11px] font-medium outline-none transition-colors',
+                    reportCategory === category.value
+                      ? 'border-slate-900 bg-slate-900 text-white'
+                      : 'border-slate-300 bg-white text-slate-700 hover:border-slate-500',
+                  )}
+                >
+                  {category.label}
+                </button>
+              ))}
+            </div>
+            <textarea
+              value={reportDetail}
+              onChange={(event) => setReportDetail(event.target.value)}
+              placeholder="Optional detail — what exactly looks wrong?"
+              rows={3}
+              className="w-full border border-slate-300 px-3 py-2 text-xs text-slate-800 outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
+            />
+          </div>
+          <DialogFooter>
+            <Button
+              variant="outline"
+              size="sm"
+              className="rounded-none"
+              onClick={() => setReportQuestionId(null)}
+            >
+              Cancel
+            </Button>
+            <Button
+              size="sm"
+              className="gap-1.5 rounded-none bg-slate-900 text-white hover:bg-slate-800"
+              disabled={reportSubmitting}
+              onClick={submitDefectReport}
+            >
+              <Flag className="h-3.5 w-3.5" />
+              {reportSubmitting ? 'Filing…' : 'File report'}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   )
 }
@@ -928,5 +1310,383 @@ function PerformanceTable({
         </tbody>
       </table>
     </div>
+  )
+}
+
+// ---------------------------------------------------------------------------
+// Prompt 16: advanced analytics panel
+// ---------------------------------------------------------------------------
+
+const ANALYSIS_COLORS = {
+  correct: '#047857',
+  partial: '#b45309',
+  incorrect: '#b91c1c',
+  unanswered: '#94a3b8',
+}
+
+function AnalysisChartFrame({
+  title,
+  description,
+  children,
+}: {
+  title: string
+  description: string
+  children: React.ReactNode
+}) {
+  return (
+    <div className="border border-slate-300 bg-white p-3">
+      <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-700">
+        {title}
+      </h3>
+      <p className="mt-0.5 text-[11px] leading-4 text-slate-500">{description}</p>
+      <div className="mt-3 h-52 w-full">{children}</div>
+    </div>
+  )
+}
+
+function ResultAnalyticsPanel({
+  analytics,
+  onPracticeTopic,
+}: {
+  analytics: CbtResultAnalytics
+  onPracticeTopic: (topicId: string | null, topicName: string) => void
+}) {
+  const progressData = analytics.historicalProgress.map((point, index) => ({
+    name: `#${index + 1}`,
+    label: point.examName,
+    percent: Math.round(point.percent),
+    accuracy: Math.round(point.accuracy),
+  }))
+
+  const difficultyData = analytics.difficulties.map((row) => ({
+    name: row.difficulty.charAt(0).toUpperCase() + row.difficulty.slice(1),
+    accuracy: Math.round(row.accuracy),
+    'attempt rate': Math.round(row.attemptRate),
+  }))
+
+  const sectionData = analytics.sections.map((section) => ({
+    name: section.sectionName,
+    correct: section.correct,
+    attempted: section.attempted - section.correct,
+    skipped: section.questions - section.attempted,
+  }))
+
+  const timeData = analytics.timeAllocation.bySection.map((section) => ({
+    name: section.sectionName,
+    minutes: Math.round(section.totalSec / 60),
+    avgSec: section.avgSec,
+  }))
+
+  const topicData = analytics.topics
+    .slice(0, 10)
+    .map((topic) => ({
+      name:
+        topic.topicName.length > 26
+          ? `${topic.topicName.slice(0, 25)}…`
+          : topic.topicName,
+      accuracy: Math.round(topic.accuracy),
+      questions: topic.questions,
+    }))
+
+  const weakest = analytics.topics.find(
+    (topic) => topic.classification === 'weakness' && topic.topicId,
+  )
+  const vsPrevious = analytics.comparison.vsPrevious
+  const percentDelta = vsPrevious.percentDelta
+
+  return (
+    <section className="border border-slate-300 bg-white">
+      <div className="border-b border-slate-300 px-4 py-3">
+        <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-700">
+          Advanced analysis
+        </h2>
+        <p className="mt-0.5 text-[11px] text-slate-500">
+          {analytics.comparison.privacyNote}
+        </p>
+      </div>
+
+      {/* Strength / weakness classification + self comparison */}
+      <div className="grid gap-3 border-b border-slate-200 p-4 lg:grid-cols-2">
+        <div className="border border-slate-200 p-3">
+          <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+            Strengths
+          </div>
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {analytics.classification.strengths.length > 0 ? (
+              analytics.classification.strengths.map((name) => (
+                <Badge
+                  key={name}
+                  variant="outline"
+                  className="rounded-none border-emerald-300 bg-emerald-50 text-[10px] text-emerald-800"
+                >
+                  <CheckCircle2 className="mr-1 h-3 w-3" />
+                  {name}
+                </Badge>
+              ))
+            ) : (
+              <span className="text-[11px] text-slate-400">
+                None classified yet
+              </span>
+            )}
+          </div>
+          <div className="mt-3 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+            Weaknesses
+          </div>
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {analytics.classification.weaknesses.length > 0 ? (
+              analytics.classification.weaknesses.map((name) => (
+                <Badge
+                  key={name}
+                  variant="outline"
+                  className="rounded-none border-red-300 bg-red-50 text-[10px] text-red-800"
+                >
+                  <AlertTriangle className="mr-1 h-3 w-3" />
+                  {name}
+                </Badge>
+              ))
+            ) : (
+              <span className="text-[11px] text-slate-400">
+                None classified yet
+              </span>
+            )}
+          </div>
+          <p className="mt-3 text-[10px] leading-4 text-slate-500">
+            {analytics.classification.note}
+          </p>
+          {weakest && (
+            <Button
+              size="sm"
+              variant="outline"
+              className="mt-3 gap-1.5 rounded-none text-[11px]"
+              onClick={() => onPracticeTopic(weakest.topicId, weakest.topicName)}
+            >
+              <GraduationCap className="h-3.5 w-3.5" />
+              Practice “{weakest.topicName}”
+            </Button>
+          )}
+        </div>
+
+        <div className="border border-slate-200 p-3">
+          <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+            Versus your previous attempts
+          </div>
+          <p className="mt-1.5 text-[11px] leading-5 text-slate-600">
+            {vsPrevious.note}
+          </p>
+          {percentDelta != null && (
+            <div className="mt-2 flex items-center gap-2">
+              <Badge
+                variant="outline"
+                className={cn(
+                  'gap-1 rounded-none',
+                  percentDelta >= 0
+                    ? 'border-emerald-300 bg-emerald-50 text-emerald-800'
+                    : 'border-red-300 bg-red-50 text-red-700',
+                )}
+              >
+                {percentDelta >= 0 ? (
+                  <TrendingUp className="h-3 w-3" />
+                ) : (
+                  <TrendingDown className="h-3 w-3" />
+                )}
+                {percentDelta >= 0 ? '+' : ''}
+                {Math.round(percentDelta)} points vs previous
+              </Badge>
+            </div>
+          )}
+          {analytics.previousAttempts.length > 0 && (
+            <table className="mt-3 w-full text-left text-[11px]">
+              <thead className="text-[10px] uppercase tracking-wider text-slate-500">
+                <tr>
+                  <th className="py-1 font-semibold">Attempt</th>
+                  <th className="py-1 font-semibold">Score %</th>
+                  <th className="py-1 font-semibold">Accuracy</th>
+                  <th className="py-1 font-semibold">Delta</th>
+                </tr>
+              </thead>
+              <tbody>
+                {analytics.previousAttempts.slice(-4).map((previous) => (
+                  <tr key={previous.attemptId} className="border-t border-slate-100">
+                    <td className="py-1 text-slate-600">
+                      {new Date(previous.submittedAt).toLocaleDateString()}
+                    </td>
+                    <td className="py-1 tabular-nums text-slate-800">
+                      {Math.round(previous.percent)}%
+                    </td>
+                    <td className="py-1 tabular-nums text-slate-800">
+                      {previous.accuracy != null ? `${Math.round(previous.accuracy)}%` : '—'}
+                    </td>
+                    <td
+                      className={cn(
+                        'py-1 tabular-nums font-semibold',
+                        previous.percentDelta >= 0 ? 'text-emerald-700' : 'text-red-700',
+                      )}
+                    >
+                      {previous.percentDelta >= 0 ? '+' : ''}
+                      {Math.round(previous.percentDelta)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </div>
+      </div>
+
+      {/* Charts */}
+      <div className="grid gap-3 p-4 lg:grid-cols-2">
+        <AnalysisChartFrame
+          title="Performance over time"
+          description="Your released attempts across all examinations (self-comparison)."
+        >
+          {progressData.length >= 2 ? (
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart data={progressData} margin={{ top: 4, right: 8, left: -20, bottom: 0 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                <XAxis dataKey="name" tick={{ fontSize: 10, fill: '#64748b' }} stroke="#cbd5e1" />
+                <YAxis domain={[0, 100]} tick={{ fontSize: 10, fill: '#64748b' }} stroke="#cbd5e1" unit="%" />
+                <Tooltip
+                  contentStyle={{ borderRadius: 0, fontSize: 11, border: '1px solid #cbd5e1' }}
+                  labelFormatter={(_label, payload) =>
+                    payload && payload.length > 0 ? `${payload[0].payload.label}` : ''
+                  }
+                />
+                <Legend wrapperStyle={{ fontSize: 10 }} />
+                <Line type="monotone" dataKey="percent" name="Score %" stroke="#0f766e" strokeWidth={2} dot={{ r: 3 }} />
+                <Line type="monotone" dataKey="accuracy" name="Accuracy %" stroke="#b45309" strokeWidth={2} strokeDasharray="5 3" dot={{ r: 3 }} />
+              </LineChart>
+            </ResponsiveContainer>
+          ) : (
+            <div className="flex h-full items-center justify-center text-center text-[11px] text-slate-400">
+              Submit a second examination to see your progress line.
+            </div>
+          )}
+        </AnalysisChartFrame>
+
+        <AnalysisChartFrame
+          title="Difficulty-wise performance"
+          description="Accuracy and attempt rate per difficulty band."
+        >
+          <ResponsiveContainer width="100%" height="100%">
+            <BarChart data={difficultyData} margin={{ top: 4, right: 8, left: -20, bottom: 0 }}>
+              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+              <XAxis dataKey="name" tick={{ fontSize: 10, fill: '#64748b' }} stroke="#cbd5e1" />
+              <YAxis domain={[0, 100]} tick={{ fontSize: 10, fill: '#64748b' }} stroke="#cbd5e1" unit="%" />
+              <Tooltip contentStyle={{ borderRadius: 0, fontSize: 11, border: '1px solid #cbd5e1' }} />
+              <Legend wrapperStyle={{ fontSize: 10 }} />
+              <Bar dataKey="accuracy" name="Accuracy %" fill="#0f766e" radius={[0, 0, 0, 0]} />
+              <Bar dataKey="attempt rate" name="Attempt rate %" fill="#b45309" radius={[0, 0, 0, 0]} />
+            </BarChart>
+          </ResponsiveContainer>
+        </AnalysisChartFrame>
+
+        <AnalysisChartFrame
+          title="Question attempt distribution"
+          description="Correct vs wrong vs skipped per section."
+        >
+          <ResponsiveContainer width="100%" height="100%">
+            <BarChart data={sectionData} margin={{ top: 4, right: 8, left: -20, bottom: 0 }}>
+              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+              <XAxis dataKey="name" tick={{ fontSize: 10, fill: '#64748b' }} stroke="#cbd5e1" />
+              <YAxis tick={{ fontSize: 10, fill: '#64748b' }} stroke="#cbd5e1" />
+              <Tooltip contentStyle={{ borderRadius: 0, fontSize: 11, border: '1px solid #cbd5e1' }} />
+              <Legend wrapperStyle={{ fontSize: 10 }} />
+              <Bar dataKey="correct" name="Correct" stackId="dist" fill={ANALYSIS_COLORS.correct} />
+              <Bar dataKey="attempted" name="Wrong / partial" stackId="dist" fill={ANALYSIS_COLORS.incorrect} />
+              <Bar dataKey="skipped" name="Skipped" stackId="dist" fill={ANALYSIS_COLORS.unanswered} />
+            </BarChart>
+          </ResponsiveContainer>
+        </AnalysisChartFrame>
+
+        <AnalysisChartFrame
+          title="Time allocation"
+          description="Minutes spent per section (total, all questions)."
+        >
+          <ResponsiveContainer width="100%" height="100%">
+            <BarChart data={timeData} margin={{ top: 4, right: 8, left: -20, bottom: 0 }}>
+              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+              <XAxis dataKey="name" tick={{ fontSize: 10, fill: '#64748b' }} stroke="#cbd5e1" />
+              <YAxis tick={{ fontSize: 10, fill: '#64748b' }} stroke="#cbd5e1" />
+              <Tooltip contentStyle={{ borderRadius: 0, fontSize: 11, border: '1px solid #cbd5e1' }} />
+              <Legend wrapperStyle={{ fontSize: 10 }} />
+              <Bar dataKey="minutes" name="Minutes spent" fill="#334155" radius={[0, 0, 0, 0]} />
+            </BarChart>
+          </ResponsiveContainer>
+        </AnalysisChartFrame>
+
+        <AnalysisChartFrame
+          title="Topic proficiency"
+          description="Accuracy per topic in this attempt, weakest first (partial counts half)."
+        >
+          {topicData.length > 0 ? (
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={topicData} layout="vertical" margin={{ top: 4, right: 16, left: 30, bottom: 0 }}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                <XAxis type="number" domain={[0, 100]} tick={{ fontSize: 10, fill: '#64748b' }} stroke="#cbd5e1" unit="%" />
+                <YAxis type="category" dataKey="name" width={110} tick={{ fontSize: 9, fill: '#475569' }} stroke="#cbd5e1" />
+                <Tooltip contentStyle={{ borderRadius: 0, fontSize: 11, border: '1px solid #cbd5e1' }} />
+                <Bar dataKey="accuracy" name="Accuracy %" radius={[0, 0, 0, 0]}>
+                  {topicData.map((topic, index) => (
+                    <Cell
+                      key={`${topic.name}-${index}`}
+                      fill={topic.accuracy >= 70 ? '#047857' : topic.accuracy >= 50 ? '#b45309' : '#b91c1c'}
+                    />
+                  ))}
+                </Bar>
+              </BarChart>
+            </ResponsiveContainer>
+          ) : (
+            <div className="flex h-full items-center justify-center text-center text-[11px] text-slate-400">
+              No topic labels were delivered with this paper.
+            </div>
+          )}
+        </AnalysisChartFrame>
+
+        <AnalysisChartFrame
+          title="Attempt versus accuracy"
+          description="Did you chase questions you could not convert?"
+        >
+          <table className="w-full text-left text-[11px]">
+            <thead className="text-[10px] uppercase tracking-wider text-slate-500">
+              <tr>
+                <th className="py-1 font-semibold">Section</th>
+                <th className="py-1 font-semibold">Attempted</th>
+                <th className="py-1 font-semibold">Attempt rate</th>
+                <th className="py-1 font-semibold">Accuracy</th>
+                <th className="py-1 font-semibold">Avg time</th>
+              </tr>
+            </thead>
+            <tbody>
+              {analytics.sections.map((section) => (
+                <tr key={section.sectionId} className="border-t border-slate-100">
+                  <td className="py-1.5 text-slate-700">{section.sectionName}</td>
+                  <td className="py-1.5 tabular-nums text-slate-700">
+                    {section.attempted}/{section.questions}
+                  </td>
+                  <td className="py-1.5 tabular-nums text-slate-700">
+                    {Math.round(section.attemptRate)}%
+                  </td>
+                  <td
+                    className={cn(
+                      'py-1.5 tabular-nums font-semibold',
+                      section.accuracy >= 70
+                        ? 'text-emerald-700'
+                        : section.accuracy >= 40
+                          ? 'text-amber-700'
+                          : 'text-red-700',
+                    )}
+                  >
+                    {Math.round(section.accuracy)}%
+                  </td>
+                  <td className="py-1.5 tabular-nums text-slate-700">
+                    {section.avgTimeSec}s
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </AnalysisChartFrame>
+      </div>
+    </section>
   )
 }

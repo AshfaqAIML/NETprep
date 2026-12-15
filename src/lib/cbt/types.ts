@@ -143,6 +143,11 @@ export interface CbtAttemptQuestion {
   /** Reviewed Hindi presentation; null means English fallback. */
   hindi?: CbtHindiContent | null
   difficulty?: string | null
+  /** Bank topic id, for revision-workflow deep links (Prompt 16). */
+  topicId?: string | null
+  /** Source classification frozen at attempt build time (Prompt 16). */
+  isPYQ?: boolean | null
+  pyqYear?: number | null
   negativeMarking: CbtNegativeMarking
   status: 'active' | 'dropped'
 }
@@ -462,6 +467,11 @@ export interface CbtReviewQuestion {
   /** Reviewed Hindi presentation, including explanation, after submission. */
   hindi?: CbtHindiContent | null
   difficulty?: string | null
+  /** Bank topic id for practice deep links; null on legacy snapshots. */
+  topicId?: string | null
+  /** Source classification (Prompt 16); null on legacy snapshots. */
+  isPYQ?: boolean | null
+  pyqYear?: number | null
   response: CbtResponse | null
   outcome: QuestionOutcome
   marksAwarded: number
@@ -860,4 +870,140 @@ export interface CbtCandidateDashboardResponse {
   questionTypes: CbtTypePerformance[]
   timeManagement: CbtTimeManagement
   recommendations: CbtRevisionRecommendation[]
+}
+
+// ---------------------------------------------------------------------------
+// Advanced result analysis (Prompt 16)
+//
+// The per-attempt analytics bundle. Everything is computed from the stored
+// result snapshot (frozen at submit) plus the candidate's own history —
+// self-referential by construction. There is deliberately no cohort,
+// percentile, AIR or cut-off estimation: any cross-candidate comparison
+// would require sufficiently aggregated, privacy-safe cohort data, which
+// this deployment does not fabricate.
+// ---------------------------------------------------------------------------
+
+/** Topic-level accuracy rollup for one attempt. */
+export interface CbtResultTopicRollup {
+  topicId: string | null
+  topicName: string
+  questions: number
+  correct: number
+  partial: number
+  incorrect: number
+  unanswered: number
+  /** (correct + partial/2) / questions — proficiency score 0-100. */
+  accuracy: number
+  attemptRate: number
+  avgTimeSec: number
+  classification: 'strength' | 'weakness' | 'neutral'
+}
+
+/** Unit-level accuracy rollup for one attempt (official syllabus units). */
+export interface CbtResultUnitRollup {
+  unitCode: string
+  unitName: string
+  paper: 'I' | 'II' | null
+  questions: number
+  correct: number
+  incorrect: number
+  unanswered: number
+  accuracy: number
+  marksPercent: number
+}
+
+/** Difficulty-wise performance for one attempt. */
+export interface CbtResultDifficultyRollup {
+  difficulty: string
+  questions: number
+  answered: number
+  correct: number
+  partial: number
+  incorrect: number
+  unanswered: number
+  attemptRate: number
+  accuracy: number
+  avgTimeSec: number
+}
+
+/** Section-level attempt-vs-accuracy analysis for one attempt. */
+export interface CbtResultSectionAttempt {
+  sectionId: string
+  sectionName: string
+  questions: number
+  attempted: number
+  attemptRate: number
+  correct: number
+  accuracy: number
+  avgTimeSec: number
+}
+
+/** Time allocation across the attempt (Prompt 16 charts). */
+export interface CbtResultTimeAllocation {
+  totalSec: number
+  avgSecPerQuestion: number
+  bySection: Array<{ sectionName: string; totalSec: number; avgSec: number; questions: number }>
+  byOutcome: Array<{ outcome: string; totalSec: number; avgSec: number; count: number }>
+  /** Share of total time, 0-100. */
+  slowestQuestionPctOfTime: number
+}
+
+/** One self-comparison point: this attempt vs an earlier released attempt. */
+export interface CbtResultComparisonPoint {
+  attemptId: string
+  submittedAt: string
+  percent: number
+  accuracy: number | null
+  /** This attempt minus that attempt, in percentage points. */
+  percentDelta: number
+  accuracyDelta: number | null
+}
+
+export interface CbtResultAnalytics {
+  attemptId: string
+  /** Echoes the release gate: analysis exists only when the result does. */
+  resultAvailable: true
+  topics: CbtResultTopicRollup[]
+  units: CbtResultUnitRollup[]
+  difficulties: CbtResultDifficultyRollup[]
+  sections: CbtResultSectionAttempt[]
+  timeAllocation: CbtResultTimeAllocation
+  /** Classification summary derived from the topic rollups. */
+  classification: {
+    strengths: string[]
+    weaknesses: string[]
+    note: string
+  }
+  /** Same-exam previous attempts, newest first (self-comparison only). */
+  previousAttempts: CbtResultComparisonPoint[]
+  /** All released attempts of this candidate, for the progress chart. */
+  historicalProgress: Array<{
+    attemptId: string
+    examName: string
+    submittedAt: string
+    percent: number
+    accuracy: number
+  }>
+  comparison: {
+    vsPrevious: {
+      percentDelta: number | null
+      accuracyDelta: number | null
+      note: string
+    }
+    privacyNote: string
+  }
+}
+
+/** A defect report as filed from the review screen (Prompt 16). */
+export interface CbtDefectReportRequest {
+  questionId: string
+  category:
+    | 'wrong_answer'
+    | 'typo'
+    | 'ambiguous'
+    | 'outdated'
+    | 'broken_image'
+    | 'broken_code'
+    | 'other'
+  detail?: string
 }

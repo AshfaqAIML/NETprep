@@ -278,12 +278,17 @@ function attemptQuestionFor(
     correctOptionIds: key.correctOptionIds ?? null,
     numericAnswer: key.numericAnswer ?? null,
     explanation: candidate.explanation,
+    topicId: candidate.topicId,
     topicName: candidate.topicName,
     unitName: candidate.unitName,
     syllabusUnit: candidate.syllabusUnit,
     syllabusUnitName: candidate.syllabusUnitName,
     hindi: candidate.hindi,
     difficulty: candidate.difficulty,
+    // Source classification frozen at attempt build time (Prompt 16) so the
+    // review screen can label provenance without touching the live bank.
+    isPYQ: candidate.isPYQ ?? null,
+    pyqYear: candidate.pyqYear ?? null,
     negativeMarking: negativeMarking(profile, examQuestion),
     status: 'active',
   }

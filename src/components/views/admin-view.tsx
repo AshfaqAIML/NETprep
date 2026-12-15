@@ -54,6 +54,7 @@ import { SourceBadge } from '@/components/shared/source-badge'
 import { ReviewQueue } from '@/components/views/admin-review-queue'
 import { ExpansionManager } from '@/components/views/admin-expansion'
 import { ExamBuilderManager } from '@/components/views/admin-exam-builder'
+import { DefectReportsManager } from '@/components/views/admin-defect-reports'
 import { Breadcrumbs } from '@/components/shared/states'
 import { toast } from 'sonner'
 
@@ -142,6 +143,9 @@ export function AdminView() {
           <TabsTrigger value="exam-builder" className="gap-1.5">
             <ClipboardList className="h-3.5 w-3.5" /> Exam Builder
           </TabsTrigger>
+          <TabsTrigger value="defects" className="gap-1.5">
+            <Flag className="h-3.5 w-3.5" /> Defect Reports
+          </TabsTrigger>
           <TabsTrigger value="reports" className="gap-1.5">
             <Flag className="h-3.5 w-3.5" /> Reports ({totals.openReports})
           </TabsTrigger>
@@ -178,6 +182,11 @@ export function AdminView() {
         {/* Advanced examination builder (Prompt 14) */}
         <TabsContent value="exam-builder">
           <ExamBuilderManager />
+        </TabsContent>
+
+        {/* Candidate defect reports (Prompt 16) */}
+        <TabsContent value="defects">
+          <DefectReportsManager />
         </TabsContent>
 
         {/* Reports management */}
