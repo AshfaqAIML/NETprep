@@ -23,6 +23,11 @@ import { api } from '@/lib/api'
 import { cn } from '@/lib/utils'
 import { Breadcrumbs } from '@/components/shared/states'
 import { storeCbtOrigin, storeCbtRoute, writeExamHash } from '@/lib/cbt/client'
+import {
+  asCbtTrackKey,
+  CBT_TRACK_LABELS,
+  profileMatchesTrack,
+} from '@/lib/cbt/tracks'
 import { formatClock, formatDuration } from '@/lib/cbt/status'
 import { toast } from 'sonner'
 import type {
@@ -588,6 +593,9 @@ function UnitPracticeGroup({
 
 export function MockTestsView() {
   const navigate = useAppStore((s) => s.navigate)
+  const viewParams = useAppStore((s) => s.viewParams)
+  const track = asCbtTrackKey(viewParams?.track)
+  const trackLabel = track ? CBT_TRACK_LABELS[track] : null
   const [mockTests, setMockTests] = React.useState<any[]>([])
   const [loading, setLoading] = React.useState(true)
   const [error, setError] = React.useState(false)
@@ -673,7 +681,18 @@ export function MockTestsView() {
     [],
   )
 
-  const catalogueEntries = catalogue?.entries ?? []
+  // Track filter (deep-linked /cbt/ugc-net, /cbt/gate/cs, /cbt/gate/da
+  // entry points): partition the catalogue exactly like the homepage —
+  // same family + subjectCode rules — so every surface shows the same
+  // examination set for a track.
+  const catalogueEntries = React.useMemo(() => {
+    const all = catalogue?.entries ?? []
+    return track ? all.filter((e) => profileMatchesTrack(e.profile, track)) : all
+  }, [catalogue, track])
+  const upcomingEntries = React.useMemo(() => {
+    const all = catalogue?.upcoming ?? []
+    return track ? all.filter((e) => profileMatchesTrack(e.profile, track)) : all
+  }, [catalogue, track])
   const managedByCode = React.useMemo(
     () => new Map((catalogue?.managedExams ?? []).map((card) => [card.code, card])),
     [catalogue],
@@ -764,16 +783,29 @@ export function MockTestsView() {
               server-authoritative timer and resumes after a refresh.
             </p>
           </div>
-          {catalogue && (
-            <div className="text-[11px] text-slate-500">
-              Candidate{' '}
-              <span className="font-medium text-slate-800">
-                {catalogue.candidate.name}
-              </span>
-              <span className="mx-1.5 text-slate-400">·</span>
-              <span className="font-mono">{catalogue.candidate.id}</span>
-            </div>
-          )}
+          <div className="flex flex-wrap items-center gap-2">
+            {trackLabel && (
+              <button
+                type="button"
+                onClick={() => navigate('mock-tests')}
+                className="inline-flex items-center gap-1.5 rounded-full border border-blue-300 bg-blue-50 px-3 py-1 text-[11px] font-medium text-blue-900 transition-colors hover:border-blue-500"
+              >
+                {trackLabel} only
+                <span aria-hidden="true" className="text-blue-500">×</span>
+                <span className="sr-only">clear track filter</span>
+              </button>
+            )}
+            {catalogue && (
+              <div className="text-[11px] text-slate-500">
+                Candidate{' '}
+                <span className="font-medium text-slate-800">
+                  {catalogue.candidate.name}
+                </span>
+                <span className="mx-1.5 text-slate-400">·</span>
+                <span className="font-mono">{catalogue.candidate.id}</span>
+              </div>
+            )}
+          </div>
         </div>
 
         {cbtLoading ? (
@@ -805,7 +837,26 @@ export function MockTestsView() {
           </div>
         ) : catalogue ? (
           <>
-            {managedEntries.length > 0 && (
+            {track && catalogueEntries.length === 0 && upcomingEntries.length === 0 ? (
+              <div className="border border-slate-300 bg-white px-4 py-8 text-center">
+                <FileQuestion className="mx-auto h-8 w-8 text-slate-400" />
+                <p className="mt-2 text-sm font-medium text-slate-800">
+                  No {trackLabel} examination is ready yet
+                </p>
+                <p className="mt-1 text-xs text-slate-500">
+                  Papers appear here as soon as the required verified content is
+                  available.
+                </p>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => navigate('mock-tests')}
+                  className="mt-3 rounded-none border-slate-300 text-slate-800 hover:bg-slate-100"
+                >
+                  Show all examinations
+                </Button>
+              </div>
+            ) : managedEntries.length > 0 && (
               <div className="mb-8">
                 <div className="mb-2 flex items-center gap-2">
                   <ShieldCheck className="h-4 w-4 text-indigo-700" />
@@ -870,7 +921,7 @@ export function MockTestsView() {
               </div>
             )}
 
-            {catalogue.upcoming.length > 0 && (
+            {upcomingEntries.length > 0 && (
               <div className="mt-6">
                 <div className="mb-2 flex items-center gap-2">
                   <Clock className="h-4 w-4 text-slate-500" />
@@ -879,7 +930,7 @@ export function MockTestsView() {
                   </h3>
                 </div>
                 <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 xl:grid-cols-3">
-                  {catalogue.upcoming.map((entry) => (
+                  {upcomingEntries.map((entry) => (
                     <UpcomingCard
                       key={entry.profile.code}
                       profile={entry.profile}
@@ -909,6 +960,7 @@ export function MockTestsView() {
         ) : null}
       </section>
 
+      {(!track || track === 'UGC_NET') && (
       <section aria-labelledby="sectional-mocks-heading">
         <div className="mb-4 border-t border-slate-300 pt-6">
           <div className="flex items-center gap-2">
@@ -1014,6 +1066,7 @@ export function MockTestsView() {
           </p>
         )}
       </section>
+      )}
     </div>
   )
 }
