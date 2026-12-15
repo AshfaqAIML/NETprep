@@ -22,6 +22,7 @@ export type ViewKey =
   | 'exam-instructions'
   | 'exam-runner'
   | 'exam-result'
+  | 'exam-dashboard'
   | 'dashboard'
   | 'planner'
   | 'bookmarks'

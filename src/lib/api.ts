@@ -3,7 +3,9 @@ import type { ViewKey } from '@/lib/store'
 import type {
   CbtAttemptPayload,
   CbtCatalogueResponse,
+  CbtCandidateDashboardResponse,
   CbtHeartbeatResponse,
+  CbtHistoryEntry,
   CbtProfileDetailResponse,
   CbtResult,
   CbtStartResponse,
@@ -183,6 +185,23 @@ export const api = {
   examResult: (attemptId: string) =>
     fetchJson<{ result: CbtResult }>(
       `/api/exams/attempts/${encodeURIComponent(attemptId)}/result`,
+    ),
+
+  // Candidate dashboard and examination history (Prompt 15)
+  examDashboard: () =>
+    fetchJson<CbtCandidateDashboardResponse>('/api/exams/dashboard'),
+  examHistory: (params?: { limit?: number; offset?: number }) => {
+    const qs = new URLSearchParams()
+    if (params?.limit) qs.set('limit', String(params.limit))
+    if (params?.offset) qs.set('offset', String(params.offset))
+    const suffix = qs.toString() ? `?${qs.toString()}` : ''
+    return fetchJson<{ history: CbtHistoryEntry[]; total: number; truncated: boolean }>(
+      `/api/exams/history${suffix}`,
+    )
+  },
+  examHistoryAttempt: (attemptId: string) =>
+    fetchJson<{ entry: CbtHistoryEntry; result: CbtResult | null }>(
+      `/api/exams/history/${encodeURIComponent(attemptId)}`,
     ),
 
   bookmarks: (folder?: string) => fetchJson<{ bookmarks: any[] }>(`/api/bookmarks${folder ? `?folder=${folder}` : ''}`),

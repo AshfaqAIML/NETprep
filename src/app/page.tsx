@@ -23,6 +23,7 @@ import { MockTestResultView } from '@/components/views/mock-test-result-view'
 import { ExamInstructionsView } from '@/components/views/exam-instructions-view'
 import { ExamRunnerView } from '@/components/views/exam-runner-view'
 import { ExamResultView } from '@/components/views/exam-result-view'
+import { ExamDashboardView } from '@/components/views/exam-dashboard-view'
 import { DashboardView } from '@/components/views/dashboard-view'
 import { PlannerView } from '@/components/views/planner-view'
 import { BookmarksView } from '@/components/views/bookmarks-view'
@@ -208,6 +209,8 @@ function ViewRouter({ view }: { view: string }) {
       return <ExamRunnerView />
     case 'exam-result':
       return <ExamResultView />
+    case 'exam-dashboard':
+      return <ExamDashboardView />
     case 'dashboard':
       return <DashboardView />
     case 'planner':

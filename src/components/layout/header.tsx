@@ -25,6 +25,7 @@ import {
   X,
   User,
   ClipboardCheck,
+  Gauge,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -57,6 +58,7 @@ const NAV_ITEMS: NavItem[] = [
   { key: 'pyqs', label: 'PYQ Library', icon: FileText, group: 'practice' },
   { key: 'mock-tests', label: 'Mock Tests', icon: Timer, group: 'practice' },
   { key: 'revision', label: 'Revision', icon: RotateCcw, group: 'practice' },
+  { key: 'exam-dashboard', label: 'Exam Dashboard', icon: Gauge, group: 'personal' },
   { key: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, group: 'personal' },
   { key: 'analytics', label: 'Analytics', icon: BarChart3, group: 'personal' },
   { key: 'planner', label: 'Planner', icon: CalendarDays, group: 'personal' },
@@ -96,7 +98,7 @@ export function Header() {
 
         {/* Desktop nav — primary items only, rest in mobile menu */}
         <nav className="hidden lg:flex items-center gap-0.5 ml-2">
-          {NAV_ITEMS.filter((i) => ['home', 'about-exam', 'subjects', 'dashboard'].includes(i.key)).map((item) => {
+          {NAV_ITEMS.filter((i) => ['home', 'about-exam', 'subjects', 'exam-dashboard', 'dashboard'].includes(i.key)).map((item) => {
             const Icon = item.icon
             const active = view === item.key
             return (

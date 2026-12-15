@@ -1839,3 +1839,81 @@ npx eslint <changed files>             # clean
   docs/cbt/26-exam-builder.md).
 - No bulk publish/archive: publishing freezes content one exam at a time.
 - docs/cbt/26-exam-builder.md is the deliverable report.
+
+## Task ID: 27 — Prompt 15: candidate dashboard and examination history
+
+**Date:** 2026-12-15
+
+### What was requested (Prompt 15, from CBT NET & GATE.pdf, pp. 41–42)
+A complete candidate examination dashboard integrated with the existing
+NETPrep account system: fifteen dashboard modules (available / upcoming /
+previously attempted / saved examinations, history, latest scores, average
+performance, improvement and accuracy trends, strongest / weakest subjects,
+topic-wise and question-type performance, time management, recommended
+revision), a fixed examination-card contract (title, family, duration,
+questions, marks, formats, eligibility, availability, previous attempt
+status), result history stored independently of later bank edits, reuse of
+the existing account system with strict per-user data ownership, and
+responsive layouts with clear visualizations.
+
+### Changes
+- src/lib/cbt/types.ts: the dashboard contract types (CbtHistoryEntry,
+  CbtAttemptedExam, CbtTrendPoint, CbtSubjectPerformance,
+  CbtTopicPerformance, CbtTypePerformance, CbtTimeManagement,
+  CbtRevisionRecommendation, CbtDashboardExamCard, CbtResumableAttempt,
+  CbtSavedRegistration, CbtCandidateDashboardResponse).
+- src/lib/cbt/dashboard-analytics.ts (new): pure, database-free
+  aggregation — trends + improvement maths, subject rollups over stored
+  papers/units, topic rollups with label fallbacks, question-type rollups
+  (partial counts as partial success), time-management indicators,
+  revision recommendations (engagement-gated, <70% accuracy only).
+- src/lib/cbt/dashboard.ts (new): the ownership-scoped read model —
+  history rows built from the frozen resultJson snapshots (never the live
+  bank), per-row Prompt-14 release gating via release-policy, lazy expiry
+  finalization before reads, ROW_SCAN_LIMIT=200 with true totals +
+  truncation flags, saved registrations, resumable sessions, prior-attempt
+  stats per exam code, summary; plus getHistoryAttempt (ownership 404 +
+  release gate) and paginated getExaminationHistory.
+- API: GET /api/exams/dashboard, GET /api/exams/history (limit/offset),
+  GET /api/exams/history/[id] — all identity-scoped via getCbtIdentity.
+- src/lib/api.ts: examDashboard / examHistory / examHistoryAttempt.
+- src/components/views/exam-dashboard-view.tsx (new): the responsive
+  candidate dashboard with all fifteen modules, recharts trend chart,
+  start/resume/register/view-result actions, paginated history.
+- Wiring: 'exam-dashboard' ViewKey + page router case; header nav item
+  (Personal group + desktop primary row); CbtOriginView extended with
+  'exam-dashboard' so the instructions/runner/result back buttons return
+  to the dashboard (labels updated in all three views).
+
+### Bugs the verifier caught before they could ship
+- First draft spread PriorStats into the card (attempts key, not
+  previousAttempts) — the card would have shipped with a wrong field name.
+- The subject-analytics expectation itself was wrong: GATE papers have
+  no UGC paper/unit breakdown, so an empty subject rollup is correct
+  after a GATE-only attempt (the check now documents that boundary).
+- Revision recommendations originally recommended strong topics too (90%
+  accuracy); the <70% filter and the engagement gate (>=3 delivered,
+  >=1 answered) came out of unit-test failures.
+- Type accuracy originally ignored partial outcomes; aligned with the
+  topic rollup (partial counts as partial success).
+
+### Verification (final gates)
+```
+bun test tests/unit/cbt-dashboard.test.ts   # 10/10
+bun test tests/unit/                        # 399 pass / 0 fail
+bun scripts/verify-cbt-dashboard.ts        # 79/79 checks passed
+bun scripts/verify-cbt-flow.ts              # 82 passed
+bun scripts/verify-cbt-session.ts           # 38 passed
+bun scripts/verify-exam-builder.ts          # 75/75
+bun scripts/verify-qbank-admin.ts          # 42 passed
+npx tsc --noEmit                            # src/ clean
+npx eslint <changed files>                 # clean
+bun run build                               # compiled; all 3 routes present
+```
+
+### Not claimed
+- No CAT-style adaptive analytics (frozen papers by design).
+- "Saved examinations" = resumable live sessions + future-window
+  registrations; there is no partial-draft exam state by design.
+- No cross-candidate percentile comparisons (self-referential figures).
+- docs/cbt/27-candidate-dashboard.md is the deliverable report.

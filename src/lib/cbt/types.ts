@@ -618,3 +618,246 @@ export interface CbtSelectionAssignment {
   sectionId: string
   marks: number
 }
+
+// ---------------------------------------------------------------------------
+// Candidate dashboard and examination history (Prompt 15)
+//
+// The dashboard is a strict read model over the candidate's own ExamAttempt
+// rows. Historical figures come from the result snapshot persisted at submit
+// time (resultJson over the frozen paperJson), never from the live question
+// bank, so later bank edits cannot rewrite a candidate's history.
+// ---------------------------------------------------------------------------
+
+export type CbtHistoryStatus = 'in_progress' | 'submitted' | 'abandoned'
+
+/** One row in the chronological examination history. */
+export interface CbtHistoryEntry {
+  attemptId: string
+  /** Profile code or managed MX- start code the attempt belongs to. */
+  examCode: string
+  examName: string
+  family: string
+  managed: boolean
+  examDefinitionId: string | null
+  status: CbtHistoryStatus
+  startedAt: string
+  expiresAt: string
+  submittedAt: string | null
+  submittedReason: string | null
+  durationSec: number
+  /** Wall-clock seconds between start and submission (or so far, live). */
+  timeSpentSec: number | null
+  totalQuestions: number
+  answered: number
+  marked: number
+  visited: number
+  /**
+   * Official marks. null while the attempt is live, and for submitted
+   * attempts whose managed release policy still withholds results — the
+   * dashboard then reports resultAvailable=false with a reason.
+   */
+  score: number | null
+  maxMarks: number | null
+  percent: number | null
+  correct: number | null
+  incorrect: number | null
+  penalty: number | null
+  /** correct / answered, null when nothing was answered. */
+  accuracy: number | null
+  /** Delivered question formats, from the stored result snapshot. */
+  questionTypes: string[]
+  resultAvailable: boolean
+  resultPendingReason: string | null
+}
+
+/** A distinct examination the candidate has attempted before. */
+export interface CbtAttemptedExam {
+  examCode: string
+  examName: string
+  family: string
+  managed: boolean
+  attempts: number
+  submittedCount: number
+  inProgressCount: number
+  firstAttemptedAt: string
+  lastAttemptedAt: string
+  bestPercent: number | null
+  latestPercent: number | null
+  latestAttemptId: string | null
+  latestStatus: CbtHistoryStatus
+  latestResultAvailable: boolean
+  questionTypes: string[]
+}
+
+/** One chronological point of the score / accuracy trend. */
+export interface CbtTrendPoint {
+  attemptId: string
+  examName: string
+  submittedAt: string
+  /** Final score as a percentage of maximum marks. */
+  percent: number
+  /** Correct / answered, 0 when nothing was answered. */
+  accuracy: number
+  /** Wall-clock time spent divided by the allotted duration. */
+  timeUsedRatio: number | null
+}
+
+/** Paper- or syllabus-unit-level rollup ("subject" on the dashboard). */
+export interface CbtSubjectPerformance {
+  key: string
+  name: string
+  /** Paper I/II sections or official syllabus units. */
+  scope: 'paper' | 'unit'
+  family: string
+  attempts: number
+  questions: number
+  correct: number
+  incorrect: number
+  unanswered: number
+  marksAwarded: number
+  maxMarks: number
+  percent: number
+  accuracy: number
+}
+
+/** Topic-wise rollup across all stored results. */
+export interface CbtTopicPerformance {
+  topicName: string
+  unitName: string | null
+  syllabusUnit: string | null
+  /** Distinct submitted attempts in which this topic appeared. */
+  attempts: number
+  questions: number
+  correct: number
+  incorrect: number
+  unanswered: number
+  /** correct / (correct + incorrect + unanswered). */
+  accuracy: number
+  /** correct / (correct + incorrect); null when never answered. */
+  answeredAccuracy: number | null
+  avgTimeSec: number
+  marksPercent: number | null
+}
+
+/** Question-type rollup across all stored results. */
+export interface CbtTypePerformance {
+  type: 'single' | 'multiple' | 'numeric'
+  questions: number
+  correct: number
+  partial: number
+  incorrect: number
+  unanswered: number
+  accuracy: number
+  marksAwarded: number
+  penalty: number
+  netMarks: number
+}
+
+/** Time-management indicators, aggregated from per-question timings. */
+export interface CbtTimeManagement {
+  avgSecPerQuestion: number
+  avgSecOnCorrect: number | null
+  avgSecOnIncorrect: number | null
+  avgSecOnUnanswered: number | null
+  /** timeSpentSec / durationSec across submitted attempts. */
+  avgTimeUsedRatio: number | null
+  slowestTopicName: string | null
+  slowestTopicAvgSec: number | null
+  indicators: string[]
+}
+
+/** A revision hint derived from weak topic performance. */
+export interface CbtRevisionRecommendation {
+  topicName: string
+  unitName: string | null
+  syllabusUnit: string | null
+  attempts: number
+  questions: number
+  accuracy: number
+  priority: 'high' | 'medium' | 'low'
+  reason: string
+}
+
+/** Available / upcoming examination card enriched with prior attempts. */
+export interface CbtDashboardExamCard {
+  profile: CbtProfileSummary
+  availability: CbtAvailability
+  managed: CbtManagedExamCard | null
+  activeAttempt: CbtActiveAttempt | null
+  previousAttempts: number
+  bestPercent: number | null
+  latestPercent: number | null
+  latestSubmittedAt: string | null
+}
+
+/** A live session the candidate can resume ("saved" examination). */
+export interface CbtResumableAttempt {
+  attemptId: string
+  examCode: string
+  examName: string
+  family: string
+  startedAt: string
+  expiresAt: string
+  remainingSec: number
+  answered: number
+  totalQuestions: number
+}
+
+/** A registered future examination ("saved" registration). */
+export interface CbtSavedRegistration {
+  code: string
+  title: string
+  modeLabel: string
+  family: string
+  registeredAt: string
+  availabilityStart: string | null
+  availabilityEnd: string | null
+  registrationEnd: string | null
+  attemptLimit: number | null
+  resultRelease: string
+}
+
+export interface CbtCandidateDashboardResponse {
+  candidate: CbtCandidate
+  generatedAt: string
+  summary: {
+    totalAttempts: number
+    submittedCount: number
+    inProgressCount: number
+    abandonedCount: number
+    distinctExams: number
+    resumableCount: number
+    registeredUpcoming: number
+    averagePercent: number | null
+    bestPercent: number | null
+    latestPercent: number | null
+    averageAccuracy: number | null
+    latestAccuracy: number | null
+    totalTimeSpentSec: number
+    averageTimeUsedRatio: number | null
+  }
+  available: CbtDashboardExamCard[]
+  upcoming: CbtDashboardExamCard[]
+  resumable: CbtResumableAttempt[]
+  registered: CbtSavedRegistration[]
+  latestScores: CbtHistoryEntry[]
+  attemptedExams: CbtAttemptedExam[]
+  history: CbtHistoryEntry[]
+  historyTotal: number
+  historyTruncated: boolean
+  trends: {
+    points: CbtTrendPoint[]
+    improvement: {
+      latestVsFirst: number | null
+      secondHalfVsFirstHalf: number | null
+    }
+  }
+  subjects: {
+    strongest: CbtSubjectPerformance[]
+    weakest: CbtSubjectPerformance[]
+  }
+  topics: CbtTopicPerformance[]
+  questionTypes: CbtTypePerformance[]
+  timeManagement: CbtTimeManagement
+  recommendations: CbtRevisionRecommendation[]
+}

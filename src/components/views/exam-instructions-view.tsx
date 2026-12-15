@@ -218,7 +218,7 @@ export function ExamInstructionsView() {
     navigate(readCbtOrigin())
   }, [navigate])
 
-  const backLabel = readCbtOrigin() === 'practice-tests' ? 'Back to Practice Tests' : 'Back to Mock Tests'
+  const backLabel = readCbtOrigin() === 'practice-tests' ? 'Back to Practice Tests' : readCbtOrigin() === 'exam-dashboard' ? 'Back to Exam Dashboard' : 'Back to Mock Tests'
 
   const start = React.useCallback(async () => {
     if (!detail || starting || !detail.availability.available) return
