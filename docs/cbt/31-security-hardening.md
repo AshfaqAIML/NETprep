@@ -237,6 +237,10 @@ bun scripts/verify-cbt-security.ts     # boots the dev server on :3210
 
 ## 6. Deployment requirements
 
+- **Database migration**: apply `20261215111700_security_audit_log` with
+  `bun run db:migrate:deploy` (or the equivalent in the hosting pipeline)
+  when deploying this revision — the security layer writes to the new
+  `SecurityAuditLog` table.
 - `AUTH_SECRET` — mandatory in production (random, ≥32 bytes). Without it
   the platform runs in demo-user mode with no real accounts.
 - HTTPS everywhere; the session cookie automatically gains `Secure` +
