@@ -332,10 +332,13 @@ async function main() {
   const nat = await createQuestion({
     questionCode: `${CODE_PREFIX}-NAT-1`,
     questionText: 'A binary tree has 63 nodes. How many levels does a complete binary tree with 63 nodes have?',
-    optionA: 'placeholder',
-    optionB: 'placeholder',
-    optionC: 'placeholder',
-    optionD: 'placeholder',
+    // GATE-style NAT questions present a value box, not options; blank option
+    // columns are the authored representation (bank convention since the
+    // GATE banks, now enforced by the QuestionRepository schema).
+    optionA: '',
+    optionB: '',
+    optionC: '',
+    optionD: '',
     responseType: 'numeric',
     numericAnswer: 6,
     numericTolerance: 0,

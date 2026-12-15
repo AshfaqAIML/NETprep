@@ -1708,6 +1708,11 @@ bun test tests/unit/                   # 278 pass / 8 fail — identical with ch
   (r^n vs r^(n-1)), two renderers dispatching on ambiguous value counts, and
   the C tokeniser missing the assignment operator — all before any content
   reached a bank. The stage is not decorative.
+- The tightened QuestionRepository schema surfaced one pre-existing fixture
+  violation: verify-cbt-data-foundation.ts staged its NAT question with
+  'placeholder' option text, which the bank convention (and now the schema)
+  forbids. The fixture was aligned to blank option columns and the suite
+  re-run green (77/77, self-cleaning verified).
 - Approval failure-safety: if the audited workflow rejects an imported
   candidate, the row is archived immediately so no orphan draft can collide
   with future batch codes or fingerprints.
