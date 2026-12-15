@@ -33,6 +33,16 @@ services:
       - EMAIL_PROVIDER=${EMAIL_PROVIDER:-none}
       - AI_PROVIDER=${AI_PROVIDER:-none}
       - SEARCH_PROVIDER=${SEARCH_PROVIDER:-postgres}
+      # ---- Portable CBT namespace (Prompt 18) ------------------------------
+      # Signed identity issuers for /api/cbt/v1 (JSON: issuer -> secret).
+      - CBT_IDENTITY_SECRETS=${CBT_IDENTITY_SECRETS:-}
+      # Demo assertion minting for examples/cbt-host. OFF in production.
+      - CBT_DEMO_ASSERTIONS=${CBT_DEMO_ASSERTIONS:-}
+      - CBT_DEMO_ASSERTION_ISSUER=${CBT_DEMO_ASSERTION_ISSUER:-standalone-demo}
+      # Cross-origin hosts allowed to call /api/cbt/v1 (comma-separated).
+      - CBT_V1_ALLOWED_ORIGINS=${CBT_V1_ALLOWED_ORIGINS:-}
+      # Hosts allowed to receive embed events from /embed/cbt.
+      - CBT_EMBED_ALLOWED_ORIGINS=${CBT_EMBED_ALLOWED_ORIGINS:-}
     volumes:
       # Persist SQLite database and local uploads
       - app-data:/app/data
@@ -47,6 +57,26 @@ services:
       timeout: 10s
       retries: 3
       start_period: 30s
+
+  # ---------------------------------------------------------------------------
+  # One-off schema migration (Prompt 18 portability):
+  #   docker compose run --rm migrate
+  # ---------------------------------------------------------------------------
+  migrate:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: netprep-migrate
+    profiles: ["tools"]
+    environment:
+      - DATABASE_URL=${DATABASE_URL:-file:/app/data/custom.db}
+    volumes:
+      - app-data:/app/data
+    entrypoint: ["npx", "prisma", "migrate", "deploy"]
+    depends_on:
+      db:
+        condition: service_healthy
+        required: false
 
   # ---------------------------------------------------------------------------
   # PostgreSQL (optional — comment out to use SQLite)

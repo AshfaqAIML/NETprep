@@ -2062,3 +2062,59 @@ bun run build                                   # compiled; /api/exams/simulator
 - During-exam fidelity (workspace, palette, calculator, connection
   status, summary) is the verified Prompt 5–7 interface, reused as-is.
 - docs/cbt/29-cbt-simulator.md is the deliverable report.
+
+## Task ID: 30 — Prompt 18: portable CBT package and integration API
+
+**Prompt 18 — Make the CBT system portable and embeddable.** A versioned
+REST namespace, authentication adapters, an embedding surface with a UI
+package and integration SDK, and portability assets — with the completion
+criteria of the same examination running in NETPrep and an isolated host
+under independent authentication with identical scoring.
+
+### Approach
+- `/api/cbt/v1` facade routes (15) over the SAME services the in-app flow
+  uses — exams/discovery/details/eligibility, sessions (create, retrieve,
+  questions, responses, flags, submit), results, history, admin question
+  operations, embed config, demo assertion minting. zod bodies, coded
+  errors, X-Cbt-Api-Version header, CORS restricted to
+  CBT_V1_ALLOWED_ORIGINS.
+- Identity adapter (`src/lib/cbt/v1/identity.ts`): HMAC-SHA256-signed
+  identity assertions (envelope cbt-identity-v1, issuer/secrets from
+  CBT_IDENTITY_SECRETS, iat/exp, optional staff roles), verified with
+  constant-time compare; tamper/expiry/unknown-issuer/foreign-envelope
+  rejection; NETPrep session fallback only when no bearer is present.
+  Browsers can never supply a raw user id; the demo minting endpoint is
+  env-gated for the sample host only.
+- UI package: `/embed/cbt` compact responsive container speaking strictly
+  to v1 (server countdown, palette, save/clear/MFR, section navigation,
+  calculator, summary + submission, auto-finalization), postMessage
+  events cbt:ready/started/saved/submitted/result/error/exit to the
+  configured host origin only, light/dark/contrast themes.
+- SDK `packages/cbt-sdk` (vanilla client + embedCbt, React bindings,
+  backend-only assertion minting) and sample host `examples/cbt-host`
+  (static, zero-dependency, isolated "Acme Academy" identity).
+- Portability: docker-compose migrate profile + CBT env passthrough
+  (Dockerfile preserved), .env.example CBT section, deployment + backup/
+  restore instructions in docs/cbt/30-portable-package.md.
+
+### Verification (final gates)
+```
+bun test tests/unit/cbt-portable-api.test.ts     # 16/16
+bun test tests/unit/                            # 436 pass / 0 fail (with DB)
+bun scripts/verify-cbt-portable-api.ts          # 37/37
+bun scripts/verify-cbt-flow.ts                  # 82 passed (regression)
+bun scripts/verify-cbt-simulator.ts            # 83/83 (regression)
+bun scripts/verify-cbt-dashboard.ts             # 79/79 (regression)
+npx tsc --noEmit                                # src/ clean
+npx eslint <new files>                          # clean
+bun run build                                   # compiled; 15 v1 routes + /embed/cbt
+```
+
+### Not claimed
+- External IdPs integrate by minting assertions from their own backend
+  after their own OIDC validation; no OAuth code flow lives in the CBT.
+- Demo assertion minting is development-only (CBT_DEMO_ASSERTIONS off in
+  production).
+- The embed container implements the workspace, not the in-app runner's
+  display settings/multi-tab guard/language toggle.
+- docs/cbt/30-portable-package.md is the deliverable report.

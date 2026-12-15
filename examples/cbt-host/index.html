@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Acme Academy — isolated CBT host (NETPrep integration sample)</title>
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: #f6f7fb; color: #1e293b;
+    }
+    header.site {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 20px; background: #0f172a; color: #e2e8f0;
+    }
+    header.site .brand { font-weight: 700; }
+    header.site .brand small { display: block; font-weight: 400; color: #94a3b8; font-size: 11px; }
+    main { max-width: 1100px; margin: 0 auto; padding: 20px; }
+    .card {
+      background: #fff; border: 1px solid #dbe1ea; border-radius: 10px;
+      padding: 16px 20px; margin-bottom: 16px;
+    }
+    .card h2 { margin: 0 0 6px; font-size: 16px; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    button {
+      font: inherit; padding: 8px 14px; border-radius: 8px; border: 1px solid #cbd5e1;
+      background: #fff; cursor: pointer;
+    }
+    button.primary { background: #0f172a; color: #fff; border-color: #0f172a; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    input, select { font: inherit; padding: 8px 10px; border-radius: 8px; border: 1px solid #cbd5e1; }
+    pre#events {
+      background: #0f172a; color: #a5f3fc; padding: 12px; border-radius: 8px;
+      min-height: 120px; max-height: 260px; overflow: auto; font-size: 12px; white-space: pre-wrap;
+    }
+    #embed-host { height: 78vh; min-height: 560px; border-radius: 10px; overflow: hidden; border: 1px solid #dbe1ea; background: #fff; }
+    .muted { color: #64748b; font-size: 13px; }
+    .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; background: #e0f2fe; color: #075985; }
+  </style>
+</head>
+<body>
+  <header class="site">
+    <div class="brand">
+      Acme Academy
+      <small>isolated sample host · independent authentication configuration · NETPrep CBT integration</small>
+    </div>
+    <span class="pill" id="auth-state">signed out</span>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2>1. Sign in with <em>Acme</em> identity (independent of NETPrep)</h2>
+      <p class="muted">
+        This demo host has no backend. With <code>CBT_DEMO_ASSERTIONS=1</code> and the
+        demo issuer configured in <code>CBT_IDENTITY_SECRETS</code>, the CBT deployment
+        mints a signed identity assertion for the name you type — the same assertion a
+        production host's own backend would mint with its configured issuer secret.
+        The browser never supplies a raw user id.
+      </p>
+      <div class="row">
+        <input id="candidate-name" placeholder="Candidate name (e.g. Priya S)" value="Priya S" />
+        <input id="backend" placeholder="CBT backend URL" value="http://localhost:3000" />
+        <button class="primary" id="signin">Sign in &amp; list examinations</button>
+      </div>
+    </div>
+
+    <div class="card" id="exam-card" hidden>
+      <h2>2. Choose a full-length examination</h2>
+      <div class="row" id="exams"></div>
+    </div>
+
+    <div class="card" id="session-card" hidden>
+      <h2>3. Examination container (iframe embedding)</h2>
+      <p class="muted">
+        Server-controlled countdown · question palette · save / clear / mark for review ·
+        automatic finalization at expiry · postMessage lifecycle events below.
+      </p>
+      <div class="row" style="margin-bottom:10px">
+        <label>Theme
+          <select id="theme">
+            <option value="light">light</option>
+            <option value="dark">dark</option>
+            <option value="contrast">high contrast</option>
+          </select>
+        </label>
+      </div>
+      <div id="embed-host"></div>
+    </div>
+
+    <div class="card">
+      <h2>Host events (postMessage from the container)</h2>
+      <pre id="events">waiting for events…</pre>
+    </div>
+  </main>
+
+  <script type="module">
+    // The sample host imports the SDK by relative path; installed hosts use
+    // @netprep/cbt-sdk from npm (or a copied file — the SDK is one module).
+    import { CbtClient, embedCbt } from '../../packages/cbt-sdk/src/client.js'
+
+    const $ = (id) => document.getElementById(id)
+    const events = $('events')
+    const log = (line) => {
+      if (events.textContent.startsWith('waiting')) events.textContent = ''
+      const stamp = new Date().toISOString().slice(11, 19)
+      events.textContent = `[${stamp}] ${line}\n` + events.textContent
+    }
+
+    let assertion = null
+    let client = null
+    let embedHandle = null
+    let activeSession = null
+
+    $('signin').addEventListener('click', async () => {
+      const backend = $('backend').value.trim().replace(/\/$/, '')
+      const name = $('candidate-name').value.trim()
+      if (!backend || !name) return
+      $('signin').disabled = true
+      try {
+        // Step 1: obtain a signed identity assertion from the CBT deployment
+        // (demo issuer). Production: mint this in YOUR backend instead.
+        client = new CbtClient({ baseUrl: backend })
+        const minted = await client.requestDemoAssertion(name)
+        assertion = minted.assertion
+        log(`assertion minted by "${minted.issuer}" (subject ${minted.subject}, expires ${minted.expiresAt})`)
+        client = new CbtClient({ baseUrl: backend, assertion })
+        $('auth-state').textContent = `signed in as ${name}`
+
+        // Step 2: discovery through the v1 namespace
+        const catalogue = await client.listExams()
+        const grid = $('exams')
+        grid.textContent = ''
+        for (const entry of catalogue.entries) {
+          const button = document.createElement('button')
+          button.textContent = `${entry.profile.shortName ?? entry.profile.name} (${entry.profile.totalQuestions} q · ${entry.profile.durationMinutes} min)`
+          button.disabled = !entry.availability.available
+          button.addEventListener('click', () => startExam(entry.profile.code, backend))
+          grid.appendChild(button)
+        }
+        $('exam-card').hidden = false
+        log(`${catalogue.entries.length} examinations discovered`)
+      } catch (error) {
+        log(`ERROR: ${error.message}`)
+      } finally {
+        $('signin').disabled = false
+      }
+    })
+
+    async function startExam(examCode, backend) {
+      if (embedHandle) { embedHandle.destroy(); embedHandle = null }
+      log(`creating session for ${examCode}…`)
+      const { session, paper } = await client.createSession(examCode)
+      activeSession = session
+      log(`session ${session.id} — ${paper.questions.length} questions delivered, ${session.remainingSec}s remaining`)
+      $('session-card').hidden = false
+
+      embedHandle = await embedCbt($('embed-host'), {
+        baseUrl: backend,
+        session: session.id,
+        assertion,
+        theme: $('theme').value,
+        onEvent: (event) => {
+          const summary = { ...event }
+          if (event.type === 'cbt:saved') {
+            log(`saved ${event.questionId} — answered: ${event.answeredCount}`)
+          } else if (event.type === 'cbt:result') {
+            log(`result: ${event.score}/${event.maxMarks} (${event.percent}%) on ${event.exam.code}`)
+          } else {
+            log(event.type)
+          }
+          void summary
+        },
+      })
+    }
+
+    $('theme').addEventListener('change', () => {
+      if (!activeSession) return
+      // Theme change: re-embed with the new theme (session resumes — the
+      // engine owns the state, so nothing is lost).
+      const backend = $('backend').value.trim().replace(/\/$/, '')
+      const code = activeSession.profileCode
+      startExam(code, backend)
+    })
+  </script>
+</body>
+</html>
