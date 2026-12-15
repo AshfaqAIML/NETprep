@@ -1657,3 +1657,85 @@ bun test tests/unit/                   # 278 pass / 8 fail — identical with ch
   same 278/8 split without my changes) and are untouched by it.
 - Study-material ecosystem (books/notes/cheat sheets/PYQs) remains
   UGC NET-specific; only the CBT tracks span all three exams.
+
+## Task ID: 25 — Prompt 13: controlled question-bank expansion pipeline
+
+**Date:** 2026-12-15
+
+### Environment recovery (session start)
+- The sandbox recycle wiped the working tree and both node_modules. Recovered
+  the repo as a fresh clone of origin/main (de100ed), reinstalled deps with
+  bun, recreated .env (local dev DATABASE_URL only), and repaired the
+  embedded PostgreSQL data directory (empty-directory loss in the recycle;
+  databases survived intact: 45 tables, 982 questions, 6 banks, 79 profile
+  rows). A detached launcher (dbtest-harness/launch-pg.cjs) now starts the
+  server without breaking the agent session.
+
+### Changes
+- prisma/schema.prisma + migration 20261215022106: GenerationBatch (the 13-step
+  audited content request) and GenerationCandidate (per-stage gate evidence,
+  similarity score, reviewer stamps, imported-question link).
+- src/lib/qbank/expansion/: rng.ts (seeded generation), templates-numeric.ts
+  (10 parameterised math templates with error-model distractors),
+  templates-code.ts (5 program families: IR interpreter, C renderer, JS
+  evidence translation, mutation engine), templates-concept.ts (3 curated
+  registries with documented misconceptions), templates.ts (typed registry),
+  engines.ts (candidate composition incl. variant strategy),
+  solver.ts (INDEPENDENT solvers: regex re-extraction + own formulas,
+  full recursive-descent C interpreter with call stack, registry re-lookup),
+  similarity.ts (trigram + thresholds + content identity incl. code),
+  service.ts (batch lifecycle, chunked async processing, single-candidate
+  approval, retry with fresh seeds, one deterministic collision reroll,
+  report block with manifest-driven syllabus-gap computation).
+- src/lib/qbank/question-repo.ts: createQuestion now writes the presentation
+  fields (passage/codeSnippet/tableMarkdown/imageUrl — previously dropped),
+  accepts verification evidence for the technical gates, and its schema
+  allows blank options exactly for NAT (numeric) questions via refinement.
+- src/lib/cbt/audit.ts: GenerationBatch / GenerationCandidate entity types.
+- src/app/api/admin/qbank/expansion/: catalog, batches (list/create),
+  batches/[id] (detail), process, cancel, candidates/[id]/retry|approve|reject,
+  report, anchors. Approve takes ONE candidate id only — no bulk path exists.
+- src/components/views/admin-expansion.tsx + admin-view.tsx: the Expansion
+  tab (report cards, 13-step batch form, variant anchor picker, PYQ-metadata
+  field, progress bars, gate chips, review dialog, one-at-a-time approval).
+- tests/unit/generation-pipeline.test.ts (73 tests) and
+  scripts/verify-expansion-pipeline.ts (48 end-to-end checks, self-cleaning).
+- docs/cbt/25-question-bank-expansion.md (the deliverable report).
+
+### Quality-control notes
+- The independent-solver stage caught four real generator bugs during
+  development — compound interest stamped as the amount, a growth off-by-one
+  (r^n vs r^(n-1)), two renderers dispatching on ambiguous value counts, and
+  the C tokeniser missing the assignment operator — all before any content
+  reached a bank. The stage is not decorative.
+- Approval failure-safety: if the audited workflow rejects an imported
+  candidate, the row is archived immediately so no orphan draft can collide
+  with future batch codes or fingerprints.
+
+### Verification (final gates)
+```
+bun scripts/verify-expansion-pipeline.ts  # 48/48 (all four strategies, NAT, variant, report, cleanup)
+bun test tests/unit/                      # 359 pass / 0 fail
+bun scripts/verify-ugc-bank.ts            # 162 passed
+bun scripts/verify-gate-cs-bank.ts        # 185 passed
+bun scripts/verify-gate-da-bank.ts        # 213 passed
+bun scripts/verify-cbt-content.ts         # complete
+bun scripts/verify-cbt-flow.ts            # 82 passed
+bun scripts/verify-cbt-interface.ts       # 42 passed
+bun scripts/verify-cbt-session.ts         # 38 passed
+bun scripts/verify-cbt-scoring.ts         # 182 passed
+bun scripts/verify-cbt-data-foundation.ts # 77 passed
+bun scripts/verify-qbank-admin.ts         # 42 passed
+bun run exam:verify                       # all profiles verified
+npx tsc --noEmit                          # src/ clean (42 baseline errors unchanged)
+npx eslint <changed files>               # clean
+agent-browser visual pass                 # Expansion tab end-to-end; zero page errors
+```
+
+### Not claimed
+- Code templates render C-style programs only (UGC P2-U03, GATE-CS S04);
+  GATE-DA Python programs are future work.
+- Concept registries are seeded (3 units, 18 rows) and grow by code review.
+- No GATE PYQ content included anywhere; inspiredByRef is metadata only.
+- The >=100-per-topic planning target stays deferred (now instrumented by the
+  syllabus-gap report).

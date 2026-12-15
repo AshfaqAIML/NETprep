@@ -31,6 +31,7 @@ import {
   ChevronDown,
   ChevronRight,
   Check,
+  FlaskConical,
 } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
@@ -50,6 +51,7 @@ import { api } from '@/lib/api'
 import { cn } from '@/lib/utils'
 import { SourceBadge } from '@/components/shared/source-badge'
 import { ReviewQueue } from '@/components/views/admin-review-queue'
+import { ExpansionManager } from '@/components/views/admin-expansion'
 import { Breadcrumbs } from '@/components/shared/states'
 import { toast } from 'sonner'
 
@@ -132,6 +134,9 @@ export function AdminView() {
           <TabsTrigger value="books" className="gap-1.5">
             <BookMarked className="h-3.5 w-3.5" /> Books
           </TabsTrigger>
+          <TabsTrigger value="expansion" className="gap-1.5">
+            <FlaskConical className="h-3.5 w-3.5" /> Expansion
+          </TabsTrigger>
           <TabsTrigger value="reports" className="gap-1.5">
             <Flag className="h-3.5 w-3.5" /> Reports ({totals.openReports})
           </TabsTrigger>
@@ -158,6 +163,11 @@ export function AdminView() {
         {/* Exam Papers management */}
         <TabsContent value="papers">
           <ExamPaperManager />
+        </TabsContent>
+
+        {/* Question-bank expansion pipeline (Prompt 13) */}
+        <TabsContent value="expansion">
+          <ExpansionManager />
         </TabsContent>
 
         {/* Reports management */}

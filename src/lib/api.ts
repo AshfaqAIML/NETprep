@@ -286,6 +286,32 @@ export const api = {
   adminUpdateReport: (id: string, status: string) =>
     fetchJson<any>(`/api/admin/reports`, { method: 'PATCH', body: JSON.stringify({ id, status }) }),
 
+  // Question-bank expansion pipeline (Prompt 13)
+  expansionCatalog: () => fetchJson<any>('/api/admin/qbank/expansion/catalog'),
+  expansionBatches: (limit = 40) => fetchJson<{ batches: any[] }>(`/api/admin/qbank/expansion/batches?limit=${limit}`),
+  expansionCreateBatch: (body: any) =>
+    fetchJson<any>('/api/admin/qbank/expansion/batches', { method: 'POST', body: JSON.stringify(body) }),
+  expansionBatch: (id: string) => fetchJson<any>(`/api/admin/qbank/expansion/batches/${id}`),
+  expansionProcessBatch: (id: string) =>
+    fetchJson<any>(`/api/admin/qbank/expansion/batches/${id}/process`, { method: 'POST' }),
+  expansionCancelBatch: (id: string) =>
+    fetchJson<any>(`/api/admin/qbank/expansion/batches/${id}/cancel`, { method: 'POST' }),
+  expansionRetryCandidate: (id: string) =>
+    fetchJson<{ ok: boolean }>(`/api/admin/qbank/expansion/candidates/${id}/retry`, { method: 'POST' }),
+  expansionApproveCandidate: (id: string, notes?: string) =>
+    fetchJson<any>(`/api/admin/qbank/expansion/candidates/${id}/approve`, {
+      method: 'POST',
+      body: JSON.stringify({ notes }),
+    }),
+  expansionRejectCandidate: (id: string, notes?: string) =>
+    fetchJson<{ ok: boolean }>(`/api/admin/qbank/expansion/candidates/${id}/reject`, {
+      method: 'POST',
+      body: JSON.stringify({ notes }),
+    }),
+  expansionReport: () => fetchJson<any>('/api/admin/qbank/expansion/report'),
+  expansionAnchors: (bankCode: string) =>
+    fetchJson<{ anchors: any[] }>(`/api/admin/qbank/expansion/anchors?bank=${encodeURIComponent(bankCode)}`),
+
   // Books & Reading Module
   bookLibrary: () => fetchJson<any>('/api/books/library'),
   bookProgress: (bookId?: string) => fetchJson<any>(`/api/books/progress${bookId ? `?bookId=${bookId}` : ''}`),

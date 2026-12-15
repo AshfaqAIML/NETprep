@@ -75,10 +75,13 @@ export const questionAnswerSchema = z.discriminatedUnion('responseType', [
 
 export const questionContentSchema = z.object({
   questionText: z.string().trim().min(3, 'Question text is required'),
-  optionA: z.string().trim().min(1),
-  optionB: z.string().trim().min(1),
-  optionC: z.string().trim().min(1),
-  optionD: z.string().trim().min(1),
+  // Blank option columns are the authored representation of GATE-style
+  // numeric-answer (NAT) questions; the merged schema below enforces that
+  // non-numeric questions still carry four non-empty, distinct options.
+  optionA: z.string().trim(),
+  optionB: z.string().trim(),
+  optionC: z.string().trim(),
+  optionD: z.string().trim(),
   explanation: z.string().trim().min(1, 'Every question needs an explanation'),
   difficulty: z.enum(['easy', 'medium', 'hard']).default('medium'),
   presentationType: z
@@ -129,8 +132,42 @@ export const createQuestionSchema = questionContentSchema
       questionCode: z.string().trim().min(1).optional(),
       fingerprint: z.string().trim().min(1).optional(),
       bankId: z.string().nullable().optional(),
+      // Serialized verification-harness evidence (the JSON schema of
+      // src/lib/qbank/verification.ts), written by the expansion pipeline
+      // and the importers so the technical gates can re-run it later.
+      verificationData: z.string().nullable().optional(),
+      verificationStatus: z.string().nullable().optional(),
+      answerConfidence: z.string().nullable().optional(),
+      answerSource: z.string().nullable().optional(),
     }),
   )
+  .superRefine((value, ctx) => {
+    if (value.responseType === 'numeric') {
+      const options = [value.optionA, value.optionB, value.optionC, value.optionD]
+      if (options.some((option) => option.length > 0)) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ['optionA'],
+          message: 'numeric-answer questions must not carry option text',
+        })
+      }
+      return
+    }
+    for (const [field, option] of [
+      ['optionA', value.optionA],
+      ['optionB', value.optionB],
+      ['optionC', value.optionC],
+      ['optionD', value.optionD],
+    ] as const) {
+      if (option.length === 0) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: [field],
+          message: 'option is empty',
+        })
+      }
+    }
+  })
 
 export type CreateQuestionInput = z.infer<typeof createQuestionSchema>
 
@@ -305,6 +342,10 @@ export async function createQuestion(
         explanation: parsed.explanation,
         difficulty: parsed.difficulty,
         presentationType: parsed.presentationType,
+        passage: parsed.passage ?? null,
+        codeSnippet: parsed.codeSnippet ?? null,
+        tableMarkdown: parsed.tableMarkdown ?? null,
+        imageUrl: parsed.imageUrl ?? null,
         paper: parsed.paper,
         syllabusUnit: parsed.syllabusUnit ?? null,
         topicId: parsed.topicId ?? null,
@@ -331,6 +372,14 @@ export async function createQuestion(
         status: 'draft',
         revision: 1,
         bankId: parsed.bankId ?? null,
+        ...(parsed.verificationData !== undefined
+          ? { verificationData: parsed.verificationData }
+          : {}),
+        ...(parsed.verificationStatus !== undefined
+          ? { verificationStatus: parsed.verificationStatus }
+          : { verificationStatus: parsed.verificationData ? 'unverified' : null }),
+        ...(parsed.answerConfidence !== undefined ? { answerConfidence: parsed.answerConfidence } : {}),
+        ...(parsed.answerSource !== undefined ? { answerSource: parsed.answerSource } : {}),
         ...answerColumns(parsed),
       },
     })

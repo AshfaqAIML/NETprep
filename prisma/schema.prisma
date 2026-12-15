@@ -979,3 +979,85 @@ model ExamPaper {
   @@index([examYear, examCycle])
   @@index([paper, subjectCode])
 }
+
+// ---------------------------------------------------------------------------
+// Question-bank expansion pipeline (Prompt 13 — controlled generation)
+//
+// GenerationBatch is the audited 13-step content request: examination ->
+// profile -> syllabus unit -> topic -> question type -> difficulty -> count ->
+// generate/import. Candidates produced by a batch pass separate stage gates
+// (generation, independent solve, schema validation, mechanical
+// verification, similarity) before a human reviews and approves them one at
+// a time through the audited draft -> review workflow. No bulk publish path
+// exists; approved candidates merely ENTER the standard review queue.
+// ---------------------------------------------------------------------------
+
+model GenerationBatch {
+  id                 String   @id @default(cuid())
+  code               String   @unique // GB-2026-0001 (human-readable, stable)
+  examFamily         String // UGC_NET | GATE
+  examName           String // UGC NET | GATE CS & IT | GATE DS & AI
+  profileCode        String? // step 2: selected exam profile code
+  bankCode           String // target question bank for approved candidates
+  syllabusUnit       String? // step 3: P1-U05 / GATE-CS-S04 / GATE-DA-S01 ...
+  topicName          String? // step 4: selected template topic
+  subtopicName       String?
+  templateId         String // generation template (implies strategy)
+  strategy           String // numeric | code | concept | variant
+  responseType       String // step 5: single | multiple | numeric
+  difficulty         String // step 6: easy | medium | hard | mixed
+  requestedCount     Int // step 7
+  generatedCount     Int      @default(0)
+  approvedCount      Int      @default(0)
+  rejectedCount      Int      @default(0)
+  failedCount        Int      @default(0)
+  status             String   @default("queued") // queued | running | staged | cancelled | failed
+  progress           Int      @default(0) // 0-100
+  stage              String   @default("queued")
+  anchorQuestionCode String? // variant strategy: seed question
+  inspiredByRef      String? // optional PYQ pattern inspiration (metadata only)
+  notes              String   @default("")
+  generatorVersion   String   @default("1")
+  requestedById      String
+  requestedByEmail   String
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  candidates GenerationCandidate[]
+
+  @@index([status, createdAt])
+  @@index([bankCode, createdAt])
+}
+
+model GenerationCandidate {
+  id                 String          @id @default(cuid())
+  batchId            String
+  batch              GenerationBatch @relation(fields: [batchId], references: [id], onDelete: Cascade)
+  ordinal            Int
+  seed               Int // deterministic regeneration seed
+  status             String          @default("pending") // pending | staged | failed | rejected | approved
+  failStage          String? // generation | schema | solve | verify | similarity
+  lastError          String?
+  attempts           Int             @default(0)
+  difficulty         String          @default("medium") // per-candidate (mixed batches)
+  payloadJson        Json? // interchange-shaped candidate question
+  evidenceJson       Json? // generation evidence, solver trace, gates, similarity
+  schemaPassed       Boolean         @default(false)
+  solveAgreed        Boolean         @default(false)
+  verificationPassed Boolean         @default(false)
+  similarityScore    Float? // trigram similarity vs closest existing content
+  similarityFlagged  Boolean         @default(false) // 0.70-0.84: reviewer attention
+  duplicateOfCode    String? // existing questionCode when duplicate
+  reviewNotes        String          @default("")
+  reviewedById       String?
+  reviewedByEmail    String?
+  reviewedAt         DateTime?
+  questionId         String? // Question row created on human approval
+  questionCode       String?
+  createdAt          DateTime        @default(now())
+  updatedAt          DateTime        @updatedAt
+
+  @@unique([batchId, ordinal])
+  @@index([status])
+  @@index([questionId])
+}

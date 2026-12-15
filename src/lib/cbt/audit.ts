@@ -15,6 +15,8 @@ export type AuditEntityType =
   | 'Question'
   | 'ExamAttempt'
   | 'CandidateAccommodation'
+  | 'GenerationBatch'
+  | 'GenerationCandidate'
 
 export interface ExamAuditInput {
   actorId: string
