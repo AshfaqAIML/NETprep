@@ -2573,3 +2573,78 @@ contrast) → MCQ/MSQ/NAT answered → review-marked → palette navigation →
 submit confirmation with exact state counts → result (2.67/16, then
 6.67/16) → dashboard history/trends (avg 29 %, best 42 %). Mid-exam
 reload tested before and after the fix. Zero console errors.
+
+## Task ID: 37 — Prompt 24: production release and integration
+
+**Deliverable.** Wire the unified CBT system into the live NETPrep
+website with canonical routes, prepare the production environment and
+ship the seven required guides, with final acceptance over the real
+production build.
+
+### Integration and routing (commit 22287aa)
+
+- Extracted the application shell from `src/app/page.tsx` into
+  `src/components/app/app-shell.tsx` with a deep-link `initial` route:
+  server-rendered `/cbt` pages now boot the SPA directly at the target
+  view (no home-screen flash) and mirror examination routes into the
+  URL hash + resume storage, so refresh/autosave/back behave exactly
+  like an in-app click.
+- New pages: `/cbt` (candidate dashboard hub), `/cbt/ugc-net`,
+  `/cbt/gate/cs`, `/cbt/gate/da` (catalogue per track),
+  `/cbt/exams/[examId]`, `/cbt/session/[sessionId]`,
+  `/cbt/results/[resultId]`. Public routes advertised in sitemap.xml;
+  candidate-scoped URLs unlisted.
+- Shared track taxonomy `src/lib/cbt/tracks.ts` reusing the homepage
+  family+subjectCode grouping; mock-test catalogue gained the track
+  filter (clearable chip, track-aware empty state; legacy UGC-only
+  sectional section hidden on GATE tracks). Homepage untouched.
+
+### Acceptance gate (commit e000ae2)
+
+- `scripts/verify-production-integration.ts` (`npm run
+  exam:verify:production`) — 92 checks, all passing against the real
+  `.next/standalone` production build: route table; complete UGC NET,
+  GATE CS and GATE DA journeys (snapshot parity, MCQ/MSQ/NAT with one
+  deliberate wrong MCQ, submit merge, totals, score/penalty
+  consistency within the profile rounding contract, frozen maxima);
+  dashboard history for all three families; SSR markers for every
+  public route; full authenticated HTTP journey through the live
+  website; /api/cbt/v1 perimeter; /api/health; `prisma migrate
+  status` up to date.
+- Two first-run failures were corrected against documented semantics
+  (profile-decimal rounding of net marks; the dashboard's one-decimal
+  display rule), not by weakening the gate.
+
+### Documentation (commit 903460c)
+
+- The seven guides: PRODUCTION-DEPLOYMENT, STANDALONE-DEPLOYMENT,
+  NETPREP-INTEGRATION, API-REFERENCE, ADMIN-GUIDE, CANDIDATE-GUIDE,
+  QUESTION-BANK-GUIDE — grounded in verified facts (982 published
+  questions: 929 practice + 53 PYQ; 9 migrations; endpoint inventories;
+  cron registration). Planning targets explicitly marked as targets.
+
+### Environment notes (this session)
+
+- The sandbox was recycled since Prompt 23: working tree and harness
+  node_modules were rebuilt from the pushed `main` (132 commits at
+  `3daca08`); harness PostgreSQL restored on 5433 (recreated the empty
+  runtime directories the snapshot dropped, cleared the stale
+  postmaster.pid, relaxed the data-dir mode to 0700). Database intact:
+  52 tables, banks and profiles preserved.
+- Known recurrence handled per the Prompt 23 runbook: the sandbox
+  shell re-injects a stale `DATABASE_URL=file:...`, so every spawn
+  (dev server, build, acceptance gate) pins
+  `DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:5433/netprep_test`
+  inline. The dev preview additionally pins `AUTH_SECRET`,
+  `AUTH_TRUST_HOST`, `CBT_INTEGRITY_SECRET` and `AUDIT_IP_SALT` via the
+  gitignored `.env`.
+
+### Honest statement
+
+Everything verifiable from this environment is verified (production
+build, engine over that build, migrations, health, integration
+perimeter, three-family journeys). Operator-side production steps —
+hosting project env vars, `prisma migrate deploy` against the
+production database, cron registration, one manual browser journey on
+the production URL — are checklist items in PRODUCTION-DEPLOYMENT.md
+§11, per the spec's rule against claiming unverified readiness.
