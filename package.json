@@ -38,6 +38,7 @@
     "cbt:worker": "bun scripts/worker/cbt-worker.ts",
     "exam:verify:admin-dashboard": "bun scripts/verify-cbt-admin-dashboard.ts",
     "exam:verify:accessibility": "bun scripts/verify-cbt-accessibility.ts",
+    "exam:verify:production": "bun scripts/verify-production-integration.ts",
     "qa:acceptance": "bash scripts/qa/run-acceptance-suite.sh all",
     "qa:acceptance:static": "bash scripts/qa/run-acceptance-suite.sh static",
     "qa:acceptance:gates-a": "bash scripts/qa/run-acceptance-suite.sh gates-a",
