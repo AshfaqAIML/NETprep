@@ -39,6 +39,12 @@ import type {
   ExamScoreResult,
 } from '../exam/types'
 import { availabilityForProfile } from './availability'
+import {
+  isResultReleased,
+  resultPendingMessage,
+} from '../exam-builder/release-policy'
+import { deriveProfileForManagedExam } from '../exam-builder/derived-profile'
+import type { ExamBlueprint } from '../exam-builder/blueprint'
 import { buildCbtPaper, numericPrecision } from './paper-builder'
 import { computePoolStats, loadCbtQuestionPool } from './question-pool'
 import {
@@ -117,6 +123,54 @@ function resolveProfile(code: string, version?: string): ExamProfile {
     )
   }
   return profile
+}
+
+/**
+ * Resolve the profile an attempt runs under. Profile-driven attempts resolve
+ * from the registry as before; managed attempts (Prompt 14) are not
+ * registered — their delivery profile is rebuilt from the exam's FROZEN
+ * snapshot and the captured base-profile version, so marking, navigation and
+ * result rules stay exactly what the published configuration declared.
+ */
+async function resolveAttemptProfile(
+  code: string,
+  version?: string,
+  examDefinitionId?: string | null,
+): Promise<ExamProfile> {
+  const registry = getDefaultExamRegistry()
+  const registered = registry.get(code, version)
+  if (registered) return registered
+
+  if (examDefinitionId) {
+    const exam = await db.examDefinition.findUnique({ where: { id: examDefinitionId } })
+    if (exam?.snapshotJson) {
+      let blueprint: ExamBlueprint | null = null
+      try {
+        blueprint = JSON.parse(exam.snapshotJson) as ExamBlueprint
+      } catch {
+        blueprint = null
+      }
+      const base = blueprint
+        ? registry.get(blueprint.baseProfileCode, exam.baseProfileVersion ?? undefined) ??
+          registry.get(blueprint.baseProfileCode)
+        : null
+      if (base && blueprint) {
+        return deriveProfileForManagedExam({
+          code: exam.code,
+          title: exam.title,
+          blueprintVersion: exam.blueprintVersion,
+          blueprint,
+          base,
+        })
+      }
+    }
+  }
+
+  throw new CbtAttemptError(
+    500,
+    'PROFILE_UNAVAILABLE',
+    `Examination profile ${code}${version ? ` version ${version}` : ''} is not available`,
+  )
 }
 
 function parseSnapshot(row: ExamAttemptRow): CbtPaperSnapshot {
@@ -715,7 +769,11 @@ async function finalizeWithResponses(
     )
   }
 
-  const profile = resolveProfile(row.profileCode, row.profileVersion)
+  const profile = await resolveAttemptProfile(
+    row.profileCode,
+    row.profileVersion,
+    row.examDefinitionId,
+  )
   const snapshot = parseSnapshot(row)
   const score = scoreExam(profile, examPaperFromSnapshot(snapshot), responses, {
     now,
@@ -777,11 +835,15 @@ async function finalizeExpired(row: ExamAttemptRow, now: Date): Promise<ExamAtte
   return finalizeWithResponses(row, 'timer_expired', parseResponses(row), now)
 }
 
-function payloadForRow(
+async function payloadForRow(
   row: ExamAttemptRow,
   now: Date,
-): CbtAttemptPayload {
-  const profile = resolveProfile(row.profileCode, row.profileVersion)
+): Promise<CbtAttemptPayload> {
+  const profile = await resolveAttemptProfile(
+    row.profileCode,
+    row.profileVersion,
+    row.examDefinitionId,
+  )
   const snapshot = parseSnapshot(row)
   const responses = parseResponses(row)
   return {
@@ -797,7 +859,7 @@ export async function getAttemptPayload(
 ): Promise<CbtAttemptPayload> {
   let row = await loadAttemptRow(attemptId, userId)
   row = await finalizeExpired(row, now)
-  return payloadForRow(row, now)
+  return await payloadForRow(row, now)
 }
 
 /**
@@ -869,7 +931,7 @@ export async function startAttempt(
   if (existing) {
     const refreshed = await finalizeExpired(existing, now)
     if (refreshed.status === 'in_progress') {
-      return { ...payloadForRow(refreshed, now), resumed: true }
+      return { ...(await payloadForRow(refreshed, now)), resumed: true }
     }
   }
 
@@ -933,7 +995,7 @@ export async function startAttempt(
     },
   })
 
-  return { ...payloadForRow(row, now), resumed: false }
+  return { ...(await payloadForRow(row, now)), resumed: false }
 }
 
 export async function saveAttempt(
@@ -943,13 +1005,17 @@ export async function saveAttempt(
   now: Date = new Date(),
 ): Promise<CbtAttemptPayload> {
   let row = await loadAttemptRow(attemptId, userId)
-  if (row.status === 'submitted') return payloadForRow(row, now)
+  if (row.status === 'submitted') return await payloadForRow(row, now)
   if (now.getTime() >= row.expiresAt.getTime()) {
     row = await finalizeExpired(row, now)
-    return payloadForRow(row, now)
+    return await payloadForRow(row, now)
   }
 
-  const profile = resolveProfile(row.profileCode, row.profileVersion)
+  const profile = await resolveAttemptProfile(
+    row.profileCode,
+    row.profileVersion,
+    row.examDefinitionId,
+  )
   const snapshot = parseSnapshot(row)
   const questions = new Map(snapshot.questions.map((question) => [question.id, question]))
   let responses = parseResponses(row)
@@ -1100,7 +1166,7 @@ export async function saveAttempt(
     },
   })
 
-  return payloadForRow(updated, now)
+  return await payloadForRow(updated, now)
 }
 
 export async function submitAttempt(
@@ -1226,6 +1292,27 @@ export async function getAttemptResult(
       'ATTEMPT_IN_PROGRESS',
       'The result is available only after the attempt is submitted',
     )
+  }
+  // Managed examinations may withhold results behind an admin release policy
+  // (Prompt 14): `manual` waits for the release action, `scheduled` for the
+  // configured instant. Profile-driven attempts release immediately.
+  if (row.examDefinitionId) {
+    const exam = await db.examDefinition.findUnique({
+      where: { id: row.examDefinitionId },
+      select: {
+        title: true,
+        resultRelease: true,
+        resultReleaseAt: true,
+        resultsReleasedAt: true,
+      },
+    })
+    if (exam && !isResultReleased(exam, now)) {
+      throw new CbtAttemptError(
+        423,
+        'RESULT_PENDING',
+        resultPendingMessage(exam, now),
+      )
+    }
   }
   const result = parseResult(row)
   if (!result) {

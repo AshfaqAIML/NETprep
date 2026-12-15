@@ -17,8 +17,20 @@ import {
   computePoolStats,
   loadCbtQuestionPool,
 } from './question-pool'
+import {
+  blueprintRequirements,
+} from '../exam-builder/allocation'
+import {
+  findManagedExamByCode,
+  managedExamCardFor,
+  managedExamCards,
+  snapshotBlueprintOrThrow,
+} from '../exam-builder/managed-attempt'
+import { availabilityState as managedAvailabilityState } from '../exam-builder/managed-exams'
+import { deriveProfileForManagedExam } from '../exam-builder/derived-profile'
 import type {
   CbtCatalogueResponse,
+  CbtManagedExamCard,
   CbtProfileDetailResponse,
   CbtProfileSummary,
   CbtSectionSummary,
@@ -118,10 +130,116 @@ export async function getCbtCatalogue(
     }
   }
 
+  // Admin-built examinations (Prompt 14) appear as profile-shaped entries so
+  // the existing cards render them; the builder metadata rides alongside in
+  // `managedExams` keyed by the start code.
+  const managedExams: CbtManagedExamCard[] = await managedExamCards(identity.userId, now)
+  for (const card of managedExams) {
+    const detail = await managedEntryForCatalogue(identity, card.code, active, now).catch(() => null)
+    if (!detail) continue
+    // Open exams stay in the main grid even when gated (registration pending,
+    // attempt limit, content shortfall) — the managed card explains the gate.
+    // Future and closed exams list under "upcoming" with their window note.
+    if (card.state === 'open') {
+      entries.push({ ...detail.entry, activeAttempt: active[card.code] ?? null })
+    } else {
+      upcoming.push({ profile: detail.entry.profile, availability: detail.entry.availability })
+    }
+  }
+
   return {
     entries,
     upcoming,
+    managedExams,
     candidate: identity.candidate,
+  }
+}
+
+interface ManagedCatalogueEntry {
+  profile: CbtProfileSummary
+  availability: CbtCatalogueResponse['entries'][number]['availability']
+}
+
+async function managedEntryForCatalogue(
+  identity: CbtIdentity,
+  code: string,
+  active: Record<string, Awaited<ReturnType<typeof listActiveAttempts>>[string]>,
+  now: Date,
+): Promise<{ entry: ManagedCatalogueEntry } | null> {
+  const row = await findManagedExamByCode(code)
+  if (!row || !row.snapshotJson) return null
+  const detail = await getManagedExamDetail(identity, code, now)
+  if (!detail) return null
+  return {
+    entry: {
+      profile: detail.profile,
+      availability: detail.availability,
+    },
+  }
+}
+
+/**
+ * Candidate detail for an admin-built examination: a synthesized profile
+ * summary over the frozen snapshot plus the builder card. Throws when the
+ * exam is not visible to this candidate; returns null when the code is not
+ * a managed exam at all (the caller falls back to profiles).
+ */
+export async function getManagedExamDetail(
+  identity: CbtIdentity,
+  code: string,
+  now: Date = new Date(),
+): Promise<(CbtProfileDetailResponse & { managed: CbtManagedExamCard }) | null> {
+  const row = await findManagedExamByCode(code)
+  if (!row) return null
+  const state = managedAvailabilityState(row, now)
+  if (state === 'hidden') {
+    throw new CbtAttemptError(404, 'PROFILE_NOT_FOUND', `Examination ${code} was not found`)
+  }
+  if (row.visibility === 'staff') {
+    throw new CbtAttemptError(403, 'STAFF_ONLY', 'This examination is staff-only')
+  }
+
+  const blueprint = snapshotBlueprintOrThrow(row)
+  const registry = getDefaultExamRegistry()
+  const base =
+    registry.get(blueprint.baseProfileCode, row.baseProfileVersion ?? undefined) ??
+    registry.get(blueprint.baseProfileCode)
+  if (!base) {
+    throw new CbtAttemptError(
+      503,
+      'BASE_PROFILE_UNAVAILABLE',
+      `The base profile for ${row.title} is unavailable`,
+    )
+  }
+  const derived = deriveProfileForManagedExam({
+    code: row.code,
+    title: row.title,
+    blueprintVersion: row.blueprintVersion,
+    blueprint,
+    base,
+  })
+  const pool = await loadCbtQuestionPool(derived)
+  const report = blueprintRequirements(blueprint, pool)
+  const card = await managedExamCardFor(row, identity.userId, now)
+
+  const availability = {
+    available: state === 'open' && card.startable && report.available,
+    requirements: report.requirements.map((line) => ({
+      label: line.label,
+      required: line.required,
+      available: line.available,
+      unit: 'questions' as const,
+    })),
+    ...(card.blockedReason ? { note: card.blockedReason } : {}),
+  }
+
+  const active = await listActiveAttempts(identity.userId, now)
+  return {
+    profile: summarizeProfile(derived),
+    availability,
+    candidate: identity.candidate,
+    activeAttempt: active[row.code] ?? null,
+    managed: card,
   }
 }
 
@@ -130,6 +248,13 @@ export async function getCbtProfileDetail(
   profileCode: string,
   now: Date = new Date(),
 ): Promise<CbtProfileDetailResponse> {
+  // Managed examinations are keyed by their MX-... start code.
+  const managed = await getManagedExamDetail(identity, profileCode, now).catch((error) => {
+    if (error instanceof CbtAttemptError) throw error
+    return null
+  })
+  if (managed) return managed
+
   const profile = getDefaultExamRegistry().get(profileCode)
   if (!profile || profile.status !== 'published') {
     throw new CbtAttemptError(

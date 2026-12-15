@@ -132,6 +132,11 @@ export const api = {
   exams: () => fetchJson<CbtCatalogueResponse>('/api/exams'),
   examProfile: (code: string) =>
     fetchJson<CbtProfileDetailResponse>(`/api/exams/${encodeURIComponent(code)}`),
+  /** Candidate self-registration for an admin-built exam (Prompt 14). */
+  registerExam: (code: string) =>
+    fetchJson<{ managed: any }>(`/api/exams/${encodeURIComponent(code)}/register`, {
+      method: 'POST',
+    }),
   startExam: (profileCode: string) =>
     fetchJson<CbtStartResponse>('/api/exams/attempts', {
       method: 'POST',
@@ -311,6 +316,31 @@ export const api = {
   expansionReport: () => fetchJson<any>('/api/admin/qbank/expansion/report'),
   expansionAnchors: (bankCode: string) =>
     fetchJson<{ anchors: any[] }>(`/api/admin/qbank/expansion/anchors?bank=${encodeURIComponent(bankCode)}`),
+
+  // Advanced examination builder (Prompt 14)
+  adminExams: () => fetchJson<{ exams: any[] }>('/api/admin/exams'),
+  adminExamCatalog: () =>
+    fetchJson<any>('/api/admin/exams?catalog=1'),
+  adminCreateExam: (body: any) =>
+    fetchJson<{ exam: any }>('/api/admin/exams', { method: 'POST', body: JSON.stringify(body) }),
+  adminExam: (id: string) => fetchJson<{ exam: any }>(`/api/admin/exams/${encodeURIComponent(id)}`),
+  adminUpdateExam: (id: string, body: any) =>
+    fetchJson<{ exam: any }>(`/api/admin/exams/${encodeURIComponent(id)}`, {
+      method: 'PATCH',
+      body: JSON.stringify(body),
+    }),
+  adminPublishExam: (id: string) =>
+    fetchJson<{ exam: any }>(`/api/admin/exams/${encodeURIComponent(id)}/publish`, { method: 'POST' }),
+  adminUnpublishExam: (id: string) =>
+    fetchJson<{ exam: any }>(`/api/admin/exams/${encodeURIComponent(id)}/unpublish`, { method: 'POST' }),
+  adminArchiveExam: (id: string) =>
+    fetchJson<{ exam: any }>(`/api/admin/exams/${encodeURIComponent(id)}/archive`, { method: 'POST' }),
+  adminReleaseExamResults: (id: string) =>
+    fetchJson<{ exam: any }>(`/api/admin/exams/${encodeURIComponent(id)}/release-results`, { method: 'POST' }),
+  adminPreviewExam: (id: string, seed?: number) =>
+    fetchJson<{ preview: any }>(
+      `/api/admin/exams/${encodeURIComponent(id)}/preview${seed !== undefined ? `?seed=${seed}` : ''}`,
+    ),
 
   // Books & Reading Module
   bookLibrary: () => fetchJson<any>('/api/books/library'),

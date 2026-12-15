@@ -4,12 +4,14 @@ import * as React from 'react'
 import {
   AlertTriangle,
   ArrowRight,
+  CheckCircle2,
   Clock,
   FileQuestion,
   RotateCcw,
   ShieldCheck,
   Timer,
   Trophy,
+  UserPlus,
 } from 'lucide-react'
 import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
@@ -21,10 +23,12 @@ import { cn } from '@/lib/utils'
 import { Breadcrumbs } from '@/components/shared/states'
 import { storeCbtOrigin, storeCbtRoute, writeExamHash } from '@/lib/cbt/client'
 import { formatClock, formatDuration } from '@/lib/cbt/status'
+import { toast } from 'sonner'
 import type {
   CbtAvailability,
   CbtCatalogueEntry,
   CbtCatalogueResponse,
+  CbtManagedExamCard,
   CbtProfileSummary,
 } from '@/lib/cbt/types'
 
@@ -313,6 +317,166 @@ function UpcomingCard({
   )
 }
 
+/**
+ * Candidate card for an admin-built examination (Prompt 14). Renders the
+ * synthesized profile summary plus the builder metadata: mode badge,
+ * availability window, registration state, attempt limit and start gate.
+ */
+function ManagedExamCard({
+  entry,
+  managed,
+  onStart,
+  onResume,
+  onRegister,
+  registering,
+}: {
+  entry: CbtCatalogueEntry
+  managed: CbtManagedExamCard
+  onStart: (profileCode: string) => void
+  onResume: (attemptId: string) => void
+  onRegister: (code: string) => void
+  registering: boolean
+}) {
+  const profile = entry.profile
+  const activeAttempt = entry.activeAttempt
+  const formatWindow = (iso: string | null) =>
+    iso ? new Date(iso).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) : null
+
+  return (
+    <article className="flex flex-col border border-slate-300 bg-white">
+      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-slate-200 px-4 py-3">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <Badge
+              variant="outline"
+              className="rounded-none border-indigo-300 bg-indigo-50 text-[10px] font-semibold text-indigo-800"
+            >
+              Mock test series
+            </Badge>
+            <Badge variant="outline" className="rounded-none border-slate-400 text-[10px] text-slate-600">
+              {managed.modeLabel}
+            </Badge>
+            {managed.attemptLimit !== null && (
+              <Badge variant="outline" className="rounded-none border-slate-300 text-[10px] text-slate-600">
+                {managed.attemptsUsed}/{managed.attemptLimit} attempts used
+              </Badge>
+            )}
+            {managed.resultsPending && managed.resultRelease !== 'auto' && (
+              <Badge variant="outline" className="rounded-none border-amber-300 bg-amber-50 text-[10px] text-amber-900">
+                Results after release
+              </Badge>
+            )}
+          </div>
+          <h3 className="mt-2 text-base font-semibold leading-tight text-slate-900">
+            {profile.shortName}
+          </h3>
+          {managed.description && (
+            <p className="mt-0.5 text-xs leading-5 text-slate-600">{managed.description}</p>
+          )}
+          <p className="mt-0.5 font-mono text-[10px] text-slate-400">{managed.code}</p>
+        </div>
+        <div className="shrink-0 text-right">
+          <div className="font-mono text-sm font-bold tabular-nums text-slate-900">
+            {profile.totalQuestions} Q · {profile.totalMarks} marks
+          </div>
+          <div className="mt-0.5 flex items-center justify-end gap-1 text-[11px] text-slate-500">
+            <Clock className="h-3 w-3" />
+            {formatDuration(profile.durationMinutes * 60)}
+          </div>
+        </div>
+      </div>
+
+      <div className="flex-1 space-y-2 px-4 py-3">
+        <div className="flex flex-wrap gap-1.5">
+          {profile.sections.map((section) => (
+            <span
+              key={section.id}
+              className="border border-slate-300 bg-white px-1.5 py-0.5 text-[10px] text-slate-700"
+            >
+              <span className="font-semibold">{section.code}</span>
+              {' · '}
+              {section.questionCount ?? '—'} Q · {section.marks} marks
+            </span>
+          ))}
+        </div>
+
+        {managed.state !== 'open' && (
+          <p className="text-[11px] font-medium text-sky-800">
+            {managed.state === 'upcoming' && managed.availabilityStart && (
+              <>Opens {formatWindow(managed.availabilityStart)}</>
+            )}
+            {managed.state === 'closed' && <>This examination has closed.</>}
+          </p>
+        )}
+
+        {managed.registration.required && !managed.registration.registered && (
+          <div className="border border-amber-300 bg-amber-50 px-2 py-1.5">
+            {managed.registration.open ? (
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] text-amber-900">
+                  Registration is open
+                  {managed.registration.end ? ` until ${formatWindow(managed.registration.end)}` : ''}.
+                </span>
+                <Button
+                  size="sm"
+                  className="h-7 gap-1 rounded-none bg-amber-600 text-[11px] hover:bg-amber-700"
+                  onClick={() => onRegister(managed.code)}
+                  disabled={registering}
+                >
+                  <UserPlus className="h-3 w-3" /> Register
+                </Button>
+              </div>
+            ) : (
+              <span className="text-[11px] text-amber-900">
+                Registration is closed
+                {managed.registration.end ? ` (ended ${formatWindow(managed.registration.end)})` : ''}.
+              </span>
+            )}
+          </div>
+        )}
+        {managed.registration.required && managed.registration.registered && (
+          <p className="flex items-center gap-1 text-[11px] font-medium text-emerald-700">
+            <CheckCircle2 className="h-3.5 w-3.5" /> Registered
+          </p>
+        )}
+
+        {managed.blockedReason && managed.state === 'open' && (
+          <p className="text-[11px] text-red-700">{managed.blockedReason}</p>
+        )}
+      </div>
+
+      <div className="flex items-center gap-2 border-t border-slate-200 bg-slate-50 px-4 py-2.5">
+        {activeAttempt ? (
+          <>
+            <span className="text-[11px] font-medium text-emerald-700">Attempt in progress</span>
+            <Button
+              size="sm"
+              className="ml-auto gap-1.5 rounded-none"
+              onClick={() => onResume(activeAttempt.id)}
+            >
+              Resume <ArrowRight className="h-3.5 w-3.5" />
+            </Button>
+          </>
+        ) : (
+          <>
+            <span className="text-[11px] text-slate-500">
+              {managed.startable ? 'Ready to start' : (managed.blockedReason ?? 'Unavailable')}
+            </span>
+            <Button
+              size="sm"
+              className="ml-auto gap-1.5 rounded-none"
+              onClick={() => onStart(profile.code)}
+              disabled={!managed.startable}
+            >
+              Start exam <ArrowRight className="h-3.5 w-3.5" />
+            </Button>
+          </>
+        )}
+      </div>
+    </article>
+  )
+}
+
 function isUnitPractice(entry: CbtCatalogueEntry): boolean {
   return entry.profile.metadata?.unitPractice === true
 }
@@ -431,6 +595,7 @@ export function MockTestsView() {
   const [cbtLoading, setCbtLoading] = React.useState(true)
   const [cbtError, setCbtError] = React.useState<string | null>(null)
   const [catalogueKey, setCatalogueKey] = React.useState(0)
+  const [registeringCode, setRegisteringCode] = React.useState<string | null>(null)
 
   React.useEffect(() => {
     api.mockTests()
@@ -489,10 +654,38 @@ export function MockTestsView() {
     [navigate],
   )
 
+  const registerManaged = React.useCallback(
+    async (code: string) => {
+      setRegisteringCode(code)
+      try {
+        await api.registerExam(code)
+        toast.success('Registered — the examination can now be started')
+        setCatalogueKey((value) => value + 1)
+      } catch (error) {
+        toast.error(
+          error instanceof Error ? error.message : 'Registration failed',
+        )
+      } finally {
+        setRegisteringCode(null)
+      }
+    },
+    [],
+  )
+
   const catalogueEntries = catalogue?.entries ?? []
-  const unitPracticeEntries = catalogueEntries.filter(isUnitPractice)
+  const managedByCode = React.useMemo(
+    () => new Map((catalogue?.managedExams ?? []).map((card) => [card.code, card])),
+    [catalogue],
+  )
+  const managedEntries = catalogueEntries.filter(
+    (entry) => entry.profile.metadata?.managedExam === true,
+  )
+  const unitPracticeEntries = catalogueEntries.filter(
+    (entry) => isUnitPractice(entry) && entry.profile.metadata?.managedExam !== true,
+  )
   const fullPaperEntries = catalogueEntries.filter(
-    (entry) => !isUnitPractice(entry),
+    (entry) =>
+      !isUnitPractice(entry) && entry.profile.metadata?.managedExam !== true,
   )
   const unitPracticeOrder = (entry: CbtCatalogueEntry): number => {
     const order = entry.profile.metadata?.practiceUnitOrder
@@ -584,6 +777,38 @@ export function MockTestsView() {
           </div>
         ) : catalogue ? (
           <>
+            {managedEntries.length > 0 && (
+              <div className="mb-8">
+                <div className="mb-2 flex items-center gap-2">
+                  <ShieldCheck className="h-4 w-4 text-indigo-700" />
+                  <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-600">
+                    Curated mock tests
+                  </h3>
+                  <span className="text-[11px] text-slate-500">
+                    Admin-built papers — scheduled windows, registration and attempt
+                    limits apply
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 xl:grid-cols-3">
+                  {managedEntries.map((entry) => {
+                    const managed = managedByCode.get(entry.profile.code)
+                    if (!managed) return null
+                    return (
+                      <ManagedExamCard
+                        key={entry.profile.code}
+                        entry={entry}
+                        managed={managed}
+                        onStart={openInstructions}
+                        onResume={resumeAttempt}
+                        onRegister={(code) => void registerManaged(code)}
+                        registering={registeringCode !== null}
+                      />
+                    )
+                  })}
+                </div>
+              </div>
+            )}
+
             {catalogue.entries.length === 0 ? (
               <div className="border border-slate-300 bg-white px-4 py-8 text-center">
                 <FileQuestion className="mx-auto h-8 w-8 text-slate-400" />
@@ -595,7 +820,7 @@ export function MockTestsView() {
                   available.
                 </p>
               </div>
-            ) : fullPaperEntries.length === 0 ? (
+            ) : fullPaperEntries.length === 0 && managedEntries.length === 0 ? (
               <div className="border border-slate-300 bg-white px-4 py-6 text-center">
                 <p className="text-sm font-medium text-slate-800">
                   No full-length paper is ready yet
@@ -604,7 +829,7 @@ export function MockTestsView() {
                   Unit-wise practice is available below.
                 </p>
               </div>
-            ) : (
+            ) : fullPaperEntries.length === 0 ? null : (
               <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 xl:grid-cols-3">
                 {fullPaperEntries.map((entry) => (
                   <CbtExamCard

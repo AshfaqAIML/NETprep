@@ -644,6 +644,17 @@ model ExamAttempt {
   incorrectCount       Int       @default(0)
   unansweredCount      Int       @default(0)
   penalty              Float     @default(0)
+  // --- Managed examination linkage (Prompt 14) ---
+  // Null for profile-driven attempts. When set, the attempt belongs to an
+  // admin-built ExamDefinition; the delivered paper is still frozen into
+  // paperJson, and allocationJson records the allocated question ids and
+  // versions (question code, revision, fingerprint) at start time.
+  examDefinitionId     String?
+  examDefinition      ExamDefinition? @relation(fields: [examDefinitionId], references: [id], onDelete: SetNull)
+  // Record of the controlled allocation that produced this attempt:
+  // JSON array of { questionId, questionCode, revision, fingerprint,
+  // sectionId, marks, instance } captured when the attempt started.
+  allocationJson       String?   @db.Text
   // --- CBT data foundation (Prompt 4 / security doc §5.7) ---
   // HMAC-SHA-256 chain over the canonical responsesJson, recomputed on each
   // save and verified before submit. null = row written before the integrity
@@ -662,6 +673,75 @@ model ExamAttempt {
   @@index([userId, profileCode, status])
   @@index([status, expiresAt])
   @@index([userId, createdAt])
+  @@index([examDefinitionId, userId])
+}
+
+// ---------------------------------------------------------------------------
+// Advanced examination builder (Prompt 14 — managed mock examinations)
+//
+// ExamDefinition is an admin-built examination: a blueprint (selection
+// strategies, distributions, sections) plus delivery controls (scheduling,
+// registration, attempt limits, visibility, result release). While draft the
+// blueprint stays editable; publishing freezes blueprintJson into
+// snapshotJson — the protected configuration every attempt is built from, so
+// later blueprint edits can never modify an examination already assigned to
+// candidates. Question allocation is seeded, duplicate-free (unless a section
+// explicitly allows reuse) and recorded per attempt in ExamAttempt.allocationJson.
+// ---------------------------------------------------------------------------
+
+model ExamDefinition {
+  id                   String    @id @default(cuid())
+  code                 String    @unique // public start code (MX-...), disjoint from profile codes
+  title                String
+  description          String    @default("")
+  mode                 String // full_length | sectional | subject | topic | pyq | pyq_full_paper | adaptive | custom
+  baseProfileCode      String // interface/marking/navigation defaults come from this profile
+  baseProfileVersion   String? // exact base profile version captured at publish
+  family               String // UGC_NET | GATE
+  status               String    @default("draft") // draft | published | scheduled | archived
+  blueprintJson        String    @db.Text // editable while draft only
+  snapshotJson         String?   @db.Text // frozen configuration (null until first publish)
+  baseProfileChecksum  String? // registry checksum of the base profile at publish time
+  instructions         String    @default("[]") @db.Text // JSON string[], appended to base profile instructions
+  visibility           String    @default("public") // public | link | staff
+  availabilityStart    DateTime? // null = immediately available once published
+  availabilityEnd      DateTime? // null = no end
+  registrationRequired Boolean   @default(false)
+  registrationStart    DateTime?
+  registrationEnd      DateTime?
+  attemptLimit         Int? // null = unlimited
+  resultRelease        String    @default("auto") // auto | manual | scheduled
+  resultReleaseAt      DateTime? // required when resultRelease = scheduled
+  resultsReleasedAt    DateTime? // stamped by the manual release action
+  totalQuestions       Int       @default(0) // computed from the frozen snapshot
+  totalMarks           Int       @default(0)
+  durationMinutes      Int       @default(0) // effective duration (blueprint override or base profile)
+  blueprintVersion     Int       @default(1) // bumped on every publish
+  createdById          String
+  createdByEmail       String
+  publishedAt          DateTime?
+  archivedAt          DateTime?
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+
+  registrations ExamRegistration[]
+  examAttempts  ExamAttempt[]
+
+  @@index([status, availabilityStart])
+  @@index([family, status])
+  @@index([mode, status])
+}
+
+// Candidate self-registration inside an admin-set window (Prompt 14).
+model ExamRegistration {
+  id               String         @id @default(cuid())
+  examDefinitionId String
+  examDefinition   ExamDefinition  @relation(fields: [examDefinitionId], references: [id], onDelete: Cascade)
+  userId           String
+  registeredAt     DateTime       @default(now())
+
+  @@unique([examDefinitionId, userId])
+  @@index([userId])
 }
 
 model TopicProgress {

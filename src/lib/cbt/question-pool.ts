@@ -194,6 +194,12 @@ function toCandidate(row: any): CbtQuestionCandidate | null {
     tableMarkdown: row.tableMarkdown ?? null,
     imageUrl: row.imageUrl ?? null,
     hindi: reviewedHindi(row),
+    questionCode: row.questionCode ?? null,
+    revision: typeof row.revision === 'number' ? row.revision : null,
+    fingerprint: row.fingerprint ?? null,
+    isPYQ: row.isPYQ === true,
+    pyqYear: row.pyqYear ?? null,
+    pyqPaperId: row.pyqPaperId ?? null,
   }
 }
 

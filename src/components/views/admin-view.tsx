@@ -32,6 +32,7 @@ import {
   ChevronRight,
   Check,
   FlaskConical,
+  ClipboardList,
 } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
@@ -52,6 +53,7 @@ import { cn } from '@/lib/utils'
 import { SourceBadge } from '@/components/shared/source-badge'
 import { ReviewQueue } from '@/components/views/admin-review-queue'
 import { ExpansionManager } from '@/components/views/admin-expansion'
+import { ExamBuilderManager } from '@/components/views/admin-exam-builder'
 import { Breadcrumbs } from '@/components/shared/states'
 import { toast } from 'sonner'
 
@@ -137,6 +139,9 @@ export function AdminView() {
           <TabsTrigger value="expansion" className="gap-1.5">
             <FlaskConical className="h-3.5 w-3.5" /> Expansion
           </TabsTrigger>
+          <TabsTrigger value="exam-builder" className="gap-1.5">
+            <ClipboardList className="h-3.5 w-3.5" /> Exam Builder
+          </TabsTrigger>
           <TabsTrigger value="reports" className="gap-1.5">
             <Flag className="h-3.5 w-3.5" /> Reports ({totals.openReports})
           </TabsTrigger>
@@ -168,6 +173,11 @@ export function AdminView() {
         {/* Question-bank expansion pipeline (Prompt 13) */}
         <TabsContent value="expansion">
           <ExpansionManager />
+        </TabsContent>
+
+        {/* Advanced examination builder (Prompt 14) */}
+        <TabsContent value="exam-builder">
+          <ExamBuilderManager />
         </TabsContent>
 
         {/* Reports management */}

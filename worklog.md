@@ -1744,3 +1744,98 @@ agent-browser visual pass                 # Expansion tab end-to-end; zero page 
 - No GATE PYQ content included anywhere; inspiredByRef is metadata only.
 - The >=100-per-topic planning target stays deferred (now instrumented by the
   syllabus-gap report).
+
+---
+
+## Task ID: 26 — Prompt 14: advanced examination builder
+
+**Date:** 2026-12-15
+
+### Changes
+- prisma/schema.prisma + migration 20261215033316_exam_builder_management:
+  ExamDefinition (blueprint + frozen snapshot + delivery controls),
+  ExamRegistration (candidate self-registration), and ExamAttempt gains
+  examDefinitionId + allocationJson (question ids AND versions recorded at
+  attempt start). Note: the shell session carries a stale DATABASE_URL
+  pointing at a SQLite file; every Prisma CLI / DB-backed script run needs
+  `env DATABASE_URL="$(grep ^DATABASE_URL= .env | cut -d= -f2-)"`.
+- src/lib/exam-builder/blueprint.ts: the blueprint document (zod + semantic
+  validation), the nine selection levers, all eight exam modes, slot
+  expansion (difficulty interleave, adaptive ladder, marks/type
+  distributions), derived totals, managed code generation (MX- namespace).
+- src/lib/exam-builder/allocation.ts: seeded controlled allocation —
+  mulberry32 streams, exact distribution satisfaction, paper-global
+  no-duplicate policy with opt-in repeats (instance-suffixed delivered ids),
+  manual-order preservation, precise shortfall errors, requirement reports
+  (publish gate + availability).
+- src/lib/exam-builder/derived-profile.ts: blueprint + base profile -> a
+  derived ExamProfile (marking/navigation/language inherited, negative
+  marking overridable), so managed papers flow through the SAME validators,
+  paper builder, attempt lifecycle, scoring and results as profile papers.
+- src/lib/exam-builder/managed-exams.ts: draft/create/update, publish (freeze
+  snapshot + base-profile version/checksum + content & assembly gates),
+  unpublish (zero attempts only), archive, result release, listing/detail
+  stats, seeded preview (persisted nothing), builder catalog.
+- src/lib/exam-builder/managed-attempt.ts: candidate start path — state
+  gates, resume-first (refresh stability bypasses new-start gates),
+  registration + attempt-limit enforcement, snapshot-only allocation,
+  option-order shuffling, allocation recording, audit trail.
+- src/lib/exam-builder/release-policy.ts: auto/manual/scheduled result
+  release, enforced inside getAttemptResult (shared by the result route).
+- src/lib/cbt/attempt.ts: resolveAttemptProfile rebuilds managed profiles
+  from the frozen snapshot (async payloadForRow); result-release gate.
+- src/lib/cbt/catalogue.ts + types.ts: managed exams surface as
+  profile-shaped entries + managedExams cards (state, registration,
+  attempt counters, blocked reason); managed detail via getManagedExamDetail.
+- src/lib/cbt/question-pool.ts: candidates carry questionCode/revision/
+  fingerprint/PYQ metadata for allocation records and PYQ selection.
+- Admin API: /api/admin/exams (list/create/catalog), [id] (detail/patch),
+  publish/unpublish/archive/release-results/preview — staff-gated
+  (qbank.read/author/lifecycle).
+- Candidate API: /api/exams/attempts branches MX- codes to the managed start;
+  /api/exams/[code] resolves managed details; [code]/register registers.
+- Admin UI: "Exam Builder" tab (admin-exam-builder.tsx) — stats, exam list
+  with lifecycle actions, the full blueprint form (sections editor with
+  every source strategy and distribution), delivery controls, seeded preview
+  panel with requirement bars and sample questions.
+- Candidate UI: Mock Tests gains a "Curated mock tests" section
+  (ManagedExamCard: mode badge, window, registration CTA, attempt counter,
+  start gate).
+
+### Bugs the verifier caught before they could ship
+- Resume-after-refresh hit the attempt-limit gate (resume must precede all
+  new-start gates).
+- Derived-profile default sections emitted a single question rule instead of
+  count rules — the engine's profile validator rejected scoring.
+- Derived profile lacked effectiveFrom (published-profile validation).
+- Slug truncation could leave a trailing hyphen -> double-hyphen codes that
+  failed the profile-code pattern.
+- Requirement reports under-counted sections that allow duplicates.
+
+### Verification (final gates)
+```
+bun scripts/verify-exam-builder.ts     # 75/75 (all levers, modes, freeze,
+                                      #   protection, windows, release, audit)
+bun test tests/unit/                  # 389 pass / 0 fail (30 new)
+bun scripts/verify-expansion-pipeline.ts  # 48/48
+bun scripts/verify-cbt-flow.ts        # 82 passed
+bun scripts/verify-cbt-session.ts     # 38 passed
+bun scripts/verify-cbt-scoring.ts     # 182 passed
+bun scripts/verify-cbt-interface.ts   # 42 passed
+bun scripts/verify-cbt-data-foundation.ts # 77 passed
+bun scripts/verify-qbank-admin.ts     # 42 passed
+bun scripts/verify-ugc-bank.ts        # 162 passed
+bun scripts/verify-gate-cs-bank.ts    # 185 passed
+bun scripts/verify-gate-da-bank.ts    # 213 passed
+bun scripts/verify-cbt-content.ts     # complete
+bun run exam:verify                   # all profiles verified
+npx tsc --noEmit                      # src/ clean (42 baseline unchanged)
+npx eslint <changed files>             # clean
+```
+
+### Not claimed
+- Per-answer (CAT-style) adaptivity contradicts frozen-paper delivery; the
+  adaptive mode provisions difficulty-ladder papers (documented in
+  docs/cbt/26-exam-builder.md).
+- No bulk publish/archive: publishing freezes content one exam at a time.
+- docs/cbt/26-exam-builder.md is the deliverable report.

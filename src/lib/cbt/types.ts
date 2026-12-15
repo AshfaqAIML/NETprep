@@ -387,6 +387,45 @@ export interface CbtCatalogueResponse {
   entries: CbtCatalogueEntry[]
   upcoming: Array<{ profile: CbtProfileSummary; availability: CbtAvailability }>
   candidate: CbtCandidate
+  /**
+   * Admin-built examinations (Prompt 14) keyed by their start code. Managed
+   * exams also appear in `entries`/`upcoming` as synthesized profile
+   * summaries so the existing cards render them; this array carries the
+   * builder-specific metadata (mode badge, registration state, attempt
+   * limit, blocked reason) the cards layer on top.
+   */
+  managedExams: CbtManagedExamCard[]
+}
+
+/**
+ * Builder metadata for an admin-built examination, as the candidate sees it.
+ */
+export interface CbtManagedExamCard {
+  code: string
+  title: string
+  description: string
+  mode: string
+  modeLabel: string
+  family: string
+  state: 'open' | 'upcoming' | 'closed'
+  availabilityStart: string | null
+  availabilityEnd: string | null
+  registration: {
+    required: boolean
+    open: boolean
+    registered: boolean
+    start: string | null
+    end: string | null
+  }
+  attemptLimit: number | null
+  attemptsUsed: number
+  resultRelease: string
+  resultsPending: boolean
+  /** False when the card must not show a start button. */
+  startable: boolean
+  /** Human-readable reason the exam cannot be started right now. */
+  blockedReason: string | null
+  visibility: string
 }
 
 export interface CbtProfileDetailResponse {
@@ -561,6 +600,17 @@ export interface CbtQuestionCandidate {
   imageUrl: string | null
   /** Only reviewed Hindi translations are populated. */
   hindi: CbtHindiContent | null
+  // --- Managed-examination allocation metadata (Prompt 14) ---
+  /** Stable editorial code, recorded in allocation records. */
+  questionCode?: string | null
+  /** Editorial revision counter at pool time ("question version"). */
+  revision?: number | null
+  /** Normalized dedup hash, recorded in allocation records. */
+  fingerprint?: string | null
+  /** PYQ classification for PYQ-based selection (Prompt 14). */
+  isPYQ?: boolean | null
+  pyqYear?: number | null
+  pyqPaperId?: string | null
 }
 
 export interface CbtSelectionAssignment {
