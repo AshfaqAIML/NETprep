@@ -2478,3 +2478,98 @@ bun run build                              production build
   (audit table, per-requirement remediations, residual recommendations:
   manual screen-reader pass on target devices; extending the shortcut layer
   to the Prompt 17 simulator as a drop-in follow-up).
+
+## Task ID: 36 — Prompt 23: comprehensive testing and acceptance
+
+**Date:** 2026-12-15
+**Deliverable:** `docs/cbt/35-comprehensive-acceptance-testing.md` + the six
+acceptance documents in `docs/cbt/qa/` (functional-test-report,
+scoring-verification, security-audit, performance-report,
+responsive-audit, release-readiness) with all evidence committed under
+`docs/cbt/qa/evidence/` (29 gate/run logs, 17 browser screenshots).
+
+**Verdict: RELEASE-READY (GO).** Every gate executed this pass:
+
+```
+tsc (src/ + tests/ scope)        clean
+npm run lint                     0 problems
+bun test tests/unit/             520 pass / 0 fail (2 216 assertions; +5 persistentTabId)
+gate-exam-profiles               131
+gate-data-foundation             77
+gate-cbt-content                 128
+gate-cbt-flow                    82
+gate-cbt-interface               42
+gate-cbt-session                 38
+gate-cbt-scoring                 182
+gate-ugc-bank                    162
+gate-gate-cs-bank                185
+gate-gate-da-bank                213
+gate-qbank-admin                 42
+gate-expansion                   48/48
+gate-exam-builder                75/75
+gate-cbt-dashboard              79/79
+gate-result-analytics            41/41
+gate-cbt-simulator              83
+gate-portable-api                37
+gate-resilience                  67
+gate-security                    98/98
+gate-admin-dashboard             57  (fixed mid-pass, see Q-23-4)
+gate-accessibility               55
+migration-fresh-db               9/9 migrations from zero, 51 tables, all finished
+bun run build                    production build clean
+loadtest 100 + 500 candidates   steady p95: save 21/30 ms, nav 13/22 ms, hb 17/30 ms
+chaos-reliability                26/26 (restart, freeze, connection kill, storm, duplicates)
+browser E2E                      full candidate journey ×2 + reload re-verify, 17 screenshots
+```
+
+### Defects found and fixed (no test was marked passed without execution)
+
+- **Q-23-3 (high, product):** a page refresh mid-exam demoted the runner to a
+  view-only mirror for up to ~90 s — the reloaded tab minted a fresh random
+  tab id so the session guard's designed same-tab rejoin (`own-lease`) was
+  unreachable. Fixed with `persistentTabId()` in
+  `src/lib/cbt/session-sync.ts`: the per-attempt tab identity lives in
+  `sessionStorage` (reload-surviving, per-tab isolated) and the guard
+  resolves it at mount. Live-verified twice (instant re-own, no banner,
+  options enabled immediately); a genuine second tab still mirrors. Five
+  new unit tests pin the protocol.
+- **Q-23-4 (medium, harness):** gates signed integrity chains with the
+  ambient `AUTH_SECRET` while spawned servers verified with the hardcoded
+  load-test secret — the admin gate's HTTP recalculation and the chaos
+  integrity check failed once `.env` legitimately gained an `AUTH_SECRET`.
+  Drivers now pin the dedicated `CBT_INTEGRITY_SECRET` and
+  `startStandaloneServer` forwards it; re-verified 57/57 and 26/26.
+- **Q-23-5 (low):** submit dialog grammar ("1 question have…") fixed and
+  live-verified.
+- **Q-23-6 (low):** three `require()` lint violations + one stale
+  eslint-disable cleaned; `npm run lint` green.
+- **Q-23-1/Q-23-2 (critical, environment):** the live preview was running
+  (a) without `AUTH_SECRET` (auth surface 503, demo mode) and (b) with a
+  stale shell `DATABASE_URL=file:...` shadowing `.env` (Next.js never
+  overrides existing env). Both pinned for the preview;
+  `.env.example` now documents `AUTH_TRUST_HOST` and
+  `CBT_INTEGRITY_SECRET`; runbook rules recorded in
+  `qa/release-readiness.md` §4. Note: the sandbox shell re-injects the
+  stale variable between invocations, so every spawn pins `DATABASE_URL`
+  inline — the acceptance orchestrator exports it for all phases.
+
+### New assets
+
+- `scripts/qa/run-acceptance-suite.sh` — phase-able orchestrator
+  (`npm run qa:acceptance[:phase]`), evidence capture, non-zero exit on
+  failure.
+- `scripts/qa/migration-fresh-db.cjs` — fresh-database migration proof
+  (scratch DB created/dropped; harness server untouched).
+- `scripts/qa/seed-e2e.ts` — idempotent browser fixture: QA accounts +
+  the managed exam `MX-QA-ACCEPTANCE-MOCK-CBT-FULL-KD9N` (MCQ/MSQ/NAT,
+  GATE-CS-2027 marking), replayable manually
+  (`qa.candidate@netprep.test` / `Qa#Mock2026`).
+
+### Browser journey (real UI, signed in, both attempts submitted)
+
+login → instructions (candidate/pattern/marking/navigation) → runner
+(timer, sections QA1/QA2/QA3, palette, calculator, text-size, high
+contrast) → MCQ/MSQ/NAT answered → review-marked → palette navigation →
+submit confirmation with exact state counts → result (2.67/16, then
+6.67/16) → dashboard history/trends (avg 29 %, best 42 %). Mid-exam
+reload tested before and after the fix. Zero console errors.

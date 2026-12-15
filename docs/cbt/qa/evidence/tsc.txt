@@ -1,0 +1,93 @@
+examples/websocket/frontend.tsx(4,20): error TS2307: Cannot find module 'socket.io-client' or its corresponding type declarations.
+examples/websocket/server.ts(2,24): error TS2307: Cannot find module 'socket.io' or its corresponding type declarations.
+scripts/import-gate-cs-bank.ts(27,37): error TS2339: Property 'dir' does not exist on type 'ImportMeta'.
+scripts/import-gate-cs-bank.ts(90,18): error TS2867: Cannot find name 'Bun'. Do you need to install type definitions for Bun? Try `npm i --save-dev @types/bun`.
+scripts/import-gate-cs-bank.ts(99,67): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'string'.
+scripts/import-gate-da-bank.ts(38,37): error TS2339: Property 'dir' does not exist on type 'ImportMeta'.
+scripts/import-gate-da-bank.ts(131,18): error TS2867: Cannot find name 'Bun'. Do you need to install type definitions for Bun? Try `npm i --save-dev @types/bun`.
+scripts/import-gate-da-bank.ts(140,67): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'string'.
+scripts/import-ugc-bank.ts(20,37): error TS2339: Property 'dir' does not exist on type 'ImportMeta'.
+scripts/import-ugc-bank.ts(62,18): error TS2867: Cannot find name 'Bun'. Do you need to install type definitions for Bun? Try `npm i --save-dev @types/bun`.
+scripts/import-ugc-bank.ts(71,67): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'string'.
+scripts/loadtest/lib.ts(223,3): error TS2322: Type 'string[]' is not assignable to type 'string'.
+scripts/loadtest/lib.ts(237,6): error TS2339: Property 'map' does not exist on type 'string'.
+scripts/loadtest/lib.ts(257,6): error TS2339: Property 'map' does not exist on type 'string'.
+scripts/loadtest/run-loadtest.ts(200,30): error TS18048: 'plan.questionIds' is possibly 'undefined'.
+scripts/loadtest/run-loadtest.ts(200,60): error TS18048: 'plan.questionIds' is possibly 'undefined'.
+scripts/validate-gate-cs-bank.ts(31,37): error TS2339: Property 'dir' does not exist on type 'ImportMeta'.
+scripts/validate-gate-cs-bank.ts(88,18): error TS2867: Cannot find name 'Bun'. Do you need to install type definitions for Bun? Try `npm i --save-dev @types/bun`.
+scripts/validate-gate-cs-bank.ts(154,17): error TS2339: Property 'status' does not exist on type 'Promise<VerificationOutcome>'.
+scripts/validate-gate-cs-bank.ts(155,72): error TS2339: Property 'detail' does not exist on type 'Promise<VerificationOutcome>'.
+scripts/validate-gate-cs-bank.ts(285,27): error TS2345: Argument of type '"" | "A" | "B" | "C" | "D"' is not assignable to parameter of type '"A" | "B" | "C" | "D"'.
+  Type '""' is not assignable to type '"A" | "B" | "C" | "D"'.
+scripts/validate-gate-cs-bank.ts(427,18): error TS2867: Cannot find name 'Bun'. Do you need to install type definitions for Bun? Try `npm i --save-dev @types/bun`.
+scripts/validate-gate-cs-bank.ts(436,67): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'string'.
+scripts/validate-gate-cs-bank.ts(445,32): error TS2322: Type 'unknown' is not assignable to type 'string'.
+scripts/validate-gate-cs-bank.ts(446,33): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'string'.
+scripts/validate-gate-da-bank.ts(40,37): error TS2339: Property 'dir' does not exist on type 'ImportMeta'.
+scripts/validate-gate-da-bank.ts(42,20): error TS2339: Property 'dir' does not exist on type 'ImportMeta'.
+scripts/validate-gate-da-bank.ts(43,20): error TS2339: Property 'dir' does not exist on type 'ImportMeta'.
+scripts/validate-gate-da-bank.ts(101,18): error TS2867: Cannot find name 'Bun'. Do you need to install type definitions for Bun? Try `npm i --save-dev @types/bun`.
+scripts/validate-gate-da-bank.ts(167,17): error TS2339: Property 'status' does not exist on type 'Promise<VerificationOutcome>'.
+scripts/validate-gate-da-bank.ts(168,72): error TS2339: Property 'detail' does not exist on type 'Promise<VerificationOutcome>'.
+scripts/validate-gate-da-bank.ts(309,27): error TS2345: Argument of type '"" | "A" | "B" | "C" | "D"' is not assignable to parameter of type '"A" | "B" | "C" | "D"'.
+  Type '""' is not assignable to type '"A" | "B" | "C" | "D"'.
+scripts/validate-gate-da-bank.ts(451,18): error TS2867: Cannot find name 'Bun'. Do you need to install type definitions for Bun? Try `npm i --save-dev @types/bun`.
+scripts/validate-gate-da-bank.ts(460,67): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'string'.
+scripts/validate-gate-da-bank.ts(469,32): error TS2322: Type 'unknown' is not assignable to type 'string'.
+scripts/validate-gate-da-bank.ts(470,33): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'string'.
+scripts/validate-gate-da-bank.ts(497,62): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'string'.
+scripts/validate-ugc-bank.ts(13,26): error TS2307: Cannot find module 'bun:sqlite' or its corresponding type declarations.
+scripts/validate-ugc-bank.ts(23,37): error TS2339: Property 'dir' does not exist on type 'ImportMeta'.
+scripts/validate-ugc-bank.ts(114,18): error TS2867: Cannot find name 'Bun'. Do you need to install type definitions for Bun? Try `npm i --save-dev @types/bun`.
+scripts/validate-ugc-bank.ts(658,18): error TS2867: Cannot find name 'Bun'. Do you need to install type definitions for Bun? Try `npm i --save-dev @types/bun`.
+scripts/validate-ugc-bank.ts(666,67): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'string'.
+scripts/validate-ugc-bank.ts(675,32): error TS2322: Type 'unknown' is not assignable to type 'string'.
+scripts/validate-ugc-bank.ts(676,33): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'string'.
+scripts/verify-cbt-accessibility.ts(176,5): error TS2531: Object is possibly 'null'.
+scripts/verify-cbt-accessibility.ts(180,5): error TS2531: Object is possibly 'null'.
+scripts/verify-cbt-accessibility.ts(375,46): error TS2345: Argument of type 'JsonValue | undefined' is not assignable to parameter of type 'JsonValue'.
+  Type 'undefined' is not assignable to type 'JsonValue'.
+scripts/verify-cbt-dashboard.ts(153,7): error TS2353: Object literal may only specify known properties, and 'now' does not exist in type 'SaveAttemptInput'.
+scripts/verify-cbt-dashboard.ts(157,89): error TS2353: Object literal may only specify known properties, and 'now' does not exist in type 'SubmitAttemptInput'.
+scripts/verify-cbt-dashboard.ts(216,7): error TS2353: Object literal may only specify known properties, and 'now' does not exist in type 'SaveAttemptInput'.
+scripts/verify-cbt-dashboard.ts(219,91): error TS2353: Object literal may only specify known properties, and 'now' does not exist in type 'SubmitAttemptInput'.
+scripts/verify-cbt-dashboard.ts(453,9): error TS2353: Object literal may only specify known properties, and 'now' does not exist in type 'SaveAttemptInput'.
+scripts/verify-cbt-dashboard.ts(456,78): error TS2353: Object literal may only specify known properties, and 'now' does not exist in type 'SubmitAttemptInput'.
+scripts/verify-cbt-portable-api.ts(252,7): error TS2353: Object literal may only specify known properties, and 'now' does not exist in type 'SaveAttemptInput'.
+scripts/verify-cbt-portable-api.ts(257,5): error TS2353: Object literal may only specify known properties, and 'now' does not exist in type 'SaveAttemptInput'.
+scripts/verify-cbt-portable-api.ts(290,88): error TS2353: Object literal may only specify known properties, and 'now' does not exist in type 'SubmitAttemptInput'.
+scripts/verify-cbt-result-analytics.ts(110,7): error TS2353: Object literal may only specify known properties, and 'now' does not exist in type 'SaveAttemptInput'.
+scripts/verify-cbt-result-analytics.ts(113,71): error TS2353: Object literal may only specify known properties, and 'now' does not exist in type 'SubmitAttemptInput'.
+scripts/verify-cbt-result-analytics.ts(259,5): error TS18048: 'stored.questionText.length' is possibly 'undefined'.
+scripts/verify-cbt-result-analytics.ts(379,78): error TS2353: Object literal may only specify known properties, and 'now' does not exist in type 'SubmitAttemptInput'.
+scripts/verify-cbt-scoring.ts(394,17): error TS18047: 'row' is possibly 'null'.
+scripts/verify-cbt-simulator.ts(392,7): error TS2353: Object literal may only specify known properties, and 'now' does not exist in type 'SaveAttemptInput'.
+scripts/verify-cbt-simulator.ts(401,5): error TS2353: Object literal may only specify known properties, and 'now' does not exist in type 'SubmitAttemptInput'.
+scripts/verify-exam-builder.ts(411,26): error TS18047: 'start' is possibly 'null'.
+scripts/verify-exam-builder.ts(412,9): error TS18047: 'start' is possibly 'null'.
+scripts/verify-exam-builder.ts(413,9): error TS18047: 'start' is possibly 'null'.
+scripts/verify-exam-builder.ts(414,9): error TS18047: 'start' is possibly 'null'.
+scripts/verify-exam-builder.ts(416,69): error TS18047: 'start' is possibly 'null'.
+scripts/verify-exam-builder.ts(435,9): error TS18047: 'resume' is possibly 'null'.
+scripts/verify-exam-builder.ts(436,9): error TS18047: 'resume' is possibly 'null'.
+scripts/verify-exam-builder.ts(436,31): error TS18047: 'start' is possibly 'null'.
+scripts/verify-exam-builder.ts(437,69): error TS18047: 'start' is possibly 'null'.
+scripts/verify-exam-builder.ts(453,72): error TS18047: 'start' is possibly 'null'.
+scripts/verify-exam-builder.ts(473,41): error TS18047: 'start' is possibly 'null'.
+scripts/verify-exam-builder.ts(475,41): error TS18047: 'start' is possibly 'null'.
+scripts/verify-exam-builder.ts(492,26): error TS18047: 'regStart' is possibly 'null'.
+scripts/verify-exam-builder.ts(493,23): error TS18047: 'regStart' is possibly 'null'.
+scripts/verify-exam-builder.ts(495,28): error TS18047: 'regStart' is possibly 'null'.
+scripts/verify-exam-builder.ts(501,49): error TS18047: 'regStart' is possibly 'null'.
+scripts/verify-exam-builder.ts(518,26): error TS18047: 'schedStart' is possibly 'null'.
+scripts/verify-exam-builder.ts(519,23): error TS18047: 'schedStart' is possibly 'null'.
+scripts/verify-exam-builder.ts(521,28): error TS18047: 'schedStart' is possibly 'null'.
+scripts/verify-exam-builder.ts(567,26): error TS18047: 'staffStart' is possibly 'null'.
+scripts/verify-exam-builder.ts(568,9): error TS18047: 'staffStart' is possibly 'null'.
+scripts/verify-exam-builder.ts(587,46): error TS18047: 'liveStart' is possibly 'null'.
+scripts/verify-exam-builder.ts(588,23): error TS18047: 'liveStart' is possibly 'null'.
+scripts/verify-exam-builder.ts(589,49): error TS18047: 'liveStart' is possibly 'null'.
+scripts/verify-exam-builder.ts(591,20): error TS2339: Property 'score' does not exist on type 'CbtResult'.
+scripts/verify-ugc-bank.ts(24,37): error TS2339: Property 'dir' does not exist on type 'ImportMeta'.
+ugc-net-books-module/tests/books.test.ts(1,40): error TS2307: Cannot find module 'bun:test' or its corresponding type declarations.

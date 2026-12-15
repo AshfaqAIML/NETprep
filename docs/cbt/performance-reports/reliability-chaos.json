@@ -1,20 +1,20 @@
 {
-  "capturedAt": "2026-12-15T12:50:29.643Z",
+  "capturedAt": "2026-12-15T14:25:17.508Z",
   "server": "production standalone build (.next/standalone/server.js)",
   "scenarios": {
     "restart": {
-      "downtimeSec": 3.006,
+      "downtimeSec": 4.051,
       "saveSeqBefore": 1,
       "saveSeqAfter": 1,
       "submitted": true
     },
     "databaseFreeze": {
-      "frozenProcesses": 15,
-      "frozenMs": 4002,
+      "frozenProcesses": 10,
+      "frozenMs": 4003,
       "failedDuringFreeze": true,
       "recovered": true,
-      "connectionsBefore": 7,
-      "connectionsAfter": 8
+      "connectionsBefore": 2,
+      "connectionsAfter": 3
     },
     "connectionKill": {
       "savedAfterKill": true,
@@ -30,7 +30,7 @@
       "concurrentSubmits": 6,
       "successfulResponses": 6,
       "distinctScores": 1,
-      "submittedAt": "2026-12-15T12:50:29.576Z"
+      "submittedAt": "2026-12-15T14:25:17.419Z"
     }
   },
   "passed": 26,

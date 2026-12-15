@@ -1,0 +1,68 @@
+
+[1/5] WCAG contrast contract (runner + high-contrast scheme)
+  PASS  the contrast contract covers 26 pairs
+  PASS  the weakest text pair still meets AA (4.55:1)
+  PASS  contrast math: black/white is 21:1
+  PASS  contrast math: identical colours are 1:1
+
+[2/5] Keyboard navigation resolver
+  PASS  '?' opens the shortcut reference
+  PASS  '?' still works while a modal surface is open
+  PASS  arrow-right / N move to the next question
+  PASS  arrow-left / P move to the previous question
+  PASS  backward movement is refused when the configuration forbids it
+  PASS  forward movement is refused on the last question
+  PASS  M toggles the review mark
+  PASS  M is refused when review marking is disabled
+  PASS  C clears the response
+  PASS  answering keys are refused while the answer is locked
+  PASS  S saves and moves on
+  PASS  digit keys select the numbered option (1-based key, 0-based index)
+  PASS  a digit beyond the option count is ignored
+  PASS  digit keys never type into numerical-answer questions
+  PASS  keystrokes aimed at a text field are never hijacked
+  PASS  text-entry detection covers inputs, textareas and contenteditable
+  PASS  modifier combinations stay with the browser / assistive technology
+  PASS  movement shortcuts suspend while a dialog or the palette is open
+  PASS  the shortcut reference documents 7 actions
+  PASS  the reference covers selecting, saving and review marking
+
+[3/5] Text resizing ladder (WCAG 1.4.4)
+  PASS  A+ clamps at the top of the ladder
+  PASS  A− clamps at the bottom of the ladder
+  PASS  the ladder reaches 200% — the WCAG 1.4.4 target
+  PASS  a corrupt persisted step index falls back to 100%
+  PASS  a corrupt persisted blob resets to the defaults
+
+[4/5] Authorized compensatory time (server-authoritative)
+  PASS  the UGC profile declares a percent-basis compensatory policy capped at 20%
+  PASS  the candidate starts with no accommodation grants
+  PASS  without a grant, durationSec equals the profile duration exactly
+  PASS  without a grant, the payload reports no applied accommodation
+  PASS  no accommodation snapshot is written without a grant
+  PASS  starting an attempt never creates an accommodation row (no automatic assignment)
+  PASS  an active 20% grant extends the clock by 2160s
+  PASS  the payload exposes the applied compensatory seconds
+  PASS  the payload lists the grant that produced the extra time
+  PASS  the applied grants are snapshotted into ExamAttempt.accommodationApplied
+  PASS  a 50% grant is capped at the profile maxPercent (20%)
+  PASS  minutes-kind and scribe grants never change a percent-basis clock
+  PASS  a profile whose policy is unsupported grants no compensatory time
+  PASS  the snapshot parser rejects null and malformed values
+
+[5/5] Static interface contracts (sources)
+  PASS  reduced-motion preference is honoured globally
+  PASS  a global visible-focus baseline covers elements without their own ring
+  PASS  keyboard focus on an answer option moves the indicator to the label
+  PASS  KaTeX is pinned to ship MathML alongside the visual formula (screen-reader math)
+  PASS  submission and expiry errors use role=alert
+  PASS  a skip link bypasses the runner header
+  PASS  polite live announcements accompany question moves and option picks
+  PASS  the runner wires the keyboard layer and the shortcut reference dialog
+  PASS  the question area is a skip-link target and the accommodation notice is rendered
+  PASS  palette cells keep their focus ring and current-question state
+  PASS  question controls expose radiogroup/group semantics with described hints
+  PASS  Hindi-delivered question content is marked with lang=hi (WCAG 3.1.2)
+
+All 55 CBT accessibility checks passed against the live database.
+

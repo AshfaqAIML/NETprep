@@ -1,0 +1,66 @@
+=== Prompt 13 — expansion pipeline end-to-end verification ===
+
+[numeric MCQ / UGC NET] creating batch…
+  ok    batch GB-2026-0001 fully staged (4 candidates)
+  ok    candidate #1 passed schema + independent solve + harness gates
+  ok    candidate #2 passed schema + independent solve + harness gates
+  ok    candidate #3 passed schema + independent solve + harness gates
+  ok    candidate #4 passed schema + independent solve + harness gates
+  ok    a staged numeric candidate is available for review
+  ok    approved candidate imported into the review queue (GB-2026-0001-C01)
+  ok    imported question carries its verification evidence
+  ok    harness re-run stamped the evidence expert_verified
+  ok    generated content is original practice, never a PYQ
+  ok    append-only revision history written (2 snapshots)
+  ok    approval audit event recorded
+  ok    re-approving one candidate is refused (no bulk path)
+
+[numeric NAT / GATE GA] creating batch…
+  ok    batch GB-2026-0002 fully staged (4 candidates)
+  ok    candidate #1 passed schema + independent solve + harness gates
+  ok    candidate #2 passed schema + independent solve + harness gates
+  ok    candidate #3 passed schema + independent solve + harness gates
+  ok    candidate #4 passed schema + independent solve + harness gates
+  ok    a staged NAT candidate is available
+  ok    NAT candidate has blank options and a numeric key
+  ok    imported NAT question has a numeric answer key with tolerance
+  ok    NAT question sits in the review queue, not auto-published
+
+[code trace / GATE CS] creating batch…
+  ok    batch GB-2026-0003 fully staged (3 candidates)
+  ok    candidate #1 passed schema + independent solve + harness gates
+  ok    candidate #2 passed schema + independent solve + harness gates
+  ok    candidate #3 passed schema + independent solve + harness gates
+  ok    code candidate renders a C program snippet
+  ok    imported code question keeps its program
+
+[concept registry / UGC NET] creating batch…
+  ok    batch GB-2026-0004 fully staged (4 candidates)
+  ok    candidate #1 passed schema + independent solve + harness gates
+  ok    candidate #2 passed schema + independent solve + harness gates
+  ok    candidate #3 passed schema + independent solve + harness gates
+  ok    candidate #4 passed schema + independent solve + harness gates
+  ok    concept question imported into the review queue
+  ok    editorial rejection recorded on the batch
+  ok    published variant anchors found (60 total)
+
+[variant / UGC NET] creating batch…
+  ok    batch GB-2026-0005 fully staged (3 candidates)
+  ok    candidate #1 passed schema + independent solve + harness gates
+  ok    candidate #2 passed schema + independent solve + harness gates
+  ok    candidate #3 passed schema + independent solve + harness gates
+  ok    variant candidate records its anchor provenance (UGC-P1-U07-108)
+  ok    variant stem differs from the anchor stem (parameters re-drawn)
+
+[report] aggregation
+  ok    report counts batches (5)
+  ok    report counts imported questions (4)
+  ok    question-type distribution present
+  ok    difficulty distribution present
+  ok    syllabus gaps computed (20 gap rows)
+  info  duplicate rate: 0.0%
+  info  verification failure rate: 0.0%
+  info  no failed candidates in this run; retry path covered by the unit suite
+  ok    cleanup removed every generated question and batch row
+
+=== 48/48 checks passed ===

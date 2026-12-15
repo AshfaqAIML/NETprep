@@ -608,3 +608,49 @@ function generateTabId(): string {
   }
   return `tab-${Math.random().toString(36).slice(2)}-${Date.now().toString(36)}`
 }
+
+/**
+ * Resolve this tab's durable identity for an attempt (Prompt 23 QA fix).
+ *
+ * The tab id must survive a page reload so the rejoining incarnation of the
+ * SAME tab is recognised by `joinDecision` as the lease owner
+ * (`own-lease`) and reclaims the session instantly instead of idling as a
+ * view-only mirror for up to `CBT_SESSION_LEASE_TTL_MS` while the old
+ * lease goes stale — the runner's "Saved #seq" and palette recovered
+ * fine after a refresh, but every input stayed disabled for up to 90+ s.
+ *
+ * `sessionStorage` is the correct surface: it persists across reloads of
+ * the same tab (fresh page mounts get the same id back) while staying
+ * isolated per tab, so a genuine second tab still generates its own id
+ * and mirrors as before. Storage failures (private mode, disabled
+ * storage) fall back to a volatile id — the previous behaviour.
+ */
+export function persistentTabId(
+  attemptId: string,
+  sessionStorage: CbtSessionStorageLike | null,
+  generate: () => string = generateTabId,
+): string {
+  const key = tabIdentityKey(attemptId)
+  if (sessionStorage) {
+    try {
+      const existing = sessionStorage.getItem(key)
+      if (existing) return existing
+    } catch {
+      // Unreadable storage: fall through to the volatile id.
+    }
+  }
+  const id = generate()
+  if (sessionStorage) {
+    try {
+      sessionStorage.setItem(key, id)
+    } catch {
+      // Unwritable storage: the id just stays volatile for this mount.
+    }
+  }
+  return id
+}
+
+/** Storage key holding this tab's identity for one attempt. */
+export function tabIdentityKey(attemptId: string): string {
+  return `netprep:cbt:tab:${attemptId}`
+}

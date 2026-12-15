@@ -37,7 +37,16 @@
     "cbt:chaos": "bun scripts/loadtest/run-chaos.ts",
     "cbt:worker": "bun scripts/worker/cbt-worker.ts",
     "exam:verify:admin-dashboard": "bun scripts/verify-cbt-admin-dashboard.ts",
-    "exam:verify:accessibility": "bun scripts/verify-cbt-accessibility.ts"
+    "exam:verify:accessibility": "bun scripts/verify-cbt-accessibility.ts",
+    "qa:acceptance": "bash scripts/qa/run-acceptance-suite.sh all",
+    "qa:acceptance:static": "bash scripts/qa/run-acceptance-suite.sh static",
+    "qa:acceptance:gates-a": "bash scripts/qa/run-acceptance-suite.sh gates-a",
+    "qa:acceptance:gates-b": "bash scripts/qa/run-acceptance-suite.sh gates-b",
+    "qa:acceptance:migration": "bash scripts/qa/run-acceptance-suite.sh migration",
+    "qa:acceptance:build": "bash scripts/qa/run-acceptance-suite.sh build",
+    "qa:acceptance:load": "bash scripts/qa/run-acceptance-suite.sh load",
+    "qa:acceptance:chaos": "bash scripts/qa/run-acceptance-suite.sh chaos",
+    "qa:seed:e2e": "bun scripts/qa/seed-e2e.ts"
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.11.3",

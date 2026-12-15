@@ -72,6 +72,14 @@ export async function startStandaloneServer(options: LoadServerEnv): Promise<Spa
     NEXTAUTH_URL: base,
     NEXT_PUBLIC_APP_URL: base,
     AUTH_SECRET: 'load-test-auth-secret-not-for-production',
+    // The integrity chains are HMAC-signed with CBT_INTEGRITY_SECRET ??
+    // AUTH_SECRET. Pin the dedicated key EXPLICITLY for the spawned server
+    // and forward the gate's value when set, so an ambient AUTH_SECRET in
+    // the harness environment (.env) can never desynchronise the signer
+    // and the verifier (Prompt 23 finding: the admin gate's HTTP
+    // recalculation failed once AUTH_SECRET appeared in .env).
+    CBT_INTEGRITY_SECRET:
+      process.env.CBT_INTEGRITY_SECRET ?? 'load-test-auth-secret-not-for-production',
     CBT_OPS_SECRET: 'load-test-ops-secret',
     CRON_SECRET: 'load-test-cron-secret',
     // Load-test lifting of the per-IP abuse limits (see file comment).
@@ -438,6 +446,7 @@ export function writeReport(name: string, payload: unknown): string {
 }
 
 export function hostFacts(): Record<string, unknown> {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports -- deliberate late require inside the bun-run load-test harness
   const os = require('node:os') as typeof import('node:os')
   return {
     cpus: os.cpus().length,

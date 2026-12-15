@@ -22,8 +22,10 @@ import {
   mirrorStateFromLease,
   parseLease,
   parseSessionMessage,
+  persistentTabId,
   resolveClaimConflict,
   serializeLease,
+  tabIdentityKey,
 } from '@/lib/cbt/session-sync'
 import { sectionTimeSpentSec } from '@/lib/cbt/status'
 
@@ -249,6 +251,71 @@ describe('joinDecision', () => {
       role: 'mirror',
       reason: 'live-foreign-lease',
     })
+  })
+})
+
+describe('persistentTabId (Prompt 23 QA fix)', () => {
+  const makeSessionStorage = () => new FakeStorage()
+
+  test('mints once and survives the reload of the same tab', () => {
+    const sessionStorage = makeSessionStorage()
+    const first = persistentTabId('attempt-1', sessionStorage, () => 'tab-a')
+    const reloaded = persistentTabId('attempt-1', sessionStorage, () => 'tab-b')
+    expect(first).toBe('tab-a')
+    expect(reloaded).toBe('tab-a')
+  })
+
+  test('the reloaded tab instantly reclaims its own fresh lease', () => {
+    // What the browser proved before the fix: a reload mid-exam joined with
+    // a fresh random id and mirrored read-only for up to the lease TTL.
+    // With the persisted id, joinDecision takes the own-lease path.
+    const sessionStorage = makeSessionStorage()
+    const tabId = persistentTabId('attempt-1', sessionStorage)
+    const lease = validLease({ tabId })
+    const decision = joinDecision({
+      lease,
+      tabId: persistentTabId('attempt-1', sessionStorage),
+      now: lease.updatedAt + 1_000,
+    })
+    expect(decision).toEqual({ role: 'owner', reason: 'own-lease' })
+  })
+
+  test('a genuine second tab is isolated (fresh per-tab storage)', () => {
+    const leaseTab = persistentTabId('attempt-1', makeSessionStorage())
+    const otherTab = persistentTabId('attempt-1', makeSessionStorage())
+    expect(leaseTab).not.toBe(otherTab)
+    const decision = joinDecision({
+      lease: validLease({ tabId: leaseTab }),
+      tabId: otherTab,
+      now: 1_000_000,
+    })
+    expect(decision).toEqual({ role: 'mirror', reason: 'live-foreign-lease' })
+  })
+
+  test('identities are scoped per attempt', () => {
+    const sessionStorage = makeSessionStorage()
+    const forA = persistentTabId('attempt-a', sessionStorage)
+    const forB = persistentTabId('attempt-b', sessionStorage)
+    expect(forA).not.toBe(forB)
+    expect(sessionStorage.getItem(tabIdentityKey('attempt-a'))).toBe(forA)
+    expect(sessionStorage.getItem(tabIdentityKey('attempt-b'))).toBe(forB)
+    expect(tabIdentityKey('attempt-a')).toBe('netprep:cbt:tab:attempt-a')
+  })
+
+  test('unavailable storage falls back to a volatile id', () => {
+    expect(persistentTabId('attempt-1', null, () => 'tab-x')).toBe('tab-x')
+    const throwing: CbtSessionStorageLike = {
+      getItem: () => {
+        throw new Error('blocked')
+      },
+      setItem: () => {
+        throw new Error('blocked')
+      },
+      removeItem: () => {
+        throw new Error('blocked')
+      },
+    }
+    expect(persistentTabId('attempt-1', throwing, () => 'tab-y')).toBe('tab-y')
   })
 })
 

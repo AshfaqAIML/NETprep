@@ -1,0 +1,112 @@
+[exam-builder] discovering pool…
+  ok    builder catalog lists 25 base profiles
+  ok    all eight examination modes are catalogued
+  ok    a syllabus unit with content exists (P2-U10)
+  ok    864 verified single questions in the pool
+  ok    a topic with content exists (Concept of Teaching)
+
+[draft] creating an examination with every selection lever…
+  ok    two hand-pickable questions exist outside the drilled unit
+  ok    new examinations start as drafts
+  ok    codes use the managed namespace (MX-VERIFIER-WEEKLY-MOCK-OPERATI-6AA3)
+  ok    totals derive from the blueprint
+  ok    mode label attached (Custom examination)
+
+[draft] editing and validating…
+  ok    delivery controls editable while draft
+  ok    an inconsistent difficulty mix is rejected with BLUEPRINT_INVALID (got BLUEPRINT_INVALID)
+  ok    detail computes 8 pool requirement lines
+  ok    every requirement is satisfiable against the live pool
+
+[preview] assembling a seeded preview…
+  ok    preview assembles all 22 questions
+  ok    explicitly allowed repeats appear (4 instances)
+  ok    the same seed reproduces the identical preview
+
+[pyq+adaptive] building PYQ and adaptive examinations…
+  ok    adaptive mode derives a difficulty ladder ({"medium":2,"hard":3})
+
+[publish] freezing the configuration…
+  ok    published examinations are live
+  ok    publishing bumps the blueprint version
+  ok    the snapshot is frozen at publish
+  ok    the base profile version is captured
+  ok    the base profile checksum is captured
+  ok    blueprint edits on a published exam are rejected with PROTECTED (got PROTECTED)
+  ok    delivery controls stay editable while live
+  ok    re-publishing a live exam is rejected with NOT_DRAFT (got NOT_DRAFT)
+
+[catalogue] surfacing to candidates…
+  ok    the published exam appears in the candidate catalogue
+  ok    the exam is open right now
+  ok    the exam renders through the standard profile-shaped entry
+  ok    the registration exam is live
+  ok    starting without registration is blocked with REGISTRATION_REQUIRED (got REGISTRATION_REQUIRED)
+  ok    candidate self-registration inside the window succeeds
+  ok    registering for an unknown code fails cleanly (got EXAM_NOT_FOUND)
+
+[attempts] starting the published exam…
+  ok    the first start creates a fresh attempt
+  ok    the delivered paper matches the blueprint totals
+  ok    the attempt is in progress
+  ok    the attempt links to the exam definition
+  ok    the allocation is recorded when the attempt starts
+  ok    allocation records carry question ids AND versions (revision + fingerprint)
+  ok    allowed repeats are visible in the allocation record
+  ok    repeated instances carry suffixed delivered ids
+  ok    a refresh resumes the existing attempt (no new paper)
+  ok    the resumed attempt id matches
+  ok    the frozen paper is byte-identical after the refresh
+
+[security] protecting delivered papers…
+  ok    a source question edit never changes a live attempt paper
+  ok    unpublishing an exam with attempts is rejected with ATTEMPTS_EXIST (got ATTEMPTS_EXIST)
+{"ts":"2026-12-15T14:16:41.731Z","level":"info","module":"cbt.attempt","event":"attempt.finalized","attemptId":"d58b23b2-02d2-47e7-9ad6-0f998b018d4c","reason":"manual","score":0,"answered":0}
+{"ts":"2026-12-15T14:16:41.733Z","level":"info","module":"cbt.attempt","event":"attempt.submitted","attemptId":"d58b23b2-02d2-47e7-9ad6-0f998b018d4c","userId":"verify-exam-builder-candidate","reason":"manual","score":0,"answered":0}
+  ok    the attempt submits through the standard lifecycle
+  ok    auto release serves the scored result immediately
+  ok    the attempt limit (1) blocks a second start with ATTEMPT_LIMIT_REACHED (got ATTEMPT_LIMIT_REACHED)
+
+[results] verifying release policies…
+{"ts":"2026-12-15T14:16:41.830Z","level":"info","module":"cbt.attempt","event":"attempt.finalized","attemptId":"d53f58cb-2cfe-41a3-8363-53cf1e792865","reason":"manual","score":0,"answered":0}
+{"ts":"2026-12-15T14:16:41.832Z","level":"info","module":"cbt.attempt","event":"attempt.submitted","attemptId":"d53f58cb-2cfe-41a3-8363-53cf1e792865","userId":"verify-exam-builder-candidate","reason":"manual","score":0,"answered":0}
+  ok    a manual-release exam withholds results with RESULT_PENDING (got RESULT_PENDING)
+  ok    the manual release stamps the instant
+  ok    the result unlocks after the release
+{"ts":"2026-12-15T14:16:42.026Z","level":"info","module":"cbt.attempt","event":"attempt.finalized","attemptId":"deacc7c8-b2f1-458f-9e51-e67caafbf09d","reason":"manual","score":0,"answered":0}
+{"ts":"2026-12-15T14:16:42.029Z","level":"info","module":"cbt.attempt","event":"attempt.submitted","attemptId":"deacc7c8-b2f1-458f-9e51-e67caafbf09d","userId":"verify-exam-builder-staff","reason":"manual","score":0,"answered":0}
+  ok    a scheduled release withholds results until the configured instant (got RESULT_PENDING)
+
+[windows] scheduling and visibility…
+  ok    a future availability window schedules the exam
+  ok    starting a scheduled exam before its window is blocked with EXAM_NOT_OPEN (got EXAM_NOT_OPEN)
+  ok    the scheduled exam lists as upcoming
+  ok    a staff-only exam refuses non-staff candidates with STAFF_ONLY (got STAFF_ONLY)
+  ok    staff candidates can start the staff-only exam
+  ok    staff-only exams never appear in the public catalogue
+
+[archive] retiring an examination…
+  ok    archiving retires the exam
+  ok    archived exams refuse new starts (hidden) (got EXAM_NOT_FOUND)
+{"ts":"2026-12-15T14:16:42.424Z","level":"info","module":"cbt.attempt","event":"attempt.finalized","attemptId":"2b52c414-be71-404e-84b2-f3a531a0686a","reason":"manual","score":0,"answered":0}
+{"ts":"2026-12-15T14:16:42.425Z","level":"info","module":"cbt.attempt","event":"attempt.submitted","attemptId":"2b52c414-be71-404e-84b2-f3a531a0686a","userId":"verify-exam-builder-staff","reason":"manual","score":0,"answered":0}
+  ok    an attempt already in progress finishes normally after archiving
+  ok    archiving twice is rejected with ALREADY_ARCHIVED (got ALREADY_ARCHIVED)
+
+[audit+reports] closing checks…
+  ok    audit trail records managed_exam.create
+  ok    audit trail records managed_exam.update
+  ok    audit trail records managed_exam.publish
+  ok    audit trail records managed_exam.attempt_start
+  ok    audit trail records managed_exam.register
+  ok    audit trail records managed_exam.archive
+  ok    audit trail records managed_exam.release_results
+  ok    the admin listing counts attempts
+  ok    the admin listing counts submissions
+  ok    the admin listing reports the average score
+
+[cleanup] removing verifier artefacts…
+  ok    cleanup removed every exam and attempt row
+  ok    cleanup removed every audit event
+
+[exam-builder] 75/75 checks passed

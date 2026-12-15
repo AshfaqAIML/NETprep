@@ -67,10 +67,13 @@ import {
 } from './loadtest/lib'
 
 const PASSWORD = 'Admin-Gate-2026!'
-// The standalone load server signs integrity chains with its AUTH_SECRET;
-// the gate's own service-level calls must use the SAME key or the HTTP
-// section would verify chains against a different HMAC.
-process.env.AUTH_SECRET ??= 'load-test-auth-secret-not-for-production'
+// The spawned standalone server verifies integrity chains with
+// CBT_INTEGRITY_SECRET (forwarded by startStandaloneServer). The gate's
+// own service-level calls must sign with the SAME key, and the pin must
+// not depend on the ambient AUTH_SECRET: .env may legitimately set one
+// (the preview server needs it), which would otherwise desynchronise
+// signer and verifier.
+process.env.CBT_INTEGRITY_SECRET ??= 'load-test-auth-secret-not-for-production'
 const STAFF_USER_ID = 'cbt-admin-gate-staff'
 const STAFF_EMAIL = 'cbt-admin-gate-staff@netprep.invalid'
 const CANDIDATE_USER_ID = 'cbt-admin-gate-candidate'

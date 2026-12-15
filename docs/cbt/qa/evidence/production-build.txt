@@ -1,0 +1,172 @@
+$ prisma generate && next build && cp -r .next/static .next/standalone/.next/ && cp -r public .next/standalone/
+Environment variables loaded from .env
+Prisma schema loaded from prisma/schema.prisma
+
+✔ Generated Prisma Client (v6.19.2) to ./node_modules/@prisma/client in 305ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Want to turn off tips and other hints? https://pris.ly/tip-4-nohints
+
+▲ Next.js 16.1.3 (Turbopack)
+- Environments: .env
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 30.2s
+  Skipping validation of types
+  Collecting page data using 1 worker ...
+  Generating static pages using 1 worker (0/76) ...
+  Generating static pages using 1 worker (19/76) 
+  Generating static pages using 1 worker (38/76) 
+  Generating static pages using 1 worker (57/76) 
+✓ Generating static pages using 1 worker (76/76) in 354.0ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/admin/books/upload
+├ ƒ /api/admin/cbt/attempts
+├ ƒ /api/admin/cbt/attempts/[id]
+├ ƒ /api/admin/cbt/attempts/[id]/flag
+├ ƒ /api/admin/cbt/attempts/[id]/recalculate
+├ ƒ /api/admin/cbt/audit
+├ ƒ /api/admin/cbt/dashboard
+├ ƒ /api/admin/cbt/defect-reports/[id]/flag-attempts
+├ ƒ /api/admin/cbt/exports
+├ ƒ /api/admin/cbt/questions/[id]/disable
+├ ƒ /api/admin/cbt/system
+├ ƒ /api/admin/exams
+├ ƒ /api/admin/exams/[id]
+├ ƒ /api/admin/exams/[id]/archive
+├ ƒ /api/admin/exams/[id]/preview
+├ ƒ /api/admin/exams/[id]/publish
+├ ƒ /api/admin/exams/[id]/release-results
+├ ƒ /api/admin/exams/[id]/unpublish
+├ ƒ /api/admin/qbank/banks
+├ ƒ /api/admin/qbank/banks/assign
+├ ƒ /api/admin/qbank/banks/status
+├ ƒ /api/admin/qbank/defect-reports
+├ ƒ /api/admin/qbank/defect-reports/[id]/resolve
+├ ƒ /api/admin/qbank/duplicates
+├ ƒ /api/admin/qbank/expansion/anchors
+├ ƒ /api/admin/qbank/expansion/batches
+├ ƒ /api/admin/qbank/expansion/batches/[id]
+├ ƒ /api/admin/qbank/expansion/batches/[id]/cancel
+├ ƒ /api/admin/qbank/expansion/batches/[id]/process
+├ ƒ /api/admin/qbank/expansion/candidates/[id]/approve
+├ ƒ /api/admin/qbank/expansion/candidates/[id]/reject
+├ ƒ /api/admin/qbank/expansion/candidates/[id]/retry
+├ ƒ /api/admin/qbank/expansion/catalog
+├ ƒ /api/admin/qbank/expansion/report
+├ ƒ /api/admin/qbank/export
+├ ƒ /api/admin/qbank/import
+├ ƒ /api/admin/qbank/import/template
+├ ƒ /api/admin/qbank/overview
+├ ƒ /api/admin/qbank/questions
+├ ƒ /api/admin/qbank/questions/[id]
+├ ƒ /api/admin/qbank/questions/[id]/history
+├ ƒ /api/admin/qbank/questions/[id]/status
+├ ƒ /api/admin/qbank/questions/[id]/verify
+├ ƒ /api/admin/qbank/questions/bulk
+├ ƒ /api/admin/qbank/sources
+├ ƒ /api/admin/questions
+├ ƒ /api/admin/questions/[id]
+├ ƒ /api/admin/questions/review
+├ ƒ /api/admin/reports
+├ ƒ /api/admin/stats
+├ ƒ /api/analytics
+├ ƒ /api/articles
+├ ƒ /api/articles/[slug]
+├ ƒ /api/auth/[...nextauth]
+├ ƒ /api/auth/register
+├ ƒ /api/bookmarks
+├ ƒ /api/bookmarks/[id]
+├ ƒ /api/books
+├ ƒ /api/books/[id]
+├ ƒ /api/books/[id]/file
+├ ƒ /api/books/bookmarks
+├ ƒ /api/books/bookmarks/[id]
+├ ƒ /api/books/highlights
+├ ƒ /api/books/highlights/[id]
+├ ƒ /api/books/history
+├ ƒ /api/books/library
+├ ƒ /api/books/notes
+├ ƒ /api/books/notes/[id]
+├ ƒ /api/books/preferences
+├ ƒ /api/books/progress
+├ ƒ /api/cbt/jobs/process
+├ ƒ /api/cbt/ops/health
+├ ƒ /api/cbt/ops/metrics
+├ ƒ /api/cbt/v1/admin/questions
+├ ƒ /api/cbt/v1/admin/questions/[questionId]
+├ ƒ /api/cbt/v1/auth/demo-assertion
+├ ƒ /api/cbt/v1/embed
+├ ƒ /api/cbt/v1/exams
+├ ƒ /api/cbt/v1/exams/[examId]
+├ ƒ /api/cbt/v1/exams/[examId]/eligibility
+├ ƒ /api/cbt/v1/history
+├ ƒ /api/cbt/v1/results/[resultId]
+├ ƒ /api/cbt/v1/sessions
+├ ƒ /api/cbt/v1/sessions/[sessionId]
+├ ƒ /api/cbt/v1/sessions/[sessionId]/flags
+├ ƒ /api/cbt/v1/sessions/[sessionId]/questions
+├ ƒ /api/cbt/v1/sessions/[sessionId]/responses
+├ ƒ /api/cbt/v1/sessions/[sessionId]/submit
+├ ƒ /api/cheat-sheets
+├ ƒ /api/cron/cbt-sweep
+├ ƒ /api/dashboard
+├ ƒ /api/downloads/track
+├ ƒ /api/exam-info
+├ ƒ /api/exams
+├ ƒ /api/exams/[code]
+├ ƒ /api/exams/[code]/register
+├ ƒ /api/exams/attempts
+├ ƒ /api/exams/attempts/[id]
+├ ƒ /api/exams/attempts/[id]/analysis
+├ ƒ /api/exams/attempts/[id]/heartbeat
+├ ƒ /api/exams/attempts/[id]/report
+├ ƒ /api/exams/attempts/[id]/result
+├ ƒ /api/exams/attempts/[id]/submit
+├ ƒ /api/exams/dashboard
+├ ƒ /api/exams/history
+├ ƒ /api/exams/history/[id]
+├ ƒ /api/exams/simulator
+├ ƒ /api/faqs
+├ ƒ /api/health
+├ ƒ /api/mock-tests
+├ ƒ /api/mock-tests/[slug]
+├ ƒ /api/mock-tests/submit
+├ ƒ /api/notes
+├ ƒ /api/notes/[slug]
+├ ƒ /api/planner
+├ ƒ /api/planner/task/[id]
+├ ƒ /api/profile
+├ ƒ /api/progress
+├ ƒ /api/progress/topic
+├ ƒ /api/pyqs
+├ ƒ /api/pyqs/analytics
+├ ƒ /api/pyqs/dashboard
+├ ƒ /api/pyqs/dedup
+├ ƒ /api/pyqs/sources
+├ ƒ /api/pyqs/stats
+├ ƒ /api/questions
+├ ƒ /api/questions/[id]/history
+├ ƒ /api/questions/attempt
+├ ƒ /api/releases/latest
+├ ƒ /api/reports
+├ ƒ /api/resources
+├ ƒ /api/revision
+├ ƒ /api/search
+├ ƒ /api/subjects
+├ ƒ /api/subjects/[slug]
+├ ƒ /api/user-notes
+├ ƒ /api/user-notes/[id]
+├ ○ /embed/cbt
+├ ○ /manifest.webmanifest
+└ ○ /sitemap.xml
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

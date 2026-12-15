@@ -1,0 +1,200 @@
+CBT marking and evaluation verification (Prompt 8)
+===================================================
+
+1. UGC NET marking rules (+2 correct / 0 incorrect / 0 unanswered)
+  PASS  the UGC NET P1 paper delivers 50 questions
+  PASS  every P1 question carries a single-choice key
+{"ts":"2026-12-15T14:16:28.419Z","level":"info","module":"cbt.attempt","event":"attempt.finalized","attemptId":"72d7018b-c45b-4d13-b1e7-9f219c3ff2af","reason":"manual","score":14,"answered":12}
+{"ts":"2026-12-15T14:16:28.423Z","level":"info","module":"cbt.attempt","event":"attempt.submitted","attemptId":"72d7018b-c45b-4d13-b1e7-9f219c3ff2af","userId":"cbt-scoring-verification","reason":"manual","score":14,"answered":12}
+  PASS  maximum marks are 100 (50 questions x 2)
+  PASS  final score is 14 (7 correct x 2)
+  PASS  UGC NET applies no negative marking (penalty 0)
+  PASS  7 correct answers recorded
+  PASS  5 incorrect answers recorded
+  PASS  38 unanswered questions recorded
+  PASS  accuracy is 58.33% on the attempted basis
+  PASS  percentage is 14%
+  PASS  the exact final score is the integer 14/1
+  PASS  the stored score column matches the result
+  PASS  the stored penalty column is 0
+  PASS  the stored correctCount column matches
+  PASS  the stored incorrectCount column matches
+  PASS  the stored unansweredCount column matches
+  PASS  the result is stamped with the netprep-standard@1 scoring strategy
+  PASS  the single-type rollup reconciles with the official totals (counts, marks, time)
+  PASS  the stored result re-reads with the same score
+
+2. GATE CS marking rules (+1/+2, -1/3, -2/3, MSQ exact-match, NAT tolerance)
+  PASS  the GATE CS paper delivers 65 questions
+  PASS  the paper includes 1-mark MCQs (28 delivered)
+  PASS  the paper includes 2-mark MCQs (5 delivered)
+  PASS  the paper includes MSQs (16 delivered)
+  PASS  the paper includes NATs (16 delivered)
+{"ts":"2026-12-15T14:16:28.498Z","level":"info","module":"cbt.attempt","event":"attempt.finalized","attemptId":"4e911e41-ab01-4df0-9084-83736a7149c2","reason":"manual","score":11.33,"answered":16}
+{"ts":"2026-12-15T14:16:28.501Z","level":"info","module":"cbt.attempt","event":"attempt.submitted","attemptId":"4e911e41-ab01-4df0-9084-83736a7149c2","userId":"cbt-scoring-verification","reason":"manual","score":11.33,"answered":16}
+  PASS  maximum marks are 100
+  PASS  final score is 11.33 (exact 34/3)
+  PASS  the exact final score is the irreducible fraction 34/3
+  PASS  the raw score fraction matches the hand-computed value (no clamping on GATE)
+  PASS  penalty is exactly (2 wrong x 1/3 + 3 wrong x 2/3) = 8/3
+  PASS  9 correct answers recorded
+  PASS  7 incorrect answers recorded
+  PASS  49 unanswered questions recorded
+  PASS  accuracy is 56.25% on the attempted basis
+  PASS  the stored score column matches the rounded exact fraction
+  PASS  the stored penalty column matches the exact fraction
+  PASS  the MCQ rollup reconciles (correct, incorrect, marks, unanswered)
+  PASS  the MSQ rollup shows exact-match corrects with zero penalty
+  PASS  the NAT rollup shows tolerance-based corrects with zero penalty
+  PASS  the per-type net marks are additive: they reconcile with the official total
+  PASS  top-level section scores are additive (GA + subject = total)
+  PASS  the GATE result is stamped with the netprep-standard@1 scoring strategy
+
+3. Corrupted answer data is refused at the save boundary
+  PASS  the paper offers all three response formats
+  PASS  an unknown option id is refused with 400 INVALID_RESPONSE
+  PASS  a non-numeric NAT answer is refused with 400 INVALID_RESPONSE
+  PASS  a NaN NAT answer is refused with 400 INVALID_RESPONSE
+  PASS  an MSQ-shaped payload on an MCQ question is ignored — no answer is recorded
+  PASS  a duplicated MSQ selection is normalized to the unique set at save time
+{"ts":"2026-12-15T14:16:28.553Z","level":"info","module":"cbt.attempt","event":"attempt.finalized","attemptId":"92e4bc18-70f9-4763-90f1-a0541d964245","reason":"manual","score":2,"answered":1}
+{"ts":"2026-12-15T14:16:28.556Z","level":"info","module":"cbt.attempt","event":"attempt.submitted","attemptId":"92e4bc18-70f9-4763-90f1-a0541d964245","userId":"cbt-scoring-verification","reason":"manual","score":2,"answered":1}
+  PASS  the normalized duplicate MSQ scores as exact-match correct
+  PASS  the corrupted-boundary attempt scores only the one normalized correct MSQ
+
+4. Versioned strategy selection via the exam profile
+  PASS  the strategy registry is populated
+  PASS  every registered strategy is versioned
+  PASS  the registry exposes 25 profiles
+  PASS  registry profile GATE-CS-2027 declares marking.strategy netprep-standard@1
+  PASS  registry profile GATE-CS-2027 resolves to the registered strategy
+  PASS  registry profile GATE-DA-2027 declares marking.strategy netprep-standard@1
+  PASS  registry profile GATE-DA-2027 resolves to the registered strategy
+  PASS  registry profile UGC-NET-DEC-2026 declares marking.strategy netprep-standard@1
+  PASS  registry profile UGC-NET-DEC-2026 resolves to the registered strategy
+  PASS  registry profile UGC-NET-DEC-2026-P1 declares marking.strategy netprep-standard@1
+  PASS  registry profile UGC-NET-DEC-2026-P1 resolves to the registered strategy
+  PASS  registry profile UGC-NET-DEC-2026-P1-U01 declares marking.strategy netprep-standard@1
+  PASS  registry profile UGC-NET-DEC-2026-P1-U01 resolves to the registered strategy
+  PASS  registry profile UGC-NET-DEC-2026-P1-U02 declares marking.strategy netprep-standard@1
+  PASS  registry profile UGC-NET-DEC-2026-P1-U02 resolves to the registered strategy
+  PASS  registry profile UGC-NET-DEC-2026-P1-U03 declares marking.strategy netprep-standard@1
+  PASS  registry profile UGC-NET-DEC-2026-P1-U03 resolves to the registered strategy
+  PASS  registry profile UGC-NET-DEC-2026-P1-U04 declares marking.strategy netprep-standard@1
+  PASS  registry profile UGC-NET-DEC-2026-P1-U04 resolves to the registered strategy
+  PASS  registry profile UGC-NET-DEC-2026-P1-U05 declares marking.strategy netprep-standard@1
+  PASS  registry profile UGC-NET-DEC-2026-P1-U05 resolves to the registered strategy
+  PASS  registry profile UGC-NET-DEC-2026-P1-U06 declares marking.strategy netprep-standard@1
+  PASS  registry profile UGC-NET-DEC-2026-P1-U06 resolves to the registered strategy
+  PASS  registry profile UGC-NET-DEC-2026-P1-U07 declares marking.strategy netprep-standard@1
+  PASS  registry profile UGC-NET-DEC-2026-P1-U07 resolves to the registered strategy
+  PASS  registry profile UGC-NET-DEC-2026-P1-U08 declares marking.strategy netprep-standard@1
+  PASS  registry profile UGC-NET-DEC-2026-P1-U08 resolves to the registered strategy
+  PASS  registry profile UGC-NET-DEC-2026-P1-U09 declares marking.strategy netprep-standard@1
+  PASS  registry profile UGC-NET-DEC-2026-P1-U09 resolves to the registered strategy
+  PASS  registry profile UGC-NET-DEC-2026-P1-U10 declares marking.strategy netprep-standard@1
+  PASS  registry profile UGC-NET-DEC-2026-P1-U10 resolves to the registered strategy
+  PASS  registry profile UGC-NET-DEC-2026-P2-CS declares marking.strategy netprep-standard@1
+  PASS  registry profile UGC-NET-DEC-2026-P2-CS resolves to the registered strategy
+  PASS  registry profile UGC-NET-DEC-2026-P2-U01 declares marking.strategy netprep-standard@1
+  PASS  registry profile UGC-NET-DEC-2026-P2-U01 resolves to the registered strategy
+  PASS  registry profile UGC-NET-DEC-2026-P2-U02 declares marking.strategy netprep-standard@1
+  PASS  registry profile UGC-NET-DEC-2026-P2-U02 resolves to the registered strategy
+  PASS  registry profile UGC-NET-DEC-2026-P2-U03 declares marking.strategy netprep-standard@1
+  PASS  registry profile UGC-NET-DEC-2026-P2-U03 resolves to the registered strategy
+  PASS  registry profile UGC-NET-DEC-2026-P2-U04 declares marking.strategy netprep-standard@1
+  PASS  registry profile UGC-NET-DEC-2026-P2-U04 resolves to the registered strategy
+  PASS  registry profile UGC-NET-DEC-2026-P2-U05 declares marking.strategy netprep-standard@1
+  PASS  registry profile UGC-NET-DEC-2026-P2-U05 resolves to the registered strategy
+  PASS  registry profile UGC-NET-DEC-2026-P2-U06 declares marking.strategy netprep-standard@1
+  PASS  registry profile UGC-NET-DEC-2026-P2-U06 resolves to the registered strategy
+  PASS  registry profile UGC-NET-DEC-2026-P2-U07 declares marking.strategy netprep-standard@1
+  PASS  registry profile UGC-NET-DEC-2026-P2-U07 resolves to the registered strategy
+  PASS  registry profile UGC-NET-DEC-2026-P2-U08 declares marking.strategy netprep-standard@1
+  PASS  registry profile UGC-NET-DEC-2026-P2-U08 resolves to the registered strategy
+  PASS  registry profile UGC-NET-DEC-2026-P2-U09 declares marking.strategy netprep-standard@1
+  PASS  registry profile UGC-NET-DEC-2026-P2-U09 resolves to the registered strategy
+  PASS  registry profile UGC-NET-DEC-2026-P2-U10 declares marking.strategy netprep-standard@1
+  PASS  registry profile UGC-NET-DEC-2026-P2-U10 resolves to the registered strategy
+  PASS  the live profile store holds 78 published rows
+  PASS  live profile UGC-NET-DEC-2026-P1 resolves to netprep-standard@1 (declared)
+  PASS  live profile UGC-NET-DEC-2026-P2-CS resolves to netprep-standard@1 (declared)
+  PASS  live profile UGC-NET-DEC-2026-P1-U01 resolves to netprep-standard@1 (declared)
+  PASS  live profile UGC-NET-DEC-2026-P1-U02 resolves to netprep-standard@1 (declared)
+  PASS  live profile UGC-NET-DEC-2026-P1 resolves to netprep-standard@1 (defaulted)
+  PASS  live profile UGC-NET-DEC-2026-P2-CS resolves to netprep-standard@1 (defaulted)
+  PASS  live profile UGC-NET-DEC-2026-P1-U01 resolves to netprep-standard@1 (defaulted)
+  PASS  live profile UGC-NET-DEC-2026-P1-U02 resolves to netprep-standard@1 (defaulted)
+  PASS  live profile UGC-NET-DEC-2026-P1-U03 resolves to netprep-standard@1 (defaulted)
+  PASS  live profile UGC-NET-DEC-2026-P1-U04 resolves to netprep-standard@1 (defaulted)
+  PASS  live profile UGC-NET-DEC-2026-P1-U05 resolves to netprep-standard@1 (defaulted)
+  PASS  live profile UGC-NET-DEC-2026-P1-U06 resolves to netprep-standard@1 (defaulted)
+  PASS  live profile UGC-NET-DEC-2026-P1-U07 resolves to netprep-standard@1 (defaulted)
+  PASS  live profile UGC-NET-DEC-2026-P1-U08 resolves to netprep-standard@1 (defaulted)
+  PASS  live profile UGC-NET-DEC-2026-P1-U09 resolves to netprep-standard@1 (defaulted)
+  PASS  live profile UGC-NET-DEC-2026-P1-U10 resolves to netprep-standard@1 (defaulted)
+  PASS  live profile UGC-NET-DEC-2026-P2-U01 resolves to netprep-standard@1 (defaulted)
+  PASS  live profile UGC-NET-DEC-2026-P2-U02 resolves to netprep-standard@1 (defaulted)
+  PASS  live profile UGC-NET-DEC-2026-P2-U03 resolves to netprep-standard@1 (defaulted)
+  PASS  live profile UGC-NET-DEC-2026-P2-U04 resolves to netprep-standard@1 (defaulted)
+  PASS  live profile UGC-NET-DEC-2026-P2-U05 resolves to netprep-standard@1 (defaulted)
+  PASS  live profile UGC-NET-DEC-2026-P2-U06 resolves to netprep-standard@1 (defaulted)
+  PASS  live profile UGC-NET-DEC-2026-P2-U07 resolves to netprep-standard@1 (defaulted)
+  PASS  live profile UGC-NET-DEC-2026-P2-U08 resolves to netprep-standard@1 (defaulted)
+  PASS  live profile UGC-NET-DEC-2026-P2-U09 resolves to netprep-standard@1 (defaulted)
+  PASS  live profile UGC-NET-DEC-2026-P2-U10 resolves to netprep-standard@1 (defaulted)
+  PASS  live profile GATE-CS-2027 resolves to netprep-standard@1 (defaulted)
+  PASS  live profile GATE-DA-2027 resolves to netprep-standard@1 (defaulted)
+  PASS  live profile UGC-NET-DEC-2026 resolves to netprep-standard@1 (defaulted)
+  PASS  live profile UGC-NET-DEC-2026-P2-CS resolves to netprep-standard@1 (defaulted)
+  PASS  live profile UGC-NET-DEC-2026-P1 resolves to netprep-standard@1 (defaulted)
+  PASS  live profile UGC-NET-DEC-2026-P1-U01 resolves to netprep-standard@1 (defaulted)
+  PASS  live profile UGC-NET-DEC-2026-P1-U02 resolves to netprep-standard@1 (defaulted)
+  PASS  live profile UGC-NET-DEC-2026-P1-U03 resolves to netprep-standard@1 (defaulted)
+  PASS  live profile UGC-NET-DEC-2026-P1-U04 resolves to netprep-standard@1 (defaulted)
+  PASS  live profile UGC-NET-DEC-2026-P1-U05 resolves to netprep-standard@1 (defaulted)
+  PASS  live profile UGC-NET-DEC-2026-P1-U06 resolves to netprep-standard@1 (defaulted)
+  PASS  live profile UGC-NET-DEC-2026-P1-U07 resolves to netprep-standard@1 (defaulted)
+  PASS  live profile UGC-NET-DEC-2026-P1-U08 resolves to netprep-standard@1 (defaulted)
+  PASS  live profile UGC-NET-DEC-2026-P1-U09 resolves to netprep-standard@1 (defaulted)
+  PASS  live profile UGC-NET-DEC-2026-P1-U10 resolves to netprep-standard@1 (defaulted)
+  PASS  live profile UGC-NET-DEC-2026-P2-U01 resolves to netprep-standard@1 (defaulted)
+  PASS  live profile UGC-NET-DEC-2026-P2-U02 resolves to netprep-standard@1 (defaulted)
+  PASS  live profile UGC-NET-DEC-2026-P2-U03 resolves to netprep-standard@1 (defaulted)
+  PASS  live profile UGC-NET-DEC-2026-P2-U04 resolves to netprep-standard@1 (defaulted)
+  PASS  live profile UGC-NET-DEC-2026-P2-U05 resolves to netprep-standard@1 (defaulted)
+  PASS  live profile UGC-NET-DEC-2026-P2-U06 resolves to netprep-standard@1 (defaulted)
+  PASS  live profile UGC-NET-DEC-2026-P2-U07 resolves to netprep-standard@1 (defaulted)
+  PASS  live profile UGC-NET-DEC-2026-P2-U08 resolves to netprep-standard@1 (defaulted)
+  PASS  live profile UGC-NET-DEC-2026-P2-U09 resolves to netprep-standard@1 (defaulted)
+  PASS  live profile UGC-NET-DEC-2026-P2-U10 resolves to netprep-standard@1 (defaulted)
+  PASS  live profile GATE-CS-2027 resolves to netprep-standard@1 (defaulted)
+  PASS  live profile GATE-DA-2027 resolves to netprep-standard@1 (defaulted)
+  PASS  live profile UGC-NET-DEC-2026-P1-U03 resolves to netprep-standard@1 (declared)
+  PASS  live profile UGC-NET-DEC-2026-P1-U04 resolves to netprep-standard@1 (declared)
+  PASS  live profile UGC-NET-DEC-2026-P1-U05 resolves to netprep-standard@1 (declared)
+  PASS  live profile UGC-NET-DEC-2026-P1-U06 resolves to netprep-standard@1 (declared)
+  PASS  live profile UGC-NET-DEC-2026-P1-U07 resolves to netprep-standard@1 (declared)
+  PASS  live profile UGC-NET-DEC-2026-P1-U08 resolves to netprep-standard@1 (declared)
+  PASS  live profile UGC-NET-DEC-2026-P1-U09 resolves to netprep-standard@1 (declared)
+  PASS  live profile UGC-NET-DEC-2026-P1-U10 resolves to netprep-standard@1 (declared)
+  PASS  live profile UGC-NET-DEC-2026-P2-U01 resolves to netprep-standard@1 (declared)
+  PASS  live profile UGC-NET-DEC-2026-P2-U02 resolves to netprep-standard@1 (declared)
+  PASS  live profile UGC-NET-DEC-2026-P2-U03 resolves to netprep-standard@1 (declared)
+  PASS  live profile UGC-NET-DEC-2026-P2-U04 resolves to netprep-standard@1 (declared)
+  PASS  live profile UGC-NET-DEC-2026-P2-U05 resolves to netprep-standard@1 (declared)
+  PASS  live profile UGC-NET-DEC-2026-P2-U06 resolves to netprep-standard@1 (declared)
+  PASS  live profile UGC-NET-DEC-2026-P2-U07 resolves to netprep-standard@1 (declared)
+  PASS  live profile UGC-NET-DEC-2026-P2-U08 resolves to netprep-standard@1 (declared)
+  PASS  live profile UGC-NET-DEC-2026-P2-U09 resolves to netprep-standard@1 (declared)
+  PASS  live profile UGC-NET-DEC-2026-P2-U10 resolves to netprep-standard@1 (declared)
+  PASS  live profile GATE-CS-2027 resolves to netprep-standard@1 (declared)
+  PASS  live profile GATE-DA-2027 resolves to netprep-standard@1 (declared)
+  PASS  live profile GATE-CS-2027 resolves to netprep-standard@1 (declared)
+  PASS  live profile UGC-NET-DEC-2026 resolves to netprep-standard@1 (declared)
+  PASS  live profile GATE-DA-2027 resolves to netprep-standard@1 (declared)
+  PASS  live profile GATE-CS-2027 resolves to netprep-standard@1 (declared)
+  PASS  live profile GATE-DA-2027 resolves to netprep-standard@1 (declared)
+  PASS  legacy profile rows without a strategy field are accepted (defaulted)
+
+All 182 marking and evaluation checks passed against the live database.

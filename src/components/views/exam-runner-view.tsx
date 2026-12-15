@@ -1932,10 +1932,10 @@ export function ExamRunnerView() {
 
           <div className="border border-amber-300 bg-amber-50 px-3 py-2 text-xs leading-5 text-amber-900">
             {unansweredTotal > 0
-              ? `${unansweredTotal} question${
-                  unansweredTotal === 1 ? '' : 's'
-                } have no saved answer. They will be treated as unanswered.`
-              : 'Every question has a saved answer.'}{' '}
+              ? unansweredTotal === 1
+                ? '1 question has no saved answer. It will be treated as unanswered. '
+                : `${unansweredTotal} questions have no saved answer. They will be treated as unanswered. `
+              : 'Every question has a saved answer. '}
             Once submitted, this attempt is final.
           </div>
 

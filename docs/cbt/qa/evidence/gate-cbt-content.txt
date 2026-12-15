@@ -1,0 +1,314 @@
+Deliverable pool
+{
+  "paperOneSingle": 404,
+  "paperTwoSingle": 511,
+  "generalAptitude": 211,
+  "engineeringMathematics": 63,
+  "computerScience": 417,
+  "dataScience": 98,
+  "unitSingleCounts": {
+    "P1-U01": 34,
+    "P1-U02": 35,
+    "P1-U03": 40,
+    "P1-U04": 38,
+    "P1-U05": 40,
+    "P1-U06": 37,
+    "P1-U07": 40,
+    "P1-U08": 40,
+    "P1-U09": 40,
+    "P1-U10": 40,
+    "P2-U02": 36,
+    "P2-U03": 39,
+    "P2-U07": 35,
+    "P2-U04": 36,
+    "P2-U05": 35,
+    "P2-U09": 37,
+    "P2-U06": 38,
+    "P2-U08": 36,
+    "P2-U10": 39,
+    "P2-U01": 36
+  },
+  "poolCounts": {
+    "paperOne": 404,
+    "paperTwo": 511,
+    "generalAptitude": 211,
+    "engineeringMathematics": 63,
+    "computerScience": 417,
+    "dataScience": 98
+  },
+  "totalDeliverable": 982
+}
+
+UGC-NET-DEC-2026 (1.2.0)
+  Unit 1 — Teaching Aptitude (P1-U01): 34/5
+  Unit 2 — Research Aptitude (P1-U02): 35/5
+  Unit 3 — Comprehension (P1-U03): 40/5
+  Unit 4 — Communication (P1-U04): 38/5
+  Unit 5 — Mathematical Reasoning (P1-U05): 40/5
+  Unit 6 — Logical Reasoning (P1-U06): 37/5
+  Unit 7 — Data Interpretation (P1-U07): 40/5
+  Unit 8 — ICT (P1-U08): 40/5
+  Unit 9 — People & Environment (P1-U09): 40/5
+  Unit 10 — Higher Education (P1-U10): 40/5
+  Unit 1 — Discrete Structures (P2-U01): 36/10
+  Unit 2 — Computer Architecture (P2-U02): 36/10
+  Unit 3 — Programming & Graphics (P2-U03): 39/10
+  Unit 4 — DBMS (P2-U04): 36/10
+  Unit 5 — System Software & OS (P2-U05): 35/10
+  Unit 6 — Software Engineering (P2-U06): 38/10
+  Unit 7 — Data Structures & Algorithms (P2-U07): 35/10
+  Unit 8 — Theory of Computation (P2-U08): 36/10
+  Unit 9 — Computer Networks (P2-U09): 37/10
+  Unit 10 — Artificial Intelligence (P2-U10): 39/10
+  PASS  UGC-NET-DEC-2026 assembled 150 questions
+  PASS  UGC-NET-DEC-2026 assembled 300 marks
+  P1: 50 questions, 100 marks
+  P2: 100 questions, 200 marks
+  PASS  UGC-NET-DEC-2026 all-correct scoring marks every question correct
+  PASS  UGC-NET-DEC-2026 all-correct score is 300
+  PASS  UGC-NET-DEC-2026 all-correct score has no penalty
+
+UGC-NET-DEC-2026-P1 (1.2.0)
+  Unit 1 — Teaching Aptitude (P1-U01): 34/5
+  Unit 2 — Research Aptitude (P1-U02): 35/5
+  Unit 3 — Comprehension (P1-U03): 40/5
+  Unit 4 — Communication (P1-U04): 38/5
+  Unit 5 — Mathematical Reasoning (P1-U05): 40/5
+  Unit 6 — Logical Reasoning (P1-U06): 37/5
+  Unit 7 — Data Interpretation (P1-U07): 40/5
+  Unit 8 — ICT (P1-U08): 40/5
+  Unit 9 — People & Environment (P1-U09): 40/5
+  Unit 10 — Higher Education (P1-U10): 40/5
+  PASS  UGC-NET-DEC-2026-P1 assembled 50 questions
+  PASS  UGC-NET-DEC-2026-P1 assembled 100 marks
+  P1: 50 questions, 100 marks
+  PASS  UGC-NET-DEC-2026-P1 all-correct scoring marks every question correct
+  PASS  UGC-NET-DEC-2026-P1 all-correct score is 100
+  PASS  UGC-NET-DEC-2026-P1 all-correct score has no penalty
+
+UGC-NET-DEC-2026-P2-CS (1.2.0)
+  Unit 1 — Discrete Structures (P2-U01): 36/10
+  Unit 2 — Computer Architecture (P2-U02): 36/10
+  Unit 3 — Programming & Graphics (P2-U03): 39/10
+  Unit 4 — DBMS (P2-U04): 36/10
+  Unit 5 — System Software & OS (P2-U05): 35/10
+  Unit 6 — Software Engineering (P2-U06): 38/10
+  Unit 7 — Data Structures & Algorithms (P2-U07): 35/10
+  Unit 8 — Theory of Computation (P2-U08): 36/10
+  Unit 9 — Computer Networks (P2-U09): 37/10
+  Unit 10 — Artificial Intelligence (P2-U10): 39/10
+  PASS  UGC-NET-DEC-2026-P2-CS assembled 100 questions
+  PASS  UGC-NET-DEC-2026-P2-CS assembled 200 marks
+  P2: 100 questions, 200 marks
+  PASS  UGC-NET-DEC-2026-P2-CS all-correct scoring marks every question correct
+  PASS  UGC-NET-DEC-2026-P2-CS all-correct score is 200
+  PASS  UGC-NET-DEC-2026-P2-CS all-correct score has no penalty
+
+UGC-NET-DEC-2026-P1-U01 (1.2.0)
+  Unit P1-U01 — Teaching Aptitude: 34/5
+  PASS  UGC-NET-DEC-2026-P1-U01 assembled 5 questions
+  PASS  UGC-NET-DEC-2026-P1-U01 assembled 10 marks
+  P1: 5 questions, 10 marks
+  PASS  UGC-NET-DEC-2026-P1-U01 all-correct scoring marks every question correct
+  PASS  UGC-NET-DEC-2026-P1-U01 all-correct score is 10
+  PASS  UGC-NET-DEC-2026-P1-U01 all-correct score has no penalty
+
+UGC-NET-DEC-2026-P1-U02 (1.2.0)
+  Unit P1-U02 — Research Aptitude: 35/5
+  PASS  UGC-NET-DEC-2026-P1-U02 assembled 5 questions
+  PASS  UGC-NET-DEC-2026-P1-U02 assembled 10 marks
+  P1: 5 questions, 10 marks
+  PASS  UGC-NET-DEC-2026-P1-U02 all-correct scoring marks every question correct
+  PASS  UGC-NET-DEC-2026-P1-U02 all-correct score is 10
+  PASS  UGC-NET-DEC-2026-P1-U02 all-correct score has no penalty
+
+UGC-NET-DEC-2026-P1-U03 (1.2.0)
+  Unit P1-U03 — Comprehension: 40/5
+  PASS  UGC-NET-DEC-2026-P1-U03 assembled 5 questions
+  PASS  UGC-NET-DEC-2026-P1-U03 assembled 10 marks
+  P1: 5 questions, 10 marks
+  PASS  UGC-NET-DEC-2026-P1-U03 all-correct scoring marks every question correct
+  PASS  UGC-NET-DEC-2026-P1-U03 all-correct score is 10
+  PASS  UGC-NET-DEC-2026-P1-U03 all-correct score has no penalty
+
+UGC-NET-DEC-2026-P1-U04 (1.2.0)
+  Unit P1-U04 — Communication: 38/5
+  PASS  UGC-NET-DEC-2026-P1-U04 assembled 5 questions
+  PASS  UGC-NET-DEC-2026-P1-U04 assembled 10 marks
+  P1: 5 questions, 10 marks
+  PASS  UGC-NET-DEC-2026-P1-U04 all-correct scoring marks every question correct
+  PASS  UGC-NET-DEC-2026-P1-U04 all-correct score is 10
+  PASS  UGC-NET-DEC-2026-P1-U04 all-correct score has no penalty
+
+UGC-NET-DEC-2026-P1-U05 (1.2.0)
+  Unit P1-U05 — Mathematical Reasoning: 40/5
+  PASS  UGC-NET-DEC-2026-P1-U05 assembled 5 questions
+  PASS  UGC-NET-DEC-2026-P1-U05 assembled 10 marks
+  P1: 5 questions, 10 marks
+  PASS  UGC-NET-DEC-2026-P1-U05 all-correct scoring marks every question correct
+  PASS  UGC-NET-DEC-2026-P1-U05 all-correct score is 10
+  PASS  UGC-NET-DEC-2026-P1-U05 all-correct score has no penalty
+
+UGC-NET-DEC-2026-P1-U06 (1.2.0)
+  Unit P1-U06 — Logical Reasoning: 37/5
+  PASS  UGC-NET-DEC-2026-P1-U06 assembled 5 questions
+  PASS  UGC-NET-DEC-2026-P1-U06 assembled 10 marks
+  P1: 5 questions, 10 marks
+  PASS  UGC-NET-DEC-2026-P1-U06 all-correct scoring marks every question correct
+  PASS  UGC-NET-DEC-2026-P1-U06 all-correct score is 10
+  PASS  UGC-NET-DEC-2026-P1-U06 all-correct score has no penalty
+
+UGC-NET-DEC-2026-P1-U07 (1.2.0)
+  Unit P1-U07 — Data Interpretation: 40/5
+  PASS  UGC-NET-DEC-2026-P1-U07 assembled 5 questions
+  PASS  UGC-NET-DEC-2026-P1-U07 assembled 10 marks
+  P1: 5 questions, 10 marks
+  PASS  UGC-NET-DEC-2026-P1-U07 all-correct scoring marks every question correct
+  PASS  UGC-NET-DEC-2026-P1-U07 all-correct score is 10
+  PASS  UGC-NET-DEC-2026-P1-U07 all-correct score has no penalty
+
+UGC-NET-DEC-2026-P1-U08 (1.2.0)
+  Unit P1-U08 — ICT: 40/5
+  PASS  UGC-NET-DEC-2026-P1-U08 assembled 5 questions
+  PASS  UGC-NET-DEC-2026-P1-U08 assembled 10 marks
+  P1: 5 questions, 10 marks
+  PASS  UGC-NET-DEC-2026-P1-U08 all-correct scoring marks every question correct
+  PASS  UGC-NET-DEC-2026-P1-U08 all-correct score is 10
+  PASS  UGC-NET-DEC-2026-P1-U08 all-correct score has no penalty
+
+UGC-NET-DEC-2026-P1-U09 (1.2.0)
+  Unit P1-U09 — People & Environment: 40/5
+  PASS  UGC-NET-DEC-2026-P1-U09 assembled 5 questions
+  PASS  UGC-NET-DEC-2026-P1-U09 assembled 10 marks
+  P1: 5 questions, 10 marks
+  PASS  UGC-NET-DEC-2026-P1-U09 all-correct scoring marks every question correct
+  PASS  UGC-NET-DEC-2026-P1-U09 all-correct score is 10
+  PASS  UGC-NET-DEC-2026-P1-U09 all-correct score has no penalty
+
+UGC-NET-DEC-2026-P1-U10 (1.2.0)
+  Unit P1-U10 — Higher Education: 40/5
+  PASS  UGC-NET-DEC-2026-P1-U10 assembled 5 questions
+  PASS  UGC-NET-DEC-2026-P1-U10 assembled 10 marks
+  P1: 5 questions, 10 marks
+  PASS  UGC-NET-DEC-2026-P1-U10 all-correct scoring marks every question correct
+  PASS  UGC-NET-DEC-2026-P1-U10 all-correct score is 10
+  PASS  UGC-NET-DEC-2026-P1-U10 all-correct score has no penalty
+
+UGC-NET-DEC-2026-P2-U01 (1.2.0)
+  Unit P2-U01 — Discrete Structures: 36/10
+  PASS  UGC-NET-DEC-2026-P2-U01 assembled 10 questions
+  PASS  UGC-NET-DEC-2026-P2-U01 assembled 20 marks
+  P2: 10 questions, 20 marks
+  PASS  UGC-NET-DEC-2026-P2-U01 all-correct scoring marks every question correct
+  PASS  UGC-NET-DEC-2026-P2-U01 all-correct score is 20
+  PASS  UGC-NET-DEC-2026-P2-U01 all-correct score has no penalty
+
+UGC-NET-DEC-2026-P2-U02 (1.2.0)
+  Unit P2-U02 — Computer Architecture: 36/10
+  PASS  UGC-NET-DEC-2026-P2-U02 assembled 10 questions
+  PASS  UGC-NET-DEC-2026-P2-U02 assembled 20 marks
+  P2: 10 questions, 20 marks
+  PASS  UGC-NET-DEC-2026-P2-U02 all-correct scoring marks every question correct
+  PASS  UGC-NET-DEC-2026-P2-U02 all-correct score is 20
+  PASS  UGC-NET-DEC-2026-P2-U02 all-correct score has no penalty
+
+UGC-NET-DEC-2026-P2-U03 (1.2.0)
+  Unit P2-U03 — Programming & Graphics: 39/10
+  PASS  UGC-NET-DEC-2026-P2-U03 assembled 10 questions
+  PASS  UGC-NET-DEC-2026-P2-U03 assembled 20 marks
+  P2: 10 questions, 20 marks
+  PASS  UGC-NET-DEC-2026-P2-U03 all-correct scoring marks every question correct
+  PASS  UGC-NET-DEC-2026-P2-U03 all-correct score is 20
+  PASS  UGC-NET-DEC-2026-P2-U03 all-correct score has no penalty
+
+UGC-NET-DEC-2026-P2-U04 (1.2.0)
+  Unit P2-U04 — DBMS: 36/10
+  PASS  UGC-NET-DEC-2026-P2-U04 assembled 10 questions
+  PASS  UGC-NET-DEC-2026-P2-U04 assembled 20 marks
+  P2: 10 questions, 20 marks
+  PASS  UGC-NET-DEC-2026-P2-U04 all-correct scoring marks every question correct
+  PASS  UGC-NET-DEC-2026-P2-U04 all-correct score is 20
+  PASS  UGC-NET-DEC-2026-P2-U04 all-correct score has no penalty
+
+UGC-NET-DEC-2026-P2-U05 (1.2.0)
+  Unit P2-U05 — System Software & OS: 35/10
+  PASS  UGC-NET-DEC-2026-P2-U05 assembled 10 questions
+  PASS  UGC-NET-DEC-2026-P2-U05 assembled 20 marks
+  P2: 10 questions, 20 marks
+  PASS  UGC-NET-DEC-2026-P2-U05 all-correct scoring marks every question correct
+  PASS  UGC-NET-DEC-2026-P2-U05 all-correct score is 20
+  PASS  UGC-NET-DEC-2026-P2-U05 all-correct score has no penalty
+
+UGC-NET-DEC-2026-P2-U06 (1.2.0)
+  Unit P2-U06 — Software Engineering: 38/10
+  PASS  UGC-NET-DEC-2026-P2-U06 assembled 10 questions
+  PASS  UGC-NET-DEC-2026-P2-U06 assembled 20 marks
+  P2: 10 questions, 20 marks
+  PASS  UGC-NET-DEC-2026-P2-U06 all-correct scoring marks every question correct
+  PASS  UGC-NET-DEC-2026-P2-U06 all-correct score is 20
+  PASS  UGC-NET-DEC-2026-P2-U06 all-correct score has no penalty
+
+UGC-NET-DEC-2026-P2-U07 (1.2.0)
+  Unit P2-U07 — Data Structures & Algorithms: 35/10
+  PASS  UGC-NET-DEC-2026-P2-U07 assembled 10 questions
+  PASS  UGC-NET-DEC-2026-P2-U07 assembled 20 marks
+  P2: 10 questions, 20 marks
+  PASS  UGC-NET-DEC-2026-P2-U07 all-correct scoring marks every question correct
+  PASS  UGC-NET-DEC-2026-P2-U07 all-correct score is 20
+  PASS  UGC-NET-DEC-2026-P2-U07 all-correct score has no penalty
+
+UGC-NET-DEC-2026-P2-U08 (1.2.0)
+  Unit P2-U08 — Theory of Computation: 36/10
+  PASS  UGC-NET-DEC-2026-P2-U08 assembled 10 questions
+  PASS  UGC-NET-DEC-2026-P2-U08 assembled 20 marks
+  P2: 10 questions, 20 marks
+  PASS  UGC-NET-DEC-2026-P2-U08 all-correct scoring marks every question correct
+  PASS  UGC-NET-DEC-2026-P2-U08 all-correct score is 20
+  PASS  UGC-NET-DEC-2026-P2-U08 all-correct score has no penalty
+
+UGC-NET-DEC-2026-P2-U09 (1.2.0)
+  Unit P2-U09 — Computer Networks: 37/10
+  PASS  UGC-NET-DEC-2026-P2-U09 assembled 10 questions
+  PASS  UGC-NET-DEC-2026-P2-U09 assembled 20 marks
+  P2: 10 questions, 20 marks
+  PASS  UGC-NET-DEC-2026-P2-U09 all-correct scoring marks every question correct
+  PASS  UGC-NET-DEC-2026-P2-U09 all-correct score is 20
+  PASS  UGC-NET-DEC-2026-P2-U09 all-correct score has no penalty
+
+UGC-NET-DEC-2026-P2-U10 (1.2.0)
+  Unit P2-U10 — Artificial Intelligence: 39/10
+  PASS  UGC-NET-DEC-2026-P2-U10 assembled 10 questions
+  PASS  UGC-NET-DEC-2026-P2-U10 assembled 20 marks
+  P2: 10 questions, 20 marks
+  PASS  UGC-NET-DEC-2026-P2-U10 all-correct scoring marks every question correct
+  PASS  UGC-NET-DEC-2026-P2-U10 all-correct score is 20
+  PASS  UGC-NET-DEC-2026-P2-U10 all-correct score has no penalty
+
+GATE-CS-2027 (1.4.0)
+  General Aptitude questions: 20/10
+  Engineering Mathematics questions: 20/10
+  Computer Science and Information Technology questions: 80/45
+  PASS  GATE-CS-2027 assembled 65 questions
+  PASS  GATE-CS-2027 assembled 100 marks
+  GA: 10 questions, 15 marks
+  EM: 10 questions, 13 marks
+  CS: 45 questions, 72 marks
+  PASS  GATE-CS-2027 all-correct scoring marks every question correct
+  PASS  GATE-CS-2027 all-correct score is 100
+  PASS  GATE-CS-2027 all-correct score has no penalty
+  PASS  GATE GA is 10 questions / 15 marks
+  PASS  GATE EM is 10 questions / 13 marks
+  PASS  GATE CS is 45 questions / 72 marks
+
+GATE-DA-2027 (1.4.0)
+  General Aptitude questions: 20/10
+  Data Science and Artificial Intelligence questions: 98/55
+  PASS  GATE-DA-2027 assembled 65 questions
+  PASS  GATE-DA-2027 assembled 100 marks
+  GA: 10 questions, 15 marks
+  DS-AI: 55 questions, 85 marks
+  PASS  GATE-DA-2027 all-correct scoring marks every question correct
+  PASS  GATE-DA-2027 all-correct score is 100
+  PASS  GATE-DA-2027 all-correct score has no penalty
+
+CBT content verification complete.

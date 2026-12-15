@@ -1,0 +1,226 @@
+Examination profile verification
+================================
+
+Profile matrix
+
+UGC-NET-DEC-2026  v1.2.0  [published]  150q / 300m / 180min  en+hi
+P1        50q / 100m  single:2x50
+P2       100q / 200m  single:2x100
+  PASS  UGC-NET-DEC-2026 passes structural and semantic validation
+  PASS  UGC-NET-DEC-2026 has no configuration warnings
+  PASS  UGC-NET-DEC-2026 is deep-frozen
+
+UGC-NET-DEC-2026-P1  v1.2.0  [published]  50q / 100m / 180min  en+hi
+P1        50q / 100m  single:2x50
+  PASS  UGC-NET-DEC-2026-P1 passes structural and semantic validation
+  PASS  UGC-NET-DEC-2026-P1 has no configuration warnings
+  PASS  UGC-NET-DEC-2026-P1 is deep-frozen
+
+UGC-NET-DEC-2026-P2-CS  v1.2.0  [published]  100q / 200m / 180min  en+hi
+P2       100q / 200m  single:2x100
+  PASS  UGC-NET-DEC-2026-P2-CS passes structural and semantic validation
+  PASS  UGC-NET-DEC-2026-P2-CS has no configuration warnings
+  PASS  UGC-NET-DEC-2026-P2-CS is deep-frozen
+
+UGC-NET-DEC-2026-P1-U01  v1.2.0  [published]  5q / 10m / 6min  en+hi
+P1         5q /  10m  single:2x5
+  PASS  UGC-NET-DEC-2026-P1-U01 passes structural and semantic validation
+  PASS  UGC-NET-DEC-2026-P1-U01 has no configuration warnings
+  PASS  UGC-NET-DEC-2026-P1-U01 is deep-frozen
+
+UGC-NET-DEC-2026-P1-U02  v1.2.0  [published]  5q / 10m / 6min  en+hi
+P1         5q /  10m  single:2x5
+  PASS  UGC-NET-DEC-2026-P1-U02 passes structural and semantic validation
+  PASS  UGC-NET-DEC-2026-P1-U02 has no configuration warnings
+  PASS  UGC-NET-DEC-2026-P1-U02 is deep-frozen
+
+UGC-NET-DEC-2026-P1-U03  v1.2.0  [published]  5q / 10m / 6min  en+hi
+P1         5q /  10m  single:2x5
+  PASS  UGC-NET-DEC-2026-P1-U03 passes structural and semantic validation
+  PASS  UGC-NET-DEC-2026-P1-U03 has no configuration warnings
+  PASS  UGC-NET-DEC-2026-P1-U03 is deep-frozen
+
+UGC-NET-DEC-2026-P1-U04  v1.2.0  [published]  5q / 10m / 6min  en+hi
+P1         5q /  10m  single:2x5
+  PASS  UGC-NET-DEC-2026-P1-U04 passes structural and semantic validation
+  PASS  UGC-NET-DEC-2026-P1-U04 has no configuration warnings
+  PASS  UGC-NET-DEC-2026-P1-U04 is deep-frozen
+
+UGC-NET-DEC-2026-P1-U05  v1.2.0  [published]  5q / 10m / 6min  en+hi
+P1         5q /  10m  single:2x5
+  PASS  UGC-NET-DEC-2026-P1-U05 passes structural and semantic validation
+  PASS  UGC-NET-DEC-2026-P1-U05 has no configuration warnings
+  PASS  UGC-NET-DEC-2026-P1-U05 is deep-frozen
+
+UGC-NET-DEC-2026-P1-U06  v1.2.0  [published]  5q / 10m / 6min  en+hi
+P1         5q /  10m  single:2x5
+  PASS  UGC-NET-DEC-2026-P1-U06 passes structural and semantic validation
+  PASS  UGC-NET-DEC-2026-P1-U06 has no configuration warnings
+  PASS  UGC-NET-DEC-2026-P1-U06 is deep-frozen
+
+UGC-NET-DEC-2026-P1-U07  v1.2.0  [published]  5q / 10m / 6min  en+hi
+P1         5q /  10m  single:2x5
+  PASS  UGC-NET-DEC-2026-P1-U07 passes structural and semantic validation
+  PASS  UGC-NET-DEC-2026-P1-U07 has no configuration warnings
+  PASS  UGC-NET-DEC-2026-P1-U07 is deep-frozen
+
+UGC-NET-DEC-2026-P1-U08  v1.2.0  [published]  5q / 10m / 6min  en+hi
+P1         5q /  10m  single:2x5
+  PASS  UGC-NET-DEC-2026-P1-U08 passes structural and semantic validation
+  PASS  UGC-NET-DEC-2026-P1-U08 has no configuration warnings
+  PASS  UGC-NET-DEC-2026-P1-U08 is deep-frozen
+
+UGC-NET-DEC-2026-P1-U09  v1.2.0  [published]  5q / 10m / 6min  en+hi
+P1         5q /  10m  single:2x5
+  PASS  UGC-NET-DEC-2026-P1-U09 passes structural and semantic validation
+  PASS  UGC-NET-DEC-2026-P1-U09 has no configuration warnings
+  PASS  UGC-NET-DEC-2026-P1-U09 is deep-frozen
+
+UGC-NET-DEC-2026-P1-U10  v1.2.0  [published]  5q / 10m / 6min  en+hi
+P1         5q /  10m  single:2x5
+  PASS  UGC-NET-DEC-2026-P1-U10 passes structural and semantic validation
+  PASS  UGC-NET-DEC-2026-P1-U10 has no configuration warnings
+  PASS  UGC-NET-DEC-2026-P1-U10 is deep-frozen
+
+UGC-NET-DEC-2026-P2-U01  v1.2.0  [published]  10q / 20m / 12min  en+hi
+P2        10q /  20m  single:2x10
+  PASS  UGC-NET-DEC-2026-P2-U01 passes structural and semantic validation
+  PASS  UGC-NET-DEC-2026-P2-U01 has no configuration warnings
+  PASS  UGC-NET-DEC-2026-P2-U01 is deep-frozen
+
+UGC-NET-DEC-2026-P2-U02  v1.2.0  [published]  10q / 20m / 12min  en+hi
+P2        10q /  20m  single:2x10
+  PASS  UGC-NET-DEC-2026-P2-U02 passes structural and semantic validation
+  PASS  UGC-NET-DEC-2026-P2-U02 has no configuration warnings
+  PASS  UGC-NET-DEC-2026-P2-U02 is deep-frozen
+
+UGC-NET-DEC-2026-P2-U03  v1.2.0  [published]  10q / 20m / 12min  en+hi
+P2        10q /  20m  single:2x10
+  PASS  UGC-NET-DEC-2026-P2-U03 passes structural and semantic validation
+  PASS  UGC-NET-DEC-2026-P2-U03 has no configuration warnings
+  PASS  UGC-NET-DEC-2026-P2-U03 is deep-frozen
+
+UGC-NET-DEC-2026-P2-U04  v1.2.0  [published]  10q / 20m / 12min  en+hi
+P2        10q /  20m  single:2x10
+  PASS  UGC-NET-DEC-2026-P2-U04 passes structural and semantic validation
+  PASS  UGC-NET-DEC-2026-P2-U04 has no configuration warnings
+  PASS  UGC-NET-DEC-2026-P2-U04 is deep-frozen
+
+UGC-NET-DEC-2026-P2-U05  v1.2.0  [published]  10q / 20m / 12min  en+hi
+P2        10q /  20m  single:2x10
+  PASS  UGC-NET-DEC-2026-P2-U05 passes structural and semantic validation
+  PASS  UGC-NET-DEC-2026-P2-U05 has no configuration warnings
+  PASS  UGC-NET-DEC-2026-P2-U05 is deep-frozen
+
+UGC-NET-DEC-2026-P2-U06  v1.2.0  [published]  10q / 20m / 12min  en+hi
+P2        10q /  20m  single:2x10
+  PASS  UGC-NET-DEC-2026-P2-U06 passes structural and semantic validation
+  PASS  UGC-NET-DEC-2026-P2-U06 has no configuration warnings
+  PASS  UGC-NET-DEC-2026-P2-U06 is deep-frozen
+
+UGC-NET-DEC-2026-P2-U07  v1.2.0  [published]  10q / 20m / 12min  en+hi
+P2        10q /  20m  single:2x10
+  PASS  UGC-NET-DEC-2026-P2-U07 passes structural and semantic validation
+  PASS  UGC-NET-DEC-2026-P2-U07 has no configuration warnings
+  PASS  UGC-NET-DEC-2026-P2-U07 is deep-frozen
+
+UGC-NET-DEC-2026-P2-U08  v1.2.0  [published]  10q / 20m / 12min  en+hi
+P2        10q /  20m  single:2x10
+  PASS  UGC-NET-DEC-2026-P2-U08 passes structural and semantic validation
+  PASS  UGC-NET-DEC-2026-P2-U08 has no configuration warnings
+  PASS  UGC-NET-DEC-2026-P2-U08 is deep-frozen
+
+UGC-NET-DEC-2026-P2-U09  v1.2.0  [published]  10q / 20m / 12min  en+hi
+P2        10q /  20m  single:2x10
+  PASS  UGC-NET-DEC-2026-P2-U09 passes structural and semantic validation
+  PASS  UGC-NET-DEC-2026-P2-U09 has no configuration warnings
+  PASS  UGC-NET-DEC-2026-P2-U09 is deep-frozen
+
+UGC-NET-DEC-2026-P2-U10  v1.2.0  [published]  10q / 20m / 12min  en+hi
+P2        10q /  20m  single:2x10
+  PASS  UGC-NET-DEC-2026-P2-U10 passes structural and semantic validation
+  PASS  UGC-NET-DEC-2026-P2-U10 has no configuration warnings
+  PASS  UGC-NET-DEC-2026-P2-U10 is deep-frozen
+
+GATE-CS-2027  v1.4.0  [published]  65q / 100m / 180min  en
+GA        10q /  15m  single:1x5, single:2x5
+SUBJECT   55q /  85m  (group)
+  EM         ?q /  13m  single:1, single:2, multiple:1, multiple:2, numeric:1, numeric:2
+  CS         ?q /  72m  single:1, single:2, multiple:1, multiple:2, numeric:1, numeric:2
+  PASS  GATE-CS-2027 passes structural and semantic validation
+  PASS  GATE-CS-2027 has no configuration warnings
+  PASS  GATE-CS-2027 is deep-frozen
+
+GATE-DA-2027  v1.4.0  [published]  65q / 100m / 180min  en
+GA        10q /  15m  single:1x5, single:2x5
+DS-AI     55q /  85m  single:1, single:2, multiple:1, multiple:2, numeric:1, numeric:2
+  PASS  GATE-DA-2027 passes structural and semantic validation
+  PASS  GATE-DA-2027 has no configuration warnings
+  PASS  GATE-DA-2027 is deep-frozen
+
+Official pattern invariants
+  PASS  UGC NET combined is 150 questions / 300 marks / 180 minutes
+  PASS  UGC NET Paper I is 50 questions / 100 marks
+  PASS  UGC NET Paper II is 100 questions / 200 marks
+  PASS  UGC NET standalone Paper I is 50 questions / 100 marks
+  PASS  UGC NET standalone Paper II CS is 100 questions / 200 marks
+  PASS  UGC NET has no negative marking
+  PASS  UGC NET Paper I is bilingual
+  PASS  UGC NET Paper II Computer Science offers reviewed Hindi presentation with English fallback (1.2.0 repair)
+  PASS  GATE CS is 65 questions / 100 marks / 180 minutes
+  PASS  GATE CS GA is 10 questions / 15 marks
+  PASS  GATE CS subject is 55 questions / 85 marks
+  PASS  GATE CS Engineering Mathematics carries 13 marks
+  PASS  GATE CS subject component carries 72 marks
+  PASS  GATE CS subject marks add up to 85
+  PASS  GATE CS does not invent EM/CS question counts
+  PASS  GATE DA is 65 questions / 100 marks / 180 minutes
+  PASS  GATE DA GA is 10 questions / 15 marks
+  PASS  GATE DA Data Science & AI is 55 questions / 85 marks
+
+Marking rules
+  PASS  GATE MCQ penalty is one third of question marks (1/3 for 1 mark, 2/3 for 2 marks)
+  PASS  GATE MSQ requires the exact combination with no partial or negative marking
+  PASS  GATE NAT has no negative marking and configurable precision
+
+Versioned registry
+  PASS  registry contains all 25 profiles
+  PASS  UGC-NET-DEC-2026 resolves to v1.2.0 on 2026-12-13
+  PASS  UGC-NET-DEC-2026-P1 resolves to v1.2.0 on 2026-12-13
+  PASS  UGC-NET-DEC-2026-P2-CS resolves to v1.2.0 on 2026-12-13
+  PASS  UGC-NET-DEC-2026-P1-U01 resolves to v1.2.0 on 2026-12-13
+  PASS  UGC-NET-DEC-2026-P1-U02 resolves to v1.2.0 on 2026-12-13
+  PASS  UGC-NET-DEC-2026-P1-U03 resolves to v1.2.0 on 2026-12-13
+  PASS  UGC-NET-DEC-2026-P1-U04 resolves to v1.2.0 on 2026-12-13
+  PASS  UGC-NET-DEC-2026-P1-U05 resolves to v1.2.0 on 2026-12-13
+  PASS  UGC-NET-DEC-2026-P1-U06 resolves to v1.2.0 on 2026-12-13
+  PASS  UGC-NET-DEC-2026-P1-U07 resolves to v1.2.0 on 2026-12-13
+  PASS  UGC-NET-DEC-2026-P1-U08 resolves to v1.2.0 on 2026-12-13
+  PASS  UGC-NET-DEC-2026-P1-U09 resolves to v1.2.0 on 2026-12-13
+  PASS  UGC-NET-DEC-2026-P1-U10 resolves to v1.2.0 on 2026-12-13
+  PASS  UGC-NET-DEC-2026-P2-U01 resolves to v1.2.0 on 2026-12-13
+  PASS  UGC-NET-DEC-2026-P2-U02 resolves to v1.2.0 on 2026-12-13
+  PASS  UGC-NET-DEC-2026-P2-U03 resolves to v1.2.0 on 2026-12-13
+  PASS  UGC-NET-DEC-2026-P2-U04 resolves to v1.2.0 on 2026-12-13
+  PASS  UGC-NET-DEC-2026-P2-U05 resolves to v1.2.0 on 2026-12-13
+  PASS  UGC-NET-DEC-2026-P2-U06 resolves to v1.2.0 on 2026-12-13
+  PASS  UGC-NET-DEC-2026-P2-U07 resolves to v1.2.0 on 2026-12-13
+  PASS  UGC-NET-DEC-2026-P2-U08 resolves to v1.2.0 on 2026-12-13
+  PASS  UGC-NET-DEC-2026-P2-U09 resolves to v1.2.0 on 2026-12-13
+  PASS  UGC-NET-DEC-2026-P2-U10 resolves to v1.2.0 on 2026-12-13
+  PASS  GATE-CS-2027 resolves to v1.4.0 on 2026-12-14
+  PASS  GATE-DA-2027 resolves to v1.4.0 on 2026-12-14
+  PASS  registry does not resolve a profile before its effective date
+  PASS  registry returns deep-frozen profiles
+
+Scoring smoke test
+  PASS  scoring a wrong 1-mark GATE MCQ yields exactly -1/3
+  PASS  scoring a wrong 2-mark GATE MCQ yields exactly -2/3
+  PASS  scoring a wrong UGC NET answer yields zero, not a penalty
+  PASS  MSQ subset receives no partial marks
+  PASS  MSQ exact combination receives full marks
+  PASS  NAT accepts an answer inside the configured tolerance
+  PASS  NAT rejects an answer outside the configured tolerance
+
+================================
+All examination profiles verified. Mock-test generation may proceed.

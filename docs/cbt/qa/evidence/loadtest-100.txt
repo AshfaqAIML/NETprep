@@ -1,0 +1,10 @@
+[scenario 100] candidates=100 steady=45s save=15s nav=60s
+[scenario] server healthy — seeding and logging in candidates
+[scenario] starting attempts (paper allocation)
+[scenario] 100/100 attempts started in 1.7s
+[scenario] steady state: 100 candidates for 45s
+[scenario] steady state complete — submitting
+[scenario] submitted in 1.6s
+[scenario] report written: /home/z/my-project/NETprep/docs/cbt/performance-reports/loadtest-100.json
+[scenario] cleaned 100 load-test attempts
+[scenario] done

@@ -1,0 +1,114 @@
+
+1. Controlled concurrent writes (compare-and-set saves)
+  PASS  cas-save: attempt starts in progress
+  PASS  racing saves from one base sequence: exactly one write is acknowledged
+  PASS  the losing save gets an explicit STALE_SAVE_SEQ refusal (no silent loss)
+  PASS  the save sequence advanced exactly once for the race plus once for the follow-up
+  PASS  the frozen paper is unchanged by the race
+  PASS  the acknowledged response is durably stored and exactly one answer survived the race
+  PASS  the integrity chain still verifies after the concurrent-write race
+  PASS  the integrity chain saw the same save count as the API acknowledged
+
+2. No lost acknowledged responses (acknowledgement stability)
+  PASS  ack-stability: attempt starts in progress
+  PASS  a position-only save advances the chain by exactly one and keeps it monotonic
+  PASS  the acknowledged answer is durably stored
+
+3. Server-authoritative timer expiry
+  PASS  timer-expiry: attempt starts in progress
+{"ts":"2026-12-15T14:16:45.998Z","level":"info","module":"cbt.attempt","event":"attempt.finalized","attemptId":"7a987531-b94b-4b00-9164-38b910535fdb","reason":"timer_expired","score":-0.33,"answered":1}
+  PASS  a heartbeat after expiry observes the auto-submitted attempt
+  PASS  the submission reason is timer_expired
+  PASS  the timer-expired attempt has a stored result
+  PASS  a save after expiry returns the submitted state
+  PASS  a save after expiry cannot mutate the stored responses (the acknowledged A survives)
+  PASS  no response entries appear or vanish after the post-expiry write attempt
+
+4. Failed result generation heals through the queue
+  PASS  result-backfill: attempt starts in progress
+{"ts":"2026-12-15T14:16:46.036Z","level":"info","module":"cbt.attempt","event":"attempt.finalized","attemptId":"501a5a29-6ddf-4cab-81d6-2db6307b4736","reason":"manual","score":0,"answered":0}
+{"ts":"2026-12-15T14:16:46.039Z","level":"info","module":"cbt.attempt","event":"attempt.submitted","attemptId":"501a5a29-6ddf-4cab-81d6-2db6307b4736","userId":"cbt-resilience-verification","reason":"manual","score":0,"answered":0}
+  PASS  the attempt submits with a numeric result
+{"ts":"2026-12-15T14:16:46.049Z","level":"info","module":"cbt.jobs","event":"job.enqueued","jobId":"cmxosc15s0000oqwsb7cx38bh","type":"result_backfill","maxAttempts":5}
+  PASS  a corrupted stored result fails the result read
+  PASS  the failed result read enqueued exactly one result_backfill job
+  PASS  the repair job starts queued
+{"ts":"2026-12-15T14:16:46.067Z","level":"info","module":"cbt.attempt","event":"attempt.result-backfilled","attemptId":"501a5a29-6ddf-4cab-81d6-2db6307b4736","repaired":true,"score":0}
+{"ts":"2026-12-15T14:16:46.068Z","level":"info","module":"cbt.jobs","event":"job.completed","jobId":"cmxosc15s0000oqwsb7cx38bh","type":"result_backfill","attempt":1,"durationMs":11}
+  PASS  a queue pass processes the repair job
+  PASS  the result snapshot is parseable after the repair
+  PASS  the regenerated score equals the original submission score
+  PASS  the damaged counters were regenerated
+  PASS  the repair job is marked succeeded
+  PASS  the API serves the regenerated result
+
+5. Job retry, backoff and dead-lettering
+  PASS  job-retry: attempt starts in progress
+{"ts":"2026-12-15T14:16:46.104Z","level":"info","module":"cbt.attempt","event":"attempt.finalized","attemptId":"749fa7bf-afc7-4788-abc4-68ef49b9a66f","reason":"manual","score":0,"answered":0}
+{"ts":"2026-12-15T14:16:46.108Z","level":"info","module":"cbt.attempt","event":"attempt.submitted","attemptId":"749fa7bf-afc7-4788-abc4-68ef49b9a66f","userId":"cbt-resilience-verification","reason":"manual","score":0,"answered":0}
+{"ts":"2026-12-15T14:16:46.118Z","level":"info","module":"cbt.jobs","event":"job.enqueued","jobId":"cmxosc17q0001oqwsae3gqouz","type":"result_backfill","maxAttempts":5}
+  PASS  the tampered result read fails and enqueues a repair
+  PASS  the repair job for the tampered attempt is queued
+{"ts":"2026-12-15T14:16:46.127Z","level":"warn","module":"cbt.jobs","event":"job.retried","jobId":"cmxosc17q0001oqwsae3gqouz","type":"result_backfill","attempts":1,"maxAttempts":2,"nextRunAt":"2026-12-15T14:16:47.120Z","error":"CbtAttemptError: The stored responses of attempt 749fa7bf-afc7-4788-abc4-68ef49b9a66f fail the integrity chain; refusing to auto-repair"}
+  PASS  the first failed handler run schedules a retry
+  PASS  the failed job returned to the queue
+  PASS  the retry is scheduled with the deterministic 1s backoff
+  PASS  the integrity refusal is recorded as the job error
+  PASS  a pass inside the backoff window claims nothing
+{"ts":"2026-12-15T14:16:46.137Z","level":"error","module":"cbt.jobs","event":"job.dead","jobId":"cmxosc17q0001oqwsae3gqouz","type":"result_backfill","attempts":2,"maxAttempts":2,"error":"CbtAttemptError: The stored responses of attempt 749fa7bf-afc7-4788-abc4-68ef49b9a66f fail the integrity chain; refusing to auto-repair"}
+  PASS  the second failure dead-letters the job at maxAttempts
+  PASS  the exhausted job stays inspectable as dead
+  PASS  exactly two attempts were spent
+{"ts":"2026-12-15T14:16:46.143Z","level":"info","module":"cbt.jobs","event":"job.enqueued","jobId":"cmxosc18e0002oqws3evggruv","type":"result_backfill","maxAttempts":5}
+  PASS  a fresh repair job is accepted for the repaired attempt
+{"ts":"2026-12-15T14:16:46.162Z","level":"info","module":"cbt.attempt","event":"attempt.result-backfilled","attemptId":"749fa7bf-afc7-4788-abc4-68ef49b9a66f","repaired":true,"score":0}
+{"ts":"2026-12-15T14:16:46.163Z","level":"info","module":"cbt.jobs","event":"job.completed","jobId":"cmxosc18e0002oqws3evggruv","type":"result_backfill","attempt":1,"durationMs":13}
+  PASS  the repaired attempt backfills successfully
+  PASS  the result is restored after the integrity repair
+
+6. Stale-lock recovery
+{"ts":"2026-12-15T14:16:46.172Z","level":"info","module":"cbt.jobs","event":"job.enqueued","jobId":"cmxosc1980003oqwsa0cwx7jw","type":"expiry_sweep","maxAttempts":5}
+  PASS  an expiry_sweep job is enqueued
+  PASS  the crashy worker claims the job
+{"ts":"2026-12-15T14:16:46.177Z","level":"warn","module":"cbt.jobs","event":"jobs.recovered","count":1}
+  PASS  the stale running lock is re-queued by the recovery pass
+  PASS  the recovered job is claimable again
+{"ts":"2026-12-15T14:16:46.184Z","level":"info","module":"cbt.jobs","event":"job.completed","jobId":"cmxosc1980003oqwsa0cwx7jw","type":"expiry_sweep","attempt":2,"durationMs":3}
+  PASS  the recovered expiry_sweep job completes on the next pass
+
+7. Enqueue idempotency (failure storms cannot flood the queue)
+  PASS  dedupe: attempt starts in progress
+{"ts":"2026-12-15T14:16:46.210Z","level":"info","module":"cbt.attempt","event":"attempt.finalized","attemptId":"11b01793-acee-4556-b005-08e0700f397d","reason":"manual","score":0,"answered":0}
+{"ts":"2026-12-15T14:16:46.214Z","level":"info","module":"cbt.attempt","event":"attempt.submitted","attemptId":"11b01793-acee-4556-b005-08e0700f397d","userId":"cbt-resilience-verification","reason":"manual","score":0,"answered":0}
+{"ts":"2026-12-15T14:16:46.222Z","level":"info","module":"cbt.jobs","event":"job.enqueued","jobId":"cmxosc1al0004oqws4rzhc20i","type":"result_backfill","maxAttempts":5}
+  PASS  first failing read enqueues a repair
+  PASS  a second failing read still fails cleanly
+  PASS  duplicate pending repairs are refused (one row only)
+  PASS  the direct enqueue also reports alreadyPending
+{"ts":"2026-12-15T14:16:46.249Z","level":"info","module":"cbt.attempt","event":"attempt.result-backfilled","attemptId":"11b01793-acee-4556-b005-08e0700f397d","repaired":true,"score":0}
+{"ts":"2026-12-15T14:16:46.250Z","level":"info","module":"cbt.jobs","event":"job.completed","jobId":"cmxosc1al0004oqws4rzhc20i","type":"result_backfill","attempt":1,"durationMs":11}
+  PASS  the deduped repair job ran and succeeded
+
+8. Expiry sweep through the queue
+  PASS  sweep-job: attempt starts in progress
+{"ts":"2026-12-15T14:16:46.274Z","level":"info","module":"cbt.jobs","event":"job.enqueued","jobId":"cmxosc1c10005oqwsnerwqyfr","type":"expiry_sweep","maxAttempts":5}
+{"ts":"2026-12-15T14:16:46.291Z","level":"info","module":"cbt.attempt","event":"attempt.finalized","attemptId":"c11f6f97-3f28-4a39-a6aa-c819cfb6842e","reason":"timer_expired","score":0,"answered":0}
+{"ts":"2026-12-15T14:16:46.296Z","level":"info","module":"cbt.jobs","event":"job.completed","jobId":"cmxosc1c10005oqwsnerwqyfr","type":"expiry_sweep","attempt":1,"durationMs":14}
+  PASS  the expiry_sweep queue job completes
+  PASS  the expired attempt was finalized by the queued sweep
+  PASS  the queued sweep recorded timer_expired
+
+9. Monitoring wiring (queue gauges, counters, cache statistics)
+  PASS  queueDepth publishes the queued gauge
+  PASS  queueDepth reports a non-negative due count
+  PASS  cached slim stats match the full-bank statistics (no drift)
+  PASS  the first stats load is accounted
+  PASS  the second load within the TTL is a cache hit
+  PASS  pool-cache invalidation drops the cached entries
+  PASS  invalidations are counted in the metrics registry
+  PASS  backfill-healthy: attempt starts in progress
+{"ts":"2026-12-15T14:16:46.519Z","level":"info","module":"cbt.attempt","event":"attempt.finalized","attemptId":"10514eb2-e6eb-422e-81af-7eaa3960b7f4","reason":"manual","score":0,"answered":0}
+{"ts":"2026-12-15T14:16:46.522Z","level":"info","module":"cbt.attempt","event":"attempt.submitted","attemptId":"10514eb2-e6eb-422e-81af-7eaa3960b7f4","userId":"cbt-resilience-verification","reason":"manual","score":0,"answered":0}
+  PASS  backfillAttemptResult is a no-op success for a healthy result
+
+verify-cbt-resilience: 67 checks passed.

@@ -1,0 +1,59 @@
+CBT session lifecycle verification (Prompt 7)
+================================================
+
+[1/5] Autosave acknowledgements (saveSeq)
+  PASS  a fresh attempt acknowledges zero saves (saveSeq 0)
+  PASS  the first save is acknowledged with saveSeq 1
+  PASS  the next acknowledgement is strictly greater (saveSeq 2)
+  PASS  saveSeq matches the integrity chain savedCount (2)
+  PASS  re-entering the attempt resumes the same live session
+  PASS  the payload read carries the latest acknowledgement without drift
+  PASS  a heartbeat succeeds on a live attempt
+  PASS  heartbeats do not advance saveSeq (the next save is 3)
+
+[2/5] Heartbeat gap telemetry
+  PASS  a beat 5 seconds after the previous one records no gap
+  PASS  a beat after a 10-minute silence records exactly one heartbeat gap
+  PASS  the next save still verifies the chain and preserves the gap counter
+
+[3/5] Optimistic concurrency (stale-tab overwrite prevention)
+  PASS  a save carrying the current baseSaveSeq is accepted
+  PASS  a save carrying a stale baseSaveSeq is refused with 409 STALE_SAVE_SEQ
+  PASS  the refused save leaves the stored responses unchanged
+  PASS  the refusal does not advance the stored save sequence
+  PASS  a legacy save without baseSaveSeq is accepted (backward compatible)
+{"ts":"2026-12-15T14:16:27.800Z","level":"info","module":"cbt.attempt","event":"attempt.finalized","attemptId":"d1ee5724-0b88-43f1-a6ef-b277c9029a18","reason":"manual","score":-0.33,"answered":1}
+{"ts":"2026-12-15T14:16:27.803Z","level":"info","module":"cbt.attempt","event":"attempt.submitted","attemptId":"d1ee5724-0b88-43f1-a6ef-b277c9029a18","userId":"cbt-session-verification","reason":"manual","score":-0.33,"answered":1}
+  PASS  the live attempt finalizes manually with a scored result
+
+[4/5] Automatic finalization sweeper
+  PASS  no foreign expired attempts exist before the sweep fixtures are created
+{"ts":"2026-12-15T14:16:27.966Z","level":"info","module":"cbt.attempt","event":"attempt.finalized","attemptId":"753ff9ad-13b8-4646-92d1-9347ebe53b46","reason":"timer_expired","score":0,"answered":0}
+{"ts":"2026-12-15T14:16:27.981Z","level":"info","module":"cbt.attempt","event":"attempt.finalized","attemptId":"7de403ea-9cf2-4c58-afb2-89771c0d7d18","reason":"timer_expired","score":0,"answered":0}
+  PASS  the sweep scanned the five expired attempts
+  PASS  two expired attempts finalized (auto-submit at zero, past-grace abandonment)
+  PASS  the in-grace no-auto-submit attempt awaits candidate confirmation
+  PASS  the corrupt snapshot and the tampered chain are both counted as failed
+  PASS  an expired auto-submit attempt is finalized with reason timer_expired
+  PASS  the finalized attempt stores a scored result
+  PASS  re-running the sweep is idempotent (nothing new finalizes; the unresolved rows are re-classified)
+  PASS  a non-expired in-progress attempt is untouched by the sweep
+  PASS  an in-grace no-auto-submit attempt stays in progress after the sweep
+  PASS  saves on a clock-expired attempt remain harmless no-ops (time reads zero)
+  PASS  the no-op save did not persist new answer material after expiry
+{"ts":"2026-12-15T14:16:28.016Z","level":"info","module":"cbt.attempt","event":"attempt.finalized","attemptId":"67751d9d-8dd2-4133-ba87-fc64bf72c8e7","reason":"timer_expired","score":0,"answered":0}
+  PASS  manual confirmation after expiry finalizes with reason timer_expired
+  PASS  a no-auto-submit attempt past the 24 h grace is finalized as abandoned
+  PASS  the corrupt-snapshot row is left in progress (operator follow-up), not finalized
+{"ts":"2026-12-15T14:16:28.036Z","level":"info","module":"cbt.attempt","event":"attempt.finalized","attemptId":"85057825-29df-41e7-8de2-ef42ee5ae9b3","reason":"manual","score":0,"answered":0}
+{"ts":"2026-12-15T14:16:28.040Z","level":"info","module":"cbt.attempt","event":"attempt.submitted","attemptId":"85057825-29df-41e7-8de2-ef42ee5ae9b3","userId":"cbt-session-verification","reason":"manual","score":0,"answered":0}
+  PASS  a live attempt remains submittable after a sweep
+  PASS  the tampered-chain row is refused finalization and stays in progress
+  PASS  the tampered-chain finalization attempt is recorded as an integrity audit event
+
+[5/5] Refresh and resume
+  PASS  a refresh resumes the same attempt instead of creating a duplicate
+  PASS  the resumed attempt carries the saved answer
+  PASS  the resumed attempt carries the latest save acknowledgement (saveSeq 1)
+
+All 38 session lifecycle checks passed against the live database.

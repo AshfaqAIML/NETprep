@@ -250,7 +250,6 @@ describe('code engines: dual independent execution', () => {
         // The JS translation must print the same value (CLI-runnable evidence).
         const logs: string[] = []
         const consoleShim = { log: (...args: unknown[]) => logs.push(args.map(String).join(' ')) }
-        // eslint-disable-next-line no-new-func
         const fn = new Function('console', verification.code)
         fn(consoleShim)
         expect(logs[0]).toBe(String(candidate.payload.correctAnswer === '' ? '' : ({

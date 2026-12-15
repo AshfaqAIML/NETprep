@@ -3,7 +3,7 @@
     "tag": "100",
     "candidates": 100,
     "profile": "GATE-CS-2027",
-    "steadySec": 90,
+    "steadySec": 45,
     "saveSec": 15,
     "navSec": 60,
     "heartbeatSec": 15,
@@ -20,71 +20,71 @@
   "setup": {
     "login": {
       "count": 100,
-      "p50": 401,
-      "p95": 693,
-      "p99": 718,
-      "max": 719,
-      "avg": 401.6
+      "p50": 434,
+      "p95": 740,
+      "p99": 765,
+      "max": 766,
+      "avg": 429.6
     },
-    "loginWallSec": 0.723,
-    "startWallSec": 1.448,
-    "startThroughputPerSec": 69.06077348066299,
-    "submitWallSec": 1.7,
-    "steadyRequests": 1349,
-    "steadyRps": 15
+    "loginWallSec": 0.769,
+    "startWallSec": 1.71,
+    "startThroughputPerSec": 58.47953216374269,
+    "submitWallSec": 1.599,
+    "steadyRequests": 679,
+    "steadyRps": 15.1
   },
   "endpoints": {
     "phase.start": {
       "count": 100,
-      "p50": 1118,
-      "p95": 1382,
-      "p99": 1411,
-      "max": 1414,
-      "avg": 1146.4,
+      "p50": 1364,
+      "p95": 1652,
+      "p99": 1675,
+      "max": 1704,
+      "avg": 1392.5,
       "ok": 100,
       "errors": 0,
       "errorDetail": {}
     },
-    "steady.heartbeat": {
-      "count": 600,
-      "p50": 8,
-      "p95": 13,
-      "p99": 27,
-      "max": 62,
-      "avg": 8.7,
-      "ok": 600,
-      "errors": 0,
-      "errorDetail": {}
-    },
     "steady.save": {
-      "count": 600,
-      "p50": 8,
-      "p95": 16,
-      "p99": 29,
-      "max": 55,
-      "avg": 9.6,
-      "ok": 600,
+      "count": 300,
+      "p50": 11,
+      "p95": 21,
+      "p99": 56,
+      "max": 83,
+      "avg": 12.2,
+      "ok": 300,
       "errors": 0,
       "errorDetail": {}
     },
     "steady.navigate": {
-      "count": 149,
-      "p50": 6,
-      "p95": 11,
-      "p99": 20,
-      "max": 20,
-      "avg": 7,
-      "ok": 149,
+      "count": 79,
+      "p50": 8,
+      "p95": 13,
+      "p99": 23,
+      "max": 23,
+      "avg": 8.2,
+      "ok": 79,
+      "errors": 0,
+      "errorDetail": {}
+    },
+    "steady.heartbeat": {
+      "count": 300,
+      "p50": 10,
+      "p95": 17,
+      "p99": 47,
+      "max": 89,
+      "avg": 10.8,
+      "ok": 300,
       "errors": 0,
       "errorDetail": {}
     },
     "phase.submit": {
       "count": 100,
-      "p50": 929,
-      "p95": 1644,
-      "p99": 1694,
-      "max": 1697,
-      "avg": 949.6,
+      "p50": 880,
+      "p95": 1573,
+      "p99": 1593,
+      "max": 1596,
+      "avg": 928.5,
       "ok": 100,
       "errors": 0,
       "errorDetail": {}
@@ -94,8 +94,8 @@
     "beforeSteady": {
       "ok": true,
       "metrics": {
-        "capturedAt": "2026-12-15T12:31:21.780Z",
-        "processUptimeMs": 1460,
+        "capturedAt": "2026-12-15T14:20:23.847Z",
+        "processUptimeMs": 1714,
         "counters": {
           "http:status:2xx": 100
         },
@@ -105,12 +105,12 @@
         "histograms": {
           "http:cbt.attempt.start": {
             "count": 100,
-            "sum": 87559,
-            "avg": 875.59,
-            "max": 1058,
-            "p50": 1031,
-            "p95": 1042,
-            "p99": 1049
+            "sum": 110378,
+            "avg": 1103.78,
+            "max": 1378,
+            "p50": 1173,
+            "p95": 1326,
+            "p99": 1378
           }
         }
       },
@@ -122,16 +122,16 @@
       },
       "database": {
         "reachable": true,
-        "latencyMs": 0
+        "latencyMs": 1
       },
       "cache": {
         "entries": 1,
         "inflight": 0,
-        "hits": 33,
-        "misses": 67,
+        "hits": 30,
+        "misses": 70,
         "loads": 1,
         "failedLoads": 0,
-        "hitRate": 33,
+        "hitRate": 30,
         "ttlMs": 30000,
         "poolCacheTtlMs": 30000
       }
@@ -139,10 +139,10 @@
     "afterSteady": {
       "ok": true,
       "metrics": {
-        "capturedAt": "2026-12-15T12:33:51.229Z",
-        "processUptimeMs": 150909,
+        "capturedAt": "2026-12-15T14:22:08.600Z",
+        "processUptimeMs": 106467,
         "counters": {
-          "http:status:2xx": 1449
+          "http:status:2xx": 779
         },
         "gauges": {
           "cbt:queue:dead": 0,
@@ -152,40 +152,40 @@
         },
         "histograms": {
           "http:cbt.attempt.heartbeat": {
-            "count": 600,
-            "sum": 3995,
-            "avg": 6.66,
-            "max": 60,
-            "p50": 6,
-            "p95": 10,
-            "p99": 21
+            "count": 300,
+            "sum": 2458,
+            "avg": 8.19,
+            "max": 59,
+            "p50": 7,
+            "p95": 13,
+            "p99": 42
           },
           "http:cbt.attempt.read": {
-            "count": 149,
-            "sum": 725,
-            "avg": 4.87,
-            "max": 18,
-            "p50": 4,
-            "p95": 7,
-            "p99": 15
+            "count": 79,
+            "sum": 442,
+            "avg": 5.59,
+            "max": 17,
+            "p50": 5,
+            "p95": 9,
+            "p99": 17
           },
           "http:cbt.attempt.save": {
-            "count": 600,
-            "sum": 4489,
-            "avg": 7.48,
-            "max": 44,
-            "p50": 7,
-            "p95": 12,
-            "p99": 24
+            "count": 300,
+            "sum": 2797,
+            "avg": 9.32,
+            "max": 57,
+            "p50": 8,
+            "p95": 16,
+            "p99": 51
           },
           "http:cbt.attempt.start": {
             "count": 100,
-            "sum": 87559,
-            "avg": 875.59,
-            "max": 1058,
-            "p50": 1031,
-            "p95": 1042,
-            "p99": 1049
+            "sum": 110378,
+            "avg": 1103.78,
+            "max": 1378,
+            "p50": 1173,
+            "p95": 1326,
+            "p99": 1378
           }
         }
       },
@@ -202,11 +202,11 @@
       "cache": {
         "entries": 1,
         "inflight": 0,
-        "hits": 33,
-        "misses": 67,
+        "hits": 30,
+        "misses": 70,
         "loads": 1,
         "failedLoads": 0,
-        "hitRate": 33,
+        "hitRate": 30,
         "ttlMs": 30000,
         "poolCacheTtlMs": 30000
       }
@@ -217,28 +217,28 @@
       "connectionsActive": 1,
       "connectionsIdle": 2,
       "connectionsTotal": 3,
-      "xactCommit": 13350,
-      "xactRollback": 6,
-      "databaseSizeBytes": 22465683
+      "xactCommit": 298192,
+      "xactRollback": 17,
+      "databaseSizeBytes": 37817491
     },
     "afterStart": {
       "connectionsActive": 1,
       "connectionsIdle": 41,
       "connectionsTotal": 42,
-      "xactCommit": 14145,
-      "xactRollback": 6,
-      "databaseSizeBytes": 25775251
+      "xactCommit": 299271,
+      "xactRollback": 17,
+      "databaseSizeBytes": 40512659
     },
     "afterSteady": {
       "connectionsActive": 1,
       "connectionsIdle": 41,
       "connectionsTotal": 42,
-      "xactCommit": 19968,
-      "xactRollback": 6,
-      "databaseSizeBytes": 25988243
+      "xactCommit": 302288,
+      "xactRollback": 17,
+      "databaseSizeBytes": 40537235
     },
-    "xactCommitDelta": 5823,
-    "sizeAfterSteadyBytes": 25988243
+    "xactCommitDelta": 3017,
+    "sizeAfterSteadyBytes": 40537235
   },
-  "capturedAt": "2026-12-15T12:33:52.935Z"
+  "capturedAt": "2026-12-15T14:22:10.204Z"
 }

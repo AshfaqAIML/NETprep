@@ -1,0 +1,13 @@
+NETPrep CBT acceptance suite — started 2026-12-15T14:25:05Z
+database: postgresql://postgres:postgres@127.0.0.1:5433/netprep_test
+
+=== chaos-reliability ===
+PASS  chaos-reliability
+    |   PASS  duplicate submissions never enqueued repair work (nothing failed)
+    | 
+    | [chaos] 26 checks passed, 0 failed — /home/z/my-project/NETprep/docs/cbt/performance-reports/reliability-chaos.json
+
+================ ACCEPTANCE SUMMARY ================
+PASS  chaos-reliability
+====================================================
+phases: chaos   failures: 0

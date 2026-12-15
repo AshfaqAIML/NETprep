@@ -1,0 +1,39 @@
+[chaos] starting production server on :3101
+
+1. Application restart during an examination
+  PASS  answer saved before the crash
+  PASS  the session cookie reconnects to the attempt after the restart
+  PASS  the acknowledged save sequence survived the crash
+  PASS  the server-authoritative clock ticked through the downtime (no free time)
+  PASS  the remaining time did not jump backwards beyond the actual downtime
+  PASS  saving continues on the resumed attempt with the pre-crash base sequence
+  PASS  the chain continues exactly from the pre-crash acknowledgement
+  PASS  the restarted attempt submits and scores
+
+2. Database interruption — frozen postmaster (hang, then recovery)
+  PASS  a save during the freeze fails cleanly (no false acknowledgement)
+  PASS  the next save succeeds after the database returns
+  PASS  the post-freeze acknowledged answer is durable
+  PASS  PostgreSQL reports live connections again
+
+3. Database interruption — all app connections terminated
+  PASS  answer saved before the connection kill
+  PASS  the pool transparently re-establishes after every connection was killed
+  PASS  the pre-kill acknowledged answer survived the connection loss
+
+4. Network instability — aborted saves and duplicate sends
+  PASS  at least one of the duplicate sends is acknowledged
+  PASS  two duplicate sends never acknowledge the same sequence twice
+  PASS  the attempt state is readable after the unstable-save storm
+  PASS  acknowledged answers from the storm are durable
+  PASS  no phantom answers beyond what the client attempted
+  PASS  the integrity chain verifies after the unstable-save storm
+
+5. Multiple concurrent submissions
+  PASS  every concurrent duplicate submission returns success (idempotent replay)
+  PASS  all duplicate submission responses report the identical result
+  PASS  the attempt is submitted exactly once
+  PASS  a single submission timestamp exists
+  PASS  duplicate submissions never enqueued repair work (nothing failed)
+
+[chaos] 26 checks passed, 0 failed — /home/z/my-project/NETprep/docs/cbt/performance-reports/reliability-chaos.json

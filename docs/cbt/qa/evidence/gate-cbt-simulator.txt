@@ -1,0 +1,98 @@
+
+[A] simulator catalogue — the three full-length profiles…
+  ok    exactly three simulation profiles are listed
+  ok    the profiles are the three full-length patterns, in order
+  ok    the catalogue greets the candidate by identity
+  ok    the UGC NET simulation card is present
+  ok    UGC NET simulation runs 180 minutes
+  ok    UGC NET simulation carries 150 questions
+  ok    UGC NET simulation is worth 300 marks
+  ok    UGC NET simulation has no negative marking
+  ok    UGC NET simulation spans Paper I (50q/100m) and Paper II (100q/200m)
+  ok    UGC NET simulation is MCQ-only
+  ok    the GATE CS simulation card is present
+  ok    GATE CS simulation runs 180 minutes
+  ok    GATE CS simulation carries 65 questions
+  ok    GATE CS simulation is worth 100 marks
+  ok    GATE CS simulation penalises wrong MCQs
+  ok    GATE CS simulation covers MCQ, MSQ and NAT
+  ok    GATE CS simulation spans General Aptitude (10q/15m) and the 55-question subject component
+  ok    the GATE DA simulation card is present
+  ok    GATE DA simulation runs 180 minutes
+  ok    GATE DA simulation carries 65 questions
+  ok    GATE DA simulation is worth 100 marks
+  ok    GATE DA simulation covers MCQ, MSQ and NAT
+  ok    GATE DA simulation penalises wrong MCQs
+  ok    the UGC NET card matches the engine profile it starts
+  ok    the GATE CS card matches the engine profile it starts
+  ok    hasNegativeMarking reads the engine marking scheme (UGC: none)
+  ok    hasNegativeMarking reads the engine marking scheme (GATE CS: 1/3 penalty)
+
+[B] pre-exam gate — welcome, instructions, pattern, time & marks…
+  ok    the gate names its profile code
+  ok    the gate welcome carries NETPrep branding
+  ok    the gate serves the frozen profile instruction list
+  ok    the gate embeds the ordinary engine profile detail
+  ok    pattern facts cover exam pattern essentials
+  ok    pattern facts quote the frozen totals (150 questions, 300 marks)
+  ok    pattern facts disclose the UGC no-penalty policy
+  ok    pattern facts list both papers with their counts and marks
+  ok    time-and-marks facts cover session length, clock, marks, penalty, saving, evaluation
+  ok    time-and-marks facts quote the 180-minute session
+  ok    unknown simulator codes are rejected
+  ok    sectional practice profiles are not offered as simulations (full-length only)
+  ok    GATE DA pattern facts name all three formats including NAT
+  ok    GATE DA time-and-marks facts disclose the 1/3 MCQ penalty
+
+[C] branding fidelity — NETPrep, never official…
+  ok    the welcome title carries NETPrep branding
+  ok    the welcome greets the candidate by name
+  ok    the disclaimer is a fixed, versioned text (three lines)
+  ok    the disclaimer disclaims official NTA/GATE status explicitly
+  ok    every mention of “official NTA” is a negation — no affiliation is ever claimed
+  ok    the disclaimer anchors fidelity to publicly documented patterns
+  ok    every simulation card publishes honest availability from the shared pool
+
+[D] same-engine identity — simulation starts like any mock exam…
+  ok    the simulation starts a fresh attempt
+  ok    the attempt row carries the same engine profile code
+  ok    the attempt duration is the full 180-minute session
+  ok    the frozen paper carries all 150 questions
+  ok    the frozen paper spans both papers of the simulation
+  ok    Paper I holds 50 and Paper II 100 questions
+  ok    the simulator card offers the live attempt as resumable
+  ok    per-save persistence records the three answers
+{"ts":"2026-12-15T14:16:45.071Z","level":"info","module":"cbt.attempt","event":"attempt.finalized","attemptId":"e365ff77-093f-4e06-a5bb-e3832edd01cf","reason":"manual","score":2,"answered":3}
+{"ts":"2026-12-15T14:16:45.079Z","level":"info","module":"cbt.attempt","event":"attempt.submitted","attemptId":"e365ff77-093f-4e06-a5bb-e3832edd01cf","userId":"verify-simulator-a","reason":"manual","score":2,"answered":3}
+  ok    the simulation submits through the standard path
+  ok    the evaluator scores the simulation against 300 marks
+  ok    the result names the engine exam family
+  ok    the simulation attempt appears in the ordinary dashboard history
+  ok    history records it as a submitted attempt on the simulation profile
+  ok    history carries the full-length question count
+  ok    the attempt expires exactly 180 minutes after it starts
+
+[E] system compatibility check — pure decision table…
+  ok    six checks are evaluated
+  ok    a compliant workstation passes every check
+  ok    a compliant workstation may start
+  ok    a settled probe is not pending
+  ok    a small-but-usable viewport warns
+  ok    a viewport warning does not block the start
+  ok    an unusable viewport fails
+  ok    a failed required check blocks the start
+  ok    being offline fails the connectivity check and blocks the start
+  ok    blocked cookies fail and block the start
+  ok    blocked storage fails and blocks the start
+  ok    an unfinished clock probe reports pending
+  ok    the clock check warns while probing
+  ok    a failed clock probe warns without blocking (the server owns the timer)
+  ok    a failed clock probe does not block the start
+  ok    a 2-minute clock skew warns
+  ok    a small skew passes
+  ok    a legacy layout engine warns
+  ok    a legacy engine warning does not block the start
+  ok    exactly the workspace-critical checks are required
+
+-----------------------------
+83 checks, 0 failures

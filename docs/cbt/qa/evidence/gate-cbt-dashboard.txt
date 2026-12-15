@@ -1,0 +1,105 @@
+
+[empty] dashboard for an account with no attempts…
+  ok    an empty account reports zero attempts
+  ok    an empty account has no history rows
+  ok    an empty account has nothing resumable
+  ok    an empty account has no trend points
+  ok    an empty account gets no revision noise
+  ok    the dashboard echoes the candidate identity
+
+[live] starting an attempt and reading the live dashboard…
+  ok    the live attempt counts as in progress
+  ok    nothing is submitted yet
+  ok    the live session is resumable
+  ok    the resumable pointer is the live attempt id
+  ok    the live attempt appears in history
+  ok    the live row is in progress
+  ok    a live row exposes no scores
+
+[submit] answer a few questions and submit…
+{"ts":"2026-12-15T14:16:42.885Z","level":"info","module":"cbt.attempt","event":"attempt.finalized","attemptId":"f760c374-53dd-4582-b4cd-edba3c241e64","reason":"manual","score":0.33,"answered":3}
+{"ts":"2026-12-15T14:16:42.889Z","level":"info","module":"cbt.attempt","event":"attempt.submitted","attemptId":"f760c374-53dd-4582-b4cd-edba3c241e64","userId":"verify-dashboard-a","reason":"manual","score":0.33,"answered":3}
+  ok    the attempt is submitted
+  ok    the submitted attempt appears in history
+  ok    the history row is submitted
+  ok    the history row exposes the result
+  ok    history score equals the stored result
+  ok    history max marks equal the result
+  ok    history percent equals score/maxMarks (0.3 ≈ 0.3)
+  ok    history accuracy equals correct/answered (33.3 vs 33.3)
+  ok    the history row lists the delivered question formats
+  ok    the summary counts one attempt
+  ok    the summary counts one submission
+  ok    nothing is resumable after submission
+  ok    one submitted attempt produces one trend point
+  ok    topic analytics computed (49 topics)
+  ok    question-type analytics computed
+  ok    time management reports an average per question
+  ok    a GATE paper with no UGC paper/unit breakdown yields no subject rows
+  ok    latest scores lists the submission
+  ok    history attempt reader resolves the row
+  ok    the history attempt reader returns the stored result
+  ok    history result equals the attempt result
+
+[trends] a second attempt on another profile…
+{"ts":"2026-12-15T14:16:43.082Z","level":"info","module":"cbt.attempt","event":"attempt.finalized","attemptId":"1ea1c7a9-bf6c-4ea5-a5d9-b34d00f8a2d2","reason":"manual","score":2,"answered":3}
+{"ts":"2026-12-15T14:16:43.095Z","level":"info","module":"cbt.attempt","event":"attempt.submitted","attemptId":"1ea1c7a9-bf6c-4ea5-a5d9-b34d00f8a2d2","userId":"verify-dashboard-a","reason":"manual","score":2,"answered":3}
+  ok    the summary counts two attempts
+  ok    two distinct examinations grouped
+  ok    each attempted exam reports one attempt
+  ok    the trend has two points
+  ok    trend points are ordered oldest-first
+  ok    average percent is the mean of attempts (1.2 ≈ 1.2)
+  ok    best percent is the maximum
+  ok    improvement is computable with two points
+  ok    latest scores lists both submissions
+  ok    the UGC attempt contributes paper/unit subject analytics from its snapshot
+  ok    examination cards display previous attempt status
+  ok    examination cards display the best percentage
+
+[ownership] another candidate must see none of this…
+  ok    candidate B has zero attempts on their dashboard
+  ok    candidate B sees no history rows
+  ok    candidate B cannot list candidate A's submissions
+  ok    reading another user's attempt is rejected with 404
+
+[frozen] editing the live bank must not rewrite history…
+  ok    a delivered review question resolves to a bank row
+  ok    the score is unchanged after the bank edit
+  ok    the percent is unchanged after the bank edit
+  ok    the historical explanation stays frozen at submission time
+
+[managed] manual result-release gating on the dashboard…
+  ok    864 verified single questions available
+  ok    the managed attempt starts
+{"ts":"2026-12-15T14:16:43.504Z","level":"info","module":"cbt.attempt","event":"attempt.finalized","attemptId":"2680ceeb-e539-4ee8-bb10-5dffb242ee43","reason":"manual","score":0,"answered":3}
+{"ts":"2026-12-15T14:16:43.505Z","level":"info","module":"cbt.attempt","event":"attempt.submitted","attemptId":"2680ceeb-e539-4ee8-bb10-5dffb242ee43","userId":"verify-dashboard-a","reason":"manual","score":0,"answered":3}
+  ok    the managed submission appears in history
+  ok    the row is flagged as managed
+  ok    the manual release gate withholds the result
+  ok    no score leaks before the release
+  ok    the pending reason is shown
+  ok    the history reader also withholds the result
+  ok    a gated attempt does not join the trend chart
+  ok    release exposes the result
+  ok    release exposes the score
+  ok    release exposes the percent
+  ok    the pending reason clears
+  ok    the released attempt joins the trend chart
+
+[saved] registration for a future examination…
+  ok    the registered future examination is listed as saved
+  ok    the saved row carries the title
+  ok    the future examination appears as an upcoming card
+  ok    the future examination is not listed as available yet
+  ok    the card reflects the completed registration
+  ok    the summary counts one saved registration
+  ok    candidate B's dashboard does not show A's registration
+
+[pagination] history-only endpoint…
+  ok    the history endpoint counts all attempts
+  ok    the page respects the limit
+  ok    the second page returns the remainder
+  ok    pages do not overlap
+
+[dashboard] 79/79 checks passed

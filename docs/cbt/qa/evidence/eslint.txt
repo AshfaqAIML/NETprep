@@ -1,0 +1,4 @@
+
+> nextjs_tailwind_shadcn_ts@0.2.1 lint
+> eslint .
+

@@ -1,0 +1,86 @@
+
+A. Administrative dashboard metrics
+{"ts":"2026-12-15T14:18:55.345Z","level":"info","module":"cbt.attempt","event":"attempt.finalized","attemptId":"3bceab58-782a-42e9-93a8-4d744d2cee35","reason":"manual","score":-0.33,"answered":1}
+{"ts":"2026-12-15T14:18:55.349Z","level":"info","module":"cbt.attempt","event":"attempt.submitted","attemptId":"3bceab58-782a-42e9-93a8-4d744d2cee35","userId":"cbt-admin-gate-candidate","reason":"manual","score":-0.33,"answered":1}
+{"ts":"2026-12-15T14:18:55.372Z","level":"info","module":"cbt.attempt","event":"attempt.finalized","attemptId":"50fea669-0347-4afa-8d65-35473ad4d8fb","reason":"manual","score":-0.33,"answered":1}
+{"ts":"2026-12-15T14:18:55.375Z","level":"info","module":"cbt.attempt","event":"attempt.submitted","attemptId":"50fea669-0347-4afa-8d65-35473ad4d8fb","userId":"cbt-admin-gate-candidate","reason":"manual","score":-0.33,"answered":1}
+{"ts":"2026-12-15T14:18:55.397Z","level":"info","module":"cbt.attempt","event":"attempt.finalized","attemptId":"69a3bd80-5ca2-4d63-acab-baea96b3ecd8","reason":"manual","score":-0.33,"answered":1}
+{"ts":"2026-12-15T14:18:55.400Z","level":"info","module":"cbt.attempt","event":"attempt.submitted","attemptId":"69a3bd80-5ca2-4d63-acab-baea96b3ecd8","userId":"cbt-admin-gate-staff","reason":"manual","score":-0.33,"answered":1}
+  PASS  the dashboard counts registered candidates
+  PASS  the dashboard counts the gate attempts
+  PASS  completion rate is a sane percentage (50%)
+  PASS  active sessions split exactly into live and expired-open
+  PASS  the health probe reports the database reachable
+  PASS  published question counts are present
+  PASS  the health verdict is one of the three defined states (healthy)
+  PASS  the family breakdown aggregates the gate submissions
+
+B. Attempt register and incident detail
+  PASS  the register finds GateA by candidate search
+  PASS  the register paginates and reports the true total
+  PASS  the flagged filter returns only flagged results
+  PASS  the incident view verifies the integrity chain
+  PASS  the incident view shows the submitted score
+  PASS  the incident view joins examination audit events
+
+C. Result review flags (no silent changes)
+{"ts":"2026-12-15T14:18:55.562Z","level":"info","module":"cbt.admin","event":"result.flagged","attemptId":"3bceab58-782a-42e9-93a8-4d744d2cee35","actorId":"cbt-admin-gate-staff"}
+  PASS  a submitted result can be flagged for review
+  PASS  flagging changes NO stored result data
+  PASS  flagging writes exactly one audit event
+  PASS  flagging is idempotent
+  PASS  the review flag can be cleared
+  PASS  unflagging writes its own audit event
+  PASS  non-submitted attempts cannot be flagged
+
+D. Authorized, audited recalculation
+{"ts":"2026-12-15T14:18:55.601Z","level":"info","module":"cbt.admin","event":"result.recalculated","attemptId":"50fea669-0347-4afa-8d65-35473ad4d8fb","actorId":"cbt-admin-gate-staff","scoreBefore":-0.33,"scoreAfter":-0.33,"changed":false}
+  PASS  a healthy attempt recalculates
+  PASS  the healthy recalculation reproduces the identical score (nothing changed)
+  PASS  before/after scores match (-0.33)
+  PASS  every recalculation is audited, even a no-op
+  PASS  recalculation refuses a tampered integrity chain
+  PASS  the refusal itself is audited
+{"ts":"2026-12-15T14:18:55.629Z","level":"info","module":"cbt.admin","event":"result.recalculated","attemptId":"50fea669-0347-4afa-8d65-35473ad4d8fb","actorId":"cbt-admin-gate-staff","scoreBefore":-0.33,"scoreAfter":-0.33,"changed":false}
+  PASS  after restoring the chain the recalculation proceeds
+
+E. Bulk flagging from a defective question
+{"ts":"2026-12-15T14:18:55.641Z","level":"info","module":"cbt.admin","event":"results.bulk-flagged","questionId":"cmxmow0x4006hr6ntnqzazlj0","scanned":3,"flagged":3,"actorId":"cbt-admin-gate-staff"}
+  PASS  the bulk action flags the attempts that delivered the question (3)
+  PASS  the bulk action reports its bounded scan
+  PASS  bulk flagging marks for review without touching stored results
+  PASS  each bulk-flagged attempt has its own audit event
+
+F. Defective-question disabling (future tests only)
+{"ts":"2026-12-15T14:18:55.662Z","level":"info","module":"cbt.admin","event":"question.disabled","questionId":"cmxmow0x4006hr6ntnqzazlj0","actorId":"cbt-admin-gate-staff","delivered":3}
+  PASS  a published question is archived for future allocation
+  PASS  previously delivered attempts are counted, not edited (3)
+  PASS  the bank row is out of the allocation pool
+  PASS  disabling is audited
+  PASS  disabling is idempotent for already-archived questions
+  PASS  the frozen paper of delivered attempts is untouched
+
+G. System operations panel
+  PASS  the system panel reports queue and configuration
+  PASS  the effective cache TTL is exposed
+
+H. HTTP authorization (production standalone build)
+  PASS  the exam_admin signs in through the real auth flow
+  PASS  the candidate signs in through the real auth flow
+  PASS  the dashboard metrics serve the exam_admin over HTTP
+  PASS  the attempt register serves the exam_admin over HTTP
+  PASS  the incident detail serves the exam_admin over HTTP
+  PASS  the audited recalculation is callable over HTTP (status 200: {"attemptId":"50fea669-0347-4afa-8d65-35473ad4d8fb","recalculated":true,"scoreBefore":-0.33,"scoreAfter":-0.33,"changed":false,"auditEventId":"cmxoseu4h0002oqhyj6foxen5"})
+  PASS  the HTTP recalculation reproduces the identical score
+  PASS  the system panel serves the exam_admin over HTTP
+  PASS  the examination audit feed serves the exam_admin over HTTP
+  PASS  the security audit feed serves the exam_admin over HTTP
+  PASS  the coverage export streams CSV
+  PASS  the coverage CSV carries the documented header
+  PASS  the attempts export includes the gate attempt
+  PASS  candidates are denied the dashboard (401)
+  PASS  candidates are denied the attempt register
+  PASS  candidates cannot trigger recalculation
+  PASS  anonymous requests are denied
+
+verify-cbt-admin-dashboard: 57 checks passed, 0 failed.

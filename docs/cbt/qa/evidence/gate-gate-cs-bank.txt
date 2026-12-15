@@ -1,0 +1,194 @@
+[1/6] Bank composition
+  PASS  120 GATE-CS bank rows found (120)
+  PASS  every GATE-CS bank row is published through the audited workflow
+  PASS  all 20 General Aptitude rows sit in gate-general-aptitude
+  PASS  all 100 subject rows (EM + CS) sit in gate-cs-original
+  PASS  every GATE-CS row carries an official gateSection tag
+  PASS  no GATE-CS row claims a UGC syllabus unit code
+  PASS  no GATE-CS row is flagged as a previous-year question
+  PASS  every GATE-CS row is classified as original practice material
+  PASS  every GATE-CS row names the NETPrep GATE-CS original practice bank as source
+  PASS  every published GATE-CS row carries the editorial verified stamp
+  PASS  63 GATE-CS rows carry executable verification evidence (63)
+  PASS  MCQ count is 88 (88)
+  PASS  MSQ count is 16 (16)
+  PASS  NAT count is 16 (16)
+  PASS  every MSQ answer key lists 2 to 4 option letters
+  PASS  every NAT row carries a finite numeric answer key
+  PASS  NAT rows keep their option columns blank (GATE value-box format)
+  PASS  no GATE-CS row claims to be a past examination question
+  PASS  GA General Aptitude: 20 authored rows in the database
+  PASS  EM Engineering Mathematics: 20 authored rows in the database
+  PASS  DL Digital Logic: 8 authored rows in the database
+  PASS  COA Computer Organization and Architecture: 8 authored rows in the database
+  PASS  PDS Programming and Data Structures: 10 authored rows in the database
+  PASS  ALG Algorithms: 10 authored rows in the database
+  PASS  TOC Theory of Computation: 8 authored rows in the database
+  PASS  CD Compiler Design: 6 authored rows in the database
+  PASS  OS Operating Systems: 10 authored rows in the database
+  PASS  DB Databases: 10 authored rows in the database
+  PASS  CN Computer Networks: 10 authored rows in the database
+[2/6] Independent verification evidence
+  PASS  GCS-ALG-002: code evidence recorded (CLI-only execution)
+  PASS  GCS-ALG-002: answer key references the verification harness
+  PASS  GCS-ALG-004: code evidence recorded (CLI-only execution)
+  PASS  GCS-ALG-004: answer key references the verification harness
+  PASS  GCS-ALG-005: graph evidence re-verified (graph shortest-path check passed)
+  PASS  GCS-ALG-005: answer key references the verification harness
+  PASS  GCS-ALG-006: graph evidence re-verified (graph shortest-path check passed)
+  PASS  GCS-ALG-006: answer key references the verification harness
+  PASS  GCS-ALG-008: code evidence recorded (CLI-only execution)
+  PASS  GCS-ALG-008: answer key references the verification harness
+  PASS  GCS-CD-002: code evidence recorded (CLI-only execution)
+  PASS  GCS-CD-002: answer key references the verification harness
+  PASS  GCS-CN-002: math evidence re-verified (math expression evaluates to 64)
+  PASS  GCS-CN-002: answer key references the verification harness
+  PASS  GCS-CN-003: math evidence re-verified (math expression evaluates to 62)
+  PASS  GCS-CN-003: answer key references the verification harness
+  PASS  GCS-CN-006: math evidence re-verified (math expression evaluates to 10000000)
+  PASS  GCS-CN-006: answer key references the verification harness
+  PASS  GCS-CN-009: math evidence re-verified (math expression evaluates to 2000)
+  PASS  GCS-CN-009: answer key references the verification harness
+  PASS  GCS-COA-003: math evidence re-verified (math expression evaluates to 4.166666666666667)
+  PASS  GCS-COA-003: answer key references the verification harness
+  PASS  GCS-COA-004: math evidence re-verified (math expression evaluates to 2048)
+  PASS  GCS-COA-004: answer key references the verification harness
+  PASS  GCS-COA-005: math evidence re-verified (math expression evaluates to 256)
+  PASS  GCS-COA-005: answer key references the verification harness
+  PASS  GCS-COA-006: math evidence re-verified (math expression evaluates to 2.9)
+  PASS  GCS-COA-006: answer key references the verification harness
+  PASS  GCS-DB-001: sql evidence re-verified (sql query returned 1 expected row(s))
+  PASS  GCS-DB-001: answer key references the verification harness
+  PASS  GCS-DB-002: sql evidence re-verified (sql query returned 1 expected row(s))
+  PASS  GCS-DB-002: answer key references the verification harness
+  PASS  GCS-DB-005: sql evidence re-verified (sql query returned 1 expected row(s))
+  PASS  GCS-DB-005: answer key references the verification harness
+  PASS  GCS-DB-006: math evidence re-verified (math expression evaluates to 20)
+  PASS  GCS-DB-006: answer key references the verification harness
+  PASS  GCS-DL-001: boolean evidence re-verified (boolean truth table matched 4 row(s))
+  PASS  GCS-DL-001: answer key references the verification harness
+  PASS  GCS-DL-002: boolean evidence re-verified (boolean truth table matched 4 row(s))
+  PASS  GCS-DL-002: answer key references the verification harness
+  PASS  GCS-DL-003: boolean evidence re-verified (boolean truth table matched 8 row(s))
+  PASS  GCS-DL-003: answer key references the verification harness
+  PASS  GCS-DL-005: math evidence re-verified (math expression evaluates to 1)
+  PASS  GCS-DL-005: answer key references the verification harness
+  PASS  GCS-DL-006: boolean evidence re-verified (boolean truth table matched 4 row(s))
+  PASS  GCS-DL-006: answer key references the verification harness
+  PASS  GCS-DL-007: math evidence re-verified (math expression evaluates to 181)
+  PASS  GCS-DL-007: answer key references the verification harness
+  PASS  GCS-EM-001: boolean evidence re-verified (boolean truth table matched 4 row(s))
+  PASS  GCS-EM-001: answer key references the verification harness
+  PASS  GCS-EM-003: math evidence re-verified (math expression evaluates to 55)
+  PASS  GCS-EM-003: answer key references the verification harness
+  PASS  GCS-EM-005: math evidence re-verified (math expression evaluates to 64)
+  PASS  GCS-EM-005: answer key references the verification harness
+  PASS  GCS-EM-006: math evidence re-verified (math expression evaluates to 4)
+  PASS  GCS-EM-006: answer key references the verification harness
+  PASS  GCS-EM-009: graph evidence re-verified (graph mst-weight check passed)
+  PASS  GCS-EM-009: answer key references the verification harness
+  PASS  GCS-EM-010: math evidence re-verified (math expression evaluates to 14)
+  PASS  GCS-EM-010: answer key references the verification harness
+  PASS  GCS-EM-011: math evidence re-verified (math expression evaluates to 10)
+  PASS  GCS-EM-011: answer key references the verification harness
+  PASS  GCS-EM-012: math evidence re-verified (math expression evaluates to 7)
+  PASS  GCS-EM-012: answer key references the verification harness
+  PASS  GCS-EM-013: math evidence re-verified (math expression evaluates to 16)
+  PASS  GCS-EM-013: answer key references the verification harness
+  PASS  GCS-EM-015: math evidence re-verified (math expression evaluates to 4)
+  PASS  GCS-EM-015: answer key references the verification harness
+  PASS  GCS-EM-016: math evidence re-verified (math expression evaluates to 1)
+  PASS  GCS-EM-016: answer key references the verification harness
+  PASS  GCS-EM-017: math evidence re-verified (math expression evaluates to 0.16666666666666666)
+  PASS  GCS-EM-017: answer key references the verification harness
+  PASS  GCS-EM-018: math evidence re-verified (math expression evaluates to 0.3333333333333333)
+  PASS  GCS-EM-018: answer key references the verification harness
+  PASS  GCS-EM-019: math evidence re-verified (math expression evaluates to 0.7)
+  PASS  GCS-EM-019: answer key references the verification harness
+  PASS  GCS-EM-020: math evidence re-verified (math expression evaluates to 2)
+  PASS  GCS-EM-020: answer key references the verification harness
+  PASS  GCS-GA-004: math evidence re-verified (math expression evaluates to 3000)
+  PASS  GCS-GA-004: answer key references the verification harness
+  PASS  GCS-GA-005: math evidence re-verified (math expression evaluates to 7200)
+  PASS  GCS-GA-005: answer key references the verification harness
+  PASS  GCS-GA-006: math evidence re-verified (math expression evaluates to 1000)
+  PASS  GCS-GA-006: answer key references the verification harness
+  PASS  GCS-GA-007: math evidence re-verified (math expression evaluates to 99.45)
+  PASS  GCS-GA-007: answer key references the verification harness
+  PASS  GCS-GA-010: math evidence re-verified (math expression evaluates to 60)
+  PASS  GCS-GA-010: answer key references the verification harness
+  PASS  GCS-GA-011: math evidence re-verified (math expression evaluates to 8)
+  PASS  GCS-GA-011: answer key references the verification harness
+  PASS  GCS-GA-012: math evidence re-verified (math expression evaluates to 20)
+  PASS  GCS-GA-012: answer key references the verification harness
+  PASS  GCS-GA-015: math evidence re-verified (math expression evaluates to 4)
+  PASS  GCS-GA-015: answer key references the verification harness
+  PASS  GCS-GA-016: math evidence re-verified (math expression evaluates to 12500)
+  PASS  GCS-GA-016: answer key references the verification harness
+  PASS  GCS-GA-018: math evidence re-verified (math expression evaluates to 25)
+  PASS  GCS-GA-018: answer key references the verification harness
+  PASS  GCS-GA-019: math evidence re-verified (math expression evaluates to 63)
+  PASS  GCS-GA-019: answer key references the verification harness
+  PASS  GCS-GA-020: math evidence re-verified (math expression evaluates to 10)
+  PASS  GCS-GA-020: answer key references the verification harness
+  PASS  GCS-OS-002: math evidence re-verified (math expression evaluates to 4.25)
+  PASS  GCS-OS-002: answer key references the verification harness
+  PASS  GCS-OS-006: code evidence recorded (CLI-only execution)
+  PASS  GCS-OS-006: answer key references the verification harness
+  PASS  GCS-PDS-001: code evidence recorded (CLI-only execution)
+  PASS  GCS-PDS-001: answer key references the verification harness
+  PASS  GCS-PDS-002: code evidence recorded (CLI-only execution)
+  PASS  GCS-PDS-002: answer key references the verification harness
+  PASS  GCS-PDS-003: code evidence recorded (CLI-only execution)
+  PASS  GCS-PDS-003: answer key references the verification harness
+  PASS  GCS-PDS-006: code evidence recorded (CLI-only execution)
+  PASS  GCS-PDS-006: answer key references the verification harness
+  PASS  GCS-PDS-007: math evidence re-verified (math expression evaluates to 7)
+  PASS  GCS-PDS-007: answer key references the verification harness
+  PASS  GCS-PDS-009: code evidence recorded (CLI-only execution)
+  PASS  GCS-PDS-009: answer key references the verification harness
+  PASS  GCS-PDS-010: code evidence recorded (CLI-only execution)
+  PASS  GCS-PDS-010: answer key references the verification harness
+  PASS  GCS-TOC-001: dfa evidence re-verified (dfa simulation passed 7 test(s))
+  PASS  GCS-TOC-001: answer key references the verification harness
+  PASS  GCS-TOC-003: dfa evidence re-verified (dfa simulation passed 5 test(s))
+  PASS  GCS-TOC-003: answer key references the verification harness
+  PASS  GCS-TOC-006: dfa evidence re-verified (dfa simulation passed 6 test(s))
+  PASS  GCS-TOC-006: answer key references the verification harness
+[3/6] Profile registry and records
+  PASS  GATE-CS-2027@1.4.0 is registered as the shipped profile
+  PASS  date resolution picks 1.4.0 as current (1.4.0)
+  PASS  1.4.0 declares 1.3.0 as superseded lineage
+  PASS  bankCodes draw exclusively from the GATE-authored banks
+  PASS  ExamProfileRecord row exists for GATE-CS-2027@1.4.0
+  PASS  the 1.4.0 record is published
+  PASS  the superseded 1.3.0 record is preserved (historical immutability)
+[4/6] Deliverable pools
+  PASS  GATE-CS-2027@1.4.0 availability is green
+  PASS  general-aptitude pool holds only GATE-authored rows (20)
+  PASS  engineering-mathematics pool (20)
+  PASS  computer-science pool (80)
+  PASS  profile-scoped pool loads the GATE banks (120 candidates)
+  PASS  the deliverable pool keeps the GATE format mix (32 MSQ/NAT candidates)
+[5/6] Paper assembly and purity
+  PASS  assembled paper has 65 questions (65)
+  PASS  assembled paper totals 100 marks
+  PASS  General Aptitude is 10 questions / 15 marks
+  PASS  Engineering Mathematics is 10 questions / 13 marks
+  PASS  CS subject component is 45 questions / 72 marks
+  PASS  every delivered question resolves to a stored row
+  PASS  all 65 delivered questions are GATE-authored (paper purity)
+  PASS  the delivered paper mixes MCQ with MSQ/NAT formats (32 special-format questions)
+  PASS  exactly 10 General Aptitude questions are delivered
+  PASS  the 1-mark MCQ penalty remains one-third of the question marks
+  PASS  MSQ and NAT carry no negative marking
+[6/6] UGC non-interference
+  PASS  the UGC combined-paper profile remains available
+  PASS  no pool row carries a UGC syllabus unit (GATE papers never borrow UGC-mapped content)
+  PASS  every UGC unit still holds a healthy deliverable pool (minimum 34)
+  PASS  the UGC combined paper still assembles in full (150 questions)
+  PASS  GATE-DA-2027@1.4.0 is available now that Prompt 12 authored its bank
+  PASS  GATE-DA-2027 data-science pool holds enough deliverable rows (98)
+
+GATE-CS bank verification passed: 185 checks.
+Report written to /home/z/my-project/download/gate-cs-bank/bank-verification.json

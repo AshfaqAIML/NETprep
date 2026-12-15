@@ -1,0 +1,52 @@
+
+[A] identity assertions — mint, verify, reject…
+  ok    issuer secrets are configured from CBT_IDENTITY_SECRETS
+  ok    the demo flag is gated by CBT_DEMO_ASSERTIONS
+  ok    a valid assertion verifies
+  ok    verified claims map onto the engine identity (candidate id derived server-side)
+  ok    a tampered signature is rejected
+  ok    a signature by the wrong secret is rejected
+  ok    an unconfigured issuer is rejected
+  ok    an expired assertion is rejected
+  ok    a foreign-envelope token is rejected
+  ok    browser-forged garbage never resolves to an identity
+  ok    session creation carries no user id — the server owns the identity
+
+[B] GATE-CS-2027 through both hosts…
+  ok    the NETPrep host starts the examination
+  ok    the isolated host starts the same examination
+  ok    the isolated host carries its own candidate identity
+  ok    both papers deliver MCQ questions to answer
+  ok    both paths persist the same three answers
+  ok    both paths honour the same mark-for-review flag
+
+[C] submission and scoring parity…
+{"ts":"2026-12-15T14:16:45.605Z","level":"info","module":"cbt.attempt","event":"attempt.finalized","attemptId":"7c025422-00a0-4de9-a374-e2dcb40bf6c5","reason":"manual","score":0.33,"answered":3}
+{"ts":"2026-12-15T14:16:45.609Z","level":"info","module":"cbt.attempt","event":"attempt.submitted","attemptId":"7c025422-00a0-4de9-a374-e2dcb40bf6c5","userId":"verify-portable-netprep","reason":"manual","score":0.33,"answered":3}
+{"ts":"2026-12-15T14:16:45.620Z","level":"info","module":"cbt.attempt","event":"attempt.finalized","attemptId":"ae62a79d-97dc-408f-9d8b-59c85dde67db","reason":"manual","score":0.33,"answered":3}
+{"ts":"2026-12-15T14:16:45.624Z","level":"info","module":"cbt.attempt","event":"attempt.submitted","attemptId":"ae62a79d-97dc-408f-9d8b-59c85dde67db","userId":"verify-portable-host-user","reason":"manual","score":0.33,"answered":3}
+  ok    both paths submit through the standard lifecycle
+  ok    both results name the same examination profile
+  ok    both papers are worth the same 100 marks
+  ok    both papers deliver the same 65 questions
+  ok    both papers carry the identical section structure and marks
+  ok    both papers freeze the identical navigation policy
+  ok    both results review every delivered question
+  ok    the NETPrep result total equals its per-question rollup
+  ok    the isolated-host result total equals its per-question rollup (same evaluator)
+  ok    both results roll their top-level sections up to the same total formula
+  ok    both results stamp the same versioned evaluation strategy
+
+[D] isolation and request validation…
+  ok    the NETPrep identity cannot read the isolated host session
+  ok    the isolated host identity cannot read the NETPrep result
+  ok    the NETPrep history contains only its own attempt
+  ok    the isolated host history contains only its own attempt
+  ok    session creation requires an exam code
+  ok    a response patch must carry an answer, visit or telemetry field
+  ok    a NAT answer with telemetry validates
+  ok    history query params coerce safely
+  ok    history paging is capped
+
+-----------------------------
+37 checks, 0 failures

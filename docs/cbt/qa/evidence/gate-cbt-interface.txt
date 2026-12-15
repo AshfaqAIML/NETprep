@@ -1,0 +1,57 @@
+
+[1/4] Navigation configuration exposure (shipped profiles)
+  PASS  GATE-CS papers deliver navigation.calculator = virtual (GC-14)
+  PASS  GATE-CS papers allow backward navigation as configured
+  PASS  GATE-CS papers show the question palette as configured
+  PASS  GATE-CS papers expose the accessibility display capabilities
+  PASS  GATE-CS papers carry the candidate instructions
+  PASS  the delivered paper omits correctOptionId
+  PASS  the delivered paper omits correctOptionIds
+  PASS  the delivered paper omits numericAnswer
+  PASS  the delivered paper omits explanations
+  PASS  the GATE attempt row was stored
+  PASS  the frozen GATE snapshot carries the navigation block
+  PASS  the frozen GATE snapshot carries the instructions
+  PASS  UGC NET papers deliver navigation.calculator = none
+  PASS  UGC NET papers carry the candidate instructions
+  PASS  UGC NET papers expose the display capabilities
+
+[2/4] Server-side navigation enforcement (synthetic snapshots)
+  PASS  the first answer saves under answer-change locking
+  PASS  re-sending the identical answer stays allowed (autosave safety)
+  PASS  changing the saved answer is rejected with 409 NAVIGATION_RESTRICTED
+  PASS  flag-only patches stay allowed under answer-change locking
+  PASS  marking for review is rejected when the configuration disables it
+  PASS  explicitly unmarking stays allowed
+  PASS  forward moves are allowed
+  PASS  backward moves are rejected under forward-only navigation
+  PASS  cross-section moves are rejected when section switching is disabled
+  PASS  same-section moves stay allowed without section switching
+  PASS  moving forward to a later section is allowed
+  PASS  returning to an earlier section is rejected under sequential locking
+  PASS  legacy snapshots without a navigation block stay fully permissive
+
+[3/4] Expiry semantics (autoSubmitOnExpiry = false)
+  PASS  at zero without auto-submit, a save is refused without an error state
+  PASS  the remaining time reads zero at expiry
+  PASS  a heartbeat at zero does not auto-finalize without auto-submit
+{"ts":"2026-12-15T14:16:27.422Z","level":"info","module":"cbt.attempt","event":"attempt.finalized","attemptId":"0148a67c-b2d8-44c6-ab5a-f219f0849229","reason":"timer_expired","score":0,"answered":0}
+  PASS  the manual confirmation at zero finalizes with reason timer_expired
+  PASS  the manual confirmation scores the full paper
+{"ts":"2026-12-15T14:16:27.450Z","level":"info","module":"cbt.attempt","event":"attempt.finalized","attemptId":"dcff6d73-28d0-4d24-aeb9-e0cbb77fbc12","reason":"timer_expired","score":0,"answered":0}
+  PASS  with auto-submit enabled, the heartbeat at zero finalizes as before
+
+[4/4] Five response states through the save API
+  PASS  the answered count reflects one saved answer
+  PASS  visited-but-unanswered counts as not answered
+  PASS  marked-without-answer counts as marked
+  PASS  answered-and-marked is its own state (UG-24)
+  PASS  the unvisited count excludes the four touched questions
+{"ts":"2026-12-15T14:16:27.496Z","level":"info","module":"cbt.attempt","event":"attempt.finalized","attemptId":"acaefd27-7d71-42e3-af8e-3ffa717cd78c","reason":"manual","score":0,"answered":2}
+{"ts":"2026-12-15T14:16:27.500Z","level":"info","module":"cbt.attempt","event":"attempt.submitted","attemptId":"acaefd27-7d71-42e3-af8e-3ffa717cd78c","userId":"cbt-interface-verification","reason":"manual","score":0,"answered":2}
+  PASS  the submit merges the answer states into the score (2 answered)
+  PASS  an answered-and-marked question is evaluated as answered (UG-25)
+  PASS  a marked-only question is not evaluated as answered (UG-23)
+
+All 42 CBT interface checks passed against the live database.
+

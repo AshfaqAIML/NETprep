@@ -1,0 +1,129 @@
+Prompt 19 — security audit against a live server
+  base: http://127.0.0.1:3210
+  log:  /tmp/verify-cbt-security-server.log
+
+Service layer — role resolution matrix
+
+Service layer — six-role actor resolution (DB-backed)
+  ok    candidate sessions never resolve to a staff actor
+  ok    candidate sessions never resolve to a staff actor
+  ok    candidate sessions never resolve to a staff actor
+  ok    staff actor resolves for admin
+  ok    actor carries the database role (admin)
+  ok    staff actor resolves for question_author
+  ok    actor carries the database role (question_author)
+  ok    staff actor resolves for reviewer
+  ok    actor carries the database role (reviewer)
+  ok    staff actor resolves for analyst
+  ok    actor carries the database role (analyst)
+  ok    staff actor resolves for exam_admin
+  ok    actor carries the database role (exam_admin)
+  ok    candidate is refused admin access with 401 (no staff actor) (got 401)
+  ok    analyst is refused qbank.author with 403 (got 403)
+  ok    analyst is refused qbank.answerKeys with 403 (got 403)
+  ok    analyst resolves for qbank.read
+  ok    question author resolves for qbank.author
+  ok    exam administrator resolves for examdef.manage
+  ok    dev server healthy
+
+A. Session issuance and cookie flags (HTTP)
+  ok    credentials login completes against the real auth flow
+  ok    login mints a session-token cookie
+  ok    session cookie is HttpOnly
+  ok    session cookie is SameSite=Lax
+  ok    a wrong password never mints a session
+  ok    candidate B obtains an independent session
+
+B. Unauthorized session access (IDOR)
+  ok    candidate A starts an examination
+  ok    the start payload names the attempt
+  ok    candidate B cannot read A’s attempt (404)
+  ok    candidate B cannot save into A’s attempt (404)
+  ok    candidate B cannot submit A’s attempt (404)
+  ok    candidate B cannot read A’s result (404)
+  ok    candidate B cannot heartbeat A’s attempt (404)
+  ok    an unauthenticated caller cannot read A’s attempt (404)
+
+C. Answer-key leakage (pre-release payloads)
+  ok    resume/start succeeds for the scan
+  ok    start payload carries no answer material ()
+  ok    GET attempt payload carries no answer material ()
+  ok    demo assertion mints for the v1 surface (got 200)
+  ok    v1 session starts over bearer assertion (201)
+  ok    v1 session payload carries no answer material ()
+  ok    the bearer session is tied to a named subject
+  ok    v1 questions list is served
+  ok    v1 question payload carries no answer material ()
+
+D. Privilege escalation (HTTP gates)
+  ok    candidate is refused the admin surface (401)
+  ok    candidate cannot create examinations (401)
+  ok    analyst reads the question list (qbank.read)
+  ok    analyst list strips answer keys (answerKeysIncluded=false)
+  ok    analyst question rows carry no correctAnswer field
+  ok    analyst cannot author questions (403)
+  ok    question author cannot publish examinations (403)
+  ok    question author cannot bulk-import (403)
+  ok    exam administrator passes the release gate (404 for a missing exam, got 404)
+  ok    exam administrator cannot create banks (403, got 403)
+  ok    exam administrator keeps read-only bank access (qbank.read)
+  ok    legacy admin keeps full bank access
+  ok    legacy reviewer still cannot import (403)
+  ok    legacy reviewer keeps review read access
+  ok    a live session picks up a database promotion immediately
+  ok    a live session picks up a database demotion immediately
+
+E. CSRF / same-origin enforcement
+  ok    cross-origin Origin is rejected 403 with CSRF_ORIGIN_REJECTED
+  ok    Sec-Fetch-Site cross-site is rejected 403
+  ok    same-origin Origin passes the guard
+  ok    non-browser requests without ambient headers pass
+
+F. Abuse prevention (rate limits, concurrency)
+  ok    registration 1/5 succeeds
+  ok    registration 2/5 succeeds
+  ok    registration 3/5 succeeds
+  ok    registration 4/5 succeeds
+  ok    registration 5/5 succeeds
+  ok    the 6th registration from one client is refused 429 (got 429)
+  ok    429 responses carry a Retry-After header
+  ok    the account lockout refuses even the correct password
+  ok    the 21st rapid start is refused 429 (got 429)
+  ok    three live sessions may run concurrently (started 3)
+  ok    the fourth concurrent session is refused 409 SESSION_CONCURRENCY (got 409)
+
+G. Payload hygiene (size limits, validation)
+  ok    oversized bodies are refused 413 (got 413)
+  ok    type-violating bodies fail validation 400 (got 400)
+  ok    invalid enum categories fail validation 400 (got 400)
+
+H. Submission integrity (replay + concurrency conflicts)
+  ok    stale sequence handling stays within {200,409}
+  ok    both concurrent submits resolve 200 (200/200)
+  ok    concurrent submits agree on the final score (single finalization)
+  ok    replayed submission is idempotent (200)
+  ok    replayed submission returns the identical stored result
+  ok    the attempt row is submitted exactly once
+  ok    the stored result snapshot matches the HTTP result
+  ok    defect reports follow attempt ownership (404 for a foreign user)
+
+I. Audit trail (SecurityAuditLog)
+  ok    logins are audited
+  ok    failed logins are audited
+  ok    CSRF rejections are audited
+  ok    rate-limit trips are audited
+  ok    authorization denials are audited
+  ok    attempt starts are audited
+  ok    submissions are audited
+  ok    audit metadata never stores raw client IPs
+  ok    authorization denials are recorded as warnings
+
+J. Security headers
+  ok    X-Content-Type-Options: nosniff platform-wide
+  ok    framing is restricted platform-wide (frame-ancestors 'self')
+  ok    Referrer-Policy set platform-wide
+  ok    the embed workspace pins frame-ancestors (frame-ancestors 'self')
+  ok    the embed page is not blocked from its configured hosts
+
+98/98 checks passed
+SECURITY AUDIT PASSED

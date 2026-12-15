@@ -1,0 +1,121 @@
+
+== profile persistence (ExamProfileRecord) ==
+  PASS  first sync registers all 25 profiles (created 0)
+  PASS  no immutable drift on first sync
+  PASS  second sync is a no-op (idempotent)
+  PASS  second sync reports no drift
+  PASS  stored checksum equals seed checksum
+  PASS  stored status mirrors the seed
+  PASS  DbExamProfileRegistry resolves the stored profile byte-identically
+  PASS  published-row drift is detected, not overwritten
+  PASS  immutable drift is audited
+  PASS  published row content survives the drift probe unchanged
+  PASS  out-of-band profileJson edit fails checksum verification on read
+  PASS  corrupted published row surfaces as drift, never silently accepted
+  PASS  restored row passes checksum verification again
+  PASS  recordToProfile round-trips stored rows
+
+== profile version resolution (Prompt 5) ==
+  PASS  resolving inside the historical window returns v1.0.0
+  PASS  resolving today returns the current v1.2.0
+  PASS  an attempt stored against v1.0.0 can still be explained by exact version
+  PASS  both stored versions are retrievable, newest first (plus any preserved historical lineage)
+
+== referenced-draft immutability (Prompt 5) ==
+  PASS  unreferenced draft registers normally
+  PASS  isProfileReferenced is false before any attempt
+  PASS  isProfileReferenced detects the referencing attempt
+  PASS  a draft referenced by an attempt cannot be replaced (immutable drift)
+  PASS  referenced-draft immutability is audited
+  PASS  the referenced draft row itself is untouched
+
+== question creation and validation (QuestionRepository) ==
+  PASS  MCQ created with revision 1
+  PASS  MSQ created (multiple correct options)
+  PASS  NAT created with numeric answer definition
+  PASS  invalid question input is rejected by the schema
+  PASS  new questions start as draft in the legacy pool
+  PASS  content fingerprint is computed on create
+
+== question revision tracking (QuestionRevision) ==
+  PASS  update appends revision 2 (history newest-first)
+  PASS  revision snapshot captures the updated content
+  PASS  question row revision counter is bumped
+  PASS  status transitions append revisions (review, publish)
+  PASS  illegal status transition (published -> draft) is refused
+  PASS  soft delete archives the question and appends a revision
+  PASS  restore brings the question back into review
+  PASS  no physical delete happened (single row preserved)
+  PASS  toSafeQuestion strips answer material for delivery/admin previews
+
+== duplicate handling (fingerprints) ==
+  PASS  identical content under a different code is refused
+  PASS  duplicate questionCode is refused
+  PASS  duplicate scan reports consistent fingerprints only
+
+== question banks and interchange (import/export) ==
+  PASS  bank created
+  PASS  ensureBank is idempotent
+  PASS  dry run writes nothing
+  PASS  dry run left the database untouched
+  PASS  import creates all three questions
+  PASS  re-import of the same document is a no-op (idempotent)
+  PASS  NAT answer round-trips through import
+  PASS  imported questions carry an "imported" revision snapshot
+  PASS  export emits a versioned document with all bank questions
+  PASS  export preserves question codes
+  PASS  unknown schema versions are refused on import
+  PASS  bank stats aggregate questions by status and response type
+
+== bank-scoped pools (metadata.bankCodes) ==
+  PASS  GATE CS profile declares its bank codes
+  PASS  empty bankCodes falls back to the legacy pool
+  PASS  missing bankCodes falls back to the legacy pool
+
+== attempt integrity chain (responsesHash) ==
+  PASS  unit practice pool has >= 5 P1-U01 questions (found 34)
+  PASS  delivered paper never contains answer material
+  PASS  attempt started with the first question visited
+  PASS  attempt creation seeds the integrity chain
+  PASS  each save advances the chain head
+  PASS  integrity state counts saves
+{"ts":"2026-12-15T14:16:24.145Z","level":"info","module":"cbt.attempt","event":"attempt.finalized","attemptId":"25096928-6284-41bd-a9ac-3d4449b8bc26","reason":"manual","score":0,"answered":2}
+{"ts":"2026-12-15T14:16:24.146Z","level":"info","module":"cbt.attempt","event":"attempt.submitted","attemptId":"25096928-6284-41bd-a9ac-3d4449b8bc26","userId":"cbt-data-verification","reason":"manual","score":0,"answered":2}
+  PASS  clean chain submits successfully
+  PASS  submission produces a score
+  PASS  tampered responsesJson is refused at submission (EXAM_INTEGRITY)
+  PASS  integrity failure is audited
+  PASS  tampered attempt row survives for audit
+
+== accommodations, audit trail and database integrity ==
+  PASS  compensatory-time entitlement can be granted
+  PASS  accommodations are unique per user/family/kind
+  PASS  bank creation/assignment actions are audited
+  PASS  question status changes are audited
+prisma:error 
+Invalid `db.questionRevision.create()` invocation in
+/home/z/my-project/NETprep/scripts/verify-cbt-data-foundation.ts:752:31
+
+  749 // Database-level integrity: unique (questionId, revision)
+  750 let revisionConstraint = false
+  751 try {
+→ 752   await db.questionRevision.create(
+Unique constraint failed on the fields: (`questionId`,`revision`)
+  PASS  revision numbers are unique per question (DB constraint)
+prisma:error 
+Invalid `db.question.create()` invocation in
+/home/z/my-project/NETprep/scripts/verify-cbt-data-foundation.ts:770:23
+
+  767 const currentMcq = await db.question.findUniqueOrThrow({ where: { id: mcq.id } })
+  768 let fingerprintConstraint = false
+  769 try {
+→ 770   await db.question.create(
+Unique constraint failed on the fields: (`fingerprint`)
+  PASS  duplicate fingerprints are rejected by the database
+  PASS  banks are listable
+
+== cleanup ==
+  PASS  all verification data removed (questions, attempts)
+  PASS  verification bank removed
+
+[verify-cbt-data-foundation] ALL 77 CHECKS PASSED

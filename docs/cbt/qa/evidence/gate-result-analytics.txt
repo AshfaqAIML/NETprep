@@ -1,0 +1,63 @@
+
+[analysis] submitting an attempt and reading the bundle…
+{"ts":"2026-12-15T14:16:44.115Z","level":"info","module":"cbt.attempt","event":"attempt.finalized","attemptId":"4a1461cc-174f-4392-b517-00ff5ec23bc5","reason":"manual","score":0,"answered":4}
+{"ts":"2026-12-15T14:16:44.119Z","level":"info","module":"cbt.attempt","event":"attempt.submitted","attemptId":"4a1461cc-174f-4392-b517-00ff5ec23bc5","userId":"verify-analysis-a","reason":"manual","score":0,"answered":4}
+  ok    the analysis is keyed to the attempt
+  ok    topic rollups computed (49)
+  ok    every topic carries a classification
+  ok    strength/weakness classifications respect the 3-question gate
+  ok    difficulty rollups computed
+  ok    difficulty bands use the documented labels
+  ok    section attempt analysis computed
+  ok    section attempts never exceed delivered questions
+  ok    time allocation totals the frozen timings
+  ok    time allocation averages per question
+  ok    the first attempt has no previous attempts
+  ok    vs-previous is null on a first attempt
+  ok    historical progress includes the current attempt
+  ok    the privacy note disclaims percentile/rank/cut-off estimation
+
+[snapshot] source metadata threading…
+  ok    snapshots now freeze topicId (65/65 questions)
+  ok    snapshots now freeze the PYQ classification (65 questions)
+  ok    review rows carry topicId for practice deep links
+  ok    review rows carry the frozen isPYQ flag when present
+
+[ownership] another candidate…
+  ok    another candidate's analysis request is rejected with 404
+
+[comparison] a second attempt on the same exam…
+{"ts":"2026-12-15T14:16:44.194Z","level":"info","module":"cbt.attempt","event":"attempt.finalized","attemptId":"5c714ad4-0681-4fe7-9f70-5d7a547963a0","reason":"manual","score":0,"answered":4}
+{"ts":"2026-12-15T14:16:44.199Z","level":"info","module":"cbt.attempt","event":"attempt.submitted","attemptId":"5c714ad4-0681-4fe7-9f70-5d7a547963a0","userId":"verify-analysis-a","reason":"manual","score":0,"answered":4}
+  ok    the second attempt sees exactly one previous attempt
+  ok    the previous attempt is the first submission
+  ok    percentDelta is exact (0 vs 0)
+  ok    historical progress now includes both attempts
+  ok    historical progress is chronological
+  ok    vs-previous is populated for the second attempt
+
+[defects] filing and triaging reports…
+  ok    a new report starts open
+  ok    the category is stored
+  ok    the report row is persisted
+  ok    the report snapshots the delivered question text
+  ok    the report stores the editorial question code
+  ok    the complaint is audited
+  ok    re-filing updates the single report rather than duplicating
+  ok    the re-filed category wins
+  ok    reporting a question outside the paper is rejected
+  ok    filing a report on another user's attempt is rejected
+
+[immutability] the stored result is untouched…
+  ok    the score is unchanged by the defect report
+  ok    the submission timestamp is unchanged
+
+[release] the analysis honours the release policy…
+  ok    the managed attempt starts
+{"ts":"2026-12-15T14:16:44.533Z","level":"info","module":"cbt.attempt","event":"attempt.finalized","attemptId":"6c295e4b-e0ba-4763-a2b3-88337fb1cc4f","reason":"manual","score":0,"answered":0}
+{"ts":"2026-12-15T14:16:44.536Z","level":"info","module":"cbt.attempt","event":"attempt.submitted","attemptId":"6c295e4b-e0ba-4763-a2b3-88337fb1cc4f","userId":"verify-analysis-a","reason":"manual","score":0,"answered":0}
+  ok    the analysis is withheld behind the manual release gate (423)
+  ok    after release the full analysis bundle is available
+  ok    the released managed attempt joins historical progress
+
+[analysis] 41/41 checks passed

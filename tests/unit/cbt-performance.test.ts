@@ -245,6 +245,7 @@ describe('structured logger', () => {
 
   test('redacts credential-shaped keys regardless of value', () => {
     const lines: string[] = []
+    // eslint-disable-next-line @typescript-eslint/no-require-imports -- deliberate late require: tests the built logger with mutable env
     const { cbtLogWrite } = require('../../src/lib/cbt/logger.ts') as {
       cbtLogWrite: (level: CbtLogLevel, module: string, event: string, fields?: Record<string, unknown>) => void
     }

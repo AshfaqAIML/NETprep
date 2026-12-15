@@ -48,9 +48,14 @@ const PORT = 3101
 const PROFILE = 'GATE-CS-2027'
 const CHAOS_PASSWORD = 'LoadTest-2026!'
 
-// The chain is HMAC-keyed by the server's AUTH_SECRET; the driver must use
-// the same key to verify it (see startStandaloneServer in ./lib).
-process.env.AUTH_SECRET ??= 'load-test-auth-secret-not-for-production'
+// The chain is HMAC-keyed by CBT_INTEGRITY_SECRET ?? AUTH_SECRET; the
+// spawned standalone server pins CBT_INTEGRITY_SECRET explicitly (see
+// startStandaloneServer in ./lib) and forwards this process's value. The
+// driver must sign/verify with the SAME key, and the pin must not depend
+// on the ambient AUTH_SECRET: .env may legitimately set one (the preview
+// server needs it), which would otherwise desynchronise the verifier here
+// from the signer in the spawned server (Prompt 23 finding).
+process.env.CBT_INTEGRITY_SECRET ??= 'load-test-auth-secret-not-for-production'
 
 let passed = 0
 let failed = 0

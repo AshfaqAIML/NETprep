@@ -19,6 +19,7 @@ import {
   CbtSessionSync,
   channelName,
   mirrorStateFromLease,
+  persistentTabId,
   type CbtMirrorState,
   type CbtSessionLease,
   type CbtSessionMessage,
@@ -76,6 +77,29 @@ export function useCbtMultiTabGuard(
       storage = null
     }
 
+    // Prompt 23 QA fix: the tab identity lives in sessionStorage, which
+    // survives a reload of this tab but is invisible to other tabs. A page
+    // refresh therefore rejoins as the lease owner immediately (the
+    // `own-lease` path) instead of mirroring read-only until the old
+    // lease expires; a real second tab still gets a fresh id and mirrors.
+    let tabSessionStorage: Storage | null = null
+    try {
+      tabSessionStorage = window.sessionStorage
+    } catch {
+      tabSessionStorage = null
+    }
+    const tabId = persistentTabId(
+      options.attemptId,
+      tabSessionStorage
+        ? {
+            getItem: (key: string) => tabSessionStorage!.getItem(key),
+            setItem: (key: string, value: string) =>
+              tabSessionStorage!.setItem(key, value),
+            removeItem: (key: string) => tabSessionStorage!.removeItem(key),
+          }
+        : null,
+    )
+
     let channel: BroadcastChannel | null = null
     try {
       channel = new BroadcastChannel(channelName(options.attemptId))
@@ -85,6 +109,7 @@ export function useCbtMultiTabGuard(
 
     const sync = new CbtSessionSync({
       attemptId: options.attemptId,
+      tabId,
       storage,
       channel: channel
         ? {

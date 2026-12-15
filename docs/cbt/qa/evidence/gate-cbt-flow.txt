@@ -1,0 +1,100 @@
+
+Start and delivery (GATE-CS-2027)
+  PASS  a new attempt is created
+  PASS  the attempt starts in progress
+  PASS  the candidate id is stored
+  PASS  the GATE CS paper delivers 65 questions
+  PASS  the attempt stores a 180-minute duration
+  PASS  remaining time is derived from the stored expiry
+  PASS  the delivered paper omits correctOptionId
+  PASS  the delivered paper omits correctOptionIds
+  PASS  the delivered paper omits numericAnswer
+  PASS  the delivered paper omits explanations
+  PASS  the stored snapshot freezes all 65 questions
+
+Saving responses
+  PASS  the MCQ answer is stored
+  PASS  the review flag is stored
+  PASS  the time spent on the question is stored
+  PASS  the palette counts an answered and marked question
+  PASS  the MSQ combination is stored
+  PASS  the MSQ increments the answered count
+  PASS  the NAT value is stored
+  PASS  the NAT increments the answered count
+  PASS  a third answer is counted
+  PASS  clearing an answer removes it from answered
+  PASS  the cleared response is stored as null
+  PASS  a cleared question can be marked for review
+  PASS  answered and answered-marked counts stay separate
+  PASS  the current question position is stored
+  PASS  the current section follows the position
+  PASS  an unknown section is rejected
+  PASS  an unknown option id is rejected
+
+Heartbeat and refresh/resume
+  PASS  the heartbeat reports the attempt in progress
+  PASS  the heartbeat re-anchors the remaining time
+  PASS  a refresh returns the saved MCQ
+  PASS  a refresh returns the saved MSQ
+  PASS  a refresh returns the saved NAT
+  PASS  a refresh restores the current position
+  PASS  a refresh restores the palette counts
+  PASS  an attempt is not readable by another user
+
+Submission and result
+{"ts":"2026-12-15T14:16:26.715Z","level":"info","module":"cbt.attempt","event":"attempt.finalized","attemptId":"eed2b30f-80b8-46f3-bef5-b9e3975ed4d0","reason":"manual","score":5,"answered":4}
+{"ts":"2026-12-15T14:16:26.718Z","level":"info","module":"cbt.attempt","event":"attempt.submitted","attemptId":"eed2b30f-80b8-46f3-bef5-b9e3975ed4d0","userId":"cbt-flow-verification","reason":"manual","score":5,"answered":4}
+  PASS  the attempt is submitted
+  PASS  the submission reason is manual
+  PASS  the merged client answers are scored
+  PASS  no correct answer is marked incorrect
+  PASS  the result reports four attempted questions
+  PASS  the remaining questions are unanswered
+  PASS  correct answers incur no penalty
+  PASS  the final score equals 5
+  PASS  the maximum marks are frozen at 100
+  PASS  the result reviews every question
+  PASS  the scored MCQ is marked correct
+  PASS  the result exposes the correct option only after submission
+  PASS  the result exposes the explanation only after submission
+  PASS  the cleared question is scored unanswered
+  PASS  the review flag survives submission
+  PASS  a repeated submit keeps the attempt submitted
+  PASS  a repeated submit preserves the original submission time
+  PASS  a repeated submit preserves the score
+  PASS  a save after submission reports submitted
+  PASS  a save after submission cannot change an answer
+  PASS  the stored result is retrievable
+
+Server-side expiry (UGC-NET-DEC-2026-P1)
+  PASS  a second profile starts its own attempt
+  PASS  the Paper I profile delivers 50 questions
+  PASS  the Paper I profile offers Hindi delivery
+  PASS  reviewed Hindi is delivered where available
+  PASS  the live paper withholds Hindi explanations
+{"ts":"2026-12-15T14:16:26.880Z","level":"info","module":"cbt.attempt","event":"attempt.finalized","attemptId":"0dabdd04-3095-4901-a5bd-601870114233","reason":"timer_expired","score":2,"answered":1}
+  PASS  a heartbeat after expiry finalizes the attempt
+  PASS  the expiry submission reason is recorded
+  PASS  the remaining time is zero after expiry
+  PASS  the expired attempt stores a result
+  PASS  the result reports the expiry reason
+  PASS  the answer saved before expiry is scored
+  PASS  the expiry score matches the saved answer
+  PASS  the remaining questions are unanswered
+  PASS  the result reports Paper I performance separately
+  PASS  the result reports all ten Paper I units
+  PASS  each Paper I unit contributes five delivered questions
+  PASS  the unit breakdown covers the whole Paper I paper
+  PASS  the result exposes reviewed Hindi explanations
+  PASS  an expired attempt cannot be resubmitted with a new timestamp
+  PASS  a save after expiry reports the submitted state
+  PASS  a save after expiry cannot add an answer
+
+Resume pointer
+  PASS  a completed attempt does not block a new one
+  PASS  starting the same profile resumes the open attempt
+  PASS  the resumed attempt is the same attempt
+  PASS  the catalogue exposes the active attempt
+
+All 82 CBT flow checks passed.
+Test attempts removed.

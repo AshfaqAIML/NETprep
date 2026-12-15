@@ -1,0 +1,223 @@
+[1/7] Bank composition
+  PASS  98 GATE-DA bank rows found (98)
+  PASS  every GATE-DA bank row is published through the audited workflow
+  PASS  every GATE-DA row sits in the gate-da-original bank
+  PASS  every GATE-DA row carries the official data-science-ai section tag
+  PASS  every GATE-DA row is classified into the subject pool (paper II)
+  PASS  no GATE-DA row claims a UGC syllabus unit code
+  PASS  no GATE-DA row is flagged as a previous-year question
+  PASS  every GATE-DA row is classified as original practice material
+  PASS  every GATE-DA row names the NETPrep GATE-DA original practice bank as source
+  PASS  every GATE-DA row names the GATE DA exam
+  PASS  every published GATE-DA row carries the editorial verified stamp
+  PASS  73 GATE-DA rows carry executable verification evidence (73)
+  PASS  MCQ count is 67 (67)
+  PASS  MSQ count is 14 (14)
+  PASS  NAT count is 17 (17)
+  PASS  every MSQ answer key lists 2 to 4 option letters
+  PASS  every NAT row carries a finite numeric answer key
+  PASS  NAT rows keep their option columns blank (GATE value-box format)
+  PASS  no GATE-DA row claims to be a past examination question
+  PASS  PS Probability and Statistics: 16 authored rows in the database
+  PASS  LA Linear Algebra: 14 authored rows in the database
+  PASS  CO Calculus and Optimization: 10 authored rows in the database
+  PASS  PDA Programming, Data Structures and Algorithms: 16 authored rows in the database
+  PASS  DBW Database Management and Warehousing: 12 authored rows in the database
+  PASS  ML Machine Learning: 16 authored rows in the database
+  PASS  AI Artificial Intelligence: 14 authored rows in the database
+[2/7] DA syllabus taxonomy
+  PASS  editorial subject "Data Science & Artificial Intelligence" exists
+  PASS  the DA subject hosts exactly 7 official-section units (7)
+  PASS  unit "Probability and Statistics" (GATE-DA-S01) exists in the taxonomy
+  PASS  unit "Linear Algebra" (GATE-DA-S02) exists in the taxonomy
+  PASS  unit "Calculus and Optimization" (GATE-DA-S03) exists in the taxonomy
+  PASS  unit "Programming, Data Structures and Algorithms" (GATE-DA-S04) exists in the taxonomy
+  PASS  unit "Database Management and Warehousing" (GATE-DA-S05) exists in the taxonomy
+  PASS  unit "Machine Learning" (GATE-DA-S06) exists in the taxonomy
+  PASS  unit "Artificial Intelligence" (GATE-DA-S07) exists in the taxonomy
+  PASS  every official-section unit hosts its bank topics
+[3/7] Independent verification evidence
+  PASS  GDA-AI-002: math evidence re-verified (math expression evaluates to 7)
+  PASS  GDA-AI-002: answer key references the verification harness
+  PASS  GDA-AI-003: code evidence recorded (CLI-only execution)
+  PASS  GDA-AI-003: answer key references the verification harness
+  PASS  GDA-AI-004: code evidence recorded (CLI-only execution)
+  PASS  GDA-AI-004: answer key references the verification harness
+  PASS  GDA-AI-005: boolean evidence re-verified (boolean truth table matched 3 row(s))
+  PASS  GDA-AI-005: answer key references the verification harness
+  PASS  GDA-AI-006: boolean evidence re-verified (boolean truth table matched 2 row(s))
+  PASS  GDA-AI-006: answer key references the verification harness
+  PASS  GDA-AI-009: code evidence recorded (CLI-only execution)
+  PASS  GDA-AI-009: answer key references the verification harness
+  PASS  GDA-AI-010: math evidence re-verified (math expression evaluates to 31)
+  PASS  GDA-AI-010: answer key references the verification harness
+  PASS  GDA-AI-014: boolean evidence re-verified (boolean truth table matched 4 row(s))
+  PASS  GDA-AI-014: answer key references the verification harness
+  PASS  GDA-CO-001: math evidence re-verified (math expression evaluates to 6)
+  PASS  GDA-CO-001: answer key references the verification harness
+  PASS  GDA-CO-002: math evidence re-verified (math expression evaluates to 12)
+  PASS  GDA-CO-002: answer key references the verification harness
+  PASS  GDA-CO-003: math evidence re-verified (math expression evaluates to 3)
+  PASS  GDA-CO-003: answer key references the verification harness
+  PASS  GDA-CO-005: math evidence re-verified (math expression evaluates to 2.5)
+  PASS  GDA-CO-005: answer key references the verification harness
+  PASS  GDA-CO-006: math evidence re-verified (math expression evaluates to 2)
+  PASS  GDA-CO-006: answer key references the verification harness
+  PASS  GDA-CO-007: math evidence re-verified (math expression evaluates to 3)
+  PASS  GDA-CO-007: answer key references the verification harness
+  PASS  GDA-CO-009: math evidence re-verified (math expression evaluates to 1.5)
+  PASS  GDA-CO-009: answer key references the verification harness
+  PASS  GDA-CO-010: math evidence re-verified (math expression evaluates to -2)
+  PASS  GDA-CO-010: answer key references the verification harness
+  PASS  GDA-DBW-001: sql evidence re-verified (sql query returned 1 expected row(s))
+  PASS  GDA-DBW-001: answer key references the verification harness
+  PASS  GDA-DBW-004: sql evidence re-verified (sql query returned 1 expected row(s))
+  PASS  GDA-DBW-004: answer key references the verification harness
+  PASS  GDA-DBW-005: code evidence recorded (CLI-only execution)
+  PASS  GDA-DBW-005: answer key references the verification harness
+  PASS  GDA-DBW-007: sql evidence re-verified (sql query returned 2 expected row(s))
+  PASS  GDA-DBW-007: answer key references the verification harness
+  PASS  GDA-DBW-010: math evidence re-verified (math expression evaluates to 25)
+  PASS  GDA-DBW-010: answer key references the verification harness
+  PASS  GDA-DBW-011: math evidence re-verified (math expression evaluates to 50)
+  PASS  GDA-DBW-011: answer key references the verification harness
+  PASS  GDA-LA-001: math evidence re-verified (math expression evaluates to 0)
+  PASS  GDA-LA-001: answer key references the verification harness
+  PASS  GDA-LA-002: code evidence recorded (CLI-only execution)
+  PASS  GDA-LA-002: answer key references the verification harness
+  PASS  GDA-LA-003: math evidence re-verified (math expression evaluates to 3)
+  PASS  GDA-LA-003: answer key references the verification harness
+  PASS  GDA-LA-004: code evidence recorded (CLI-only execution)
+  PASS  GDA-LA-004: answer key references the verification harness
+  PASS  GDA-LA-007: code evidence recorded (CLI-only execution)
+  PASS  GDA-LA-007: answer key references the verification harness
+  PASS  GDA-LA-008: math evidence re-verified (math expression evaluates to 4)
+  PASS  GDA-LA-008: answer key references the verification harness
+  PASS  GDA-LA-010: math evidence re-verified (math expression evaluates to 3)
+  PASS  GDA-LA-010: answer key references the verification harness
+  PASS  GDA-LA-011: code evidence recorded (CLI-only execution)
+  PASS  GDA-LA-011: answer key references the verification harness
+  PASS  GDA-LA-012: math evidence re-verified (math expression evaluates to 0)
+  PASS  GDA-LA-012: answer key references the verification harness
+  PASS  GDA-LA-013: code evidence recorded (CLI-only execution)
+  PASS  GDA-LA-013: answer key references the verification harness
+  PASS  GDA-LA-014: math evidence re-verified (math expression evaluates to 24)
+  PASS  GDA-LA-014: answer key references the verification harness
+  PASS  GDA-ML-001: code evidence recorded (CLI-only execution)
+  PASS  GDA-ML-001: answer key references the verification harness
+  PASS  GDA-ML-002: math evidence re-verified (math expression evaluates to 6.5)
+  PASS  GDA-ML-002: answer key references the verification harness
+  PASS  GDA-ML-003: math evidence re-verified (math expression evaluates to 0.75)
+  PASS  GDA-ML-003: answer key references the verification harness
+  PASS  GDA-ML-004: code evidence recorded (CLI-only execution)
+  PASS  GDA-ML-004: answer key references the verification harness
+  PASS  GDA-ML-005: math evidence re-verified (math expression evaluates to 1.1)
+  PASS  GDA-ML-005: answer key references the verification harness
+  PASS  GDA-ML-006: math evidence re-verified (math expression evaluates to 0.8)
+  PASS  GDA-ML-006: answer key references the verification harness
+  PASS  GDA-ML-007: math evidence re-verified (math expression evaluates to 0.5)
+  PASS  GDA-ML-007: answer key references the verification harness
+  PASS  GDA-ML-009: math evidence re-verified (math expression evaluates to 0.8181818181818182)
+  PASS  GDA-ML-009: answer key references the verification harness
+  PASS  GDA-ML-010: code evidence recorded (CLI-only execution)
+  PASS  GDA-ML-010: answer key references the verification harness
+  PASS  GDA-ML-011: code evidence recorded (CLI-only execution)
+  PASS  GDA-ML-011: answer key references the verification harness
+  PASS  GDA-ML-013: math evidence re-verified (math expression evaluates to 40)
+  PASS  GDA-ML-013: answer key references the verification harness
+  PASS  GDA-ML-015: math evidence re-verified (math expression evaluates to 0.8)
+  PASS  GDA-ML-015: answer key references the verification harness
+  PASS  GDA-PDA-001: code evidence recorded (CLI-only execution)
+  PASS  GDA-PDA-001: answer key references the verification harness
+  PASS  GDA-PDA-002: code evidence recorded (CLI-only execution)
+  PASS  GDA-PDA-002: answer key references the verification harness
+  PASS  GDA-PDA-003: code evidence recorded (CLI-only execution)
+  PASS  GDA-PDA-003: answer key references the verification harness
+  PASS  GDA-PDA-004: math evidence re-verified (math expression evaluates to 10)
+  PASS  GDA-PDA-004: answer key references the verification harness
+  PASS  GDA-PDA-005: code evidence recorded (CLI-only execution)
+  PASS  GDA-PDA-005: answer key references the verification harness
+  PASS  GDA-PDA-007: math evidence re-verified (math expression evaluates to 101)
+  PASS  GDA-PDA-007: answer key references the verification harness
+  PASS  GDA-PDA-008: code evidence recorded (CLI-only execution)
+  PASS  GDA-PDA-008: answer key references the verification harness
+  PASS  GDA-PDA-009: code evidence recorded (CLI-only execution)
+  PASS  GDA-PDA-009: answer key references the verification harness
+  PASS  GDA-PDA-010: math evidence re-verified (math expression evaluates to 5)
+  PASS  GDA-PDA-010: answer key references the verification harness
+  PASS  GDA-PDA-011: graph evidence re-verified (graph shortest-path check passed)
+  PASS  GDA-PDA-011: answer key references the verification harness
+  PASS  GDA-PDA-012: code evidence recorded (CLI-only execution)
+  PASS  GDA-PDA-012: answer key references the verification harness
+  PASS  GDA-PDA-013: code evidence recorded (CLI-only execution)
+  PASS  GDA-PDA-013: answer key references the verification harness
+  PASS  GDA-PDA-014: code evidence recorded (CLI-only execution)
+  PASS  GDA-PDA-014: answer key references the verification harness
+  PASS  GDA-PDA-015: code evidence recorded (CLI-only execution)
+  PASS  GDA-PDA-015: answer key references the verification harness
+  PASS  GDA-PDA-016: code evidence recorded (CLI-only execution)
+  PASS  GDA-PDA-016: answer key references the verification harness
+  PASS  GDA-PS-001: math evidence re-verified (math expression evaluates to 60)
+  PASS  GDA-PS-001: answer key references the verification harness
+  PASS  GDA-PS-002: math evidence re-verified (math expression evaluates to 120)
+  PASS  GDA-PS-002: answer key references the verification harness
+  PASS  GDA-PS-003: math evidence re-verified (math expression evaluates to 6)
+  PASS  GDA-PS-003: answer key references the verification harness
+  PASS  GDA-PS-004: math evidence re-verified (math expression evaluates to 0.55)
+  PASS  GDA-PS-004: answer key references the verification harness
+  PASS  GDA-PS-005: math evidence re-verified (math expression evaluates to 0.5)
+  PASS  GDA-PS-005: answer key references the verification harness
+  PASS  GDA-PS-006: math evidence re-verified (math expression evaluates to 0.08755760368663594)
+  PASS  GDA-PS-006: answer key references the verification harness
+  PASS  GDA-PS-008: math evidence re-verified (math expression evaluates to 0.5)
+  PASS  GDA-PS-008: answer key references the verification harness
+  PASS  GDA-PS-009: math evidence re-verified (math expression evaluates to 0.21875)
+  PASS  GDA-PS-009: answer key references the verification harness
+  PASS  GDA-PS-010: math evidence re-verified (math expression evaluates to 0.049787068367863944)
+  PASS  GDA-PS-010: answer key references the verification harness
+  PASS  GDA-PS-011: math evidence re-verified (math expression evaluates to 10)
+  PASS  GDA-PS-011: answer key references the verification harness
+  PASS  GDA-PS-012: code evidence recorded (CLI-only execution)
+  PASS  GDA-PS-012: answer key references the verification harness
+  PASS  GDA-PS-014: math evidence re-verified (math expression evaluates to 0.6703200460356393)
+  PASS  GDA-PS-014: answer key references the verification harness
+  PASS  GDA-PS-015: math evidence re-verified (math expression evaluates to 35)
+  PASS  GDA-PS-015: answer key references the verification harness
+[4/7] Profile registry and records
+  PASS  GATE-DA-2027@1.4.0 is registered as the shipped profile
+  PASS  date resolution picks 1.4.0 as current (1.4.0)
+  PASS  1.4.0 declares 1.3.0 as superseded lineage
+  PASS  bankCodes draw exclusively from the GATE-authored banks
+  PASS  ExamProfileRecord row exists for GATE-DA-2027@1.4.0
+  PASS  the 1.4.0 record is published
+  PASS  the superseded 1.3.0 record is preserved (historical immutability)
+[5/7] Deliverable pools
+  PASS  GATE-DA-2027@1.4.0 availability is green
+  PASS  data-science pool holds the GATE-DA-authored rows (98)
+  PASS  the data-science pool is exclusively DA-tagged content
+  PASS  general-aptitude pool holds the shared GA bank (20)
+  PASS  profile-scoped pool loads the GATE-authored banks (118 candidates)
+  PASS  the deliverable pool keeps the GATE format mix (31 MSQ/NAT candidates)
+[6/7] Paper assembly and purity
+  PASS  assembled paper has 65 questions (65)
+  PASS  assembled paper totals 100 marks
+  PASS  General Aptitude is 10 questions / 15 marks
+  PASS  DA subject component is 55 questions / 85 marks
+  PASS  every delivered question resolves to a stored row
+  PASS  all 65 delivered questions are GATE-authored (paper purity)
+  PASS  exactly 55 DA-authored subject questions are delivered
+  PASS  exactly 10 General Aptitude questions are delivered from the shared bank
+  PASS  the delivered paper mixes MCQ with MSQ/NAT formats (31 special-format questions)
+  PASS  the 1-mark MCQ penalty remains one-third of the question marks
+  PASS  MSQ and NAT carry no negative marking
+[7/7] Non-interference
+  PASS  the UGC combined-paper profile remains available
+  PASS  no DA-pool row carries a UGC syllabus unit (GATE papers never borrow UGC-mapped content)
+  PASS  every UGC unit still holds a healthy deliverable pool (minimum 34)
+  PASS  the UGC combined paper still assembles in full (150 questions)
+  PASS  GATE-CS-2027@1.4.0 remains available
+  PASS  the GATE-CS paper still assembles in full (65 questions)
+  PASS  the GATE-CS paper still draws only GATE-CS-authored rows (no DA leakage)
+
+GATE-DA bank verification passed: 213 checks.
+Report written to /home/z/my-project/download/gate-da-bank/bank-verification.json

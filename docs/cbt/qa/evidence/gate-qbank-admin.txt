@@ -1,0 +1,53 @@
+=== Question-bank administration verification suite ===
+
+[1] Staff authorization
+  PASS  a missing session resolves to no actor
+  PASS  student sessions resolve to no actor
+  PASS  admin sessions resolve for qbank.banks
+  PASS  reviewer sessions resolve for qbank.review
+  PASS  reviewer is refused qbank.banks with 403
+  PASS  non-staff is refused with 401
+  PASS  reviewer permissions exclude import/export
+  PASS  promotion takes effect without re-login
+
+[2] Audited workflow engine
+  PASS  scratch bank created
+  PASS  draft question imported through the interchange pipeline
+  PASS  imported question starts as draft
+  PASS  draft passes the technical gate into review
+  PASS  review question approved to published
+  PASS  approval stamps verified / reviewedBy / verificationStatus
+  PASS  approving a published question is refused
+  PASS  published question archived
+  PASS  archived question restored to review
+  PASS  restored question re-approved
+  PASS  revision history captured 6 snapshots
+  PASS  computed question passes technical verification into review
+  PASS  failed math verification blocks entry into review
+  PASS  stored verification re-run passes repaired metadata
+  PASS  verification status persisted as expert_verified
+  PASS  bulk schema refuses empty id lists
+  PASS  duplicate detection returns a report (0 groups)
+
+[3] Bank lifecycle and interchange formats
+  PASS  bank stats count suite rows (2)
+  PASS  CSV round trip preserves row count
+  PASS  CSV round trip preserves codes
+  PASS  SpreadsheetML export carries the rows
+  PASS  row conversion round trip is stable (header + rows)
+  PASS  runQuestionVerification passes a correct computed question
+  PASS  tie failure is reported when the correct option lacks the verified value
+  PASS  active bank frozen
+  PASS  frozen bank re-activated
+  PASS  bank retired
+  PASS  retirement is terminal (illegal transition refused)
+  PASS  assignment into a retired bank is refused
+
+[4] Version-agnostic profile registry resolution
+  PASS  profile code resolves to 3 stored versions
+  PASS  resolution by code alone returns the latest published version
+  PASS  code-only resolution matches the newest version (1.2.0)
+  PASS  resolution by code+version pins an immutable row
+  PASS  stored versions carry their lifecycle status (published)
+
+All 42 checks passed.

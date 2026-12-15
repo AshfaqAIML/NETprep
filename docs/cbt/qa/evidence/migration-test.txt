@@ -1,0 +1,46 @@
+Environment variables loaded from .env
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "netprep_qa_migrate", schema "public" at "127.0.0.1:5433"
+
+9 migrations found in prisma/migrations
+
+Applying migration `0_init`
+Applying migration `20261212135115_cbt_data_foundation`
+Applying migration `20261215022106_expansion_generation_pipeline`
+Applying migration `20261215033316_exam_builder_management`
+Applying migration `20261215043803_defect_reports`
+Applying migration `20261215044414_defect_report_question_relation`
+Applying migration `20261215111700_security_audit_log`
+Applying migration `20261215120217_cbt_job_queue`
+Applying migration `20261215130048_cbt_result_flags`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 0_init/
+    └─ migration.sql
+  └─ 20261212135115_cbt_data_foundation/
+    └─ migration.sql
+  └─ 20261215022106_expansion_generation_pipeline/
+    └─ migration.sql
+  └─ 20261215033316_exam_builder_management/
+    └─ migration.sql
+  └─ 20261215043803_defect_reports/
+    └─ migration.sql
+  └─ 20261215044414_defect_report_question_relation/
+    └─ migration.sql
+  └─ 20261215111700_security_audit_log/
+    └─ migration.sql
+  └─ 20261215120217_cbt_job_queue/
+    └─ migration.sql
+  └─ 20261215130048_cbt_result_flags/
+    └─ migration.sql
+      
+All migrations have been successfully applied.
+  ok   migrate deploy reached completion
+  ok   9 migration rows recorded
+  ok   every migration row is marked finished
+  ok   51 application tables created (schema has 51 models)
+  ok   SecurityAuditLog (latest migration) exists
+  ok   scratch database dropped
+migration test passed
