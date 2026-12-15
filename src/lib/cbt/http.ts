@@ -2,8 +2,14 @@ import { NextResponse } from 'next/server'
 import { CbtAttemptError } from './attempt'
 import { CbtContentError } from './paper-builder'
 import { CbtSelectionError } from './selection'
+import { securityErrorResponse } from '@/lib/security/errors'
 
 export function cbtErrorResponse(error: unknown): NextResponse {
+  // Security-layer denials first (403 CSRF/429 rate limit/413 size/401/403)
+  // so guarded candidate routes keep one uniform error mapping.
+  const security = securityErrorResponse(error)
+  if (security) return security
+
   if (error instanceof CbtAttemptError) {
     return NextResponse.json(
       { error: error.message, code: error.code },

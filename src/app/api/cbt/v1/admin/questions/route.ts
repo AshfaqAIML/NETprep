@@ -7,6 +7,7 @@ import {
   v1Preflight,
 } from '@/lib/cbt/v1/http'
 import { requireV1Admin } from '@/lib/cbt/v1/admin'
+import { roleHas } from '@/lib/qbank/admin-auth'
 import { z } from 'zod'
 
 /**
@@ -55,7 +56,7 @@ export async function GET(request: NextRequest) {
     return v1Json(request, {
       questions: questions.map((row) => toSafeQuestion(row)),
       count: questions.length,
-      answerKeysIncluded: actor.role === 'admin' || actor.role === 'reviewer',
+      answerKeysIncluded: roleHas(actor.role, 'qbank.answerKeys'),
     })
   } catch (error) {
     return v1ErrorResponse(request, error)

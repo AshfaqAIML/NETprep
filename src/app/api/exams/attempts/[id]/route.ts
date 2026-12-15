@@ -6,7 +6,19 @@ import {
 } from '@/lib/cbt/attempt'
 import { getCbtIdentity } from '@/lib/cbt/candidate'
 import { cbtErrorResponse } from '@/lib/cbt/http'
+import { cbtSaveSchema } from '@/lib/cbt/schemas'
+import { guardRequest, readJsonBody } from '@/lib/security'
 
+/**
+ * GET  /api/exams/attempts/:id — the frozen paper + saved responses.
+ * PATCH /api/exams/attempts/:id — autosave a response or position change.
+ *
+ * Ownership is enforced inside the attempt services (the attempt row is
+ * always loaded scoped to the resolved user id, so foreign attempts read
+ * as 404 and can never be written). Prompt 19 adds cross-origin
+ * enforcement, per-IP autosave throttling and a validated, size-capped
+ * body on the write path.
+ */
 export async function GET(
   _request: Request,
   { params }: { params: Promise<{ id: string }> },
@@ -27,13 +39,10 @@ export async function PATCH(
 ) {
   try {
     const { id } = await params
-    const body = (await request.json().catch(() => ({}))) as SaveAttemptInput
-    if (!body || typeof body !== 'object') {
-      return NextResponse.json(
-        { error: 'A response or position payload is required', code: 'INVALID_REQUEST' },
-        { status: 400 },
-      )
-    }
+    const guard = await guardRequest(request, { rateLimit: 'cbt.attempt.save' })
+    if (!guard.ok) return guard.response
+
+    const body = await readJsonBody(request, cbtSaveSchema, 'cbt.save') as SaveAttemptInput
 
     const identity = await getCbtIdentity()
     const payload = await saveAttempt(id, identity.userId, body)

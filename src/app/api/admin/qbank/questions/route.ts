@@ -3,6 +3,7 @@ import { db } from '@/lib/db'
 import { toSafeQuestion } from '@/lib/qbank/question-repo'
 import { createQuestion } from '@/lib/qbank/question-repo'
 import { requireActor, isActor, adminError } from '@/lib/qbank/route-helpers'
+import { roleHas } from '@/lib/qbank/admin-auth'
 
 /**
  * GET  /api/admin/qbank/questions — staff question list with filters.
@@ -47,7 +48,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({
       questions: questions.map((row) => toSafeQuestion(row)),
       count: questions.length,
-      answerKeysIncluded: actor.role === 'admin' || actor.role === 'reviewer',
+      answerKeysIncluded: roleHas(actor.role, 'qbank.answerKeys'),
     })
   } catch (error) {
     return adminError(error)

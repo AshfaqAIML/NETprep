@@ -16,6 +16,7 @@ import { db } from '@/lib/db'
 import { getDefaultExamRegistry } from '../exam/profiles'
 import { recordExamAudit } from '../cbt/audit'
 import {
+  assertSessionConcurrency,
   CbtAttemptError,
   compensatoryTimeSec,
   getAttemptPayload,
@@ -387,6 +388,9 @@ export async function startManagedAttempt(
     const payload = await getAttemptPayload(existing.id, input.userId, now)
     return { ...payload, resumed: true }
   }
+
+  // New-start gate (Prompt 19): concurrency cap across all live sessions.
+  await assertSessionConcurrency(input.userId)
 
   if (row.registrationRequired) {
     const registration = await db.examRegistration.findUnique({

@@ -6,6 +6,7 @@ import {
   v1ErrorResponse,
   v1Json,
   v1Preflight,
+  v1RateLimit,
 } from '@/lib/cbt/v1/http'
 import { requireV1Admin } from '@/lib/cbt/v1/admin'
 import { questionWorkflowSchema } from '@/lib/cbt/v1/service'
@@ -51,6 +52,7 @@ export async function POST(
   try {
     const { questionId } = await params
     const actor = await requireV1Admin(request, 'qbank.review')
+    v1RateLimit(request, 'v1.write')
     const body = await v1Body(request, questionWorkflowSchema)
     const outcome = await applyWorkflowAction(
       questionId,

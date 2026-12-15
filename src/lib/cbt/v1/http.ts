@@ -23,6 +23,14 @@ import { QbankAdminError } from '../../qbank/admin-auth'
 import { QuestionRepoError } from '../../qbank/question-repo'
 import { assertionIdentity, verifyIdentityAssertion } from './identity'
 import type { ResolvedV1Identity } from './identity'
+import { consumeRateLimit } from '@/lib/security/rate-limit'
+import {
+  clientIpFromHeaders,
+  logSecurityEvent,
+  userAgentFromHeaders,
+} from '@/lib/security/audit'
+import { bodySizeLimit, parseContentLength } from '@/lib/security/validation'
+import { SecurityHttpError } from '@/lib/security/errors'
 
 export const V1_API_VERSION = 'cbt-v1'
 
@@ -60,6 +68,46 @@ export function v1Preflight(request: NextRequest): NextResponse {
   return new NextResponse(null, { status: 204, headers: corsHeadersFor(request) })
 }
 
+/**
+ * Per-IP throttling for v1 write calls (Prompt 19). Bearer assertions are
+ * not ambient credentials, so CSRF does not apply to this namespace —
+ * but hammering does, and every trip is audited.
+ */
+export function v1RateLimit(
+  request: NextRequest,
+  preset: string = 'v1.write',
+): void {
+  const ip = clientIpFromHeaders(request.headers)
+  const result = consumeRateLimit(preset, ip ?? 'unknown')
+  if (result.allowed) return
+  void logSecurityEvent({
+    category: 'abuse',
+    action: 'rate_limit.tripped',
+    outcome: 'denied',
+    severity: 'warning',
+    metadata: { preset, namespace: 'cbt-v1' },
+    ip,
+    userAgent: userAgentFromHeaders(request.headers),
+  })
+  throw new CbtAttemptError(
+    429,
+    'RATE_LIMITED',
+    `Too many requests. Retry after ${result.retryAfterSec}s`,
+  )
+}
+
+/**
+ * Request-size cap for v1 bodies (Prompt 19). The declared Content-Length
+ * is checked before the body is read; un-declared bodies are measured after.
+ */
+export function v1BodySizeCheck(request: NextRequest, preset: string = 'v1.default'): void {
+  const limit = bodySizeLimit(preset)
+  const contentLength = parseContentLength(request)
+  if (contentLength !== null && contentLength > limit) {
+    throw new SecurityHttpError(413, 'PAYLOAD_TOO_LARGE', `Request body exceeds the ${Math.round(limit / 1024)}KB limit`)
+  }
+}
+
 /* ------------------------------------------------------------------ */
 /* Identity resolution                                                */
 /* ------------------------------------------------------------------ */
@@ -92,8 +140,13 @@ export async function resolveV1Identity(request: NextRequest): Promise<ResolvedV
 /* Validation and errors                                              */
 /* ------------------------------------------------------------------ */
 
-/** Parse and validate a JSON body against a zod schema. */
-export function v1Body<T>(request: NextRequest, schema: z.ZodType<T>): Promise<T> {
+/** Parse and validate a JSON body against a zod schema (size-capped). */
+export function v1Body<T>(
+  request: NextRequest,
+  schema: z.ZodType<T>,
+  preset: string = 'v1.default',
+): Promise<T> {
+  v1BodySizeCheck(request, preset)
   return request
     .json()
     .catch(() => null)
@@ -117,6 +170,19 @@ export function v1ErrorResponse(request: NextRequest, error: unknown): NextRespo
   const headers = {
     'X-Cbt-Api-Version': V1_API_VERSION,
     ...corsHeadersFor(request),
+  }
+  if (error instanceof SecurityHttpError) {
+    const responseHeaders: Record<string, string> = {
+      'X-Cbt-Api-Version': V1_API_VERSION,
+      ...corsHeadersFor(request),
+    }
+    if (error.retryAfterSec) {
+      responseHeaders['Retry-After'] = String(Math.max(1, Math.ceil(error.retryAfterSec)))
+    }
+    return NextResponse.json(
+      { error: error.message, code: error.code },
+      { status: error.status, headers: responseHeaders },
+    )
   }
   if (error instanceof CbtAttemptError) {
     return NextResponse.json(

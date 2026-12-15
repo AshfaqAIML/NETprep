@@ -1176,3 +1176,34 @@ model QuestionDefectReport {
   @@index([status, createdAt])
   @@index([questionId])
 }
+
+// ---------------------------------------------------------------------------
+// Security audit trail (Prompt 19)
+//
+// Platform-wide, append-only security event log written by the guard layer
+// in src/lib/security. Records authentication outcomes, authorization
+// denials, CSRF/origin rejections, rate-limit trips, oversized-request
+// refusals, session lifecycle events and administrative actions. The log
+// never stores raw IPs (only salted HMAC hashes) and never stores answer
+// keys or request bodies.
+// ---------------------------------------------------------------------------
+
+model SecurityAuditLog {
+  id          String   @id @default(cuid())
+  createdAt   DateTime @default(now())
+  category    String // auth | authorization | session | csrf | abuse | integrity | admin | exams
+  action      String // e.g. auth.login, auth.login.failed, authorization.denied, csrf.rejected, rate_limit.tripped, attempt.submit
+  outcome     String   @default("allowed") // allowed | denied | error
+  severity    String   @default("info") // info | warning | critical
+  actorId     String   @default("anonymous") // User.id, 'anonymous' or 'demo-user'
+  actorRole   String   @default("unauthenticated") // normalized platform role at event time
+  targetKind  String? // examAttempt | examDefinition | user | qbankQuestion | route
+  targetId    String?
+  ipHash      String? // salted HMAC of client IP — never the raw address
+  userAgent   String?
+  metadata    Json? // small structured context; no secrets, no bodies
+
+  @@index([createdAt])
+  @@index([actorId, createdAt])
+  @@index([category, outcome, createdAt])
+}

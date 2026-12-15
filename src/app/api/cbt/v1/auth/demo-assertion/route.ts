@@ -11,6 +11,7 @@ import {
   v1ErrorResponse,
   v1Json,
   v1Preflight,
+  v1RateLimit,
 } from '@/lib/cbt/v1/http'
 
 /**
@@ -50,6 +51,7 @@ export async function POST(request: NextRequest) {
         'The demo issuer is not configured in CBT_IDENTITY_SECRETS',
       )
     }
+    v1RateLimit(request, 'v1.write')
     const body = await v1Body(request, demoAssertionSchema)
     const now = Math.floor(Date.now() / 1000)
     const subjectId = `demo-${issuer.issuer}-${Math.random().toString(36).slice(2, 10)}`

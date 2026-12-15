@@ -13,7 +13,7 @@ export async function POST(
   { params }: { params: Promise<{ id: string }> },
 ) {
   try {
-    const actor = await requireActor(request, 'qbank.lifecycle')
+    const actor = await requireActor(request, 'examdef.results.release')
     if (!isActor(actor)) return actor
     const { id } = await params
     const exam = await releaseManagedExamResults(actor, id)

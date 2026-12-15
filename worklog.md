@@ -2118,3 +2118,87 @@ bun run build                                   # compiled; 15 v1 routes + /embe
 - The embed container implements the workspace, not the in-app runner's
   display settings/multi-tab guard/language toggle.
 - docs/cbt/30-portable-package.md is the deliverable report.
+
+---
+
+## Task ID: 31 — Prompt 19: CBT security and authentication hardening
+
+**Prompt 19 — Conduct a security-focused implementation and audit of the
+entire CBT platform.** One security layer now composes the whole request
+path, six platform roles with granular permissions govern every
+administration surface, and a live-server audit proves the prompt's
+completion criteria end to end.
+
+### Security layer (new `src/lib/security/`)
+- `roles.ts`: six platform roles (Super Administrator, Examination
+  Administrator, Question Author, Question Reviewer, Candidate, Read-only
+  Analyst) over a 29-permission granular catalogue; legacy database roles
+  map losslessly (`admin`→super_admin, `reviewer`→question_reviewer,
+  `student`→candidate) so existing deployments keep working.
+- `guard.ts`: one composition point — cross-origin check → configurable
+  rate limit → session/identity resolution (DB role always wins over the
+  JWT) → permission check → audit event; every denial is audited with
+  category, severity and hashed IP.
+- `csrf.ts`: same-origin enforcement for unsafe methods (Origin +
+  Sec-Fetch-Site), SameSite=Lax cookie as the ambient defence, double-
+  submit token primitive exported for host integrations.
+- `rate-limit.ts`: sliding-window limiter with per-surface presets
+  (login, register, attempt start/save/submit, heartbeat, reports, admin,
+  v1) tunable via RATE_LIMIT_OVERRIDES; RATE_LIMIT_ENABLED kill switch.
+- `validation.ts`: size-capped JSON body parsing (Content-Length
+  pre-check + post-read check) with zod schemas; per-preset byte caps.
+- `audit.ts` + `SecurityAuditLog` model: append-only platform audit trail
+  (auth, authorization, csrf, abuse, integrity, exams); client IPs stored
+  only as salted HMAC digests.
+- `cookies.ts`: HttpOnly + SameSite=Lax pinned; Secure + `__Secure-`
+  prefixes derived explicitly (`useSecureCookies`) so a missing URL cannot
+  downgrade cookie flags on an HTTPS deployment.
+
+### Surface hardening
+- Auth: per-account login lockout before the DB lookup, login/register
+  audit events, 8-128 password policy, ADMIN_EMAILS allowlist now actually
+  wired at registration and sign-in, register route zod + size cap + rate
+  limit + audit.
+- Candidate CBT: start/save/heartbeat/submit/defect-report routes guarded
+  (origin, throttles, caps, schemas, audit); session-concurrency rule
+  (CBT_SESSION_CONCURRENCY, default 3 live sessions per candidate) in both
+  start paths; repeated-submission protection is atomic and idempotent.
+- Administration: requireActor gained origin checks, a mutation rate
+  limit and audited denials; the exam-builder routes re-gated onto the
+  domain permissions (examdef.read/manage/publish/results.release) making
+  the Examination Administrator role real; answer-key visibility on both
+  admin question-list routes now flows from the permission matrix.
+- v1 portable namespace: per-IP write throttle on all six write routes,
+  size-capped bodies, SecurityHttpError envelope with Retry-After.
+- next.config: nosniff, Referrer-Policy, Permissions-Policy, CSP
+  frame-ancestors 'self' platform-wide, CBT_EMBED_ALLOWED_ORIGINS widens
+  the embed workspace's frame-ancestors; poweredByHeader off; Prisma/
+  bcrypt marked server-external.
+
+### Verification (final gates)
+```
+bun test tests/unit/cbt-security.test.ts        # 35/35 (new)
+bun scripts/verify-cbt-security.ts              # 98/98 (live server audit)
+bun test tests/unit/                            # 471 pass / 0 fail
+bun scripts/verify-cbt-flow.ts                  # 82 (regression)
+bun scripts/verify-cbt-session.ts               # 38 (regression)
+bun scripts/verify-cbt-dashboard.ts             # 79/79 (regression)
+bun scripts/verify-cbt-result-analytics.ts      # 41/41 (regression)
+bun scripts/verify-cbt-portable-api.ts          # 37/37 (regression)
+bun scripts/verify-cbt-simulator.ts             # 83/83 (regression)
+bun scripts/verify-exam-builder.ts              # 75/75 (regression)
+bun scripts/verify-qbank-admin.ts               # 42 (regression)
+npx tsc --noEmit                                # src/ clean
+bun run build                                   # production build
+```
+
+### Not claimed
+- Fullscreen mode / tab-visibility detection do NOT prevent cheating;
+  they remain telemetry only.
+- The in-memory limiter is per-instance on serverless; a platform-level
+  WAF/API-gateway limit is required for a hard global guarantee.
+- Proxy headers (x-real-ip / x-forwarded-for) are trusted only behind an
+  overwriting proxy such as Vercel.
+- Registration 409 message intentionally reveals account existence
+  (rate-limited, documented trade-off).
+- docs/cbt/31-security-hardening.md is the deliverable report.

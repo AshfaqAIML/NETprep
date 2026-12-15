@@ -14,7 +14,7 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> },
 ) {
   try {
-    const actor = await requireActor(request, 'qbank.read')
+    const actor = await requireActor(request, 'examdef.read')
     if (!isActor(actor)) return actor
     const { id } = await params
     const seedParam = request.nextUrl.searchParams.get('seed')

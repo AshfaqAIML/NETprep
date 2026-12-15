@@ -20,7 +20,7 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> },
 ) {
   try {
-    const actor = await requireActor(request, 'qbank.read')
+    const actor = await requireActor(request, 'examdef.read')
     if (!isActor(actor)) return actor
     const { id } = await params
     return NextResponse.json({ exam: await getManagedExamDetail(id) })
@@ -58,7 +58,7 @@ export async function PATCH(
   { params }: { params: Promise<{ id: string }> },
 ) {
   try {
-    const actor = await requireActor(request, 'qbank.author')
+    const actor = await requireActor(request, 'examdef.manage')
     if (!isActor(actor)) return actor
     const { id } = await params
     const body = await parseBody(request, updateSchema)

@@ -22,7 +22,7 @@ export const dynamic = 'force-dynamic'
  */
 export async function GET(request: NextRequest) {
   try {
-    const actor = await requireActor(request, 'qbank.read')
+    const actor = await requireActor(request, 'examdef.read')
     if (!isActor(actor)) return actor
 
     if (request.nextUrl.searchParams.get('catalog') === '1') {
@@ -57,7 +57,7 @@ const createSchema = z.object({
 /** POST /api/admin/exams — create a draft examination. */
 export async function POST(request: NextRequest) {
   try {
-    const actor = await requireActor(request, 'qbank.author')
+    const actor = await requireActor(request, 'examdef.manage')
     if (!isActor(actor)) return actor
     const body = await parseBody(request, createSchema)
     if (body instanceof NextResponse) return body

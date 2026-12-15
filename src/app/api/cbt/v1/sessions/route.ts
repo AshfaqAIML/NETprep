@@ -5,6 +5,7 @@ import {
   v1ErrorResponse,
   v1Json,
   v1Preflight,
+  v1RateLimit,
 } from '@/lib/cbt/v1/http'
 import { createSession, sessionCreateSchema } from '@/lib/cbt/v1/service'
 
@@ -19,6 +20,7 @@ import { createSession, sessionCreateSchema } from '@/lib/cbt/v1/service'
  */
 export async function POST(request: NextRequest) {
   try {
+    v1RateLimit(request, 'v1.write')
     const body = await v1Body(request, sessionCreateSchema)
     const { identity } = await resolveV1Identity(request)
     const payload = await createSession(

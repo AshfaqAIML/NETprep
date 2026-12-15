@@ -73,6 +73,41 @@ export class CbtAttemptError extends Error {
   }
 }
 
+// ---------------------------------------------------------------------------
+// Session concurrency rule (Prompt 19 — abuse prevention)
+// ---------------------------------------------------------------------------
+
+export const DEFAULT_SESSION_CONCURRENCY = 3
+
+/** CBT_SESSION_CONCURRENCY: max live in_progress attempts (0 disables). */
+export function sessionConcurrencyLimit(): number {
+  const raw = Number.parseInt(process.env.CBT_SESSION_CONCURRENCY ?? '', 10)
+  if (!Number.isFinite(raw) || raw < 0) return DEFAULT_SESSION_CONCURRENCY
+  return raw
+}
+
+/**
+ * Enforce the concurrency cap before a NEW attempt is created. Resuming an
+ * existing attempt never passes through this gate. Per-examination attempt
+ * limits for managed exams remain governed by each exam's own controls.
+ */
+export async function assertSessionConcurrency(userId: string): Promise<void> {
+  const limit = sessionConcurrencyLimit()
+  if (limit <= 0) return
+
+  const active = await db.examAttempt.count({
+    where: { userId, status: 'in_progress' },
+  })
+
+  if (active >= limit) {
+    throw new CbtAttemptError(
+      409,
+      'SESSION_CONCURRENCY',
+      `You already have ${active} live examination session${active === 1 ? '' : 's'} (limit ${limit}). Finish or submit one before starting another.`,
+    )
+  }
+}
+
 export interface StartAttemptInput {
   userId: string
   candidate: CbtCandidate
@@ -937,6 +972,9 @@ export async function startAttempt(
       return { ...(await payloadForRow(refreshed, now)), resumed: true }
     }
   }
+
+  // New-start gates (Prompt 19): concurrency cap across all live sessions.
+  await assertSessionConcurrency(input.userId)
 
   const pool = await loadCbtQuestionPool(profile)
   const availability = availabilityForProfile(profile, computePoolStats(pool))

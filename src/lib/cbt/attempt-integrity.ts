@@ -200,4 +200,17 @@ export async function reportIntegrityFailure(
     entityId: attemptId,
     payload: { detectedAt: new Date().toISOString() },
   })
+  // Prompt 19: the response-hash-chain failure is also a platform security
+  // event (severity critical) so it lands in the SecurityAuditLog trail.
+  const { logSecurityEvent } = await import('@/lib/security/audit')
+  void logSecurityEvent({
+    category: 'integrity',
+    action: 'attempt.integrity-failure',
+    outcome: 'denied',
+    severity: 'critical',
+    actorId: userId,
+    actorRole: 'candidate',
+    targetKind: 'examAttempt',
+    targetId: attemptId,
+  })
 }
