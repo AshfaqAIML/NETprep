@@ -2,13 +2,19 @@
 
 A complete, textbook-quality, exam-oriented course for the GATE 2027 CS & IT paper, written chapter by chapter: every lesson has worked examples, technical-term tables, GATE-level points, common-mistake lists, quick-revision boxes and ten practice questions with a hidden answer key. Every number in every chapter was machine-verified before publication.
 
-## Start reading
+## How to navigate this course
 
-1. Open the [Course Guide](00-Course-Guide/README.md) to see the official syllabus and the twelve-month plan.
-2. Pick a subject folder below and start with chapter 1.
-3. Read the **Markdown** files online, or open the matching **PDF** to download and print. Both always hold the same content.
+This page is the course's table of contents — every link below reaches a lesson in one click. The course is a tree of folders, and every level has a README pointing to the next:
 
-## The course map
+- **Subjects** live in numbered folders `00` to `11`, in the official syllabus order. Each subject folder has a README with its chapter table and how to study it.
+- **Chapters** live inside a subject folder as `chNN-….md` files. Read them in order — each one builds on the previous.
+- **Two formats of every lesson**: the `.md` file reads online here; the identically named `.pdf` file downloads and prints the same content.
+- **Reference documents** sit in the [Course Guide](00-Course-Guide/README.md): the verified official syllabus and the twelve-month curriculum blueprint.
+- Every subject README ends with a *Back to the course map* link, and every chapter ends with its own revision aids — you can never get lost.
+
+**New to the course?** Start with the [Course Guide](00-Course-Guide/README.md), then begin the recommended order below. **Looking for one topic?** Jump straight into the chapter index. **Revising?** Use the study paths at the bottom of this page.
+
+## The course at a glance
 
 | # | Subject | What it covers | Status | Lessons |
 | --- | --- | --- | --- | --- |
@@ -18,25 +24,148 @@ A complete, textbook-quality, exam-oriented course for the GATE 2027 CS & IT pap
 | 03 | [Digital Logic](03-Digital-Logic/README.md) | Boolean algebra and minimisation, combinational and sequential circuits, and number representations with computer arithmetic - the hardware the rest of the machine is built from. | ✅ Complete | 3 chapters |
 | 04 | [Computer Organisation and Architecture](04-Computer-Organisation-and-Architecture/README.md) | Machine instructions and addressing modes, the ALU, datapath and control unit, instruction pipelining and its hazards, the memory hierarchy, and I/O with interrupts and DMA. | ✅ Complete | 3 chapters |
 | 05 | [Programming and Data Structures](05-Programming-and-Data-Structures/README.md) | C programming from first principles through functions, recursion, pointers and memory, then the classic structures: stacks, queues, linked lists, trees, BSTs, binary heaps and graphs - with six companion practice volumes. | ✅ Complete | 8 chapters + 6 companions |
-| 06 | [Algorithms](06-Algorithms/README.md) | Complexity analysis, searching, sorting and hashing, the design techniques (greedy, divide-and-conquer, dynamic programming) and the graph algorithms: traversals, shortest paths, MST and topological sort. | 🔜 In preparation | planned |
+| 06 | [Algorithms](06-Algorithms/README.md) | Complexity analysis, searching, sorting and hashing, the design techniques (greedy, divide-and-conquer, dynamic programming) and the graph algorithms: traversals, shortest paths, MST and topological sort. | ✅ Complete | 6 chapters |
 | 07 | [Theory of Computation](07-Theory-of-Computation/README.md) | The Chomsky hierarchy as machines: regular languages and finite automata, context-free languages and pushdown automata, Turing machines, decidability and reducibility. | 🔜 In preparation | planned |
 | 08 | [Compiler Design](08-Compiler-Design/README.md) | From source code to machine code: lexical analysis, LL and LR parsing, syntax-directed translation, intermediate code, optimisation, data-flow analysis and runtime environments. | 🔜 In preparation | planned |
 | 09 | [Operating Systems](09-Operating-Systems/README.md) | Processes, threads and CPU scheduling, synchronisation and the classic concurrency problems, deadlocks, paging and virtual memory, file systems and I/O management. | 🔜 In preparation | planned |
 | 10 | [Databases](10-Databases/README.md) | The ER and relational models, relational algebra and calculus, SQL, integrity constraints and normalisation, indexing with B+ trees, transactions and concurrency control. | 🔜 In preparation | planned |
 | 11 | [Computer Networks](11-Computer-Networks/README.md) | Layering and the OSI/TCP-IP stacks, the data link layer (framing, error detection, MAC, Ethernet), the network layer with routing, transport with UDP and TCP, and the application protocols. | 🔜 In preparation | planned |
 
+## Complete chapter index
+
+### 📖 00 · [Course Guide](00-Course-Guide/README.md) — reference documents
+
+| # | Document | What it holds | Read |
+| --- | --- | --- | --- |
+| 1 | **The Official Syllabus** | The verified GATE 2027 CS & IT syllabus unit by unit, with the plain-English meaning of every topic row and the 2026 to 2027 changes. | [Markdown](00-Course-Guide/official-syllabus.md) · [PDF](00-Course-Guide/official-syllabus.pdf) |
+| 2 | **The Curriculum Blueprint** | The twelve-month plan: five phases, the recommended subject order with the reasons, per-subject chapter plans and study-hour shares. | [Markdown](00-Course-Guide/curriculum-blueprint.md) · [PDF](00-Course-Guide/curriculum-blueprint.pdf) |
+
+### ✅ 01 · [General Aptitude](01-General-Aptitude/README.md) — 4 chapters, complete
+
+| # | Chapter | What it teaches | Read |
+| --- | --- | --- | --- |
+| 1 | **Verbal Aptitude** | The tested grammar (tenses, subject-verb agreement), connector words, vocabulary and idioms in context, and reading comprehension - the words every paper opens with. | [Markdown](01-General-Aptitude/ch01-verbal-aptitude.md) · [PDF](01-General-Aptitude/ch01-verbal-aptitude.pdf) |
+| 2 | **Quantitative Aptitude I** | The number engine: ratios and percentages, powers, exponents and logarithms, permutations and combinations, and series and sequences. | [Markdown](01-General-Aptitude/ch02-quantitative-aptitude-i.md) · [PDF](01-General-Aptitude/ch02-quantitative-aptitude-i.pdf) |
+| 3 | **Quantitative Aptitude II** | Data interpretation (bar charts, pie charts, tables and their percentage arithmetic), mensuration and geometry, and elementary statistics and probability. | [Markdown](01-General-Aptitude/ch03-quantitative-aptitude-ii.md) · [PDF](01-General-Aptitude/ch03-quantitative-aptitude-ii.pdf) |
+| 4 | **Analytical and Spatial Aptitude** | Deduction and induction, analogy, numerical relations and reasoning, and spatial aptitude - rotations, mirroring, folding and pattern completion. | [Markdown](01-General-Aptitude/ch04-analytical-and-spatial-aptitude.md) · [PDF](01-General-Aptitude/ch04-analytical-and-spatial-aptitude.pdf) |
+
+### ✅ 02 · [Engineering Mathematics](02-Engineering-Mathematics/README.md) — 8 chapters, complete
+
+| # | Chapter | What it teaches | Read |
+| --- | --- | --- | --- |
+| 1 | **Mathematical Logic** | Propositions and the five connectives, the implication family (the source of most logic mistakes), equivalences and satisfiability, and first-order logic with both quantifiers. | [Markdown](02-Engineering-Mathematics/ch01-mathematical-logic.md) · [PDF](02-Engineering-Mathematics/ch01-mathematical-logic.pdf) |
+| 2 | **Sets, Relations and Functions** | Set counting rules, the four relation properties, partial orders with Hasse diagrams and lattices, and functions with the pigeonhole principle. | [Markdown](02-Engineering-Mathematics/ch02-sets-relations-and-functions.md) · [PDF](02-Engineering-Mathematics/ch02-sets-relations-and-functions.pdf) |
+| 3 | **Monoids and Groups** | The axiom hierarchy with standard examples, element orders and cyclic groups, subgroups, cosets and Lagrange's theorem, and the operation-table question patterns. | [Markdown](02-Engineering-Mathematics/ch03-monoids-and-groups.md) · [PDF](02-Engineering-Mathematics/ch03-monoids-and-groups.pdf) |
+| 4 | **Graph Theory** | Connectivity (components, cut vertices, bridges and the robustness chain), matching with Hall's theorem, colouring and chromatic numbers, and the four question families. | [Markdown](02-Engineering-Mathematics/ch04-graph-theory.md) · [PDF](02-Engineering-Mathematics/ch04-graph-theory.pdf) |
+| 5 | **Combinatorics** | Sum and product rules, permutations, combinations and the binomial theorem, recurrence relations solved by characteristic equations, and generating functions. | [Markdown](02-Engineering-Mathematics/ch05-combinatorics.md) · [PDF](02-Engineering-Mathematics/ch05-combinatorics.pdf) |
+| 6 | **Linear Algebra** | Matrices and determinants, linear systems (consistency, Gaussian elimination, Cramer's rule), eigenvalues and eigenvectors, and LU decomposition. | [Markdown](02-Engineering-Mathematics/ch06-linear-algebra.md) · [PDF](02-Engineering-Mathematics/ch06-linear-algebra.pdf) |
+| 7 | **Calculus** | Limits and continuity with L'Hopital's rule, differentiability, maxima, minima and the mean value theorem, and integration by substitution and parts. | [Markdown](02-Engineering-Mathematics/ch07-calculus.md) · [PDF](02-Engineering-Mathematics/ch07-calculus.pdf) |
+| 8 | **Probability and Statistics** | Random variables and expectation, the five official distributions, descriptive statistics, and conditional probability with Bayes' theorem. | [Markdown](02-Engineering-Mathematics/ch08-probability-and-statistics.md) · [PDF](02-Engineering-Mathematics/ch08-probability-and-statistics.pdf) |
+
+### ✅ 03 · [Digital Logic](03-Digital-Logic/README.md) — 3 chapters, complete
+
+| # | Chapter | What it teaches | Read |
+| --- | --- | --- | --- |
+| 1 | **Boolean Algebra** | The operations and laws (De Morgan, absorption), truth tables, minterms and maxterms, canonical SOP and POS, and the passage from expressions to gates. | [Markdown](03-Digital-Logic/ch01-boolean-algebra.md) · [PDF](03-Digital-Logic/ch01-boolean-algebra.pdf) |
+| 2 | **Minimisation and Combinational Circuits** | K-map grouping with don't-cares, prime implicants and the Quine-McCluskey method, the combinational building blocks, and the question families GATE asks. | [Markdown](03-Digital-Logic/ch02-minimisation-and-combinational-circuits.md) · [PDF](03-Digital-Logic/ch02-minimisation-and-combinational-circuits.pdf) |
+| 3 | **Sequential Circuits and Computer Arithmetic** | Latches and flip-flops, registers and counters, Mealy and Moore machines with a fully simulated detector, and number representation with computer arithmetic. | [Markdown](03-Digital-Logic/ch03-sequential-circuits-and-computer-arithmetic.md) · [PDF](03-Digital-Logic/ch03-sequential-circuits-and-computer-arithmetic.pdf) |
+
+### ✅ 04 · [Computer Organisation and Architecture](04-Computer-Organisation-and-Architecture/README.md) — 3 chapters, complete
+
+| # | Chapter | What it teaches | Read |
+| --- | --- | --- | --- |
+| 1 | **Machine Instructions, Addressing Modes and the Datapath** | The instruction cycle and its register set (PC, IR, MAR, MDR in RTL), all nine addressing modes run on one worked scenario, the ALU and instruction formats, and performance arithmetic (CPI, execution time, MIPS). | [Markdown](04-Computer-Organisation-and-Architecture/ch01-machine-instructions-addressing-modes-and-the-datapath.md) · [PDF](04-Computer-Organisation-and-Architecture/ch01-machine-instructions-addressing-modes-and-the-datapath.pdf) |
+| 2 | **The Control Unit and Instruction Pipelining** | Hardwired versus microprogrammed control, the k + n - 1 pipeline law with speedup and efficiency, and the three hazard families with forwarding, branch penalties and stall accounting. | [Markdown](04-Computer-Organisation-and-Architecture/ch02-the-control-unit-and-instruction-pipelining.md) · [PDF](04-Computer-Organisation-and-Architecture/ch02-the-control-unit-and-instruction-pipelining.pdf) |
+| 3 | **Memory Hierarchy and Input/Output** | Locality and the hierarchy, cache organisation (mapping, address splits, write policies, replacement with Belady's anomaly), virtual memory and disks, and the three I/O modes. | [Markdown](04-Computer-Organisation-and-Architecture/ch03-memory-hierarchy-and-input-output.md) · [PDF](04-Computer-Organisation-and-Architecture/ch03-memory-hierarchy-and-input-output.pdf) |
+
+### ✅ 05 · [Programming and Data Structures](05-Programming-and-Data-Structures/README.md) — 8 chapters + 6 companion volumes, complete
+
+| # | Chapter | What it teaches | Read |
+| --- | --- | --- | --- |
+| 1 | **Starting with C** | Variables, operators and decisions - the first complete C programs, every technical word defined, every program shown with its expected output. | [Markdown](05-Programming-and-Data-Structures/ch01-starting-with-c.md) · [PDF](05-Programming-and-Data-Structures/ch01-starting-with-c.pdf) |
+| 2 | **Functions and Recursion** | Functions that call themselves - the mechanics, the stack picture, and the tracing method that unlocks every recursion question. | [Markdown](05-Programming-and-Data-Structures/ch02-functions-and-recursion.md) · [PDF](05-Programming-and-Data-Structures/ch02-functions-and-recursion.pdf) |
+| 3 | **Pointers, Arrays and Memory** | How C sees memory - pointers, arrays, pointer arithmetic, the stack and the heap - drawn as pictures, because the drawing IS the understanding. | [Markdown](05-Programming-and-Data-Structures/ch03-pointers-arrays-and-memory.md) · [PDF](05-Programming-and-Data-Structures/ch03-pointers-arrays-and-memory.pdf) |
+| 4 | **Stacks and Queues** | The simple linear structures with their costs stated as O(...) as we go, so choosing a structure becomes a habit, not a guess. | [Markdown](05-Programming-and-Data-Structures/ch04-stacks-and-queues.md) · [PDF](05-Programming-and-Data-Structures/ch04-stacks-and-queues.pdf) |
+| 5 | **Linked Lists** | Structures that grow - singly and doubly linked lists, insertion and deletion, and the boxes-and-arrows pictures every question is answered with. | [Markdown](05-Programming-and-Data-Structures/ch05-linked-lists.md) · [PDF](05-Programming-and-Data-Structures/ch05-linked-lists.pdf) |
+| 6 | **Trees and BSTs** | Structures that branch - tree vocabulary, the four traversals, binary search trees and rebuilding a tree from its traversals. | [Markdown](05-Programming-and-Data-Structures/ch06-trees-and-bsts.md) · [PDF](05-Programming-and-Data-Structures/ch06-trees-and-bsts.pdf) |
+| 7 | **Binary Heaps** | Fast priority order - the heap property, the array layout and its index formulas, bubble-up and bubble-down, build-heap and heapsort. | [Markdown](05-Programming-and-Data-Structures/ch07-binary-heaps.md) · [PDF](05-Programming-and-Data-Structures/ch07-binary-heaps.pdf) |
+| 8 | **Graphs** | Structures that connect - vocabulary, the degree and edge counting laws, adjacency matrix versus list, and the first walks (BFS and DFS). | [Markdown](05-Programming-and-Data-Structures/ch08-graphs.md) · [PDF](05-Programming-and-Data-Structures/ch08-graphs.pdf) |
+
+**Companion volumes** (extra practice for this subject):
+
+| Volume | What it is | Read |
+| --- | --- | --- |
+| **Problem-Solving Lessons** | Fifteen problems solved with the same nine-step method, in five rising levels, plus independent practice with answers. | [Markdown](05-Programming-and-Data-Structures/problem-solving-lessons.md) · [PDF](05-Programming-and-Data-Structures/problem-solving-lessons.pdf) |
+| **Question Bank** | Thirty original GATE-style questions in seven difficulty groups, with approach, steps, why and the trap for each. | [Markdown](05-Programming-and-Data-Structures/question-bank.md) · [PDF](05-Programming-and-Data-Structures/question-bank.pdf) |
+| **Closing Practice Set - Part A** | The C Language: thirty timed code-tracing questions with a self-assessment band. | [Markdown](05-Programming-and-Data-Structures/closing-practice-set-part-a.md) · [PDF](05-Programming-and-Data-Structures/closing-practice-set-part-a.pdf) |
+| **Closing Practice Set - Part B** | The Core Structures: thirty timed questions across stacks, queues, lists and trees. | [Markdown](05-Programming-and-Data-Structures/closing-practice-set-part-b.md) · [PDF](05-Programming-and-Data-Structures/closing-practice-set-part-b.pdf) |
+| **Closing Practice Set - Part C** | Heaps and Graphs: the final thirty timed questions of the volume. | [Markdown](05-Programming-and-Data-Structures/closing-practice-set-part-c.md) · [PDF](05-Programming-and-Data-Structures/closing-practice-set-part-c.pdf) |
+| **Textbook Structure (Volume Map)** | The parts, units, chapter plans, formula bank and question map of the whole PDS volume. | [Markdown](05-Programming-and-Data-Structures/textbook-structure.md) · [PDF](05-Programming-and-Data-Structures/textbook-structure.pdf) |
+
+### ✅ 06 · [Algorithms](06-Algorithms/README.md) — 6 chapters, complete
+
+| # | Chapter | What it teaches | Read |
+| --- | --- | --- | --- |
+| 1 | **Asymptotic Analysis and Complexity** | What we count and why (worst, average and best case), the O / Omega / Theta family with witnesses, the growth ladder and comparison technique, recurrences solved by unrolling and the Master theorem, and space complexity with the amortised idea. | [Markdown](06-Algorithms/ch01-asymptotic-analysis-and-complexity.md) · [PDF](06-Algorithms/ch01-asymptotic-analysis-and-complexity.pdf) |
+| 2 | **Searching, Sorting and Hashing** | Binary search with its lower bound, the six sorts traced by hand (bubble, selection, insertion, merge, quick, heap), the n log n comparison bound, and hash tables with chaining and open addressing. | [Markdown](06-Algorithms/ch02-searching-sorting-and-hashing.md) · [PDF](06-Algorithms/ch02-searching-sorting-and-hashing.pdf) |
+| 3 | **Algorithm Design Techniques: Greedy, Divide-and-Conquer and Dynamic Programming** | The three great patterns on the same problems: fractional versus 0/1 knapsack, Huffman coding and job sequencing, max-subarray and Strassen, then longest common subsequence and matrix chain multiplication. | [Markdown](06-Algorithms/ch03-algorithm-design-techniques.md) · [PDF](06-Algorithms/ch03-algorithm-design-techniques.pdf) |
+| 4 | **Graph Traversals: BFS and DFS** | Representations revisited, the BFS queue with level distances and the bipartite test, DFS with timestamps and the four edge types, cycle detection, and topological sort two ways (finish times and Kahn's queue). | [Markdown](06-Algorithms/ch04-graph-traversals-bfs-and-dfs.md) · [PDF](06-Algorithms/ch04-graph-traversals-bfs-and-dfs.pdf) |
+| 5 | **Minimum Spanning Trees: Prim and Kruskal** | The cut property behind every correctness argument, Prim's algorithm grown vertex by vertex, Kruskal's with union-find, and the MST facts the exam tests (uniqueness, MST versus shortest-path tree). | [Markdown](06-Algorithms/ch05-minimum-spanning-trees.md) · [PDF](06-Algorithms/ch05-minimum-spanning-trees.pdf) |
+| 6 | **Shortest Paths: Dijkstra, Bellman-Ford and DAGs** | The relaxation framework, Dijkstra's greedy trace on non-negative weights (and why negatives break it), Bellman-Ford's V-1 passes with negative-cycle detection, and shortest paths on DAGs in linear time. | [Markdown](06-Algorithms/ch06-shortest-paths.md) · [PDF](06-Algorithms/ch06-shortest-paths.pdf) |
+
+### 🔜 07 · [Theory of Computation](07-Theory-of-Computation/README.md) — in preparation
+
+- Regular expressions and finite automata: NFA, DFA, equivalence and minimisation
+- Context-free grammars and pushdown automata
+- Turing machines
+- Decidability and reducibility
+
+### 🔜 08 · [Compiler Design](08-Compiler-Design/README.md) — in preparation
+
+- Lexical analysis
+- Parsing: LL(1) and LR(1), including LALR
+- Syntax-directed translation and intermediate code generation
+- Runtime environments, local optimisation and data-flow analyses (constant propagation, liveness), machine code generation
+
+### 🔜 09 · [Operating Systems](09-Operating-Systems/README.md) — in preparation
+
+- System calls; processes, threads and inter-process communication
+- Concurrency and synchronisation: semaphores, monitors, the classic problems
+- Deadlock: characterisation, prevention, avoidance and detection
+- Memory hierarchy, paging, segmentation and virtual memory; file systems
+- CPU scheduling; I/O and device management
+
+### 🔜 10 · [Databases](10-Databases/README.md) — in preparation
+
+- ER model
+- Relational model: relational algebra and calculus
+- SQL
+- Integrity constraints and normal forms; file organisation, indexing and B+ trees
+- Transactions and concurrency control; failure models and recovery
+
+### 🔜 11 · [Computer Networks](11-Computer-Networks/README.md) — in preparation
+
+- Concept of layering; OSI and TCP/IP protocol stacks
+- Data link layer: framing and sliding-window protocols, error detection and correction, MAC (CSMA/CD, CSMA/CA), Ethernet, switches
+- Network layer: IPv4 and IPv6 addressing, subnetting, routing algorithms and protocols (distance vector, link state)
+- Transport layer: UDP and TCP, flow control and congestion control
+- Application layer: DNS, HTTP, SMTP, FTP and email; basics of socket programming
+
+## Recommended study paths
+
+- **The twelve-month route** (the [curriculum blueprint](00-Course-Guide/curriculum-blueprint.md) in full): General Aptitude daily from day one — a habit, not a subject — then Programming and Data Structures → Engineering Mathematics → Digital Logic → Computer Organisation and Architecture → Algorithms → Theory of Computation → Compiler Design → Operating Systems → Databases → Computer Networks.
+- **The revision pass**: re-read every chapter's *Quick revision* boxes and the summary tables of its final section, then re-attempt the ten practice questions and reveal each answer key.
+- **The final-month sprint**: attempt every chapter's practice questions in subject order, log each mistake by topic, then re-read only the chapters that produced mistakes — and keep General Aptitude ticking daily.
+
 ## Progress
 
-- **5 of 11 subjects complete** — 39 of 71 official topic rows covered, 26 chapters and 34 documents published so far.
-- Next in production: **Algorithms** (subject 06), then the remaining five in syllabus order.
+- **6 of 11 subjects complete** — 45 of 71 official topic rows covered, 32 chapters and 40 documents published so far.
+- Next in production: **Theory of Computation** (subject 07), then the remaining subjects in syllabus order.
 
 ## How each chapter works
 
 - **Lessons** — every chapter is 4–8 sections, each with plain-language explanations (what it means / why it is needed / how it works), a monospace concept card, solved examples, and revision aids.
 - **Practice** — every chapter ends with ten GATE-style questions in mixed difficulty (E/M/H). Try them on paper, then click **Answer key** to reveal the table.
-- **Formats** — `.md` reads on GitHub; `.pdf` prints.
-
-## Recommended study order
-
-Follow the [curriculum blueprint](00-Course-Guide/curriculum-blueprint.md): General Aptitude daily (a habit, not a subject), then Programming and Data Structures → Engineering Mathematics → Digital Logic → Computer Organisation and Architecture → Algorithms → Theory of Computation → Compiler Design → Operating Systems → Databases → Computer Networks.
+- **Formats** — `.md` reads on GitHub; `.pdf` prints. Both always hold the same content.
+- **Verification** — every number in every chapter (traces, tables, timings, answers) was machine-verified by the project's checkers before publication.
 

@@ -11,6 +11,6 @@
 - Syntax-directed translation and intermediate code generation
 - Runtime environments, local optimisation and data-flow analyses (constant propagation, liveness), machine code generation
 
-The project is producing subjects in the official syllabus order. Already finished: General Aptitude, Engineering Mathematics, Digital Logic, Computer Organisation and Architecture, and Programming and Data Structures — see the [course map](../README.md) for their chapters.
+The project is producing subjects in the official syllabus order. Already finished: General Aptitude, Engineering Mathematics, Digital Logic, Computer Organisation and Architecture, Programming and Data Structures, Algorithms — see the [course map](../README.md) for their chapters.
 
 Back to the [course map](../README.md).
