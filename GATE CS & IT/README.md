@@ -25,7 +25,7 @@ This page is the course's table of contents — every link below reaches a lesso
 | 04 | [Computer Organisation and Architecture](04-Computer-Organisation-and-Architecture/README.md) | Machine instructions and addressing modes, the ALU, datapath and control unit, instruction pipelining and its hazards, the memory hierarchy, and I/O with interrupts and DMA. | ✅ Complete | 3 chapters |
 | 05 | [Programming and Data Structures](05-Programming-and-Data-Structures/README.md) | C programming from first principles through functions, recursion, pointers and memory, then the classic structures: stacks, queues, linked lists, trees, BSTs, binary heaps and graphs - with six companion practice volumes. | ✅ Complete | 8 chapters + 6 companions |
 | 06 | [Algorithms](06-Algorithms/README.md) | Complexity analysis, searching, sorting and hashing, the design techniques (greedy, divide-and-conquer, dynamic programming) and the graph algorithms: traversals, shortest paths, MST and topological sort. | ✅ Complete | 6 chapters |
-| 07 | [Theory of Computation](07-Theory-of-Computation/README.md) | The Chomsky hierarchy as machines: regular languages and finite automata, context-free languages and pushdown automata, Turing machines, decidability and reducibility. | 🔜 In preparation | planned |
+| 07 | [Theory of Computation](07-Theory-of-Computation/README.md) | The Chomsky hierarchy as machines: regular languages and finite automata, context-free languages and pushdown automata, Turing machines, decidability and reducibility. | ✅ Complete | 4 chapters |
 | 08 | [Compiler Design](08-Compiler-Design/README.md) | From source code to machine code: lexical analysis, LL and LR parsing, syntax-directed translation, intermediate code, optimisation, data-flow analysis and runtime environments. | 🔜 In preparation | planned |
 | 09 | [Operating Systems](09-Operating-Systems/README.md) | Processes, threads and CPU scheduling, synchronisation and the classic concurrency problems, deadlocks, paging and virtual memory, file systems and I/O management. | 🔜 In preparation | planned |
 | 10 | [Databases](10-Databases/README.md) | The ER and relational models, relational algebra and calculus, SQL, integrity constraints and normalisation, indexing with B+ trees, transactions and concurrency control. | 🔜 In preparation | planned |
@@ -113,12 +113,14 @@ This page is the course's table of contents — every link below reaches a lesso
 | 5 | **Minimum Spanning Trees: Prim and Kruskal** | The cut property behind every correctness argument, Prim's algorithm grown vertex by vertex, Kruskal's with union-find, and the MST facts the exam tests (uniqueness, MST versus shortest-path tree). | [Markdown](06-Algorithms/ch05-minimum-spanning-trees.md) · [PDF](06-Algorithms/ch05-minimum-spanning-trees.pdf) |
 | 6 | **Shortest Paths: Dijkstra, Bellman-Ford and DAGs** | The relaxation framework, Dijkstra's greedy trace on non-negative weights (and why negatives break it), Bellman-Ford's V-1 passes with negative-cycle detection, and shortest paths on DAGs in linear time. | [Markdown](06-Algorithms/ch06-shortest-paths.md) · [PDF](06-Algorithms/ch06-shortest-paths.pdf) |
 
-### 🔜 07 · [Theory of Computation](07-Theory-of-Computation/README.md) — in preparation
+### ✅ 07 · [Theory of Computation](07-Theory-of-Computation/README.md) — 4 chapters, complete
 
-- Regular expressions and finite automata: NFA, DFA, equivalence and minimisation
-- Context-free grammars and pushdown automata
-- Turing machines
-- Decidability and reducibility
+| # | Chapter | What it teaches | Read |
+| --- | --- | --- | --- |
+| 1 | **Regular Expressions and Finite Automata** | Alphabets, strings and the 5-tuple; three anchor DFAs traced with their design patterns and trap states; nondeterminism, the subset construction and the 2^k blow-up; Thompson's construction with epsilon-closures; and DFA minimisation by partition refinement. | [Markdown](07-Theory-of-Computation/ch01-regular-expressions-and-finite-automata.md) · [PDF](07-Theory-of-Computation/ch01-regular-expressions-and-finite-automata.pdf) |
+| 2 | **Context-Free Grammars and Pushdown Automata** | Grammars, derivations and parse trees (a^n b^n and the a^n b^n c^m anchor), the ambiguity problem and its precedence cure, PDAs traced stack-snapshot by stack-snapshot, and Chomsky normal form with a full CYK table. | [Markdown](07-Theory-of-Computation/ch02-context-free-grammars-and-pushdown-automata.md) · [PDF](07-Theory-of-Computation/ch02-context-free-grammars-and-pushdown-automata.pdf) |
+| 3 | **Regular and Context-Free Languages: the Pumping Lemma** | The class zoo with its standard witnesses, closure and decision properties with the product construction and the CFL intersection counterexample, both pumping lemmas proved on the canonical strings, and Myhill-Nerode distinguishability. | [Markdown](07-Theory-of-Computation/ch03-regular-and-context-free-languages.md) · [PDF](07-Theory-of-Computation/ch03-regular-and-context-free-languages.pdf) |
+| 4 | **Turing Machines and Undecidability** | The 7-tuple and the a^n b^n machine traced configuration by configuration, deciders versus recognisers, the countability argument and the diagonal proof for A_TM, and reductions with Rice's theorem over the decidable island. | [Markdown](07-Theory-of-Computation/ch04-turing-machines-and-undecidability.md) · [PDF](07-Theory-of-Computation/ch04-turing-machines-and-undecidability.pdf) |
 
 ### 🔜 08 · [Compiler Design](08-Compiler-Design/README.md) — in preparation
 
@@ -159,8 +161,8 @@ This page is the course's table of contents — every link below reaches a lesso
 
 ## Progress
 
-- **6 of 11 subjects complete** — 45 of 71 official topic rows covered, 32 chapters and 40 documents published so far.
-- Next in production: **Theory of Computation** (subject 07), then the remaining subjects in syllabus order.
+- **7 of 11 subjects complete** — 49 of 71 official topic rows covered, 36 chapters and 44 documents published so far.
+- Next in production: **Compiler Design** (subject 08), then the remaining subjects in syllabus order.
 
 ## How each chapter works
 
