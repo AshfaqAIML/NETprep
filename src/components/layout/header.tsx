@@ -4,6 +4,7 @@ import * as React from 'react'
 import Link from 'next/link'
 import { useTheme } from 'next-themes'
 import {
+  Brain,
   GraduationCap,
   Search,
   Menu,
@@ -55,6 +56,7 @@ const NAV_ITEMS: NavItem[] = [
   { key: 'articles', label: 'Articles', icon: PenTool, group: 'study' },
   { key: 'exam-info', label: 'Exam Info', icon: Info, group: 'study' },
   { key: 'practice', label: 'Practice', icon: FileQuestion, group: 'practice' },
+  { key: 'adaptive-practice', label: 'Smart Practice', icon: Brain, group: 'practice' },
   { key: 'practice-tests', label: 'Practice Tests', icon: ClipboardCheck, group: 'practice' },
   { key: 'pyqs', label: 'PYQ Library', icon: FileText, group: 'practice' },
   { key: 'mock-tests', label: 'Mock Tests', icon: Timer, group: 'practice' },

@@ -322,20 +322,20 @@ model ReaderPreference {
 // ---------------------------------------------------------------------------
 
 model Question {
-  id                   String                @id @default(cuid())
+  id                   String                 @id @default(cuid())
   topicId              String?
-  topic                Topic?                @relation(fields: [topicId], references: [id], onDelete: SetNull)
+  topic                Topic?                 @relation(fields: [topicId], references: [id], onDelete: SetNull)
   questionText         String
   optionA              String
   optionB              String
   optionC              String
   optionD              String
-  correctAnswer        String                @default("A") // A | B | C | D
+  correctAnswer        String                 @default("A") // A | B | C | D
   explanation          String
-  difficulty           String                @default("medium") // easy | medium | hard
-  questionType         String                @default("mcq") // mcq | msq | nat | assertion-reason | match | sequence | case-based
+  difficulty           String                 @default("medium") // easy | medium | hard
+  questionType         String                 @default("mcq") // mcq | msq | nat | assertion-reason | match | sequence | case-based
   // --- Paper classification (Paper I vs Paper II) ---
-  paper                String                @default("I") // I | II
+  paper                String                 @default("I") // I | II
   // Official UGC syllabus unit code (P1-U01 ... P1-U10, P2-U01 ... P2-U10).
   // This is separate from the editorial Topic/Unit hierarchy so existing study
   // content can keep its own naming while papers stay syllabus-complete.
@@ -344,12 +344,12 @@ model Question {
   // questionCode is the human-readable, stable identifier used by the content
   // bank, review queue and audit reports. It never changes when the row is
   // re-imported.
-  questionCode         String?               @unique
-  examName             String?               @default("UGC NET")
+  questionCode         String?                @unique
+  examName             String?                @default("UGC NET")
   subject              String?
   subtopic             String?
   cognitiveSkill       String? // remember | understand | apply | analyse | evaluate | create
-  marks                Int?                  @default(2)
+  marks                Int?                   @default(2)
   batch                String?
   provenance           String?
   // JSON audit record produced by the independent verification harness for
@@ -360,29 +360,29 @@ model Question {
   // --- CBT data foundation (Prompt 4) ---
   // Editorial revision counter; incremented on every repo-mediated change and
   // mirrored as an append-only QuestionRevision snapshot for full history.
-  revision             Int                   @default(1)
+  revision             Int                    @default(1)
   // Bank membership. null = legacy global pool (pre-bank behaviour preserved).
   bankId               String?
-  bank                 QuestionBank?         @relation(fields: [bankId], references: [id], onDelete: SetNull)
+  bank                 QuestionBank?          @relation(fields: [bankId], references: [id], onDelete: SetNull)
   // --- CBT delivery metadata ---
   // The response type is authoritative for CBT scoring; questionType remains
   // the editorial/content classification.
-  responseType         String                @default("single") // single | multiple | numeric
+  responseType         String                 @default("single") // single | multiple | numeric
   correctOptions       String? // JSON array of option ids for multiple-response (MSQ)
   numericAnswer        Float? // Answer key for numeric-answer (NAT) questions
   numericTolerance     Float?
   numericToleranceMode String? // absolute | relative | none
   numericPrecision     Int?
-  presentationType     String                @default("text") // text | passage | table | diagram | code | mathematical | data-interpretation
+  presentationType     String                 @default("text") // text | passage | table | diagram | code | mathematical | data-interpretation
   passage              String?
   codeSnippet          String?
   tableMarkdown        String?
   imageUrl             String?
   gateSection          String? // general-aptitude | engineering-mathematics | computer-science | data-science-ai
   // --- Source classification (CRITICAL for trust) ---
-  sourceType           String                @default("practice") // official_pyq | verified_pyq | practice | mock
+  sourceType           String                 @default("practice") // official_pyq | verified_pyq | practice | mock
   // --- PYQ metadata (only populated for official_pyq / verified_pyq) ---
-  isPYQ                Boolean               @default(false)
+  isPYQ                Boolean                @default(false)
   pyqYear              Int?
   pyqSession           String? // June | December | merged
   pyqShift             String? // Shift 1 | Shift 2 | Shift 3
@@ -394,26 +394,27 @@ model Question {
   sourceUrl            String? // Official URL if available
   sourceReference      String? // Citation / paper reference code
   answerKeyRef         String? // Official answer key reference
-  verified             Boolean               @default(false) // True only after editorial verification
+  verified             Boolean                @default(false) // True only after editorial verification
   verifiedAt           DateTime?
   // --- Verification & dedup fields (PYQ research system) ---
-  verificationStatus   String?               @default("unverified") // officially_verified | cross_verified | expert_verified | unverified | disputed
+  verificationStatus   String?                @default("unverified") // officially_verified | cross_verified | expert_verified | unverified | disputed
   answerConfidence     String? // high | medium | low | disputed
   answerSource         String? // Where the answer was verified from
-  fingerprint          String?               @unique // Normalized question hash for dedup
-  isCurrentSyllabus    Boolean               @default(true) // Maps to current syllabus version
-  syllabusVersion      String?               @default("2024")
+  fingerprint          String?                @unique // Normalized question hash for dedup
+  isCurrentSyllabus    Boolean                @default(true) // Maps to current syllabus version
+  syllabusVersion      String?                @default("2024")
   // --- Educational metadata ---
   learningObjective    String? // What concept this question tests
-  tags                 String                @default("")
-  status               String                @default("published") // draft | review | published | archived
+  tags                 String                 @default("")
+  status               String                 @default("published") // draft | review | published | archived
   mockTests            MockTestQuestion[]
   attempts             Attempt[]
   translations         QuestionTranslation[]
   revisions            QuestionRevision[]
   defectReports        QuestionDefectReport[]
-  createdAt            DateTime              @default(now())
-  updatedAt            DateTime              @updatedAt
+  aiExplanations       AiExplanation[]
+  createdAt            DateTime               @default(now())
+  updatedAt            DateTime               @updatedAt
 
   @@index([sourceType])
   @@index([paper])
@@ -614,8 +615,8 @@ model MockTestAttempt {
 // ---------------------------------------------------------------------------
 
 model ExamAttempt {
-  id                   String    @id @default(cuid())
-  userId               String    @default("demo-user")
+  id                   String          @id @default(cuid())
+  userId               String          @default("demo-user")
   profileCode          String
   profileVersion       String
   profileName          String
@@ -623,39 +624,39 @@ model ExamAttempt {
   subjectName          String?
   candidateName        String
   candidateId          String
-  status               String    @default("in_progress") // in_progress | submitted | abandoned
-  startedAt            DateTime  @default(now())
+  status               String          @default("in_progress") // in_progress | submitted | abandoned
+  startedAt            DateTime        @default(now())
   expiresAt            DateTime
   acknowledgedAt       DateTime?
   submittedAt          DateTime?
   submittedReason      String? // manual | timer_expired
   durationSec          Int
-  paperJson            String    @db.Text
-  responsesJson        String    @default("{}") @db.Text
-  resultJson           String?   @db.Text
+  paperJson            String          @db.Text
+  responsesJson        String          @default("{}") @db.Text
+  resultJson           String?         @db.Text
   currentSectionId     String?
   currentQuestionId    String?
   totalQuestions       Int
-  answeredCount        Int       @default(0)
-  markedCount          Int       @default(0)
-  visitedCount         Int       @default(0)
-  score                Float     @default(0)
-  maxMarks             Float     @default(0)
-  correctCount         Int       @default(0)
-  incorrectCount       Int       @default(0)
-  unansweredCount      Int       @default(0)
-  penalty              Float     @default(0)
+  answeredCount        Int             @default(0)
+  markedCount          Int             @default(0)
+  visitedCount         Int             @default(0)
+  score                Float           @default(0)
+  maxMarks             Float           @default(0)
+  correctCount         Int             @default(0)
+  incorrectCount       Int             @default(0)
+  unansweredCount      Int             @default(0)
+  penalty              Float           @default(0)
   // --- Managed examination linkage (Prompt 14) ---
   // Null for profile-driven attempts. When set, the attempt belongs to an
   // admin-built ExamDefinition; the delivered paper is still frozen into
   // paperJson, and allocationJson records the allocated question ids and
   // versions (question code, revision, fingerprint) at start time.
   examDefinitionId     String?
-  examDefinition      ExamDefinition? @relation(fields: [examDefinitionId], references: [id], onDelete: SetNull)
+  examDefinition       ExamDefinition? @relation(fields: [examDefinitionId], references: [id], onDelete: SetNull)
   // Record of the controlled allocation that produced this attempt:
   // JSON array of { questionId, questionCode, revision, fingerprint,
   // sectionId, marks, instance } captured when the attempt started.
-  allocationJson       String?   @db.Text
+  allocationJson       String?         @db.Text
   // --- CBT data foundation (Prompt 4 / security doc §5.7) ---
   // HMAC-SHA-256 chain over the canonical responsesJson, recomputed on each
   // save and verified before submit. null = row written before the integrity
@@ -663,13 +664,13 @@ model ExamAttempt {
   responsesHash        String?
   // Server-recorded integrity counters (heartbeat discontinuities, tab
   // events) — audit-only, never auto-punitive (security doc §5.9).
-  integrityJson        String?   @db.Text
+  integrityJson        String?         @db.Text
   // Snapshot of accommodations used to compute durationSec (explains timing).
   accommodationApplied Json?
-  lastHeartbeatAt      DateTime  @default(now())
-  lastSavedAt          DateTime  @default(now())
-  createdAt            DateTime  @default(now())
-  updatedAt            DateTime  @updatedAt
+  lastHeartbeatAt      DateTime        @default(now())
+  lastSavedAt          DateTime        @default(now())
+  createdAt            DateTime        @default(now())
+  updatedAt            DateTime        @updatedAt
   // --- Result review flags (Prompt 21 — administration dashboard) ---
   // An examination administrator may flag a submitted result for review
   // (defective question, incident investigation). Flagging NEVER changes the
@@ -734,7 +735,7 @@ model ExamDefinition {
   createdById          String
   createdByEmail       String
   publishedAt          DateTime?
-  archivedAt          DateTime?
+  archivedAt           DateTime?
   createdAt            DateTime  @default(now())
   updatedAt            DateTime  @updatedAt
 
@@ -750,7 +751,7 @@ model ExamDefinition {
 model ExamRegistration {
   id               String         @id @default(cuid())
   examDefinitionId String
-  examDefinition   ExamDefinition  @relation(fields: [examDefinitionId], references: [id], onDelete: Cascade)
+  examDefinition   ExamDefinition @relation(fields: [examDefinitionId], references: [id], onDelete: Cascade)
   userId           String
   registeredAt     DateTime       @default(now())
 
@@ -1168,22 +1169,22 @@ model GenerationCandidate {
 // ---------------------------------------------------------------------------
 
 model QuestionDefectReport {
-  id            String    @id @default(cuid())
-  userId        String
-  questionId    String // live bank row the candidate saw
-  question      Question  @relation(fields: [questionId], references: [id], onDelete: Cascade)
-  questionCode  String? // editorial code if known at report time
-  attemptId     String? // frozen attempt the question was delivered in
-  profileCode   String? // exam/profile or managed start code
-  category      String // wrong_answer | typo | ambiguous | outdated | broken_image | broken_code | other
-  detail        String    @default("")
-  questionText  String    @default("") // snapshot of the text as delivered
-  status        String    @default("open") // open | resolved | dismissed
-  resolution    String?
-  resolvedBy    String?
-  resolvedAt    DateTime?
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
+  id           String    @id @default(cuid())
+  userId       String
+  questionId   String // live bank row the candidate saw
+  question     Question  @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  questionCode String? // editorial code if known at report time
+  attemptId    String? // frozen attempt the question was delivered in
+  profileCode  String? // exam/profile or managed start code
+  category     String // wrong_answer | typo | ambiguous | outdated | broken_image | broken_code | other
+  detail       String    @default("")
+  questionText String    @default("") // snapshot of the text as delivered
+  status       String    @default("open") // open | resolved | dismissed
+  resolution   String?
+  resolvedBy   String?
+  resolvedAt   DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
 
   @@unique([userId, questionId, attemptId])
   @@index([status, createdAt])
@@ -1202,19 +1203,19 @@ model QuestionDefectReport {
 // ---------------------------------------------------------------------------
 
 model SecurityAuditLog {
-  id          String   @id @default(cuid())
-  createdAt   DateTime @default(now())
-  category    String // auth | authorization | session | csrf | abuse | integrity | admin | exams
-  action      String // e.g. auth.login, auth.login.failed, authorization.denied, csrf.rejected, rate_limit.tripped, attempt.submit
-  outcome     String   @default("allowed") // allowed | denied | error
-  severity    String   @default("info") // info | warning | critical
-  actorId     String   @default("anonymous") // User.id, 'anonymous' or 'demo-user'
-  actorRole   String   @default("unauthenticated") // normalized platform role at event time
-  targetKind  String? // examAttempt | examDefinition | user | qbankQuestion | route
-  targetId    String?
-  ipHash      String? // salted HMAC of client IP — never the raw address
-  userAgent   String?
-  metadata    Json? // small structured context; no secrets, no bodies
+  id         String   @id @default(cuid())
+  createdAt  DateTime @default(now())
+  category   String // auth | authorization | session | csrf | abuse | integrity | admin | exams
+  action     String // e.g. auth.login, auth.login.failed, authorization.denied, csrf.rejected, rate_limit.tripped, attempt.submit
+  outcome    String   @default("allowed") // allowed | denied | error
+  severity   String   @default("info") // info | warning | critical
+  actorId    String   @default("anonymous") // User.id, 'anonymous' or 'demo-user'
+  actorRole  String   @default("unauthenticated") // normalized platform role at event time
+  targetKind String? // examAttempt | examDefinition | user | qbankQuestion | route
+  targetId   String?
+  ipHash     String? // salted HMAC of client IP — never the raw address
+  userAgent  String?
+  metadata   Json? // small structured context; no secrets, no bodies
 
   @@index([createdAt])
   @@index([actorId, createdAt])
@@ -1241,9 +1242,9 @@ model SecurityAuditLog {
 // ---------------------------------------------------------------------------
 
 model CbtJob {
-  id          String   @id @default(cuid())
+  id          String    @id @default(cuid())
   type        String // result_backfill | expiry_sweep
-  status      String   @default("queued") // queued | running | succeeded | dead
+  status      String    @default("queued") // queued | running | succeeded | dead
   payloadJson String    @db.Text // JSON object typed per job type
   attempts    Int       @default(0)
   maxAttempts Int       @default(5)
@@ -1259,4 +1260,119 @@ model CbtJob {
   @@index([status, nextRunAt])
   // Type-scoped operational queries (queue depth per type, backoff audits).
   @@index([type, status])
+}
+
+// ---------------------------------------------------------------------------
+// Adaptive practice engine (Prompt 25 — AI-assisted intelligent practice)
+//
+// Practice sessions are FORMATIVE only: they never touch ExamAttempt rows,
+// never modify official examination scoring and never alter question-bank
+// content. Each session is a block-adaptive question walk: the engine serves
+// a block of questions at a difficulty the candidate's history justifies,
+// grades each item immediately (practice feedback, not official marking) and
+// re-targets the next block from the running accuracy.
+//
+// Identity is the same candidate id every other candidate-facing CBT surface
+// uses (src/lib/cbt/candidate.ts) — the engine deliberately introduces no
+// separate student identity system.
+// ---------------------------------------------------------------------------
+
+model PracticeSession {
+  id            String    @id @default(cuid())
+  userId        String
+  status        String    @default("active") // active | completed | abandoned
+  origin        String    @default("recommended") // recommended | weak_topics | gaps | overdue_revision | manual
+  family        String? // UGC_NET | GATE — scoping hint for question selection
+  // Engine snapshot frozen at start: recommendation, target topics,
+  // difficulty ladder, focus rationale. Read-only after creation.
+  focusJson     String?   @db.Text
+  // Frozen delivery plan: served blocks with question ids, difficulty and
+  // per-block selection rationale. Answer keys are NEVER stored here.
+  setJson       String    @db.Text
+  // Per-item outcome records written as the candidate answers.
+  resultsJson   String    @default("[]") @db.Text
+  // Summary object written at finish (accuracy, per-topic outcomes, SM-2
+  // updates applied). Present only on completed sessions.
+  summaryJson   String?   @db.Text
+  itemCount     Int       @default(0)
+  answeredCount Int       @default(0)
+  correctCount  Int       @default(0)
+  durationSec   Int       @default(0)
+  startedAt     DateTime  @default(now())
+  lastSavedAt   DateTime  @default(now())
+  completedAt   DateTime?
+
+  @@index([userId, status])
+  @@index([userId, startedAt])
+}
+
+// ---------------------------------------------------------------------------
+// Spaced revision schedule (Prompt 25)
+//
+// One row per candidate per topic key (normalized topic label). A Leitner /
+// SM-2 style scheduler decides when the topic should next be revisited:
+// answering practice questions on a topic grades the review quality (0-5),
+// which moves easiness/interval and the due date. Topics left unreviewed past
+// dueAt surface as overdue in the practice insights.
+// ---------------------------------------------------------------------------
+
+model RevisionSchedule {
+  id             String    @id @default(cuid())
+  userId         String
+  topicKey       String // normalized topic label — stability across renames
+  topicName      String // display label captured at last update
+  family         String?
+  easiness       Float     @default(2.5)
+  intervalDays   Int       @default(0)
+  repetitions    Int       @default(0)
+  dueAt          DateTime  @default(now())
+  lastReviewedAt DateTime?
+  reviewCount    Int       @default(0)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@unique([userId, topicKey])
+  @@index([userId, dueAt])
+}
+
+// ---------------------------------------------------------------------------
+// AI-assisted explanations (Prompt 25)
+//
+// One row per question, generated lazily when a candidate asks for an
+// AI-assisted explanation of a RELEASED question (a practice item they have
+// just answered, or a question in a released attempt's review). Generation is
+// template-based by default (deterministic synthesis from the verified bank
+// row — it cannot contradict the verified answer key because the key is an
+// input, not an output) with an optional LLM provider enabled via
+// PRACTICE_LLM_ENDPOINT; both paths are labelled identically in the API.
+//
+// Safeguards the row enforces:
+//   - the generator can NEVER write to Question (verified answer keys,
+//     provenance and content are read-only inputs);
+//   - provenance fields are copied verbatim from the question row — the
+//     explanation layer never invents PYQ provenance;
+//   - status is 'unreviewed' on creation; a candidate flag flips it to
+//     'flagged' and files a QuestionDefectReport for the human review queue;
+//     an admin can approve (back to 'approved') or keep it flagged.
+// ---------------------------------------------------------------------------
+
+model AiExplanation {
+  id              String    @id @default(cuid())
+  questionId      String
+  question        Question  @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  generator       String    @default("template") // template | llm
+  explanationText String    @db.Text
+  // Verbatim provenance snapshot copied from the question row at generation
+  // time (sourceType / source / pyq fields). Display-only; never rewritten.
+  provenanceJson  String?   @db.Text
+  status          String    @default("unreviewed") // unreviewed | approved | flagged
+  flaggedReason   String?
+  flaggedBy       String?
+  reviewedBy      String?
+  reviewedAt      DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@unique([questionId])
+  @@index([status, createdAt])
 }

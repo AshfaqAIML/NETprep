@@ -40,6 +40,7 @@ import {
 import { useAppStore } from '@/lib/store'
 import { api } from '@/lib/api'
 import { ProgressRing } from '@/components/shared/progress-ring'
+import { AdaptiveInsightsPanel } from '@/components/shared/adaptive-insights-panel'
 import { Breadcrumbs } from '@/components/shared/states'
 import { cn } from '@/lib/utils'
 
@@ -374,6 +375,9 @@ export function DashboardView() {
               </div>
             </CardContent>
           </Card>
+
+          {/* Smart practice */}
+          <AdaptiveInsightsPanel />
         </div>
       </div>
     </div>

@@ -14,6 +14,7 @@ export type ViewKey =
   | 'cheat-sheet-reader'
   | 'books'
   | 'practice'
+  | 'adaptive-practice'
   | 'practice-tests'
   | 'pyqs'
   | 'mock-tests'

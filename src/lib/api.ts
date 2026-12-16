@@ -1,6 +1,11 @@
 /** Simple typed fetch helpers for the API routes */
 import type { ViewKey } from '@/lib/store'
 import type {
+  AdaptiveAiExplanation,
+  AdaptiveAnswerFeedback,
+  AdaptiveInsightsResponse,
+  AdaptivePracticeSessionState,
+  AdaptiveSessionSummary,
   CbtAttemptPayload,
   CbtSaveResponse,
   CbtCatalogueResponse,
@@ -215,6 +220,73 @@ export const api = {
   // Candidate dashboard and examination history (Prompt 15)
   examDashboard: () =>
     fetchJson<CbtCandidateDashboardResponse>('/api/exams/dashboard'),
+
+  // ----- Adaptive practice engine (Prompt 25) -----
+
+  adaptiveInsights: () => fetchJson<AdaptiveInsightsResponse>('/api/practice/insights'),
+
+  startAdaptivePractice: (payload?: {
+    focus?: 'recommended' | 'weak_topics' | 'gaps' | 'overdue_revision' | 'manual'
+    family?: string | null
+    size?: number
+    topicKeys?: string[]
+  }) =>
+    fetchJson<{ session: AdaptivePracticeSessionState }>('/api/practice/sessions', {
+      method: 'POST',
+      body: JSON.stringify(payload ?? {}),
+    }),
+
+  adaptivePracticeSession: (sessionId: string) =>
+    fetchJson<{ session: AdaptivePracticeSessionState }>(
+      `/api/practice/sessions/${encodeURIComponent(sessionId)}`,
+    ),
+
+  answerAdaptivePractice: (
+    sessionId: string,
+    payload: {
+      questionId: string
+      response: {
+        selectedOptionId?: string
+        selectedOptionIds?: string[]
+        numericValue?: string | number
+      }
+      timeSpentSec?: number
+    },
+  ) =>
+    fetchJson<{ session: AdaptivePracticeSessionState; feedback: AdaptiveAnswerFeedback }>(
+      `/api/practice/sessions/${encodeURIComponent(sessionId)}/answer`,
+      {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      },
+    ),
+
+  nextAdaptiveBlock: (sessionId: string) =>
+    fetchJson<{ session: AdaptivePracticeSessionState }>(
+      `/api/practice/sessions/${encodeURIComponent(sessionId)}/next`,
+      { method: 'POST', body: JSON.stringify({}) },
+    ),
+
+  finishAdaptivePractice: (sessionId: string, abandon = false) =>
+    fetchJson<{
+      session: AdaptivePracticeSessionState
+      summary: AdaptiveSessionSummary
+    }>(
+      `/api/practice/sessions/${encodeURIComponent(sessionId)}/finish`,
+      { method: 'POST', body: JSON.stringify({ abandon }) },
+    ),
+
+  aiExplanation: (questionId: string) =>
+    fetchJson<{ explanation: AdaptiveAiExplanation }>(
+      `/api/practice/explanations/${encodeURIComponent(questionId)}`,
+    ),
+
+  flagAiExplanation: (questionId: string, reason?: string) =>
+    fetchJson<{ flagged: boolean }>(
+      `/api/practice/explanations/${encodeURIComponent(questionId)}/flag`,
+      { method: 'POST', body: JSON.stringify({ reason: reason ?? null }) },
+    ),
+
   examHistory: (params?: { limit?: number; offset?: number }) => {
     const qs = new URLSearchParams()
     if (params?.limit) qs.set('limit', String(params.limit))

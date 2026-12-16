@@ -1157,3 +1157,263 @@ export interface CbtDefectReportRequest {
     | 'other'
   detail?: string
 }
+// ---------------------------------------------------------------------------
+// Adaptive practice engine (Prompt 25 — AI-assisted intelligent practice)
+// ---------------------------------------------------------------------------
+
+/** Formative difficulty ladder used by practice sets. */
+export type AdaptiveDifficulty = 'easy' | 'medium' | 'hard'
+
+export type AdaptiveProficiencyLevel =
+  | 'beginner'
+  | 'developing'
+  | 'proficient'
+  | 'strong'
+
+/** How the candidate's outcome on one practice item grades the spaced schedule. */
+export type AdaptiveReviewQuality = 0 | 1 | 2 | 3 | 4 | 5
+
+/**
+ * One unified practice event. The engine folds three sources into this
+ * shape: released CBT result snapshots (read-only), legacy NETPrep practice
+ * attempts, and adaptive PracticeSession items.
+ */
+export interface AdaptivePracticeEvent {
+  topicKey: string
+  topicName: string
+  family: string | null
+  unitName: string | null
+  syllabusUnit: string | null
+  difficulty: string | null
+  responseType: string | null
+  outcome: 'correct' | 'partial' | 'incorrect' | 'unanswered'
+  timeSpentSec: number
+  occurredAt: string
+  source: 'cbt' | 'legacy' | 'practice'
+}
+
+export interface AdaptiveTopicProficiency {
+  topicKey: string
+  topicName: string
+  family: string | null
+  unitName: string | null
+  syllabusUnit: string | null
+  /** Total delivered questions across all sources. */
+  questions: number
+  correct: number
+  partial: number
+  incorrect: number
+  unanswered: number
+  /** Answered-side accuracy, percent (partial counts half). */
+  accuracy: number | null
+  /** 0-100 weighted mastery signal (accuracy, recency, difficulty, speed). */
+  proficiency: number | null
+  level: AdaptiveProficiencyLevel | null
+  avgTimeSec: number | null
+  /** Times the same topic was answered incorrectly. */
+  incorrectCount: number
+  lastPracticedAt: string | null
+  /** Number of distinct questions seen (not rows). */
+  distinctQuestions: number
+}
+
+export type AdaptiveGapKind =
+  | 'low-accuracy'
+  | 'slow-unstable'
+  | 'misconception'
+  | 'unattempted'
+  | 'stale'
+
+export interface AdaptiveGap {
+  kind: AdaptiveGapKind
+  topicKey: string
+  topicName: string
+  /** 1 (watch) .. 3 (urgent) */
+  severity: number
+  detail: string
+}
+
+export interface AdaptiveScheduleEntry {
+  topicKey: string
+  topicName: string
+  family: string | null
+  intervalDays: number
+  repetitions: number
+  dueAt: string
+  /** Days overdue (positive), or days until due (negative). */
+  overdueDays: number
+  status: 'due' | 'overdue' | 'upcoming'
+  lastReviewedAt: string | null
+}
+
+export interface AdaptiveWeakTopic {
+  topicKey: string
+  topicName: string
+  accuracy: number | null
+  proficiency: number | null
+  questions: number
+  reason: string
+}
+
+export type AdaptiveSessionFocus =
+  | 'recommended'
+  | 'weak_topics'
+  | 'gaps'
+  | 'overdue_revision'
+  | 'manual'
+
+export interface AdaptiveNextSessionRecommendation {
+  focus: AdaptiveSessionFocus
+  topics: Array<{
+    topicKey: string
+    topicName: string
+    reason: string
+  }>
+  targetDifficulty: AdaptiveDifficulty
+  size: number
+  estimatedMin: number
+  rationale: string
+  /** True when insufficient history exists to personalize anything. */
+  coldStart: boolean
+}
+
+export interface AdaptivePracticeTrendPoint {
+  sessionId: string
+  origin: string
+  completedAt: string
+  accuracy: number
+  items: number
+  targetDifficulty: AdaptiveDifficulty
+}
+
+export interface AdaptiveInsightsResponse {
+  generatedAt: string
+  summary: {
+    totalQuestions: number
+    sessions: number
+    avgAccuracy: number | null
+    topicsTracked: number
+    /** Topics currently due or overdue for spaced revision. */
+    revisionsDue: number
+  }
+  proficiency: AdaptiveTopicProficiency[]
+  weakTopics: AdaptiveWeakTopic[]
+  gaps: AdaptiveGap[]
+  schedule: AdaptiveScheduleEntry[]
+  recommendation: AdaptiveNextSessionRecommendation
+  trend: AdaptivePracticeTrendPoint[]
+  safeguards: {
+    practiceNote: string
+    explanationNote: string
+  }
+}
+
+/** One served practice block. Answer keys are never part of any payload. */
+export interface AdaptiveBlock {
+  index: number
+  difficulty: AdaptiveDifficulty
+  questionIds: string[]
+  /** Recorded when the block was served, for recency weighting. */
+  servedAt: string
+  rationale: string
+}
+
+/** Question payload for the practice runner (answer key stripped). */
+export interface AdaptivePracticeItem {
+  questionId: string
+  questionCode: string | null
+  responseType: 'single' | 'multiple' | 'numeric'
+  presentationType: string
+  difficulty: string
+  topicKey: string
+  topicName: string
+  unitName: string | null
+  syllabusUnitName: string | null
+  family: string | null
+  marks: number
+  questionText: string
+  passage: string | null
+  codeSnippet: string | null
+  tableMarkdown: string | null
+  imageUrl: string | null
+  options: Array<{ id: string; text: string }>
+  sourceType: string | null
+  isPYQ: boolean
+  pyqLabel: string | null
+  /** True when the engine re-selected a previously missed question. */
+  retry: boolean
+}
+
+export interface AdaptiveAnswerFeedback {
+  questionId: string
+  outcome: 'correct' | 'partial' | 'incorrect'
+  /** Verified key, revealed only after the answer is committed. */
+  correctAnswerDisplay: string
+  editorialExplanation: string
+  marksAwarded: number
+  /** Practice feedback is formative; official marking is never implied. */
+  note: string
+}
+
+/** AI-assisted explanation, always explicitly labelled at the API boundary. */
+export interface AdaptiveAiExplanation {
+  questionId: string
+  explanationText: string
+  origin: 'template' | 'llm'
+  generatedAt: string
+  reviewStatus: 'unreviewed' | 'approved' | 'flagged'
+  provenance: {
+    sourceType: string | null
+    source: string | null
+    sourceUrl: string | null
+    answerKeyRef: string | null
+    isPYQ: boolean
+    pyqLabel: string | null
+  }
+  disclaimer: string
+}
+
+export interface AdaptivePracticeSessionState {
+  sessionId: string
+  status: 'active' | 'completed' | 'abandoned'
+  origin: string
+  family: string | null
+  focus: {
+    topics: Array<{ topicKey: string; topicName: string; reason: string }>
+    targetDifficulty: AdaptiveDifficulty
+    rationale: string
+  }
+  blocks: Array<{
+    index: number
+    difficulty: AdaptiveDifficulty
+    served: boolean
+    rationale: string
+    itemCount: number
+  }>
+  currentBlock: AdaptiveBlock | null
+  items: AdaptivePracticeItem[]
+  answeredCount: number
+  itemCount: number
+  progress: { blockIndex: number; inBlock: number; blockAnswered: number }
+}
+
+export interface AdaptiveSessionSummary {
+  sessionId: string
+  answeredCount: number
+  correctCount: number
+  partialCount: number
+  incorrectCount: number
+  accuracy: number
+  durationSec: number
+  perTopic: Array<{
+    topicKey: string
+    topicName: string
+    answered: number
+    correct: number
+    accuracy: number
+    reviewQuality: number
+    nextDueAt: string
+    intervalDays: number
+  }>
+  difficultyWalk: Array<{ blockIndex: number; difficulty: string; accuracy: number }>
+}

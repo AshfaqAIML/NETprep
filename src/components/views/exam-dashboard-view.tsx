@@ -45,6 +45,7 @@ import { useAppStore } from '@/lib/store'
 import { api } from '@/lib/api'
 import { cn } from '@/lib/utils'
 import { Breadcrumbs } from '@/components/shared/states'
+import { AdaptiveInsightsPanel } from '@/components/shared/adaptive-insights-panel'
 import {
   storeCbtOrigin,
   storeCbtRoute,
@@ -1250,6 +1251,11 @@ export function ExamDashboardView() {
           </EmptyNote>
         )}
       </section>
+
+      {/* Smart practice */}
+      <div className="mt-10">
+        <AdaptiveInsightsPanel />
+      </div>
 
       {/* Examination history */}
       <section className="mt-10" aria-labelledby="history-heading">

@@ -2648,3 +2648,33 @@ hosting project env vars, `prisma migrate deploy` against the
 production database, cron registration, one manual browser journey on
 the production URL — are checklist items in PRODUCTION-DEPLOYMENT.md
 §11, per the spec's rule against claiming unverified readiness.
+
+### 2026-12-16 — Prompt 25: AI-assisted adaptive practice engine
+
+- Delivered the full adaptive practice module: Prisma migration
+  `20261216044413_adaptive_practice_engine` (PracticeSession,
+  RevisionSchedule, AiExplanation), the pure engine (proficiency with
+  difficulty/recency/speed weighting, five conceptual-gap kinds, SM-2
+  spaced revision, recommendation stack, block planning/adaptation),
+  formative grading for MCQ/MSQ/NAT, the read-model insights assembly over
+  release-gated CBT snapshots + legacy attempts + practice sessions, the
+  session lifecycle with legacy-Attempt mirroring and planner StudySession
+  writes, and the AI-assisted explanation service with all six Prompt-25
+  safeguards enforced and verified.
+- Eight `/api/practice/*` routes under the Prompt-19 guard layer; new
+  "Smart Practice" view + compact AdaptiveInsightsPanel embedded in both
+  existing dashboards; api client, store, header nav and shell wiring.
+- Verification: 27/27 pure-engine unit tests, 74/74 end-to-end harness
+  checks (fixtures fully self-contained and cleaned), src/ type-clean,
+  production build compiles, eslint clean.
+- Environment note (this session): the main-session tool bridge died
+  mid-prompt (shell and file tools refused); all work continued through
+  delegated subagents without interrupting the delivery. The dev preview
+  server was restarted safely with a detached-spawn launcher
+  (/tmp/start-netprep-dev.cjs, pattern: child_process.spawn detached +
+  unref + .env + pinned DATABASE_URL=postgresql://postgres:postgres@
+  127.0.0.1:5433/netprep_test) after the new migration so the running
+  Prisma client matches the schema; the previously running server predated
+  the migration and served 500s on the new routes until restarted. The
+  same-origin unit test remains environment-dependent (APP_ORIGIN not
+  exported in the sandbox shell) — pre-existing, untouched by this module.
