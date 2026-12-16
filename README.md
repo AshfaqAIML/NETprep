@@ -407,7 +407,7 @@ Every stage is idempotent and leaves an audit trail; every published question ca
 | Study platform | **Live in production** — subjects, notes, books, practice, PYQs, mock tests, planner, dashboard |
 | CBT examination system | **Complete** — all 26 build stages delivered, verified and deployed; reports [16–38](docs/cbt/16-cbt-data-foundation.md) document every stage |
 | Question banks | **764 UGC NET · 120 GATE CS · 98 GATE DA** questions published with verification evidence; expansion pipeline ready for growth |
-| GATE CS & IT course | **9 of 11 subjects complete** (70 documents, 60 of 71 official syllabus topics); in production: Databases (subject 10) and Operating Systems (subject 09) |
+| GATE CS & IT course | **10 of 11 subjects complete** (80 documents, 65 of 71 official syllabus topics); in production: Operating Systems (subject 09) - the last subject |
 | Annual maintenance | The yearly exam-update cycle is operational — see [report 38](docs/cbt/38-annual-maintenance.md) |
 
 ---

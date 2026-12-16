@@ -28,7 +28,7 @@ This page is the course's table of contents — every link below reaches a lesso
 | 07 | [Theory of Computation](07-Theory-of-Computation/README.md) | The Chomsky hierarchy as machines: regular languages and finite automata, context-free languages and pushdown automata, Turing machines, decidability and reducibility. | ✅ Complete | 4 chapters |
 | 08 | [Compiler Design](08-Compiler-Design/README.md) | From source code to machine code: lexical analysis, LL and LR parsing, syntax-directed translation, intermediate code, optimisation, data-flow analysis and runtime environments. | ✅ Complete | 6 chapters |
 | 09 | [Operating Systems](09-Operating-Systems/README.md) | Processes, threads and CPU scheduling, synchronisation and the classic concurrency problems, deadlocks, paging and virtual memory, file systems and I/O management. | 🔜 In preparation | planned |
-| 10 | [Databases](10-Databases/README.md) | The ER and relational models, relational algebra and calculus, SQL, integrity constraints and normalisation, indexing with B+ trees, transactions and concurrency control. | 🔜 In preparation | planned |
+| 10 | [Databases](10-Databases/README.md) | The ER model and its translation to tables, the relational model with algebra, calculus and SQL, integrity constraints and the normal-form ladder, file organisation with B and B+ tree indexing, and transactions with concurrency control and log-based recovery. | ✅ Complete | 5 chapters |
 | 11 | [Computer Networks](11-Computer-Networks/README.md) | Layering and the OSI/TCP-IP stacks, switching and performance metrics, the data link layer (framing, error detection, sliding windows, MAC, Ethernet, switches), the network layer (IPv4/IPv6 addressing, subnetting, routing algorithms and protocols), and the transport and application layers (UDP, TCP, DNS, HTTP, email, sockets). | ✅ Complete | 7 chapters |
 
 ## Complete chapter index
@@ -141,13 +141,15 @@ This page is the course's table of contents — every link below reaches a lesso
 - Memory hierarchy, paging, segmentation and virtual memory; file systems
 - CPU scheduling; I/O and device management
 
-### 🔜 10 · [Databases](10-Databases/README.md) — in preparation
+### ✅ 10 · [Databases](10-Databases/README.md) — 5 chapters, complete
 
-- ER model
-- Relational model: relational algebra and calculus
-- SQL
-- Integrity constraints and normal forms; file organisation, indexing and B+ trees
-- Transactions and concurrency control; failure models and recovery
+| # | Chapter | What it teaches | Read |
+| --- | --- | --- | --- |
+| 1 | **The ER Model** | The key ladder (superkey, candidate, primary, alternate, foreign); attribute types and their translation taxes; cardinality, participation and the M:N verdict; weak entities with identifying relationships; and the five translation rules with the 4-table counting anchor. | [Markdown](10-Databases/ch01-the-er-model.md) · [PDF](10-Databases/ch01-the-er-model.pdf) |
+| 2 | **The Relational Model: Algebra, Calculus and SQL** | Relations and constraints on a fixed five-student sample; the eight algebra operators with executed results; the division that answers "for ALL"; tuple calculus readings; the SELECT pipeline, GROUP BY/HAVING and NULL-aware aggregation; and the nested-query NULL trap. | [Markdown](10-Databases/ch02-relational-algebra-calculus-and-sql.md) · [PDF](10-Databases/ch02-relational-algebra-calculus-and-sql.pdf) |
+| 3 | **Integrity Constraints and Normalisation** | The four declared constraints and foreign-key actions; Armstrong's axioms with the closure engine; candidate-key hunting (the three-key standing example); the 1NF-BCNF ladder with partial and transitive anchors; and lossless/dependency-preserving decomposition with the BCNF sacrifice. | [Markdown](10-Databases/ch03-integrity-constraints-and-normalisation.md) · [PDF](10-Databases/ch03-integrity-constraints-and-normalisation.pdf) |
+| 4 | **File Organisation, Indexing and B+ Trees** | Blocking factors and heap-versus-sorted scan costs; the index adjective grid; multilevel fanout ladders; a complete order-3 B+ tree insert simulation for keys 1-7 with every split shown; and the B-versus-B+ comparison. | [Markdown](10-Databases/ch04-file-organisation-indexing-and-b-trees.md) · [PDF](10-Databases/ch04-file-organisation-indexing-and-b-trees.pdf) |
+| 5 | **Transactions, Concurrency and Recovery** | ACID and the state machine; conflict pairs and precedence-graph serializability (two standing schedules classified); the recoverability axis; two-phase locking with strictness and wait-die/wound-wait; and log-based recovery with the checkpoint's undo/redo lists. | [Markdown](10-Databases/ch05-transactions-concurrency-and-recovery.md) · [PDF](10-Databases/ch05-transactions-concurrency-and-recovery.pdf) |
 
 ### ✅ 11 · [Computer Networks](11-Computer-Networks/README.md) — 7 chapters, complete
 
@@ -169,8 +171,8 @@ This page is the course's table of contents — every link below reaches a lesso
 
 ## Progress
 
-- **9 of 11 subjects complete** — 60 of 71 official topic rows covered, 49 chapters and 70 documents published so far.
-- Next in production: **Databases** (subject 10) and **Operating Systems** (subject 09), in production now.
+- **10 of 11 subjects complete** — 65 of 71 official topic rows covered, 54 chapters and 80 documents published so far.
+- Next in production: **Operating Systems** (subject 09) — the last subject.
 
 ## How each chapter works
 
