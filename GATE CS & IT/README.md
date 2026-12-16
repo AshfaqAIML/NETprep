@@ -29,7 +29,7 @@ This page is the course's table of contents — every link below reaches a lesso
 | 08 | [Compiler Design](08-Compiler-Design/README.md) | From source code to machine code: lexical analysis, LL and LR parsing, syntax-directed translation, intermediate code, optimisation, data-flow analysis and runtime environments. | ✅ Complete | 6 chapters |
 | 09 | [Operating Systems](09-Operating-Systems/README.md) | Processes, threads and CPU scheduling, synchronisation and the classic concurrency problems, deadlocks, paging and virtual memory, file systems and I/O management. | 🔜 In preparation | planned |
 | 10 | [Databases](10-Databases/README.md) | The ER and relational models, relational algebra and calculus, SQL, integrity constraints and normalisation, indexing with B+ trees, transactions and concurrency control. | 🔜 In preparation | planned |
-| 11 | [Computer Networks](11-Computer-Networks/README.md) | Layering and the OSI/TCP-IP stacks, the data link layer (framing, error detection, MAC, Ethernet), the network layer with routing, transport with UDP and TCP, and the application protocols. | 🔜 In preparation | planned |
+| 11 | [Computer Networks](11-Computer-Networks/README.md) | Layering and the OSI/TCP-IP stacks, switching and performance metrics, the data link layer (framing, error detection, sliding windows, MAC, Ethernet, switches), the network layer (IPv4/IPv6 addressing, subnetting, routing algorithms and protocols), and the transport and application layers (UDP, TCP, DNS, HTTP, email, sockets). | ✅ Complete | 7 chapters |
 
 ## Complete chapter index
 
@@ -149,13 +149,17 @@ This page is the course's table of contents — every link below reaches a lesso
 - Integrity constraints and normal forms; file organisation, indexing and B+ trees
 - Transactions and concurrency control; failure models and recovery
 
-### 🔜 11 · [Computer Networks](11-Computer-Networks/README.md) — in preparation
+### ✅ 11 · [Computer Networks](11-Computer-Networks/README.md) — 7 chapters, complete
 
-- Concept of layering; OSI and TCP/IP protocol stacks
-- Data link layer: framing and sliding-window protocols, error detection and correction, MAC (CSMA/CD, CSMA/CA), Ethernet, switches
-- Network layer: IPv4 and IPv6 addressing, subnetting, routing algorithms and protocols (distance vector, link state)
-- Transport layer: UDP and TCP, flow control and congestion control
-- Application layer: DNS, HTTP, SMTP, FTP and email; basics of socket programming
+| # | Chapter | What it teaches | Read |
+| --- | --- | --- | --- |
+| 1 | **Layering and the Protocol Stacks** | Services, interfaces and protocols; the OSI seven layers each with one job; the TCP/IP stack and the hourglass; encapsulation with its address pairs and overhead arithmetic. | [Markdown](11-Computer-Networks/ch01-layering-and-the-protocol-stacks.md) · [PDF](11-Computer-Networks/ch01-layering-and-the-protocol-stacks.pdf) |
+| 2 | **Switching and Performance Metrics** | Circuit, datagram and virtual-circuit switching; the four delays with transmission and propagation traced; the store-and-forward law (k + N - 1) x L/R; bandwidth-delay product and payload efficiency. | [Markdown](11-Computer-Networks/ch02-switching-and-performance-metrics.md) · [PDF](11-Computer-Networks/ch02-switching-and-performance-metrics.pdf) |
+| 3 | **Framing, Error Detection and Sliding Windows** | Byte and bit stuffing; parity, 2D parity, the Internet checksum and the CRC division; the Hamming (7,4) encode-and-correct round trip; stop-and-wait, Go-Back-N and Selective Repeat with U = W/(1+2a). | [Markdown](11-Computer-Networks/ch03-framing-error-detection-and-sliding-windows.md) · [PDF](11-Computer-Networks/ch03-framing-error-detection-and-sliding-windows.pdf) |
+| 4 | **Medium Access Control and Ethernet** | Pure and slotted ALOHA ceilings; CSMA persistence flavours; CSMA/CD minimum frames, slot time and binary exponential backoff; CSMA/CA with interframe spaces and RTS/CTS; switches, learning tables, domains and VLANs. | [Markdown](11-Computer-Networks/ch04-medium-access-control-and-ethernet.md) · [PDF](11-Computer-Networks/ch04-medium-access-control-and-ethernet.pdf) |
+| 5 | **IPv4 and IPv6 Addressing** | Address classes and the -2 rule; equal subnetting and VLSM allocation; longest prefix match and route aggregation; fragmentation traced to the byte; NAT tables; IPv6 compression and the 40-byte header. | [Markdown](11-Computer-Networks/ch05-ipv4-and-ipv6-addressing.md) · [PDF](11-Computer-Networks/ch05-ipv4-and-ipv6-addressing.pdf) |
+| 6 | **Routing: Algorithms and Protocols** | Link state with a full Dijkstra trace; distance vector with round-by-round Bellman-Ford; count-to-infinity with split horizon and poison reverse; RIP, OSPF and BGP identities; hierarchy and default routes. | [Markdown](11-Computer-Networks/ch06-routing-algorithms-and-protocols.md) · [PDF](11-Computer-Networks/ch06-routing-algorithms-and-protocols.pdf) |
+| 7 | **Transport and Application Layers** | UDP and the port world; TCP's three-way handshake and byte arithmetic; flow control (window/RTT) and congestion control (slow start, AIMD, Reno traces); the socket API; DNS, HTTP page-timing arithmetic and email with MIME. | [Markdown](11-Computer-Networks/ch07-transport-and-application-layers.md) · [PDF](11-Computer-Networks/ch07-transport-and-application-layers.pdf) |
 
 ## Recommended study paths
 
@@ -165,8 +169,8 @@ This page is the course's table of contents — every link below reaches a lesso
 
 ## Progress
 
-- **8 of 11 subjects complete** — 53 of 71 official topic rows covered, 42 chapters and 50 documents published so far.
-- Next in production: **Operating Systems** (subject 09), then the remaining subjects in syllabus order.
+- **9 of 11 subjects complete** — 60 of 71 official topic rows covered, 49 chapters and 70 documents published so far.
+- Next in production: **Databases** (subject 10) and **Operating Systems** (subject 09), in production now.
 
 ## How each chapter works
 
