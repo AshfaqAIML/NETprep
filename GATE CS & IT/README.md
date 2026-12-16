@@ -26,7 +26,7 @@ This page is the course's table of contents — every link below reaches a lesso
 | 05 | [Programming and Data Structures](05-Programming-and-Data-Structures/README.md) | C programming from first principles through functions, recursion, pointers and memory, then the classic structures: stacks, queues, linked lists, trees, BSTs, binary heaps and graphs - with six companion practice volumes. | ✅ Complete | 8 chapters + 6 companions |
 | 06 | [Algorithms](06-Algorithms/README.md) | Complexity analysis, searching, sorting and hashing, the design techniques (greedy, divide-and-conquer, dynamic programming) and the graph algorithms: traversals, shortest paths, MST and topological sort. | ✅ Complete | 6 chapters |
 | 07 | [Theory of Computation](07-Theory-of-Computation/README.md) | The Chomsky hierarchy as machines: regular languages and finite automata, context-free languages and pushdown automata, Turing machines, decidability and reducibility. | ✅ Complete | 4 chapters |
-| 08 | [Compiler Design](08-Compiler-Design/README.md) | From source code to machine code: lexical analysis, LL and LR parsing, syntax-directed translation, intermediate code, optimisation, data-flow analysis and runtime environments. | 🔜 In preparation | planned |
+| 08 | [Compiler Design](08-Compiler-Design/README.md) | From source code to machine code: lexical analysis, LL and LR parsing, syntax-directed translation, intermediate code, optimisation, data-flow analysis and runtime environments. | ✅ Complete | 6 chapters |
 | 09 | [Operating Systems](09-Operating-Systems/README.md) | Processes, threads and CPU scheduling, synchronisation and the classic concurrency problems, deadlocks, paging and virtual memory, file systems and I/O management. | 🔜 In preparation | planned |
 | 10 | [Databases](10-Databases/README.md) | The ER and relational models, relational algebra and calculus, SQL, integrity constraints and normalisation, indexing with B+ trees, transactions and concurrency control. | 🔜 In preparation | planned |
 | 11 | [Computer Networks](11-Computer-Networks/README.md) | Layering and the OSI/TCP-IP stacks, the data link layer (framing, error detection, MAC, Ethernet), the network layer with routing, transport with UDP and TCP, and the application protocols. | 🔜 In preparation | planned |
@@ -122,12 +122,16 @@ This page is the course's table of contents — every link below reaches a lesso
 | 3 | **Regular and Context-Free Languages: the Pumping Lemma** | The class zoo with its standard witnesses, closure and decision properties with the product construction and the CFL intersection counterexample, both pumping lemmas proved on the canonical strings, and Myhill-Nerode distinguishability. | [Markdown](07-Theory-of-Computation/ch03-regular-and-context-free-languages.md) · [PDF](07-Theory-of-Computation/ch03-regular-and-context-free-languages.pdf) |
 | 4 | **Turing Machines and Undecidability** | The 7-tuple and the a^n b^n machine traced configuration by configuration, deciders versus recognisers, the countability argument and the diagonal proof for A_TM, and reductions with Rice's theorem over the decidable island. | [Markdown](07-Theory-of-Computation/ch04-turing-machines-and-undecidability.md) · [PDF](07-Theory-of-Computation/ch04-turing-machines-and-undecidability.pdf) |
 
-### 🔜 08 · [Compiler Design](08-Compiler-Design/README.md) — in preparation
+### ✅ 08 · [Compiler Design](08-Compiler-Design/README.md) — 6 chapters, complete
 
-- Lexical analysis
-- Parsing: LL(1) and LR(1), including LALR
-- Syntax-directed translation and intermediate code generation
-- Runtime environments, local optimisation and data-flow analyses (constant propagation, liveness), machine code generation
+| # | Chapter | What it teaches | Read |
+| --- | --- | --- | --- |
+| 1 | **Lexical Analysis** | The scanner's job and the token vocabulary; maximal munch with all the classic token-counting anchors; the scanner as a DFA feeding the symbol table; lexical errors and panic-mode recovery. | [Markdown](08-Compiler-Design/ch01-lexical-analysis.md) · [PDF](08-Compiler-Design/ch01-lexical-analysis.pdf) |
+| 2 | **Parsing: LL(1) and LR(1)** | FIRST and FOLLOW sets; the LL(1) table and its parse trace, and the left-recursion sickness; LR(0) items and the canonical collection; the SLR table with a full shift-reduce trace; and the SLR/LALR/LR(1) power ladder with the dangling else. | [Markdown](08-Compiler-Design/ch02-parsing-ll-and-lr.md) · [PDF](08-Compiler-Design/ch02-parsing-ll-and-lr.pdf) |
+| 3 | **Syntax-Directed Translation** | Synthesized and inherited attributes; the S-attributed desk calculator with annotated parse trees; translation schemes with embedded actions and the postfix printer; L-attributed definitions and the declaration type flow. | [Markdown](08-Compiler-Design/ch03-syntax-directed-translation.md) · [PDF](08-Compiler-Design/ch03-syntax-directed-translation.pdf) |
+| 4 | **Runtime Environments** | Static, stack and heap storage; activation records sized field by field; the call trace with stack-pointer arithmetic; parameter passing (value vs reference, with the p(x, x) exhibit) and static links. | [Markdown](08-Compiler-Design/ch04-runtime-environments.md) · [PDF](08-Compiler-Design/ch04-runtime-environments.pdf) |
+| 5 | **Intermediate Code Generation** | Three-address code for expressions; array addressing arithmetic; boolean expressions as numeric or jump code; control-flow skeletons (if, while) executed and counted; quadruples, triples and type conversions. | [Markdown](08-Compiler-Design/ch05-intermediate-code-generation.md) · [PDF](08-Compiler-Design/ch05-intermediate-code-generation.pdf) |
+| 6 | **Local Optimisation and Data-Flow Analyses** | Basic blocks, leaders and the CFG; liveness at statement level and iterated at block level to a fixpoint; common sub-expression elimination, constant folding and copy propagation with equivalence proofs; dead code elimination and the peephole rules. | [Markdown](08-Compiler-Design/ch06-local-optimisation-and-data-flow.md) · [PDF](08-Compiler-Design/ch06-local-optimisation-and-data-flow.pdf) |
 
 ### 🔜 09 · [Operating Systems](09-Operating-Systems/README.md) — in preparation
 
@@ -161,8 +165,8 @@ This page is the course's table of contents — every link below reaches a lesso
 
 ## Progress
 
-- **7 of 11 subjects complete** — 49 of 71 official topic rows covered, 36 chapters and 44 documents published so far.
-- Next in production: **Compiler Design** (subject 08), then the remaining subjects in syllabus order.
+- **8 of 11 subjects complete** — 53 of 71 official topic rows covered, 42 chapters and 50 documents published so far.
+- Next in production: **Operating Systems** (subject 09), then the remaining subjects in syllabus order.
 
 ## How each chapter works
 

@@ -12,6 +12,6 @@
 - Transport layer: UDP and TCP, flow control and congestion control
 - Application layer: DNS, HTTP, SMTP, FTP and email; basics of socket programming
 
-The project is producing subjects in the official syllabus order. Already finished: General Aptitude, Engineering Mathematics, Digital Logic, Computer Organisation and Architecture, Programming and Data Structures, Algorithms, Theory of Computation — see the [course map](../README.md) for their chapters.
+The project is producing subjects in the official syllabus order. Already finished: General Aptitude, Engineering Mathematics, Digital Logic, Computer Organisation and Architecture, Programming and Data Structures, Algorithms, Theory of Computation, Compiler Design — see the [course map](../README.md) for their chapters.
 
 Back to the [course map](../README.md).
