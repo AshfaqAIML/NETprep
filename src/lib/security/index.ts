@@ -32,6 +32,7 @@ export {
   constantTimeEqual,
   createCsrfToken,
   isUnsafeMethod,
+  requestHostCandidates,
   requestHostOrigin,
   requestOrigin,
   verifySameOrigin,

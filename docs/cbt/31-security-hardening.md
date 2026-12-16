@@ -175,7 +175,7 @@ anomalies for human review instead of pretending to prevent them.
 
 | Suite | Coverage | Result |
 | --- | --- | --- |
-| `tests/unit/cbt-security.test.ts` (new) | 35 tests: RBAC matrix, legacy mapping, limiter windows/overrides, origin verdicts, body caps, cookie derivation, IP hashing, 429 headers | **35/35 pass** |
+| `tests/unit/cbt-security.test.ts` (new) | 40 tests: RBAC matrix, legacy mapping, limiter windows/overrides, origin verdicts (incl. preview-gateway shapes), body caps, cookie derivation, IP hashing, 429 headers | **40/40 pass** |
 | `scripts/verify-cbt-security.ts` (new) | Live dev server + real NextAuth logins: A–J scenarios above | **98/98 pass** |
 | `scripts/verify-cbt-flow.ts` | regression | 82 pass |
 | `scripts/verify-cbt-session.ts` | regression | 38 pass |
@@ -185,7 +185,7 @@ anomalies for human review instead of pretending to prevent them.
 | `scripts/verify-cbt-simulator.ts` | regression | 83 pass |
 | `scripts/verify-exam-builder.ts` | regression | 75 pass |
 | `scripts/verify-qbank-admin.ts` | regression (legacy role semantics preserved) | 42 pass |
-| `bun test tests/unit/` | full unit suite | **471 pass / 0 fail** |
+| `bun test tests/unit/` | full unit suite | **552 pass / 0 fail** |
 
 The security audit self-cleans: seeded users, attempts, registrations,
 defect reports and its audit rows are removed; the spawned dev server is
@@ -197,6 +197,40 @@ Run:
 bun test tests/unit/cbt-security.test.ts
 bun scripts/verify-cbt-security.ts     # boots the dev server on :3210
 ```
+
+### 4.1 Hotfix — proxy-tolerant same-origin validation (post-Prompt 25)
+
+**Defect.** Clicking "Proceed to examination" on the sandbox preview
+(`preview-chat-*.space-z.ai`) failed with `403 CSRF_ORIGIN_REJECTED —
+Cross-origin request rejected`. Root cause, confirmed against the live
+gateway: the preview proxy rewrites **both** `Host` and `X-Forwarded-Host`
+to an internal upstream name (`…fcapp.run`) and never forwards the public
+hostname, so no server-side header carried the origin the browser sent and
+the `Origin`-vs-host comparison was structurally impossible.
+
+**Fix** (`src/lib/security/csrf.ts`):
+
+1. `Sec-Fetch-Site: same-origin|none` is now consulted **first** and trusted:
+browsers enforce the Fetch-Metadata value themselves and a cross-site page
+cannot forge it, so it remains a sound CSRF signal even when every Host
+header has been rewritten by a proxy.
+2. When `Sec-Fetch-Site` is absent, `Origin` is matched against *every*
+hostname the request is known to have been served on — `X-Forwarded-Host`
+(all comma-separated values), `Host`, `X-Original-Host` and the request
+URL's host — compared as **bare hostnames** (ports ignored; cookies ignore
+ports per RFC 6265, so the hostname is the real cookie-sharing forgery
+boundary). A proxy forwarding the right host under the wrong scheme or port
+no longer rejects legitimate requests; `X-Forwarded-Proto` mismatches are
+irrelevant.
+3. `same-site`/`cross-site` values without a verifiable `Origin` are still
+rejected, and a real cross-site browser request
+(`Origin: https://evil.example`, `Sec-Fetch-Site: cross-site`) is still
+refused — verified live through the preview gateway.
+
+**Evidence:** 5 new unit tests (40/40 in the suite); live reproduction before
+and after via the real preview gateway; full browser end-to-end — dashboard →
+instructions → *Proceed to examination* → runner → *Submit* → result — with an
+empty browser console (`docs/cbt/qa/evidence/hotfix-*.png`).
 
 ---
 

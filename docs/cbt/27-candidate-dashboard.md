@@ -76,6 +76,19 @@ module:
   formats (MCQ/MSQ/NAT), attempt eligibility (`used/limit` for managed
   exams, unlimited for profiles), availability and previous attempt status
   (count + best percent), with start / resume / register actions.
+- **Programme grouping** (post-Prompt-25 hotfix, user-driven): the card
+  wall is no longer flat. A three-tab programme selector — **UGC NET**,
+  **GATE CS & IT**, **GATE DS & AI**, each with a live count badge —
+  scopes the available and upcoming grids. Inside a programme the cards
+  separate into *Curated mock tests* (admin-built), *Full-length papers*
+  (profile papers, full `ExamCard`), and two collapsible
+  *unit-wise practice* sections (Paper I / Paper II) rendering compact
+  unit rows (unit number, name, `Q · marks · minutes`, previous attempts,
+  start / reattempt / resume / register). Classification is client-side
+  from the existing payload (family + code + subjectName + unit-practice
+  metadata); unclassifiable cards fall to an *Other examinations* section
+  instead of disappearing. Verified at 1280 px and 375 px
+  (`docs/cbt/qa/evidence/hotfix-dashboard-grouped*.png`).
 - **Score and accuracy trends**: recharts line chart (score% solid,
   accuracy% dashed) with improvement badges.
 - **Latest scores** and **Previously attempted examinations** with

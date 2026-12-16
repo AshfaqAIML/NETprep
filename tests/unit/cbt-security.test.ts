@@ -29,6 +29,7 @@ import {
   assertSameOrigin,
   constantTimeEqual,
   createCsrfToken,
+  requestHostCandidates,
   verifySameOrigin,
 } from '../../src/lib/security/csrf.ts'
 import {
@@ -292,6 +293,85 @@ describe('same-origin enforcement', () => {
     } finally {
       delete process.env.NEXT_PUBLIC_APP_URL
     }
+  })
+
+  test('preview gateway that rewrites Host still accepts browser same-origin requests', () => {
+    // Shape observed behind preview-chat-*.space-z.ai gateways: the public
+    // hostname appears ONLY in Origin/Sec-Fetch-Site; Host and
+    // X-Forwarded-Host are rewritten to an internal upstream name.
+    const preview = new Request('http://internal.upstream.fcapp.run/api/exams/attempts', {
+      method: 'POST',
+      headers: {
+        origin: 'https://preview-chat.example.space-z.ai',
+        'sec-fetch-site': 'same-origin',
+        host: 'internal.upstream.fcapp.run',
+        'x-forwarded-host': 'internal.upstream.fcapp.run',
+        'x-forwarded-proto': 'http',
+      },
+      body: '{}',
+    })
+    expect(verifySameOrigin(preview).ok).toBe(true)
+  })
+
+  test('a cross-site browser request through such a gateway is still rejected', () => {
+    const attack = new Request('http://internal.upstream.fcapp.run/api/exams/attempts', {
+      method: 'POST',
+      headers: {
+        origin: 'https://evil.example',
+        'sec-fetch-site': 'cross-site',
+        host: 'internal.upstream.fcapp.run',
+        'x-forwarded-host': 'internal.upstream.fcapp.run',
+      },
+      body: '{}',
+    })
+    const verdict = verifySameOrigin(attack)
+    expect(verdict.ok).toBe(false)
+    expect(verdict.reason).toBe('origin-mismatch')
+    expect(() => assertSameOrigin(attack)).toThrow(/Cross-origin request rejected/)
+  })
+
+  test('Origin matching any forwarded host passes even with a wrong proto', () => {
+    // TLS-terminating proxy forwards the public host but declares proto http;
+    // the hostname (not scheme/port) is the cookie forgery boundary.
+    const proxied = new Request('http://netprep.example/api/exams/attempts', {
+      method: 'POST',
+      headers: {
+        origin: 'https://netprep.example',
+        'x-forwarded-host': 'netprep.example',
+        'x-forwarded-proto': 'http',
+        host: 'localhost:3000',
+      },
+      body: '{}',
+    })
+    expect(verifySameOrigin(proxied).ok).toBe(true)
+  })
+
+  test('Origin matching the direct Host header passes regardless of scheme', () => {
+    const request = jsonRequest('POST', {
+      origin: 'https://localhost:3000',
+      host: 'localhost:3000',
+    })
+    expect(verifySameOrigin(request).ok).toBe(true)
+  })
+
+  test('requestHostCandidates collects forwarded, direct and original hosts', () => {
+    const request = new Request('http://upstream.internal/api', {
+      method: 'POST',
+      headers: {
+        host: 'upstream.internal:3000',
+        'x-forwarded-host': 'app.example.com, proxy.example.com',
+        'x-original-host': 'original.example.com',
+      },
+      body: '{}',
+    })
+    expect(requestHostCandidates(request)).toEqual(
+      new Set([
+        'app.example.com',
+        'proxy.example.com',
+        'upstream.internal',
+        'original.example.com',
+      ]),
+    )
   })
 
   test('double-submit tokens are random and compared in constant time', () => {

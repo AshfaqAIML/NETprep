@@ -10,13 +10,16 @@ import {
   BookOpenCheck,
   CalendarClock,
   CheckCircle2,
+  ChevronDown,
   ChevronRight,
+  ChevronUp,
   ClipboardCheck,
   Clock,
   FileCheck2,
   Gauge,
   GraduationCap,
   History,
+  Layers,
   LineChart as LineChartIcon,
   ListChecks,
   Play,
@@ -384,6 +387,304 @@ function ExamCard({
 }
 
 // ---------------------------------------------------------------------------
+// Programme grouping (UGC NET / GATE CS & IT / GATE DS & AI)
+// ---------------------------------------------------------------------------
+
+type ProgrammeKey = 'ugc-net' | 'gate-cs' | 'gate-da'
+
+const PROGRAMMES: { key: ProgrammeKey; label: string; blurb: string }[] = [
+  {
+    key: 'ugc-net',
+    label: 'UGC NET',
+    blurb: 'NTA UGC NET — Paper I teaching aptitude and Paper II Computer Science, plus official-unit sectional practice.',
+  },
+  {
+    key: 'gate-cs',
+    label: 'GATE CS & IT',
+    blurb: 'GATE Computer Science and Information Technology — official-pattern full-length papers.',
+  },
+  {
+    key: 'gate-da',
+    label: 'GATE DS & AI',
+    blurb: 'GATE Data Science and Artificial Intelligence — official-pattern full-length papers.',
+  },
+]
+
+interface PracticeUnitMeta {
+  unitPractice?: boolean
+  practicePaper?: 'I' | 'II'
+  practiceUnitName?: string
+  practiceUnitOrder?: number
+}
+
+function practiceMeta(card: CbtDashboardExamCard): PracticeUnitMeta {
+  return (card.profile.metadata ?? {}) as PracticeUnitMeta
+}
+
+/** Which of the three programmes a card belongs to (null = other/unclassified). */
+function programmeOfCard(card: CbtDashboardExamCard): ProgrammeKey | null {
+  const { profile, managed } = card
+  const family = managed?.family ?? profile.family
+  const text =
+    `${profile.code} ${profile.name} ${profile.subjectName ?? ''}`.toUpperCase()
+  if (family === 'UGC_NET' || text.includes('UGC')) return 'ugc-net'
+  if (
+    text.includes('GATE-DA') ||
+    text.includes('DATA SCIENCE') ||
+    text.includes('ARTIFICIAL INTELLIGENCE')
+  ) {
+    return 'gate-da'
+  }
+  if (family === 'GATE' || text.includes('GATE') || text.includes('COMPUTER SCIENCE')) {
+    return 'gate-cs'
+  }
+  return null
+}
+
+interface ProgrammeGroups {
+  /** Admin-built (managed) mock tests of this programme. */
+  curated: CbtDashboardExamCard[]
+  /** Full-length profile papers of this programme. */
+  fullPapers: CbtDashboardExamCard[]
+  /** Unit-wise sectional practice, Paper I. */
+  paperOneUnits: CbtDashboardExamCard[]
+  /** Unit-wise sectional practice, Paper II. */
+  paperTwoUnits: CbtDashboardExamCard[]
+  /** All remaining cards the classifier could not place. */
+  other: CbtDashboardExamCard[]
+}
+
+function groupCardsByProgramme(cards: CbtDashboardExamCard[]): {
+  byProgramme: Map<ProgrammeKey, ProgrammeGroups>
+  other: CbtDashboardExamCard[]
+} {
+  const byProgramme = new Map<ProgrammeKey, ProgrammeGroups>()
+  const other: CbtDashboardExamCard[] = []
+  for (const card of cards) {
+    const programme = programmeOfCard(card)
+    if (!programme) {
+      other.push(card)
+      continue
+    }
+    const group = byProgramme.get(programme) ?? {
+      curated: [],
+      fullPapers: [],
+      paperOneUnits: [],
+      paperTwoUnits: [],
+      other: [],
+    }
+    const meta = practiceMeta(card)
+    if (meta.unitPractice) {
+      (meta.practicePaper === 'I' ? group.paperOneUnits : group.paperTwoUnits).push(card)
+    } else if (card.managed) {
+      group.curated.push(card)
+    } else {
+      group.fullPapers.push(card)
+    }
+    byProgramme.set(programme, group)
+  }
+  const byUnitOrder = (a: CbtDashboardExamCard, b: CbtDashboardExamCard) =>
+    (practiceMeta(a).practiceUnitOrder ?? 0) - (practiceMeta(b).practiceUnitOrder ?? 0)
+  for (const group of byProgramme.values()) {
+    group.paperOneUnits.sort(byUnitOrder)
+    group.paperTwoUnits.sort(byUnitOrder)
+  }
+  return { byProgramme, other }
+}
+
+function ProgrammeTabs({
+  tabs,
+  active,
+  onSelect,
+}: {
+  tabs: { key: ProgrammeKey; label: string; count: number }[]
+  active: ProgrammeKey
+  onSelect: (key: ProgrammeKey) => void
+}) {
+  return (
+    <div
+      role="tablist"
+      aria-label="Examination programmes"
+      className="mb-5 flex flex-wrap gap-2"
+    >
+      {tabs.map((tab) => {
+        const selected = tab.key === active
+        return (
+          <button
+            key={tab.key}
+            type="button"
+            role="tab"
+            aria-selected={selected}
+            onClick={() => onSelect(tab.key)}
+            className={cn(
+              'flex items-center gap-2 rounded-none border px-3.5 py-2 text-xs font-semibold transition-colors',
+              selected
+                ? 'border-slate-900 bg-slate-900 text-white'
+                : 'border-slate-300 bg-white text-slate-700 hover:border-slate-500 hover:text-slate-900',
+            )}
+          >
+            {tab.label}
+            <span
+              className={cn(
+                'rounded-full px-1.5 py-0.5 text-[10px] font-bold tabular-nums',
+                selected ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600',
+              )}
+            >
+              {tab.count}
+            </span>
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
+function UnitCard({
+  card,
+  onStart,
+  onResume,
+  onRegister,
+  registering,
+}: {
+  card: CbtDashboardExamCard
+  onStart: (code: string) => void
+  onResume: (attemptId: string) => void
+  onRegister: (code: string) => void
+  registering: boolean
+}) {
+  const { profile, availability, managed, activeAttempt } = card
+  const meta = practiceMeta(card)
+  const unitName =
+    meta.practiceUnitName ??
+    profile.sections[0]?.name.replace(/^.*—\s*/, '') ??
+    profile.name
+  const unitOrder = typeof meta.practiceUnitOrder === 'number' ? meta.practiceUnitOrder : null
+  const gated = managed ? !managed.startable : !availability.available
+
+  return (
+    <article className="flex flex-col gap-3 border border-slate-200 bg-white px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex min-w-0 items-start gap-3">
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-slate-300 bg-slate-50 text-xs font-bold tabular-nums text-slate-700">
+          {unitOrder ?? '•'}
+        </div>
+        <div className="min-w-0">
+          <div className="truncate text-[13px] font-semibold text-slate-900">
+            {unitOrder != null ? `Unit ${unitOrder}: ` : ''}
+            {unitName}
+          </div>
+          <div className="mt-0.5 text-[11px] text-slate-500">
+            {profile.totalQuestions} questions · {profile.totalMarks} marks ·{' '}
+            {profile.durationMinutes} min
+            {card.previousAttempts > 0
+              ? ` · ${card.previousAttempts} attempt${card.previousAttempts === 1 ? '' : 's'}, best ${percentLabel(card.bestPercent)}`
+              : ''}
+          </div>
+        </div>
+      </div>
+      <div className="flex shrink-0 flex-wrap items-center gap-2">
+        {managed && managed.registration.required && !managed.registration.registered ? (
+          <Button
+            size="sm"
+            disabled={registering || !managed.registration.open}
+            onClick={() => onRegister(managed.code)}
+            className="gap-1.5 rounded-none"
+          >
+            <UserPlus className="h-3.5 w-3.5" />
+            {managed.registration.open ? 'Register' : 'Registration closed'}
+          </Button>
+        ) : activeAttempt ? (
+          <Button
+            size="sm"
+            onClick={() => onResume(activeAttempt.id)}
+            className="gap-1.5 rounded-none bg-amber-600 text-white hover:bg-amber-700"
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+            Resume
+          </Button>
+        ) : (
+          <Button
+            size="sm"
+            disabled={gated}
+            onClick={() => onStart(profile.code)}
+            className="gap-1.5 rounded-none"
+          >
+            <Play className="h-3.5 w-3.5" />
+            {card.previousAttempts > 0 ? 'Reattempt' : 'Start'}
+          </Button>
+        )}
+        {gated && activeAttempt == null && !managed?.registration.required ? (
+          <span className="text-[11px] leading-4 text-amber-700">
+            {managed?.blockedReason ?? availability.note ?? 'Opens later'}
+          </span>
+        ) : null}
+      </div>
+    </article>
+  )
+}
+
+function UnitPracticeSection({
+  title,
+  description,
+  cards,
+  defaultOpen = true,
+  onStart,
+  onResume,
+  onRegister,
+  registeringCode,
+}: {
+  title: string
+  description: string
+  cards: CbtDashboardExamCard[]
+  defaultOpen?: boolean
+  onStart: (code: string) => void
+  onResume: (attemptId: string) => void
+  onRegister: (code: string) => void
+  registeringCode: string | null
+}) {
+  const [open, setOpen] = React.useState(defaultOpen)
+  return (
+    <div className="mt-5">
+      <button
+        type="button"
+        onClick={() => setOpen((value) => !value)}
+        aria-expanded={open}
+        className="flex w-full items-center justify-between gap-3 border border-slate-200 bg-slate-50 px-4 py-3 text-left transition-colors hover:border-slate-400"
+      >
+        <span className="flex min-w-0 flex-wrap items-center gap-2">
+          <span className="text-xs font-bold uppercase tracking-wider text-slate-700">
+            {title}
+          </span>
+          <Badge
+            variant="outline"
+            className="rounded-none border-slate-300 text-[10px] text-slate-600"
+          >
+            {cards.length} unit{cards.length === 1 ? '' : 's'}
+          </Badge>
+          <span className="text-[11px] text-slate-500">{description}</span>
+        </span>
+        <span className="shrink-0 text-slate-500">
+          {open ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+        </span>
+      </button>
+      {open && (
+        <div className="mt-2 grid grid-cols-1 gap-2 xl:grid-cols-2">
+          {cards.map((card) => (
+            <UnitCard
+              key={card.profile.code}
+              card={card}
+              onStart={onStart}
+              onResume={onResume}
+              onRegister={onRegister}
+              registering={registeringCode === (card.managed?.code ?? '')}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
+// ---------------------------------------------------------------------------
 // History row
 // ---------------------------------------------------------------------------
 
@@ -503,11 +804,19 @@ export function ExamDashboardView() {
   const [historyRows, setHistoryRows] = React.useState<CbtHistoryEntry[]>([])
   const [historyTotal, setHistoryTotal] = React.useState(0)
   const [registeringCode, setRegisteringCode] = React.useState<string | null>(null)
+  const [programme, setProgramme] = React.useState<ProgrammeKey>('ugc-net')
+
+  // Refresh drives the fetch effect through `reloadKey`. The synchronous
+  // loading/error resets happen here (in event handlers), never inside the
+  // effect body itself.
+  const refreshDashboard = React.useCallback(() => {
+    setLoading(true)
+    setError(null)
+    setReloadKey((value) => value + 1)
+  }, [])
 
   React.useEffect(() => {
     let cancelled = false
-    setLoading(true)
-    setError(null)
     api
       .examDashboard()
       .then((response) => {
@@ -644,7 +953,7 @@ export function ExamDashboardView() {
           <Button
             size="sm"
             className="mt-4 gap-1.5 rounded-none"
-            onClick={() => setReloadKey((value) => value + 1)}
+            onClick={refreshDashboard}
           >
             <RotateCcw className="h-3.5 w-3.5" />
             Retry
@@ -656,6 +965,53 @@ export function ExamDashboardView() {
 
   if (!data) return null
   const { summary, trends, timeManagement } = data
+
+  // Programme grouping: every card lands in one of the three programmes
+  // (or "other" when unclassifiable), and inside a programme the full-length
+  // papers are separated from the unit-wise sectional practice.
+  const availableGrouped = groupCardsByProgramme(data.available)
+  const upcomingGrouped = groupCardsByProgramme(data.upcoming)
+  const otherCards = [...availableGrouped.other, ...upcomingGrouped.other]
+  const programmeCount = (key: ProgrammeKey) =>
+    (availableGrouped.byProgramme.get(key)
+      ? availableGrouped.byProgramme.get(key)!.curated.length +
+        availableGrouped.byProgramme.get(key)!.fullPapers.length +
+        availableGrouped.byProgramme.get(key)!.paperOneUnits.length +
+        availableGrouped.byProgramme.get(key)!.paperTwoUnits.length
+      : 0) +
+    (upcomingGrouped.byProgramme.get(key)
+      ? upcomingGrouped.byProgramme.get(key)!.curated.length +
+        upcomingGrouped.byProgramme.get(key)!.fullPapers.length +
+        upcomingGrouped.byProgramme.get(key)!.paperOneUnits.length +
+        upcomingGrouped.byProgramme.get(key)!.paperTwoUnits.length
+      : 0)
+  const programmeTabs = PROGRAMMES.map((p) => ({
+    key: p.key,
+    label: p.label,
+    count: programmeCount(p.key),
+  }))
+  const activeProgramme = PROGRAMMES.find((p) => p.key === programme) ?? PROGRAMMES[0]
+  const availableForProgramme = availableGrouped.byProgramme.get(programme) ?? {
+    curated: [],
+    fullPapers: [],
+    paperOneUnits: [],
+    paperTwoUnits: [],
+    other: [],
+  }
+  const upcomingForProgramme = upcomingGrouped.byProgramme.get(programme) ?? {
+    curated: [],
+    fullPapers: [],
+    paperOneUnits: [],
+    paperTwoUnits: [],
+    other: [],
+  }
+  const upcomingCardsForProgramme = [
+    ...upcomingForProgramme.curated,
+    ...upcomingForProgramme.fullPapers,
+    ...upcomingForProgramme.paperOneUnits,
+    ...upcomingForProgramme.paperTwoUnits,
+  ]
+  const availableCountForProgramme = programmeCount(programme)
   const chartData = trends.points.map((point, index) => ({
     name: `#${index + 1}`,
     label: point.examName,
@@ -696,7 +1052,7 @@ export function ExamDashboardView() {
           size="sm"
           variant="outline"
           className="gap-1.5 rounded-none"
-          onClick={() => setReloadKey((value) => value + 1)}
+          onClick={refreshDashboard}
         >
           <RotateCcw className="h-3.5 w-3.5" />
           Refresh
@@ -822,12 +1178,12 @@ export function ExamDashboardView() {
         </section>
       )}
 
-      {/* Available + upcoming examinations */}
+      {/* Available + upcoming examinations, grouped by programme */}
       <section className="mt-10" aria-labelledby="available-heading">
         <SectionHeading
           icon={GraduationCap}
           title="Available examinations"
-          description="Start now — every card shows duration, questions, marks, formats, eligibility and your previous attempts."
+          description="Grouped by programme — UGC NET, GATE CS & IT and GATE DS & AI — with full-length papers separated from unit-wise practice inside each one."
           action={
             <Button
               size="sm"
@@ -840,9 +1196,107 @@ export function ExamDashboardView() {
             </Button>
           }
         />
-        {data.available.length > 0 ? (
+
+        <ProgrammeTabs tabs={programmeTabs} active={programme} onSelect={setProgramme} />
+
+        <div className="mb-4 flex items-start gap-2.5 border border-slate-200 bg-slate-50 px-4 py-3">
+          <Layers className="mt-0.5 h-4 w-4 shrink-0 text-slate-500" />
+          <p className="text-[11px] leading-5 text-slate-600">
+            <span className="font-semibold text-slate-800">
+              {activeProgramme.label}
+            </span>{' '}
+            — {activeProgramme.blurb}{' '}
+            <span className="text-slate-500">
+              ({availableCountForProgramme} examination
+              {availableCountForProgramme === 1 ? '' : 's'} in this programme).
+            </span>
+          </p>
+        </div>
+
+        {availableCountForProgramme > 0 ? (
+          <>
+            {availableForProgramme.curated.length > 0 && (
+              <div>
+                <h3 className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-500">
+                  Curated mock tests ({availableForProgramme.curated.length})
+                </h3>
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                  {availableForProgramme.curated.map((card) => (
+                    <ExamCard
+                      key={card.profile.code}
+                      card={card}
+                      onStart={openInstructions}
+                      onResume={resumeAttempt}
+                      onRegister={registerManaged}
+                      registering={registeringCode === (card.managed?.code ?? '')}
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {availableForProgramme.fullPapers.length > 0 && (
+              <div className={availableForProgramme.curated.length > 0 ? 'mt-5' : undefined}>
+                <h3 className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-500">
+                  Full-length papers ({availableForProgramme.fullPapers.length})
+                </h3>
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                  {availableForProgramme.fullPapers.map((card) => (
+                    <ExamCard
+                      key={card.profile.code}
+                      card={card}
+                      onStart={openInstructions}
+                      onResume={resumeAttempt}
+                      onRegister={registerManaged}
+                      registering={registeringCode === (card.managed?.code ?? '')}
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {availableForProgramme.paperOneUnits.length > 0 && (
+              <UnitPracticeSection
+                title="Paper I — unit-wise practice"
+                description="Official teaching-aptitude units, one card per syllabus unit"
+                cards={availableForProgramme.paperOneUnits}
+                onStart={openInstructions}
+                onResume={resumeAttempt}
+                onRegister={registerManaged}
+                registeringCode={registeringCode}
+              />
+            )}
+
+            {availableForProgramme.paperTwoUnits.length > 0 && (
+              <UnitPracticeSection
+                title="Paper II — unit-wise practice"
+                description="Official Computer Science units, one card per syllabus unit"
+                cards={availableForProgramme.paperTwoUnits}
+                onStart={openInstructions}
+                onResume={resumeAttempt}
+                onRegister={registerManaged}
+                registeringCode={registeringCode}
+              />
+            )}
+          </>
+        ) : (
+          <EmptyNote>
+            No {activeProgramme.label} examination is currently startable. Switch
+            programme above, check the upcoming window below or browse the
+            mock-test catalogue.
+          </EmptyNote>
+        )}
+      </section>
+
+      {upcomingCardsForProgramme.length > 0 && (
+        <section className="mt-8" aria-labelledby="upcoming-heading">
+          <SectionHeading
+            icon={Timer}
+            title={`Upcoming ${activeProgramme.label} mock tests`}
+            description="Scheduled or content-gated examinations that open later."
+          />
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
-            {data.available.map((card) => (
+            {upcomingCardsForProgramme.map((card) => (
               <ExamCard
                 key={card.profile.code}
                 card={card}
@@ -853,23 +1307,18 @@ export function ExamDashboardView() {
               />
             ))}
           </div>
-        ) : (
-          <EmptyNote>
-            No examinations are currently startable. Check the upcoming window
-            below or browse the mock-test catalogue.
-          </EmptyNote>
-        )}
-      </section>
+        </section>
+      )}
 
-      {data.upcoming.length > 0 && (
-        <section className="mt-8" aria-labelledby="upcoming-heading">
+      {otherCards.length > 0 && (
+        <section className="mt-8" aria-labelledby="other-exams-heading">
           <SectionHeading
-            icon={Timer}
-            title="Upcoming mock tests"
-            description="Scheduled or content-gated examinations that open later."
+            icon={History}
+            title="Other examinations"
+            description="Examinations outside the three programmes (general or custom papers)."
           />
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
-            {data.upcoming.map((card) => (
+            {otherCards.map((card) => (
               <ExamCard
                 key={card.profile.code}
                 card={card}

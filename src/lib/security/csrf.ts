@@ -4,11 +4,16 @@
  * The session cookie is SameSite=Lax (pinned in the NextAuth cookie
  * options), which already stops cookies riding cross-site form posts. For
  * unsafe methods (POST/PATCH/PUT/DELETE) the guards additionally check the
- * browser-provided ambient headers:
+ * browser-provided ambient headers, in this order:
  *
- *   - `Origin`, when present, must match the request host or the configured
- *     application origin (NEXT_PUBLIC_APP_URL / NEXTAUTH_URL);
- *   - otherwise `Sec-Fetch-Site`, when present, must be same-origin/none.
+ *   - `Sec-Fetch-Site` same-origin/none — browsers enforce this value
+ *     themselves and cross-site pages cannot forge it, so it is trusted
+ *     even when a proxy rewrites the Host headers;
+ *   - `Origin`, when present, must match a host the request was served on
+ *     (Host / X-Forwarded-Host / X-Original-Host, compared as host+port) or
+ *     the configured application origin (NEXT_PUBLIC_APP_URL / NEXTAUTH_URL);
+ *   - otherwise any `Sec-Fetch-Site` value other than same-origin/none
+ *     (same-site, cross-site) is rejected.
  *
  * Non-browser clients (no Origin and no Sec-Fetch-Site) pass — they carry
  * no ambient cookie credentials, so cross-site request forgery does not
@@ -52,6 +57,60 @@ export function requestOrigin(request: Request): string | null {
   }
 }
 
+/**
+ * Hostname extracted from a Host-header style value (`host[:port]`,
+ * `[ipv6]:port`). The port is discarded: cookies ignore ports (RFC 6265), so
+ * the hostname is the true cookie-sharing boundary a CSRF attack rides on.
+ */
+function hostnameOf(raw: string): string | null {
+  const value = raw.trim().toLowerCase()
+  if (!value) return null
+  if (value.startsWith('[')) {
+    // IPv6 literal: host ends at the closing bracket.
+    const close = value.indexOf(']')
+    return close === -1 ? value : value.slice(0, close + 1)
+  }
+  const colon = value.lastIndexOf(':')
+  const hostname = colon > 0 ? value.slice(0, colon) : value
+  return hostname.length > 0 ? hostname : null
+}
+
+/** Origin URL -> hostname. */
+function originHostname(origin: string): string | null {
+  try {
+    return new URL(origin).hostname.toLowerCase()
+  } catch {
+    return null
+  }
+}
+
+/**
+ * Every hostname the request is known to have been served on: the forwarded
+ * chain first (original client-facing host), then the direct Host header and
+ * any X-Original-Host a gateway may add, and finally the hostname of the
+ * request URL itself (the only carrier for in-memory Requests; Next.js
+ * server requests derive it from the same headers). A proxy that rewrites
+ * Host to an internal upstream name is the common preview-gateway shape.
+ */
+export function requestHostCandidates(request: Request): Set<string> {
+  const candidates = new Set<string>()
+  for (const header of ['x-forwarded-host', 'host', 'x-original-host']) {
+    const raw = request.headers.get(header)
+    if (!raw) continue
+    for (const piece of raw.split(',')) {
+      const hostname = hostnameOf(piece)
+      if (hostname) candidates.add(hostname)
+    }
+  }
+  try {
+    const urlHostname = new URL(request.url).hostname.toLowerCase()
+    if (urlHostname.length > 0) candidates.add(urlHostname)
+  } catch {
+    // unparsable URL — headers above are the source of truth
+  }
+  return candidates
+}
+
 /** The host this request was served on, honouring proxy headers. */
 export function requestHostOrigin(request: Request): string | null {
   const forwardedHost = request.headers.get('x-forwarded-host')
@@ -69,24 +128,46 @@ export interface OriginVerdict {
 
 /**
  * Validate that an unsafe-method request originates from this deployment.
+ *
+ * Browsers guarantee the Fetch-Metadata header `Sec-Fetch-Site` — a cross-site
+ * page cannot forge `same-origin` — so it is consulted FIRST. This keeps
+ * the guard correct behind preview gateways and reverse proxies that strip
+ * or rewrite the public hostname (Host / X-Forwarded-Host end up as an
+ * internal upstream name, making Origin-vs-host comparison impossible).
+ *
+ * When Sec-Fetch-Site is absent (older browsers, non-browser clients), the
+ * Origin header is validated against every hostname the request is known to
+ * have been served on — X-Forwarded-Host (all values), Host, X-Original-Host
+ * — compared as bare hostnames (ports are ignored: cookies ignore them too,
+ * so hostname equality is the real forgery boundary), so a wrong
+ * X-Forwarded-Proto cannot reject a legitimate same-origin request; the
+ * configured application origins (NEXT_PUBLIC_APP_URL / NEXTAUTH_URL) count
+ * as matches as well.
+ *
  * Safe methods always pass.
  */
 export function verifySameOrigin(request: Request): OriginVerdict {
   if (!isUnsafeMethod(request.method)) return { ok: true }
 
-  const allowed = new Set<string>([...configuredAppOrigins()])
-  const hostOrigin = requestHostOrigin(request)
-  if (hostOrigin) allowed.add(hostOrigin)
+  const secFetchSite = request.headers.get('sec-fetch-site')
+  if (secFetchSite === 'same-origin' || secFetchSite === 'none') {
+    return { ok: true }
+  }
 
   const origin = requestOrigin(request)
   if (origin !== null) {
-    return allowed.has(origin) ? { ok: true } : { ok: false, reason: 'origin-mismatch' }
+    const configured = configuredAppOrigins()
+    if (configured.includes(origin)) return { ok: true }
+    const hostname = originHostname(origin)
+    if (hostname && requestHostCandidates(request).has(hostname)) {
+      return { ok: true }
+    }
+    return { ok: false, reason: 'origin-mismatch' }
   }
 
-  const secFetchSite = request.headers.get('sec-fetch-site')
   if (secFetchSite) {
-    const ok = secFetchSite === 'same-origin' || secFetchSite === 'none'
-    return ok ? { ok: true } : { ok: false, reason: 'sec-fetch-site' }
+    // same-site / cross-site without a verifiable Origin — reject.
+    return { ok: false, reason: 'sec-fetch-site' }
   }
 
   // No browser ambient headers: a non-browser client without ambient

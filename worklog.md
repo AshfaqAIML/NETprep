@@ -2678,3 +2678,36 @@ the production URL — are checklist items in PRODUCTION-DEPLOYMENT.md
   the migration and served 500s on the new routes until restarted. The
   same-origin unit test remains environment-dependent (APP_ORIGIN not
   exported in the sandbox shell) — pre-existing, untouched by this module.
+
+## Hotfix after Prompt 25 — preview-gateway CSRF + programme-grouped dashboard
+
+User reports: (1) "Cross-origin request rejected" when clicking *Proceed to
+examination* on the live preview; (2) the Exam Dashboard showed a flat wall of
+per-unit NET cards and needed UGC NET / GATE CS & IT / GATE DS & AI grouping.
+
+- Root-caused (1) against the real preview gateway: Host AND X-Forwarded-Host
+  are rewritten to an internal fcapp.run upstream and the public hostname is
+  never forwarded, so Origin-vs-host comparison was impossible. Fix in
+  src/lib/security/csrf.ts: trust browser-enforced Sec-Fetch-Site
+  same-origin|none first; otherwise match Origin against every known served
+  hostname (XFH values, Host, X-Original-Host, request URL) as bare hostnames
+  (ports ignored — cookies ignore them, RFC 6265). Cross-site attacks still
+  rejected (verified live through the gateway both ways).
+- Fixed a pre-existing failing unit test (same-origin POST under Bun's
+  Request, which carries the host only in the URL) by including the request
+  URL host as a candidate; suite now 552/552 with the correct DATABASE_URL
+  (the sandbox shell exports a stale SQLite URL that shadows .env — run
+  `DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:5433/netprep_test
+  bun test tests/unit/`).
+- (2) Implemented programme tabs (UGC NET / GATE CS & IT / GATE DS & AI with
+  counts) + per-programme sections: Curated mock tests, Full-length papers,
+  collapsible Paper I / Paper II unit-wise practice with compact unit rows;
+  unclassifiable cards go to Other examinations. Also fixed the pre-existing
+  react-hooks/set-state-in-effect lint error in this view (52 repo-wide
+  pre-existing lint errors came from the earlier eslint housekeeping commit;
+  this file is now clean).
+- Verification: 5 new unit tests (40/40 security file; 552/552 full suite),
+  live gateway repro/fix, full browser E2E (dashboard → instructions →
+  proceed → runner → submit → result; empty console), 1280/375 px screenshots
+  in docs/cbt/qa/evidence/hotfix-*.png, src/ tsc-clean, eslint clean on
+  touched files.
