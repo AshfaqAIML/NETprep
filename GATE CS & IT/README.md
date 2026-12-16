@@ -1,6 +1,6 @@
 # GATE 2027 Computer Science & IT — Complete Study Material
 
-A complete, textbook-quality, exam-oriented course for the GATE 2027 CS & IT paper, written chapter by chapter: every lesson has worked examples, technical-term tables, GATE-level points, common-mistake lists, quick-revision boxes and ten practice questions with a hidden answer key. Every number in every chapter was machine-verified before publication.
+A complete, textbook-quality, exam-oriented course for the GATE 2027 CS & IT paper - all eleven subjects finished: every lesson has worked examples, technical-term tables, GATE-level points, common-mistake lists, quick-revision boxes and ten practice questions with a hidden answer key. Every number in every chapter was machine-verified before publication.
 
 ## How to navigate this course
 
@@ -27,7 +27,7 @@ This page is the course's table of contents — every link below reaches a lesso
 | 06 | [Algorithms](06-Algorithms/README.md) | Complexity analysis, searching, sorting and hashing, the design techniques (greedy, divide-and-conquer, dynamic programming) and the graph algorithms: traversals, shortest paths, MST and topological sort. | ✅ Complete | 6 chapters |
 | 07 | [Theory of Computation](07-Theory-of-Computation/README.md) | The Chomsky hierarchy as machines: regular languages and finite automata, context-free languages and pushdown automata, Turing machines, decidability and reducibility. | ✅ Complete | 4 chapters |
 | 08 | [Compiler Design](08-Compiler-Design/README.md) | From source code to machine code: lexical analysis, LL and LR parsing, syntax-directed translation, intermediate code, optimisation, data-flow analysis and runtime environments. | ✅ Complete | 6 chapters |
-| 09 | [Operating Systems](09-Operating-Systems/README.md) | Processes, threads and CPU scheduling, synchronisation and the classic concurrency problems, deadlocks, paging and virtual memory, file systems and I/O management. | 🔜 In preparation | planned |
+| 09 | [Operating Systems](09-Operating-Systems/README.md) | System calls and the dual-mode boundary, processes, threads and IPC, synchronisation with Peterson and semaphores, deadlock with the Banker's algorithm, CPU and disk scheduling, paging and virtual memory with page replacement, file systems, the I/O stack and RAID. | ✅ Complete | 6 chapters |
 | 10 | [Databases](10-Databases/README.md) | The ER model and its translation to tables, the relational model with algebra, calculus and SQL, integrity constraints and the normal-form ladder, file organisation with B and B+ tree indexing, and transactions with concurrency control and log-based recovery. | ✅ Complete | 5 chapters |
 | 11 | [Computer Networks](11-Computer-Networks/README.md) | Layering and the OSI/TCP-IP stacks, switching and performance metrics, the data link layer (framing, error detection, sliding windows, MAC, Ethernet, switches), the network layer (IPv4/IPv6 addressing, subnetting, routing algorithms and protocols), and the transport and application layers (UDP, TCP, DNS, HTTP, email, sockets). | ✅ Complete | 7 chapters |
 
@@ -133,13 +133,16 @@ This page is the course's table of contents — every link below reaches a lesso
 | 5 | **Intermediate Code Generation** | Three-address code for expressions; array addressing arithmetic; boolean expressions as numeric or jump code; control-flow skeletons (if, while) executed and counted; quadruples, triples and type conversions. | [Markdown](08-Compiler-Design/ch05-intermediate-code-generation.md) · [PDF](08-Compiler-Design/ch05-intermediate-code-generation.pdf) |
 | 6 | **Local Optimisation and Data-Flow Analyses** | Basic blocks, leaders and the CFG; liveness at statement level and iterated at block level to a fixpoint; common sub-expression elimination, constant folding and copy propagation with equivalence proofs; dead code elimination and the peephole rules. | [Markdown](08-Compiler-Design/ch06-local-optimisation-and-data-flow.md) · [PDF](08-Compiler-Design/ch06-local-optimisation-and-data-flow.pdf) |
 
-### 🔜 09 · [Operating Systems](09-Operating-Systems/README.md) — in preparation
+### ✅ 09 · [Operating Systems](09-Operating-Systems/README.md) — 6 chapters, complete
 
-- System calls; processes, threads and inter-process communication
-- Concurrency and synchronisation: semaphores, monitors, the classic problems
-- Deadlock: characterisation, prevention, avoidance and detection
-- Memory hierarchy, paging, segmentation and virtual memory; file systems
-- CPU scheduling; I/O and device management
+| # | Chapter | What it teaches | Read |
+| --- | --- | --- | --- |
+| 1 | **System Calls, Processes, Threads and IPC** | Dual mode and the trap mechanism; the five-state process machine with its forbidden transitions; fork/exec/wait with the 2^n counting laws and short-circuit variants; user versus kernel threads and the many-to-one blocking flaw; shared memory versus message passing, pipes and sockets. | [Markdown](09-Operating-Systems/ch01-system-calls-processes-threads-and-ipc.md) · [PDF](09-Operating-Systems/ch01-system-calls-processes-threads-and-ipc.pdf) |
+| 2 | **Concurrency and Synchronisation** | The lost update enumerated ({1, 2} outcomes); the three critical-section requirements; Peterson's algorithm model-checked over all interleavings; test-and-set and CAS; semaphores with producer-consumer, the swapped-order deadlock, readers-writers and the philosophers; monitors with Mesa rechecks. | [Markdown](09-Operating-Systems/ch02-concurrency-and-synchronisation.md) · [PDF](09-Operating-Systems/ch02-concurrency-and-synchronisation.pdf) |
+| 3 | **Deadlock** | The four Coffman conditions and the resource-allocation graph; prevention by condition attack; avoidance with the Banker's algorithm fully traced (the canonical safe sequence and two grant/deny verdicts); detection with the deadlocked-set sweep; recovery and the ostrich. | [Markdown](09-Operating-Systems/ch03-deadlock.md) · [PDF](09-Operating-Systems/ch03-deadlock.pdf) |
+| 4 | **CPU and I/O Scheduling** | The three metrics; FCFS with the convoy effect; SJF's optimality and SRTF; Round Robin with queue discipline; priority, aging and multilevel feedback queues; the disk's six arm algorithms on the classic 53-head queue with every total verified. | [Markdown](09-Operating-Systems/ch04-cpu-and-io-scheduling.md) · [PDF](09-Operating-Systems/ch04-cpu-and-io-scheduling.pdf) |
+| 5 | **Memory Management and Virtual Memory** | The three fit algorithms on the classic hole trace; paging's address splits and multi-level tables; TLB effective access times; demand paging's fault economics with the 10^-6 budget; FIFO, LRU, optimal and clock replacement with Belady's anomaly quantified. | [Markdown](09-Operating-Systems/ch05-memory-management-and-virtual-memory.md) · [PDF](09-Operating-Systems/ch05-memory-management-and-virtual-memory.pdf) |
+| 6 | **File Systems and Device Management** | Inodes, hard and symbolic links; contiguous, linked and indexed allocation with the 4.4 TB inode reach ladder; bitmaps and FAT sizing; polling, interrupts and DMA; the 12.21 ms disk read; and RAID 0/1/5 with the capacity-tolerance table. | [Markdown](09-Operating-Systems/ch06-file-systems-and-device-management.md) · [PDF](09-Operating-Systems/ch06-file-systems-and-device-management.pdf) |
 
 ### ✅ 10 · [Databases](10-Databases/README.md) — 5 chapters, complete
 
@@ -171,8 +174,7 @@ This page is the course's table of contents — every link below reaches a lesso
 
 ## Progress
 
-- **10 of 11 subjects complete** — 65 of 71 official topic rows covered, 54 chapters and 80 documents published so far.
-- Next in production: **Operating Systems** (subject 09) — the last subject.
+- **11 of 11 subjects complete** — all 71 of 71 official topic rows covered, 60 chapters and 92 documents published. The course is complete.
 
 ## How each chapter works
 
