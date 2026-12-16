@@ -131,7 +131,7 @@ Bank health evidence lives in [docs/cbt/ugc-bank-reports/](docs/cbt/ugc-bank-rep
 | [24](docs/cbt/24-gate-da-question-banks.md) | GATE DA question banks | [36](docs/cbt/36-production-release-integration.md) | Production release & integration |
 | [25](docs/cbt/25-question-bank-expansion.md) | Question-bank expansion | [37](docs/cbt/37-adaptive-practice-engine.md) | Adaptive practice engine |
 | [26](docs/cbt/26-exam-builder.md) | Advanced exam builder | [38](docs/cbt/38-annual-maintenance.md) | Annual maintenance |
-| [27](docs/cbt/27-candidate-dashboard.md) | Candidate dashboard | | |
+| [27](docs/cbt/27-candidate-dashboard.md) | Candidate dashboard | [39](docs/cbt/39-live-schema-heal.md) | Live deployment schema heal |
 
 **Operations guides** — how to run the system day to day:
 

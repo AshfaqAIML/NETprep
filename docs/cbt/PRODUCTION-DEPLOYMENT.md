@@ -41,15 +41,29 @@ same attempt.
 1. Create the database and a dedicated role; grant only what the app
    needs (`CONNECT`, `USAGE`, `CREATE` on the public schema for
    migrations, then `SELECT/INSERT/UPDATE/DELETE` on tables).
-2. Apply migrations **as a deploy step**, never lazily at boot:
+2. Apply migrations **as a deploy step**, never lazily at boot.
+
+   **This is now automatic:** `npm run build` runs
+   `(prisma migrate deploy || prisma db push --skip-generate || warn)`
+   between `prisma generate` and `next build`, so every deployment to
+   Vercel syncs the schema with the code it ships (see
+   `39-live-schema-heal.md` for the incident that made this mandatory —
+   the 2026-12-16 "Dashboard unavailable" outage was a database last
+   migrated in August serving December code). The fallback chain makes
+   the step tolerant: drifted bookkeeping falls back to an additive
+   `db push` realign, and an unreachable database defers the sync with a
+   build-log warning instead of taking the site down.
+
+   For a manual promotion outside the build (or a one-off from a trusted
+   machine):
 
    ```bash
    DATABASE_URL="postgresql://user:pass@host/db" \
      npx prisma migrate deploy
    ```
 
-   The 9 migrations (`0_init` → `20261215130048_cbt_result_flags`) are
-   forward-only; `migrate deploy` never prompts.
+   The 10 migrations (`0_init` → `20261216044413_adaptive_practice_engine`)
+   are forward-only; `migrate deploy` never prompts.
 3. Verify:
 
    ```bash
