@@ -21,6 +21,7 @@ import { getCbtIdentity } from '../candidate'
 import type { CbtIdentity } from '../candidate'
 import { QbankAdminError } from '../../qbank/admin-auth'
 import { QuestionRepoError } from '../../qbank/question-repo'
+import { MaintenanceError } from '../maintenance/types'
 import { assertionIdentity, verifyIdentityAssertion } from './identity'
 import type { ResolvedV1Identity } from './identity'
 import { consumeRateLimit } from '@/lib/security/rate-limit'
@@ -191,6 +192,12 @@ export function v1ErrorResponse(request: NextRequest, error: unknown): NextRespo
     )
   }
   if (error instanceof QbankAdminError) {
+    return NextResponse.json(
+      { error: error.message, code: error.code },
+      { status: error.status, headers },
+    )
+  }
+  if (error instanceof MaintenanceError) {
     return NextResponse.json(
       { error: error.message, code: error.code },
       { status: error.status, headers },

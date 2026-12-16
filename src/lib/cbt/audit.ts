@@ -22,6 +22,14 @@ export type AuditEntityType =
   // Prompt 21: platform-level administrative actions (data exports, queue
   // operations) audit against the system itself.
   | 'System'
+  // Prompt 26: annual maintenance records (source monitoring, syllabus
+  // changes, migrations, result revisions, archive, workflow cycles).
+  | 'OfficialSourceWatch'
+  | 'SyllabusChangeRecord'
+  | 'QuestionMappingMigration'
+  | 'ResultRevision'
+  | 'ExaminationArchive'
+  | 'MaintenanceCycle'
 
 export interface ExamAuditInput {
   actorId: string

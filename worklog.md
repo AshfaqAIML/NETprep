@@ -2711,3 +2711,92 @@ per-unit NET cards and needed UGC NET / GATE CS & IT / GATE DS & AI grouping.
   proceed → runner → submit → result; empty console), 1280/375 px screenshots
   in docs/cbt/qa/evidence/hotfix-*.png, src/ tsc-clean, eslint clean on
   touched files.
+
+## Task ID: 27 — Prompt 26: annual examination update and question-bank maintenance
+
+**Date:** 2026-12-16
+
+### What was requested
+The final numbered prompt of the CBT programme (26): a long-term
+maintenance system supporting future examination years without breaking
+existing question banks or candidate results — annual syllabus updates,
+new profile versions with historical preservation, new PYQ imports and
+answer-key verification, syllabus change detection, question mapping
+migration, retired topic handling, question revision history, examination
+archive, year-wise analytics, official source monitoring with a review
+gate before a new exam-year version may be published, no retrospective
+result recalculation (authorized corrections produce separately auditable
+result revisions), six-area year-over-year reporting, and a documented
+annual maintenance workflow.
+
+### Implementation
+- **Schema**: 6 new audited models — OfficialSourceWatch (authority
+  documents with detected → verified/rejected review), SyllabusChangeRecord
+  (structured diff between two profile versions with accept/reject),
+  QuestionMappingMigration (planned/applied/rolled_back plans),
+  ResultRevision (before/after/delta, unique per attempt+revisionNo),
+  ExaminationArchive (checksummed immutable year-end snapshots),
+  MaintenanceCycle (family × exam-year stage machine; unique per pair);
+  ExamAttempt gains resultRevisions (never rewritten — revisions are
+  separate rows). Audit entity types extended with the six records.
+- **Library** `src/lib/cbt/maintenance/`: types + error class; syllabus-diff
+  (pure diff over declared units / leaf sections with conservative rename
+  detection + pattern diff); source-watch with the exam-year release gate
+  (a profile code with no prior published version requires ≥1 verified
+  source document for that family+year); record-change (detect + persist +
+  review diffs); question-migration (planner with per-unit overrides,
+  transactional apply with revision bumps + append-only QuestionRevision
+  snapshots, rollback from the migration's own snapshots, re-apply after
+  rollback); result-revision (enumerated corrections — answer_key /
+  drop_question — replay the FROZEN responses against the FROZEN paper
+  through the real scoring engine resolved from the historical profile
+  record; ExamAttempt is never written); exam-archive (checksummed usage
+  snapshots, force-refresh only); yearly-report (six report sections);
+  workflow (10-stage cycle with per-stage DB requirement gates,
+  verification evidence, rework rollback, append-only history).
+- **API** `/api/cbt/v1/admin/maintenance/`: cycles (+[id] advance/rework),
+  sources (+[id] review), changes (+[id] review), migrations (+[id]
+  apply/rollback), result-revisions, archive, yearly-report, overview — all
+  through requireV1Admin (qbank.read / qbank.review / qbank.lifecycle) and
+  the v1 error mapper (MaintenanceError mapped with status+code).
+- **Fixed during the run**: operator-precedence slip in the migration apply
+  data mapping; `??` swallowing a meaningful `null` override in the
+  planner; Prisma groupBy requiring orderBy within the by-fields; CbtResult
+  review entries keyed by `id` (not `questionId`) in the result-revision
+  before-outcome mapping.
+
+### Sandbox restoration (recycled environment)
+The session began with an empty NETprep working copy (re-cloned from
+origin/main — all 25 prior prompts + the cross-origin/grouping hotfix were
+already pushed) and a broken embedded-PG harness: re-initdb'd pgdata, fixed
+directory permissions, restarted PG on 5433, recreated .env, pushed the
+schema and re-ran the full content pipeline (prisma seed, seed-cs-exam,
+seed-pyqs-expanded, sync-exam-profiles, import+publish UGC/GATE-CS/GATE-DA
+banks, seed-cbt-content, assign-banks). New helper
+`scripts/seed-profile-history.ts` materializes declared `supersedes`
+predecessor rows so restored databases match long-lived ones (the registry
+resolution tests depend on the 1.1.0/1.2.0 lineage).
+
+### Verification
+- `bun scripts/verify-maintenance.ts` — 79/79 checks against the fully
+  seeded database: publication gate blocks then clears, double review
+  rejected, no-op and duplicate diffs rejected, plan covers exactly the 5
+  fixture questions of the removed unit, apply archives with revision
+  history, rollback restores from snapshots, re-apply works, frozen
+  paper/result/score byte-identical across a full migration, two auditable
+  result revisions (key correction delta −2; attempt row provably
+  untouched), corrections outside the frozen paper rejected, archive
+  checksum + force-gate + usage counts, both yearly reports populated,
+  full 10-stage workflow walk with every gate blocking correctly, audit
+  trail complete. Fixture questions use a fixture-only unit code
+  (P9-U99) so the harness can never archive real bank content.
+- `bun test tests/unit/` — 562/562 (10 new maintenance-core tests: diff
+  classification, rename semantics, pattern diffing, planner defaults and
+  overrides); `bunx tsc --noEmit` src-clean; eslint clean on every new
+  and touched file; `bun run build` production build OK.
+
+### Documentation
+- docs/cbt/38-annual-maintenance.md — the documented annual workflow
+  (stage table + calendar), all six subsystems, the data model, the
+  verification harness, and requirement traceability for every bullet of
+  the prompt.

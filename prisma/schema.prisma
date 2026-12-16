@@ -678,6 +678,10 @@ model ExamAttempt {
   // unflag is written to the examination audit trail.
   resultFlaggedAt      DateTime?
   resultFlagReason     String?
+  // --- Auditable result revisions (Prompt 26) ---
+  // Authorized corrections append separately auditable ResultRevision rows;
+  // the attempt row itself is never rewritten retrospectively.
+  resultRevisions      ResultRevision[]
 
   @@index([userId, profileCode, status])
   @@index([status, expiresAt])
@@ -1375,4 +1379,158 @@ model AiExplanation {
 
   @@unique([questionId])
   @@index([status, createdAt])
+}
+
+// ---------------------------------------------------------------------------
+// Annual examination update and question-bank maintenance (Prompt 26 / doc 38)
+//
+// Long-term maintenance records that let NETPrep adopt future examination
+// years WITHOUT breaking existing question banks or candidate results:
+//
+//   - OfficialSourceWatch  — official authority documents and verified
+//                            pattern changes (publication gate evidence);
+//   - SyllabusChangeRecord — structured diff between two profile versions;
+//   - QuestionMappingMigration — planned and audited re-mapping of questions
+//                            to a new syllabus taxonomy (retired topics are
+//                            archived, never deleted; frozen papers and
+//                            results are never touched);
+//   - ResultRevision       — separately auditable revision of a submitted
+//                            result produced by an authorized correction.
+//                            The original ExamAttempt row is NEVER rewritten;
+//   - ExaminationArchive   — immutable year-end archive snapshot of a
+//                            published profile and its usage statistics;
+//   - MaintenanceCycle    — the documented annual maintenance workflow as a
+//                            stage-gated state machine (one row per family ×
+//                            exam year).
+// ---------------------------------------------------------------------------
+
+model OfficialSourceWatch {
+  id                String    @id @default(cuid())
+  authority         String // NTA | IIT_MADRAS
+  documentTitle     String
+  documentType      String    @default("notification") // notification | syllabus | pattern_change | answer_key | eligibility | schedule
+  url               String?
+  domain            String?
+  publishedDate     String? // ISO date string as published by the authority
+  changeSummary     String    @default("")
+  changeClass       String    @default("other") // pattern | syllabus | eligibility | schedule | other
+  family            String? // UGC_NET | GATE
+  examYear          Int?
+  linkedProfileCode String? // profile this evidence feeds (e.g. UGC-NET-JUN-2027)
+  status            String    @default("detected") // detected | verified | rejected
+  reviewedById      String?
+  reviewedAt        DateTime?
+  reviewNote        String?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@index([status, examYear])
+  @@index([family, examYear])
+  @@index([linkedProfileCode, status])
+}
+
+model SyllabusChangeRecord {
+  id               String    @id @default(cuid())
+  family           String
+  examYear         Int
+  baselineProfile  String // '<code>@<version>' the currently published taxonomy
+  candidateProfile String // '<code>@<version>' the proposed taxonomy
+  addedUnits       Int       @default(0)
+  removedUnits     Int       @default(0)
+  renamedUnits     Int       @default(0)
+  patternChanges   Int       @default(0)
+  changeJson       Json // full structured diff (unit codes, names, sections, marking)
+  detectedAt       DateTime  @default(now())
+  status           String    @default("detected") // detected | reviewed | accepted | rejected
+  reviewedById     String?
+  reviewedAt       DateTime?
+  reviewNote       String?
+  createdAt         DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  @@unique([baselineProfile, candidateProfile])
+  @@index([family, examYear])
+  @@index([status, examYear])
+}
+
+model QuestionMappingMigration {
+  id             String    @id @default(cuid())
+  family         String
+  examYear       Int
+  changeRecordId String? // SyllabusChangeRecord this plan was built from
+  planJson       Json // entries: { questionId, questionCode, action, from, to, reason }
+  plannedCount   Int       @default(0)
+  remapCount     Int       @default(0)
+  retireCount    Int       @default(0)
+  status         String    @default("planned") // planned | applied | rolled_back | superseded
+  plannedById     String
+  approvedById    String?
+  appliedAt      DateTime?
+  appliedCount   Int       @default(0)
+  failureJson    Json? // per-entry failures when apply() aborts (never partial)
+  notes          String    @default("")
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([family, examYear])
+  @@index([status])
+}
+
+model ResultRevision {
+  id             String      @id @default(cuid())
+  attemptId      String
+  attempt        ExamAttempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  revisionNo     Int
+  reason         String
+  authorizedById String
+  // What was corrected, e.g. { kind: 'answer_key', questionId, revisedKey } or
+  // { kind: 'dropped_question', questionId }. Inputs to the recompute only.
+  correctionJson Json
+  // Frozen result snapshot before the correction, the recomputed result, and
+  // the score-level delta. The ExamAttempt row itself is never rewritten.
+  beforeJson     Json
+  afterJson      Json
+  deltaJson      Json
+  createdAt      DateTime    @default(now())
+
+  @@unique([attemptId, revisionNo])
+  @@index([attemptId, createdAt])
+}
+
+model ExaminationArchive {
+  id             String   @id @default(cuid())
+  family         String
+  examYear       Int
+  profileCode    String
+  profileVersion String
+  // Snapshot digest: profile summary, paper counts, attempt statistics and
+  // coverage at archive time. sha256-checksummed; immutable once written.
+  archiveJson    Json
+  profileCount   Int      @default(0)
+  paperCount      Int      @default(0)
+  attemptCount    Int      @default(0)
+  checksum        String
+  archivedById    String
+  archivedAt     DateTime @default(now())
+
+  @@unique([profileCode, profileVersion])
+  @@index([family, examYear])
+}
+
+model MaintenanceCycle {
+  id         String    @id @default(cuid())
+  family     String
+  examYear   Int
+  // intake -> source_review -> syllabus_diff -> profile_draft -> migration_plan
+  // -> migration_apply -> verification -> publication -> archive -> closed
+  stage      String    @default("intake")
+  // Append-only transition log: [{ stage, at, actorId, note, evidence }]
+  historyJson Json     @default("[]")
+  openedById  String
+  openedAt    DateTime  @default(now())
+  closedAt    DateTime?
+  updatedAt   DateTime  @updatedAt
+
+  @@unique([family, examYear])
+  @@index([stage])
 }
