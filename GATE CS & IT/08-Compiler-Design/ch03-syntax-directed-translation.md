@@ -295,7 +295,7 @@ E.val=3  +  T.val=5
 
 An SDD says what to compute; a translation SCHEME says WHEN: semantic actions embedded at exact positions inside the production bodies, firing as the parser passes them. The anchor: the postfix printer - one action per operator, output verified character by character.
 
-**What it means:** a scheme writes braces inside productions: E -> E1 + T { print('+') } - the action executes right when the parser has recognised E1 + T. The postfix anchor: E -> E1 + T {print('+')}; E -> T; T -> T1 * F {print('*')}; T -> F; F -> ( E ); F -> digit { print(digit) }. Running it on 3 + 5 * 4 emits the digits as they parse and the operators as their rules complete: 3 5 4 * + - the string '354*+' (machine-produced). The twins: 3 * 5 + 4 -> '35*4+'; (3 + 5) * 4 -> '35+4*'; 2 * 3 * 4 -> '35*4*'... precisely: the left-chain prints each * as its T-rule completes: '3', '5', '*', '4', '*' - '35*4*' - all four machine-verified.
+**What it means:** a scheme writes braces inside productions: E -> E1 + T { print('+') } - the action executes right when the parser has recognised E1 + T. The postfix anchor: E -> E1 + T {print('+')}; E -> T; T -> T1 * F {print('*')}; T -> F; F -> ( E ); F -> digit { print(digit) }. Running it on 3 + 5 * 4 emits the digits as they parse and the operators as their rules complete: 3 5 4 * + - the string '354*+' (machine-produced). The twins: 3 * 5 + 4 -> '35*4+'; (3 + 5) * 4 -> '35+4*'; 2 * 3 * 4 -> '23*4*'... precisely: the left-chain prints each * as its T-rule completes: '2', '3', '*', '4', '*' - '23*4*' - all four machine-verified.
 
 **Why it is needed:** schemes are the honest form of what parser generators do: yacc actions ARE braces in productions, firing at reduce time. The postfix printer is also the canonical exam translation: 'give the output of this scheme on this input' - and the action POSITION matters: for bottom-up (LR) parsers, actions sit at the RIGHT end of their production (they fire at reduce); a mid-production action needs marker nonterminals in LR - but sits naturally inline for LL.
 
@@ -654,7 +654,7 @@ The chapter compressed: the definitions collected from all four lessons, the for
 ### GATE examination notes
 
 - The official topic row 'syntax-directed translation' (inside 'lexical analysis, parsing, syntax-directed translation') maps onto this whole chapter.
-- All attribute values, scheme outputs and action counts were machine-verified in the project's checker (verify_cd.py, 134 checks across the volume).
+- All attribute values, scheme outputs and action counts were machine-verified in the project's checker (verify_cd.py, 243 checks across the volume).
 - All practice questions below are original GATE-style items; every numeric answer was machine-checked.
 
 ### Ten practice questions (mixed difficulty)

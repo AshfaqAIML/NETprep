@@ -2866,3 +2866,101 @@ resolution tests depend on the 1.1.0/1.2.0 lineage).
   tables; progress line now reads 11 of 11 subjects, 71 of 71 topic rows,
   60 chapters, 92 documents — the course is complete.
 - Root README course line updated to match.
+
+---
+
+## 2026-12-17 — Full-course verification pass: checkers committed for subjects 07-11, three content errors fixed
+
+### Scope
+Subjects 08-11 arrived merged from the parallel track while subjects 11/10/09
+were being finished. Before signing the course off as complete, the whole
+course was re-audited and the verification artifacts themselves were made a
+committed part of the repository.
+
+### Audit (structure and PDFs)
+- New audit tooling (committed under `GATE CS & IT/checkers/`):
+  `audit-structure.py` (sections numbered in order, summary heading,
+  exactly ten Q1..Q10 practice questions, `<details>` answer key, no
+  placeholders, PDF twin present) and `audit-pdf.py` (opens, page count,
+  metadata/cover title, answer key in the tail; pypdf).
+- All **60 chapter markdown files** pass the structure audit (title
+  conventions of the older volumes - tagline suffixes and colon titles -
+  are handled explicitly).
+- All **60 chapter PDFs + 2 course-guide PDFs** pass the PDF audit.
+
+### Volume checkers
+- **`verify_cd.py` — 243 checks, all passing.** The Compiler Design volume
+  (produced on the parallel track) had never been machine-verified under
+  this repo's own tooling. The checker implements a real maximal-munch
+  tokenizer (every token stream, count, symbol-table list, error
+  position), FIRST/FOLLOW fixpoints, the LL(1) table + 11-production
+  parse, the LR(0)/SLR/LR(1)/LALR constructions (G3's 7-state collection
+  item by item, the cdd shift-reduce trace, G4's exactly-one SLR conflict
+  on '=', 14 LR(1) states with zero conflicts, LALR's 7 cores), the
+  dangling-else conflict, SDD calculator values, postfix scheme outputs,
+  frame arithmetic (52/36/24/56/64, SP traces, recursion bills),
+  parameter passing (p(x,x) both disciplines, the swap traps), TAC
+  execution (a = -12, offsets 8/36/1036, comparison counts, the while
+  loop's 11 executed instructions), leaders/CFG, statement + block
+  liveness fixpoints (3 rounds), CSE executed both ways (x = 21),
+  constant folding (2,3,5,20,19), copy propagation with its kill,
+  peephole (3 eliminations) and the DCE cascade (4 deletions) - plus
+  every machine-computable practice-answer letter.
+- **`verify_toc.py` — 168 checks, all passing.** Rebuilt from the ground
+  up (the original was lost to a sandbox recycle before it was ever
+  committed): DFA/NFA traces, subset construction tables, the 2^k
+  blow-up machines (minimality verified), Thompson closures for 0*1*,
+  partition refinement (the 5-state collapse to 3, the FE/F01 merge),
+  leftmost-derivation enumeration (exactly 2 derivations of id+id*id in
+  the flat grammar, exactly 1 in the ladder), PDA1/PDA2 configuration
+  traces with all accept/reject verdicts, the 15-cell CYK table for
+  baaba, the product machine (6 reachable pairs), the CFL intersection
+  witnesses (eps, abc, aabbcc), DFA emptiness by reachability, both
+  pumping lemmas executed exhaustively (6/6 splits at p=3; **all 37
+  legal splits of aabbcc at p=2 - the count is exact**), Myhill-Nerode
+  witnesses, the M1 Turing machine traced configuration by
+  configuration (13-step accept of aabb, 8-step reject of aab), and the
+  decider sweep over all 127 strings up to length 6.
+- Subjects 09/10/11's checkers (check-os.py 85, check-db.py 55,
+  check-cn.py 75 - 215 checks) were verified passing and committed
+  alongside.
+
+### Three content errors found by the checkers, fixed, PDFs regenerated
+1. **08-Compiler-Design ch03 (Syntax-Directed Translation)**: the
+   postfix output for `2 * 3 * 4` was printed once as '35*4*' (with a
+   '3','5','*','4','*' trace) while the same chapter - five times -
+   prints the correct '23*4*'. Fixed to '23*4*' with the '2','3','*',
+   '4','*' trace.
+2. **07-Theory-of-Computation ch01 (Regular Expressions and Finite
+   Automata)**: the 2^k blow-up card claimed '1101' is NOT in L_3 by
+   evaluating the *second* symbol from the end - but the third from the
+   end of 1101 is 1, so 1101 IS in L_3. Replaced with the genuinely
+   rejected '1010' (third from the end is 0).
+3. **07-Theory-of-Computation ch02 (Grammars and PDAs)**: the abcab
+   rejection was traced as 'b pops B, a pops A - then the FINAL b meets
+   top Z0'. The machine actually dies earlier: the first symbol after
+   the centre is 'a' meeting top B, and no rule applies. Prose corrected.
+
+All ten affected chapter PDFs (4 + 6) were regenerated from the corrected
+markdown with the course pipeline, keeping each chapter's established
+cover subtitle; audit-pdf confirms 26-34 pages each, correct metadata,
+covers and answer keys.
+
+### Checker citations synced
+- The six Compiler Design chapters cited verify_cd.py with four
+  different stale counts (131/134/135/141); all now cite the true
+  **243 checks**.
+- The four Theory of Computation chapters cited verify_toc.py with two
+  stale counts (607/618) from the lost pre-commit checker; all now cite
+  the rebuilt checker's true **168 checks**.
+- The course map's "How each chapter works" verification line now links
+  to the committed checkers folder, and `GATE CS & IT/checkers/README.md`
+  documents each checker, its count, and how to run everything
+  (standard-library Python only, plus pypdf for the PDF audit).
+
+### Status after this pass
+- 11 of 11 subjects complete; 60 chapters; 62 PDFs.
+- 626 machine-verified anchors across subjects 07-11 (243 + 168 + 85 +
+  55 + 75), all passing.
+- All 60 chapters pass the structure audit; all 62 documents pass the
+  PDF audit.

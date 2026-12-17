@@ -736,7 +736,7 @@ The chapter compressed: the definitions collected from all four lessons, the for
 ### GATE examination notes
 
 - The official topic 'Turing machines and undecidability' maps onto this whole chapter; configuration traces, the diagonal proof, and the decidable/undecidable classification are the three question families.
-- All TM traces and verdicts (every string up to length 6) and the counting figures were machine-verified in the project's checker (verify_toc.py, 618 checks across the volume).
+- All TM traces and verdicts (every string up to length 6) and the counting figures were machine-verified in the project's checker (verify_toc.py, 168 checks across the volume).
 - All practice questions below are original GATE-style items; every numeric answer was machine-checked.
 
 ### Ten practice questions (mixed difficulty)

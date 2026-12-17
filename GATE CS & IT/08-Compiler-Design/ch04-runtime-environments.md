@@ -670,7 +670,7 @@ The chapter compressed: the definitions collected from all four lessons, the for
 ### GATE examination notes
 
 - The official topic row 'runtime environments' maps onto this whole chapter.
-- All frame sizes, SP values, parameter-passing outcomes and static-chain hop counts were machine-verified in the project's checker (verify_cd.py, 135 checks across the volume).
+- All frame sizes, SP values, parameter-passing outcomes and static-chain hop counts were machine-verified in the project's checker (verify_cd.py, 243 checks across the volume).
 - All practice questions below are original GATE-style items; every numeric answer was machine-checked.
 
 ### Ten practice questions (mixed difficulty)

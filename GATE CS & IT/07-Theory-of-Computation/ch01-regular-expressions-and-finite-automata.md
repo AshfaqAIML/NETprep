@@ -323,9 +323,8 @@ NFA (k = 3): 4 states
     k-1 symbols must
     follow the guess)
 
-  '1101': k-th from end
-    = 2nd from end = 0
-    -> NOT in L_3
+  '1010': 3rd from end
+    = 0 -> NOT in L_3
   '1110': 3rd from end
     = 1 -> in L_3
 
@@ -737,7 +736,7 @@ The chapter compressed: the definitions collected from all five lessons, the for
 ### GATE examination notes
 
 - The official topic 'regular expressions and finite automata' maps onto this whole chapter; the DFA/NFA/regex conversions and minimisation are the four question families.
-- All traces, closures, subset tables, refinement rounds and state counts were machine-verified in the project's checker (verify_toc.py, 607 checks across the volume).
+- All traces, closures, subset tables, refinement rounds and state counts were machine-verified in the project's checker (verify_toc.py, 168 checks across the volume).
 - All practice questions below are original GATE-style items; every numeric answer was machine-checked.
 
 ### Ten practice questions (mixed difficulty)

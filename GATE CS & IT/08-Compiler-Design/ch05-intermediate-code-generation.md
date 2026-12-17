@@ -677,7 +677,7 @@ The chapter compressed: the definitions collected from all four lessons, the for
 ### GATE examination notes
 
 - The official topic row 'intermediate code generation' maps onto this whole chapter.
-- All TAC sequences, execution counts, array offsets, comparison counts and conversion lengths were machine-verified in the project's checker (verify_cd.py, 135 checks across the volume).
+- All TAC sequences, execution counts, array offsets, comparison counts and conversion lengths were machine-verified in the project's checker (verify_cd.py, 243 checks across the volume).
 - All practice questions below are original GATE-style items; every numeric answer was machine-checked.
 
 ### Ten practice questions (mixed difficulty)

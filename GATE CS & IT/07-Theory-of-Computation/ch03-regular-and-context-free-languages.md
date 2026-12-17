@@ -861,7 +861,7 @@ The chapter compressed: the definitions collected from all five lessons, the for
 ### GATE examination notes
 
 - The official topic 'regular and context-free languages, pumping lemma' maps onto this whole chapter; the zoo, the closure tables and both proofs are the question families.
-- All pumping splits, closure witnesses, product states, intersection members and Myhill-Nerode pairs were machine-verified in the project's checker (verify_toc.py, 618 checks across the volume).
+- All pumping splits, closure witnesses, product states, intersection members and Myhill-Nerode pairs were machine-verified in the project's checker (verify_toc.py, 168 checks across the volume).
 - All practice questions below are original GATE-style items; every numeric answer was machine-checked.
 
 ### Ten practice questions (mixed difficulty)

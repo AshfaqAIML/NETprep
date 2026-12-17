@@ -369,10 +369,11 @@ WHY THE MIRROR WORKS
 
   abcab: w = ab is
   pushed (BAZ0), the c
-  flips, b pops B, a
-  pops A - then the
-  FINAL b meets top
-  Z0: no rule: REJECT
+  flips - then the
+  FIRST symbol after
+  the centre is a,
+  but the top is B:
+  no rule: REJECT
   (machine-run)
   abba: no c ever:
   stuck in q0: REJECT
@@ -637,7 +638,7 @@ The chapter compressed: the definitions collected from all four lessons, the for
 ### GATE examination notes
 
 - The official topic 'context-free grammars and push-down automata' maps onto this whole chapter; ambiguity, PDA traces and CYK cells are the three question families.
-- All derivations, language enumerations, PDA verdicts and CYK tables were machine-verified in the project's checker (verify_toc.py, 618 checks across the volume).
+- All derivations, language enumerations, PDA verdicts and CYK tables were machine-verified in the project's checker (verify_toc.py, 168 checks across the volume).
 - All practice questions below are original GATE-style items; every numeric answer was machine-checked.
 
 ### Ten practice questions (mixed difficulty)

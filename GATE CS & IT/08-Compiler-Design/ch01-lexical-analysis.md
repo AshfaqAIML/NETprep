@@ -625,7 +625,7 @@ The chapter compressed: the definitions collected from all four lessons, the for
 ### GATE examination notes
 
 - The official topic row 'lexical analysis' (inside 'lexical analysis, parsing, syntax-directed translation') maps onto this whole chapter; token counting is the dominant question family.
-- All token streams, counts, symbol-table entries, DFA runs and error positions were machine-verified in the project's checker (verify_cd.py, 131 checks across the volume).
+- All token streams, counts, symbol-table entries, DFA runs and error positions were machine-verified in the project's checker (verify_cd.py, 243 checks across the volume).
 - All practice questions below are original GATE-style items; every numeric answer was machine-checked.
 
 ### Ten practice questions (mixed difficulty)

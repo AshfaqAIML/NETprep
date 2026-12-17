@@ -712,7 +712,7 @@ The chapter compressed: the definitions collected from all four lessons, the for
 ### GATE examination notes
 
 - The official topic row 'local optimisation and data flow analyses' (constant propagation; liveness; common sub-expression elimination) maps onto this whole chapter.
-- All leaders, edges, liveness sets, round counts, optimisation counts and equivalence checks were machine-verified in the project's checker (verify_cd.py, 141 checks across the volume).
+- All leaders, edges, liveness sets, round counts, optimisation counts and equivalence checks were machine-verified in the project's checker (verify_cd.py, 243 checks across the volume).
 - All practice questions below are original GATE-style items; every numeric answer was machine-checked.
 
 ### Ten practice questions (mixed difficulty)

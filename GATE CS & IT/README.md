@@ -181,5 +181,5 @@ This page is the course's table of contents — every link below reaches a lesso
 - **Lessons** — every chapter is 4–8 sections, each with plain-language explanations (what it means / why it is needed / how it works), a monospace concept card, solved examples, and revision aids.
 - **Practice** — every chapter ends with ten GATE-style questions in mixed difficulty (E/M/H). Try them on paper, then click **Answer key** to reveal the table.
 - **Formats** — `.md` reads on GitHub; `.pdf` prints. Both always hold the same content.
-- **Verification** — every number in every chapter (traces, tables, timings, answers) was machine-verified by the project's checkers before publication.
+- **Verification** — every number in every chapter (traces, tables, timings, answers) was machine-verified by the project's checkers before publication; the checkers themselves are committed and re-runnable in the [checkers folder](checkers/README.md).
 
