@@ -6,6 +6,9 @@ import { create } from 'zustand'
 
 export type ViewKey =
   | 'home'
+  | 'gate-course'
+  | 'gate-subject'
+  | 'gate-chapter'
   | 'subjects'
   | 'subject-detail'
   | 'notes'

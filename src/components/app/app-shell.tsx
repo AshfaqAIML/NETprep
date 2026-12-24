@@ -20,6 +20,9 @@ import { Header } from '@/components/layout/header'
 import { Footer } from '@/components/layout/footer'
 import { SearchModal } from '@/components/layout/search-modal'
 import { HomeView } from '@/components/views/home-view'
+import { GateCourseView } from '@/components/views/gate-course-view'
+import { GateSubjectView } from '@/components/views/gate-subject-view'
+import { GateChapterReaderView } from '@/components/views/gate-chapter-reader-view'
 import { SubjectsView } from '@/components/views/subjects-view'
 import { SubjectDetailView } from '@/components/views/subject-detail-view'
 import { NotesView } from '@/components/views/notes-view'
@@ -226,6 +229,12 @@ function ViewRouter({ view }: { view: string }) {
   switch (view) {
     case 'home':
       return <HomeView />
+    case 'gate-course':
+      return <GateCourseView />
+    case 'gate-subject':
+      return <GateSubjectView />
+    case 'gate-chapter':
+      return <GateChapterReaderView />
     case 'subjects':
       return <SubjectsView />
     case 'subject-detail':

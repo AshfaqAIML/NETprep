@@ -28,6 +28,7 @@ import {
   ClipboardCheck,
   Gauge,
   MonitorPlay,
+  Cpu,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -49,6 +50,7 @@ const NAV_ITEMS: NavItem[] = [
   { key: 'home', label: 'Home', icon: GraduationCap, group: 'study' },
   { key: 'about-exam', label: 'About Exam', icon: Info, group: 'study' },
   { key: 'subjects', label: 'Subjects', icon: Library, group: 'study' },
+  { key: 'gate-course', label: 'GATE CS&IT', icon: Cpu, group: 'study' },
   { key: 'pyq-dashboard', label: 'PYQs', icon: FileText, group: 'study' },
   { key: 'notes', label: 'Notes', icon: PenTool, group: 'study' },
   { key: 'cheat-sheets', label: 'Cheat Sheets', icon: Sparkles, group: 'study' },

@@ -2964,3 +2964,39 @@ covers and answer keys.
   55 + 75), all passing.
 - All 60 chapters pass the structure audit; all 62 documents pass the
   PDF audit.
+
+## 2026-12-24 — GATE CS & IT course shipped onto the NETprep site
+
+### Scope
+- New first-class "GATE CS & IT" section on the home page, directly below
+  "UGC NET Paper II Subjects": all 11 official-syllabus subjects as cards
+  (chapters count, reading time, complete status) plus a Course Guide strip
+  linking the official syllabus and the curriculum blueprint.
+- Three new views on the existing SPA navigation: `gate-course` (full course
+  map with hero stats, mock-test CTA and all subjects), `gate-subject`
+  (per-subject page: lessons, companion practice volumes, how-to-study
+  guidance, prev/next subject) and `gate-chapter` (lesson reader rendering
+  the chapter markdown with the shared GFM + KaTeX pipeline, per-chapter PDF
+  download and prev/next lesson navigation).
+- "GATE CS&IT" added to the study group of the header navigation.
+
+### Content pipeline
+- `scripts/build-gate-course.py` (standard-library Python) parses the
+  generated course in `GATE CS & IT/` (subject READMEs + the root course
+  map), copies every chapter and companion `.md`/`.pdf` into
+  `public/gate-course/<subject-slug>/` (136 files, ~25 MB, served as static
+  assets — no database dependency) and emits the static catalog
+  `src/lib/gate-course/manifest.ts`: 11 subjects, 60 lessons, 6 companion
+  volumes, per-chapter excerpts, word counts and reading times (190 wpm).
+- The chapter reader fetches each lesson's static markdown at render time;
+  the identically named PDFs download from the same location.
+
+### Verification
+- `tsc --noEmit`: zero errors under `src/`.
+- Production build compiles cleanly; all 136 course files confirmed inside
+  the standalone output.
+- End-to-end smoke test against the standalone build (static harness):
+  home section → subject card → subject page → lesson reader renders the
+  full chapter (6,205 words, all sections), PDF links resolve, prev/next
+  chapter navigation switches lessons, full course map renders all 11
+  subjects and both course-guide documents.

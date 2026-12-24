@@ -39,6 +39,8 @@ import { cn } from '@/lib/utils'
 import { GetAppButton } from '@/components/apk/get-app-button'
 import { storeCbtOrigin, storeCbtRoute, writeExamHash } from '@/lib/cbt/client'
 import type { CbtCatalogueResponse, CbtProfileSummary } from '@/lib/cbt/types'
+import { GateSubjectCard } from '@/components/shared/gate-course'
+import { GATE_COURSE_GUIDE_DOCS, GATE_COURSE_SUBJECTS, GATE_COURSE_TOTAL_LESSONS } from '@/lib/gate-course/manifest'
 
 /* ------------------------------------------------------------------ */
 /* Exam-track presentation config. Live paper data is merged from the  */
@@ -425,6 +427,45 @@ export function HomeView() {
             : subjects.slice(0, 6).map((s) => (
                 <SubjectCard key={s.id} subject={s} onClick={() => navigate('subject-detail', { slug: s.slug })} />
               ))}
+        </div>
+      </section>
+
+      {/* ===================== GATE CS & IT SUBJECTS ===================== */}
+      <section className="mx-auto max-w-[1800px] px-4 sm:px-6 py-12">
+        <SectionHeader
+          title="GATE CS & IT Subjects"
+          subtitle={`The complete GATE 2027 CS & IT course — ${GATE_COURSE_SUBJECTS.length} subjects, ${GATE_COURSE_TOTAL_LESSONS} lessons with practice sets and answer keys`}
+          action={{ label: 'View full course', onClick: () => navigate('gate-course') }}
+        />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {GATE_COURSE_SUBJECTS.map((subject, index) => (
+            <GateSubjectCard
+              key={subject.slug}
+              subject={subject}
+              index={index}
+              onClick={() => navigate('gate-subject', { slug: subject.slug })}
+            />
+          ))}
+        </div>
+
+        {/* Course-guide strip: the two reference documents */}
+        <div className="mt-4 rounded-lg border border-indigo-500/20 bg-indigo-500/5 p-4">
+          <div className="flex flex-wrap items-center gap-2 mb-3">
+            <BookOpen className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+            <span className="text-sm font-semibold">Start with the Course Guide</span>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {GATE_COURSE_GUIDE_DOCS.map((doc) => (
+              <button
+                key={doc.slug}
+                onClick={() => navigate('gate-chapter', { subject: 'course-guide', chapter: doc.slug })}
+                className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-2.5 py-1 text-xs hover:border-indigo-500/40 hover:bg-indigo-500/5 transition-colors"
+              >
+                <span className="font-medium">{doc.title}</span>
+                <Badge variant="secondary" className="text-[9px] h-4 px-1">{doc.readingTime} min</Badge>
+              </button>
+            ))}
+          </div>
         </div>
       </section>
 
