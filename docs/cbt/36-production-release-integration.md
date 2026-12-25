@@ -1,7 +1,7 @@
 # 36 — Production Release and Integration (Prompt 24)
 
-**Prompt 24 — NETPrep CBT production release and integration.** Complete
-the portable CBT system and wire it into the existing live NETPrep
+**Prompt 24 — CS Prep CBT production release and integration.** Complete
+the portable CBT system and wire it into the existing live CS Prep
 application: entry points for all three examination CBTs, mocks,
 practice and PYQs; canonical routes; production environment
 preparation; the seven required guides; final acceptance; and a final

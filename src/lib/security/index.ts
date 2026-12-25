@@ -1,5 +1,5 @@
 /**
- * NETPrep CBT security layer (Prompt 19).
+ * CS Prep CBT security layer (Prompt 19).
  *
  * Composition: roles/permissions -> guard pipeline (csrf/origin -> rate
  * limit -> identity -> permission -> audit) -> validation helpers -> audit

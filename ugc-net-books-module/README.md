@@ -1,6 +1,6 @@
 # UGC NET Books & Reading Module — Professional Digital Library
 
-Standalone, production-ready Books & Reading Platform module for **NETPrep Hub** (Next.js 16 + Prisma Postgres/Neon + NextAuth).
+Standalone, production-ready Books & Reading Platform module for **CS Prep** (Next.js 16 + Prisma Postgres/Neon + NextAuth).
 
 Transforms the Books section into a professional academic reading environment for UGC NET aspirants — subject-first library, pro PDF reader with highlights/notes/bookmarks, progress/history, and admin management.
 

@@ -38,10 +38,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The WHERE clause filters before the aggregate counts: Asha (60000), Chen (55000) and Divya (52000) exceed 50000, while Bilal (45000) does not, so COUNT(*) returns 3. A common error is counting rows first and filtering after (option C) — but aggregation applies to whatever survives the filter, not the whole table.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original SQL question written for NETPrep; the query was executed against an in-memory SQLite table by the verification harness as evidence.',
+      'Original SQL question written for CS Prep; the query was executed against an in-memory SQLite table by the verification harness as evidence.',
     verification: {
       kind: 'sql',
       schema:
@@ -81,10 +81,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'A many-to-many relationship maps to its own relation: the primary keys of both participating entities become foreign keys, and together they typically form the relation key, carrying any relationship attributes like grade — the classic ENROLLS(student_id, course_id, grade) pattern. A single foreign key column on either side can express only 1:n relationships, because a foreign key holds one value per row. Option D is wrong: the relational model represents m:n through this bridge (junction) table.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original ER-mapping question written for NETPrep; the junction-table rule was checked against the standard ER-to-relational translation during authoring.',
+      'Original ER-mapping question written for CS Prep; the junction-table rule was checked against the standard ER-to-relational translation during authoring.',
     tags: ['er-model', 'relational-model'],
     learningObjective: 'Translate a many-to-many ER relationship into a relational schema.',
     batch: 'DBW-B1',
@@ -116,10 +116,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The inner σ (selection) maps to the WHERE clause and the outer π (projection) to the SELECT list, so the equivalent SQL is SELECT name FROM employees WHERE salary > 50000. Option A projects every column instead of just name, option B aggregates by salary (an unnecessary GROUP BY), and option C misuses HAVING — which filters groups after aggregation and cannot appear without GROUP BY filtering rows in this way.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original relational-algebra question written for NETPrep; the σ-then-π translation rule was checked against the standard algebra-to-SQL correspondence during authoring.',
+      'Original relational-algebra question written for CS Prep; the σ-then-π translation rule was checked against the standard algebra-to-SQL correspondence during authoring.',
     tags: ['relational-algebra', 'relational-model'],
     learningObjective: 'Translate a selection-projection algebra expression into SQL.',
     batch: 'DBW-B1',
@@ -153,10 +153,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'An inner join keeps only rows whose join condition matches: orders 10 and 11 match customer 1, and order 12 matches customer 2, giving 3 rows; order 13 (cust_id = 99) has no matching customer and is dropped. Note that a properly enforced foreign-key constraint would have rejected order 13 at insert time — referential integrity is exactly the guarantee that makes such dangling references impossible, which is why the shown data must come from a constraint-disabled load.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original SQL-join question written for NETPrep; the query was executed against an in-memory SQLite database by the verification harness as evidence.',
+      'Original SQL-join question written for CS Prep; the query was executed against an in-memory SQLite database by the verification harness as evidence.',
     verification: {
       kind: 'sql',
       schema:
@@ -195,10 +195,10 @@ export const questions: GateDaQuestion[] = [
     numericPrecision: 0,
     explanation:
       'Compute attribute closures. {A, B}+ = A, B, then C (via AB → C), then D (via C → D) — all attributes, so AB is a candidate key. {B, C}+ adds D (via C → D), then A (via D → A) — so BC is a second. {B, D}+ adds A (via D → A), then C (via AB → C) — so BD is a third. No single attribute closes to everything (each misses B), and every other two-attribute set that includes B is already covered. Hence R has exactly 3 candidate keys: AB, BC and BD. This closure enumeration is the standard normalisation first step, because BCNF judgements compare every determinant against every candidate key.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original candidate-key question written for NETPrep; the attribute closures were enumerated by the executable code harness as evidence.',
+      'Original candidate-key question written for CS Prep; the attribute closures were enumerated by the executable code harness as evidence.',
     verification: {
       kind: 'code',
       language: 'python',
@@ -236,10 +236,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'B+-trees keep entries sorted and linked in their leaf level, so a range predicate locates the first qualifying leaf once (O(log n)) and then scans the leaf chain in result order — serving both BETWEEN and ORDER BY. A hash index scatters keys by hash value: it answers only equality probes, not ranges. Bitmap indexes suit low-cardinality columns, and option D is false precisely because of the B-tree.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original indexing question written for NETPrep; the range-scan property of B+-tree leaves was checked against the standard file-organisation material during authoring.',
+      'Original indexing question written for CS Prep; the range-scan property of B+-tree leaves was checked against the standard file-organisation material during authoring.',
     tags: ['indexing', 'file-organization'],
     learningObjective: 'Match an index structure to a range-query workload.',
     batch: 'DBW-B1',
@@ -273,10 +273,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'GROUP BY buckets the six rows into IT (2), HR (1) and Sales (3); HAVING then keeps only groups whose aggregate passes the condition, so the result is IT and Sales. HR has a single row and fails COUNT(*) >= 2. WHERE filters rows before grouping while HAVING filters groups after — using WHERE here would be a syntax error because COUNT(*) is an aggregate.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original SQL question written for NETPrep; the query was executed against an in-memory SQLite table by the verification harness as evidence.',
+      'Original SQL question written for CS Prep; the query was executed against an in-memory SQLite table by the verification harness as evidence.',
     verification: {
       kind: 'sql',
       schema:
@@ -319,10 +319,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Assuming atomic attributes, R is in 1NF. With a single-attribute key there can be no partial dependency on part of a key, so it is in 2NF. But B → C is a transitive dependency: the key A determines B and B determines a non-key attribute C. 3NF forbids exactly such non-key determinants, so R fails 3NF and its highest satisfied normal form is 2NF. Decomposing into (A, B) and (B, C) removes the transitive dependency and reaches 3NF.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original normal-form question written for NETPrep; the transitive dependency B → C blocking 3NF was checked against the standard definitions during authoring.',
+      'Original normal-form question written for CS Prep; the transitive dependency B → C blocking 3NF was checked against the standard definitions during authoring.',
     tags: ['normalization'],
     learningObjective: 'Determine the highest normal form given a key and functional dependencies.',
     batch: 'DBW-B1',
@@ -354,10 +354,10 @@ export const questions: GateDaQuestion[] = [
     correctOptions: ['A', 'B', 'C'],
     explanation:
       'A star schema places the measurable business process (sales facts) in one large central fact table surrounded by dimension tables (product, store, time) — option A. The dimension tables are deliberately denormalised and kept flat, which reduces the number of joins queries must perform — option B. Dimensions also carry attributes that encode concept hierarchies (day → month → quarter → year), enabling roll-up and drill-down — option C. Option D is false: normalising every dimension into chains of sub-tables yields a snowflake schema, a different pattern that trades more joins for less redundancy.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original warehouse-modelling question written for NETPrep; the star/snowflake distinction was checked against the standard multidimensional modelling material during authoring.',
+      'Original warehouse-modelling question written for CS Prep; the star/snowflake distinction was checked against the standard multidimensional modelling material during authoring.',
     tags: ['warehousing', 'star-schema'],
     learningObjective: 'Distinguish star from snowflake schemas and identify concept hierarchies.',
     batch: 'DBW-B1',
@@ -389,10 +389,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Equal-width binning divides the range [0, 100] into 4 intervals of width (100 − 0)/4 = 25: [0, 25), [25, 50), [50, 75) and [75, 100]. The value 62 lies in the third bin. Equal-width binning is the simplest data-transformation discretization, but it is sensitive to outliers that stretch the range — equal-frequency binning is the usual alternative, and compression choices (lossless for exact reconstruction, lossy for size) complete the transformation family.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original discretization question written for NETPrep; the width (100 − 0)/4 = 25 was recomputed by the verification harness as executable evidence.',
+      'Original discretization question written for CS Prep; the width (100 − 0)/4 = 25 was recomputed by the verification harness as executable evidence.',
     verification: {
       kind: 'math',
       expression: '(100-0)/4',
@@ -429,10 +429,10 @@ export const questions: GateDaQuestion[] = [
     numericPrecision: 0,
     explanation:
       'Proportional allocation draws from each stratum in proportion to its share of the population: the Senior stratum holds 500/1000 = 50% of the students, so it contributes 100 × 500/1000 = 50 sampled students (the Freshman and Sophomore strata contribute 20 and 30). Stratification guarantees every stratum is represented, which reduces sampling variance compared with simple random sampling when the strata differ in the measured quantity.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original sampling question written for NETPrep; the allocation 100 × 500/1000 was recomputed by the verification harness as executable evidence.',
+      'Original sampling question written for CS Prep; the allocation 100 × 500/1000 was recomputed by the verification harness as executable evidence.',
     verification: {
       kind: 'math',
       expression: '100*500/1000',
@@ -469,10 +469,10 @@ export const questions: GateDaQuestion[] = [
     correctOptions: ['A', 'C'],
     explanation:
       'Units sold and revenue accumulate: summing them across products, stores or time yields a valid total, so they are additive measures (A, C). An account balance is a level, not a flow — summing balances across two days double-counts the same money, though it can be averaged over time, making it semi-additive (B). Temperature is neither summable across sensors nor across hours and only aggregates usefully under averages, making it non-additive (D). Classifying measures this way decides which aggregate functions a cube can legitimately display.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original measure-classification question written for NETPrep; the additive/semi-additive/non-additive categories were checked against the standard multidimensional model during authoring.',
+      'Original measure-classification question written for CS Prep; the additive/semi-additive/non-additive categories were checked against the standard multidimensional model during authoring.',
     tags: ['warehousing', 'measures', 'olap'],
     learningObjective: 'Classify warehouse measures as additive, semi-additive or non-additive.',
     batch: 'DBW-B1',

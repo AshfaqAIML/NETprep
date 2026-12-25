@@ -10,8 +10,8 @@
  * and marks details, system compatibility check and an explicit start
  * confirmation — before the candidate enters the regular runner.
  *
- * Branding fidelity: the module ships the NETPrep disclaimer text used by
- * the simulator screens. NETPrep never claims to be an official NTA or
+ * Branding fidelity: the module ships the CS Prep disclaimer text used by
+ * the simulator screens. CS Prep never claims to be an official NTA or
  * GATE examination environment; it reproduces publicly documented patterns
  * under its own name.
  */
@@ -67,20 +67,20 @@ const SIMULATOR_PROFILES: Array<{
   },
 ]
 
-/** NETPrep's own branding and the mandatory not-official disclaimer. */
+/** CS Prep's own branding and the mandatory not-official disclaimer. */
 export const SIMULATOR_DISCLAIMER: string[] = [
-  'This is the NETPrep CBT Simulator — a practice environment published by NETPrep.',
-  'NETPrep is not affiliated with NTA, UGC, IIT Madras or the GATE committee, and this is not an official NTA or GATE examination system.',
-  'Question papers follow the publicly documented official patterns; questions are authored, reviewed and versioned by NETPrep.',
+  'This is the CS Prep CBT Simulator — a practice environment published by CS Prep.',
+  'CS Prep is not affiliated with NTA, UGC, IIT Madras or the GATE committee, and this is not an official NTA or GATE examination system.',
+  'Question papers follow the publicly documented official patterns; questions are authored, reviewed and versioned by CS Prep.',
 ]
 
 export function simulatorWelcome(candidateName: string): CbtSimulatorWelcome {
   return {
-    title: 'NETPrep CBT Simulator',
+    title: 'CS Prep CBT Simulator',
     intro: [
       `Welcome, ${candidateName}.`,
       'The simulator reproduces the exam-centre experience: a welcome screen, the examination instructions, the exam pattern, time and marks details, a system compatibility check and a final confirmation before your paper begins.',
-      'Once you confirm, the simulation runs on the same examination engine as every NETPrep mock test: a server-controlled countdown, an authentic exam workspace, per-save persistence and the standard evaluator.',
+      'Once you confirm, the simulation runs on the same examination engine as every CS Prep mock test: a server-controlled countdown, an authentic exam workspace, per-save persistence and the standard evaluator.',
       'The paper is full-length and timed exactly like the real examination — set aside the full session before you start.',
     ],
     disclaimer: [...SIMULATOR_DISCLAIMER],
@@ -167,7 +167,7 @@ export function simulatorPatternFacts(profile: ExamProfile): CbtSimulatorFact[] 
       value:
         profile.metadata?.officialPattern === true
           ? 'Follows the publicly documented official pattern'
-          : 'NETPrep practice pattern',
+          : 'CS Prep practice pattern',
     },
     {
       label: 'Question formats',
@@ -228,7 +228,7 @@ export function simulatorTimeAndMarksFacts(profile: ExamProfile): CbtSimulatorFa
     },
     {
       label: 'Evaluation',
-      value: `Standard NETPrep evaluator${strategy ? ` (${strategy.id} v${strategy.version})` : ''}; the scored paper with full solutions is available after submission`,
+      value: `Standard CS Prep evaluator${strategy ? ` (${strategy.id} v${strategy.version})` : ''}; the scored paper with full solutions is available after submission`,
     },
   ]
 }

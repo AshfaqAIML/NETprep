@@ -23,7 +23,7 @@ const BANKS = [
     name: 'UGC NET original practice bank',
     family: 'UGC_NET',
     subjectCode: '87',
-    description: 'Original NETPrep practice questions for UGC NET Paper I and Paper II (subject 87).',
+    description: 'Original CS Prep practice questions for UGC NET Paper I and Paper II (subject 87).',
   },
   {
     code: 'gate-general-aptitude',

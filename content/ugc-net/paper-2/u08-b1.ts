@@ -29,10 +29,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Interpret the state after reading a prefix as the remainder of its value modulo 3: $q_0 = 0$, $q_1 = 1$, $q_2 = 2$. Appending a bit $b$ changes the value to $2r + b$, which is exactly what the table implements, so the DFA ends in $q_0$ precisely when the value is a multiple of 3. For example, $11 = 3$ is accepted and $100 = 4$ is rejected. The even-1s language would accept $1010$ (two 1s), yet its value is decimal 10, which is not a multiple of 3, so the DFA rejects it. The string $101$ equals decimal 5 and is rejected although it starts and ends with 1, so option B fails. Finally, $100$ contains the substring 00 but is rejected, so D fails. The harness re-simulates the table on every listed test string.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the transition table was simulated by hand on the test strings and independently verified by the harness DFA simulation.',
+      'Original question written for CS Prep; the transition table was simulated by hand on the test strings and independently verified by the harness DFA simulation.',
     verification: {
       kind: 'dfa',
       states: ['q0', 'q1', 'q2'],
@@ -89,10 +89,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The machine searches for the pattern 01: $q_0$ means no 01 seen yet with no pending 0, $q_1$ means the last symbol was a 0, and $q_2$ is the trap state entered as soon as a 0 is followed by a 1. Tracing each option: $10$ goes $q_0 \\to q_0 \\to q_1$, rejected; $001$ goes $q_0 \\to q_1 \\to q_1 \\to q_2$, accepted; $110$ goes $q_0 \\to q_0 \\to q_0 \\to q_1$, rejected; $11$ stays in $q_0$, rejected. Exactly one option is accepted, and the harness simulation of the table confirms it.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; each option string was traced by hand and re-checked by the harness DFA simulation.',
+      'Original question written for CS Prep; each option string was traced by hand and re-checked by the harness DFA simulation.',
     verification: {
       kind: 'dfa',
       states: ['q0', 'q1', 'q2'],
@@ -146,10 +146,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'In the subset construction every DFA state is a subset of the NFA state set, so with $k$ NFA states there are at most $2^k$ DFA states. For $k = 4$ this gives $2^4 = 16$, counting the empty subset too, which appears as a dead state whenever a symbol leads out of every state of a current subset. 15 is the classic slip of dropping the empty subset; 8 is $2^3$ and would suit an NFA with 3 states; 4 confuses the worst case with the trivial case where only the singletons are reachable. The harness evaluates $2^4$ independently.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the bound was recomputed as 2 to the power 4 by the bank validator.',
+      'Original question written for CS Prep; the bound was recomputed as 2 to the power 4 by the bank validator.',
     verification: {
       kind: 'math',
       expression: '2^4',
@@ -187,10 +187,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The machine must track two independent parities at once, so it is the product of two 2-state parity machines, giving $2 \\times 2 = 4$ states (even-even, even-odd, odd-even, odd-odd). By the Myhill-Nerode theorem these four classes are pairwise distinguishable: for example, $\\varepsilon$ and $0$ disagree after the extension $0$ ($00$ is accepted, $00$ appended to $0$ gives $00$ accepted but $0$ itself is not), and similar extensions separate the other pairs, so no fewer than 4 states suffice. 2 states can track only one parity; 3 has no product structure here; 8 confuses this task with the $2^3$ blow-up needed for looking three symbols back. The harness simulates a 4-state accepting machine on the test strings.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the 4-state product automaton was simulated by hand and independently verified by the harness DFA simulation.',
+      'Original question written for CS Prep; the 4-state product automaton was simulated by hand and independently verified by the harness DFA simulation.',
     verification: {
       kind: 'dfa',
       states: ['q00', 'q01', 'q10', 'q11'],
@@ -250,10 +250,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'The regular languages are closed under all three operations: union is obtained by running two finite automata in parallel, complement by swapping accepting and non-accepting states of a complete DFA, and intersection by the product construction (or by De Morgan laws from union and complement). Options B and D deny closure under intersection or complement, which is exactly what fails for context-free languages, not for regular ones; option C denies closure under union, which is the most basic closure result and holds for regular languages.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; each closure claim was checked against the standard finite-automaton constructions for union, intersection and complement.',
+      'Original question written for CS Prep; each closure claim was checked against the standard finite-automaton constructions for union, intersection and complement.',
     tags: ['regular-languages', 'closure-properties'],
     learningObjective:
       'Recall which Boolean operations preserve regularity and contrast this with the context-free case.',
@@ -285,10 +285,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The epsilon-closure of a set of states contains the set itself together with every state reachable from it by following zero or more epsilon-transitions. From $q_0$ the chain $q_0 \\to q_1 \\to q_2 \\to q_3$ is entirely epsilon-reachable, so the closure is all four states. Option A stops after one hop, option B after two; both under-approximate. Option C omits $q_0$, but the closure always contains the states you started from, since zero transitions are allowed.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the closure was computed by hand and re-computed by a breadth-first search program executed by the bank validator.',
+      'Original question written for CS Prep; the closure was computed by hand and re-computed by a breadth-first search program executed by the bank validator.',
     verification: {
       kind: 'code',
       language: 'javascript',
@@ -327,10 +327,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'In $(a^*b^*)^*$ each single symbol is itself a block of the form $a^ib^j$ ($a = a^1b^0$ and $b = a^0b^1$), so any string can be split into single-symbol blocks; hence $(a^*b^*)^*$ is the set of all strings, which is also $(a+b)^*$. Option B fails on $ab$, which belongs to $(a+b)^*$ but to neither $a^*$ nor $b^*$. Option C fails on $aa$: $aa \\in (a^*b^*)^*$ but $aa \\notin (ab)^*$. Option D fails on $b$, which is in $(a+b)^*$ but not in $a(a+b)^*$; containing a common element or two, as C notes, does not make two languages equal. The harness program confirms that every string of length up to 8 lies in $(a^*b^*)^*$.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the identity was argued by block decomposition and re-checked exhaustively for all strings up to length 8 by the bank validator.',
+      'Original question written for CS Prep; the identity was argued by block decomposition and re-checked exhaustively for all strings up to length 8 by the bank validator.',
     verification: {
       kind: 'code',
       language: 'javascript',
@@ -369,10 +369,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'The pumping lemma is a necessary condition satisfied by every regular language: some pumping length $p$ exists such that every sufficiently long string splits as $w = xyz$ with $|xy| \\le p$, $|y| \\ge 1$ and $xy^iz \\in L$ for all $i$. Exhibiting one long string that cannot be pumped under any admissible split therefore proves non-regularity, which is exactly how one shows $\\{a^nb^n\\}$ is not regular. R states this contrapositive logic precisely, so it is the reason A holds. Option B would deny that R explains A even though R is the whole justification; options C and D contradict the truth of the lemma and its standard use.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the logical relationship between the lemma, its contrapositive and non-regularity proofs was checked against the standard statement of the pumping lemma.',
+      'Original question written for CS Prep; the logical relationship between the lemma, its contrapositive and non-regularity proofs was checked against the standard statement of the pumping lemma.',
     tags: ['pumping-lemma', 'regular-languages', 'proof-technique'],
     learningObjective:
       'Explain why the pumping lemma, a necessary condition for regularity, supports non-regularity proofs.',
@@ -404,10 +404,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       '$\\{a^nb^n\\}$ requires the number of b-symbols to equal the number of a-symbols, and a finite automaton has no memory to verify an unbounded count; the pumping lemma formalises this, since pumping $y$ inside the block of a-symbols destroys the balance. Option A is the classic trap: $n$ and $m$ are independent, so the language is just $a^+b^+$, which the regular expression $aa^*bb^*$ describes. Option B is simply $(aa)^*$ over a one-symbol alphabet. Option D is the regular set of strings ending in $ab$, accepted by a 3-state DFA.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; regularity of the three distractors was justified by explicit regular expressions and non-regularity of the key by the standard pumping-lemma argument.',
+      'Original question written for CS Prep; regularity of the three distractors was justified by explicit regular expressions and non-regularity of the key by the standard pumping-lemma argument.',
     tags: ['regular-languages', 'non-regularity', 'pumping-lemma'],
     learningObjective:
       'Distinguish a language that needs unbounded matching from superficially similar regular languages.',
@@ -439,10 +439,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Equivalence of two DFAs is decidable: minimise both automata (or build the product and test the symmetric difference for emptiness), then compare the resulting canonical machines state by state. Option A is a classical undecidable problem for context-free grammars, and so is the ambiguity question in B; both follow from the undecidability of Post correspondence reductions. Option C concerns a non-trivial semantic property of the language of a Turing machine, which is undecidable by the Rice theorem. The contrast to remember is that decision problems about finite automata are decidable, while the analogous problems about grammars and Turing machines generally are not.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; decidability and undecidability of each listed problem were checked against the standard results for finite automata, context-free grammars and Turing machines.',
+      'Original question written for CS Prep; decidability and undecidability of each listed problem were checked against the standard results for finite automata, context-free grammars and Turing machines.',
     tags: ['decidability', 'regular-languages', 'decision-problems'],
     learningObjective:
       'Identify which equivalence and property questions are decidable for which language classes.',

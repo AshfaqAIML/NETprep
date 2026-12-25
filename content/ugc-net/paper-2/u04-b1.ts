@@ -27,10 +27,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'A weak entity has no candidate key of its own; its existence depends on an owner (identifying) entity, and its discriminator is combined with the owner\'s key to form the primary key. Option A describes a strong entity with a composite key. Option C confuses participation cardinality with identification, and Option D is false because a weak entity is represented by a relation that includes the owner\'s primary key as a foreign key.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original ER-model question written for NETPrep; the weak-entity definition was checked against standard ER-to-relational mapping rules.',
+      'Original ER-model question written for CS Prep; the weak-entity definition was checked against standard ER-to-relational mapping rules.',
     tags: ['er-model', 'weak-entity'],
     learningObjective:
       'Define a weak entity and distinguish it from a strong entity.',
@@ -62,10 +62,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'A candidate key is a minimal superkey: it uniquely identifies every tuple, and removing any attribute from it destroys uniqueness. Option A is wrong because key attributes cannot be NULL. Option C confuses a logical key with a physical clustering choice, and Option D describes a foreign key, which establishes a referential link rather than uniqueness within its own relation.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original relational-model question written for NETPrep; the candidate-key definition was checked against standard relational terminology.',
+      'Original relational-model question written for CS Prep; the candidate-key definition was checked against standard relational terminology.',
     tags: ['relational-model', 'keys'],
     learningObjective:
       'Define a candidate key and distinguish it from foreign and clustering keys.',
@@ -97,10 +97,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'BCNF is a stricter normal form than 3NF: every BCNF relation satisfies 3NF because the BCNF condition (determinant is a superkey) implies the 3NF condition (determinant is a superkey or the dependent attribute is prime). Reason (R) states exactly this stricter condition, so it explains the assertion. Option B is wrong because R is the mechanism behind A, Option C is wrong because R is true, and Option D is wrong because the implication BCNF -> 3NF is a standard result.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original assertion-reason item written for NETPrep; the 3NF/BCNF implication was checked against standard normal-form definitions.',
+      'Original assertion-reason item written for CS Prep; the 3NF/BCNF implication was checked against standard normal-form definitions.',
     tags: ['normalisation', '3nf', 'bcnf'],
     learningObjective:
       'Explain why BCNF implies 3NF using the determinant condition.',
@@ -134,10 +134,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       '1NF requires atomic values and no repeating groups, so (a)-(i). 2NF removes partial dependencies of non-prime attributes on composite keys, so (b)-(ii). 3NF removes transitive dependencies of non-prime attributes, so (c)-(iii). BCNF requires every determinant to be a superkey, so (d)-(iv). Option A swaps 1NF with 2NF and 3NF with BCNF; Option B mislabels 1NF as BCNF; Option D swaps 3NF and BCNF.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original matching question written for NETPrep; each normal-form condition was checked against standard definitions.',
+      'Original matching question written for CS Prep; each normal-form condition was checked against standard definitions.',
     tags: ['normalisation', 'normal-forms'],
     learningObjective:
       'Match each normal form to its defining dependency condition.',
@@ -171,10 +171,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The join pairs each student with their enrolled courses; the predicate course = \'DBMS\' keeps Asha (sid 1) and Chen (sid 3), while Bilal (sid 2) is enrolled only in OS. ORDER BY sname returns Asha, Chen. Option A incorrectly includes Bilal, who has no DBMS row; Option C omits Asha; Option D includes Bilal despite the filter.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original SQL question written for NETPrep; the schema and query were executed in an in-memory SQLite database by the bank validator.',
+      'Original SQL question written for CS Prep; the schema and query were executed in an in-memory SQLite database by the bank validator.',
     tags: ['sql', 'join', 'filtering'],
     learningObjective:
       'Predict the result of an inner join with a filter and ordering.',
@@ -215,10 +215,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Starting with $\\{A\\}$, apply $A \\to B$ to add B, then $B \\to C$ to add C, then $C \\to D$ to add D, giving $A^+ = \\{A,B,C,D\\}$. Option A counts only A, Option B stops after one dependency, and Option C stops before adding D; each ignores a transitive dependency that the closure must include.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original functional-dependency question written for NETPrep; the closure was independently computed by the bank validator.',
+      'Original functional-dependency question written for CS Prep; the closure was independently computed by the bank validator.',
     tags: ['functional-dependencies', 'closure', 'calculation'],
     learningObjective:
       'Compute the attribute closure under a set of functional dependencies.',
@@ -257,10 +257,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'The DBMS first parses and checks the query, then translates it into a logical (relational-algebra) plan, then optimises that plan into a physical execution plan, and finally executes it to produce results. Option B optimises before translating, Option C parses after translation, and Option D executes before optimisation, none of which matches the standard pipeline.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original sequencing question written for NETPrep; the pipeline order was checked against standard query-processing descriptions.',
+      'Original sequencing question written for CS Prep; the pipeline order was checked against standard query-processing descriptions.',
     tags: ['query-processing', 'optimisation'],
     learningObjective:
       'Place the stages of query processing in their correct order.',
@@ -294,10 +294,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The conflicting pairs are R2(A) before W1(A) (T2 -> T1) and R1(A) before W2(A) (T1 -> T2), which form a cycle in the precedence graph, so S is not conflict-serializable. Option A would require T1 -> T2 only, and Option B would require T2 -> T1 only; both ignore the reverse edge. Option D is wrong because conflict serializability is fully determined by the precedence graph of the given operations.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original case-based question written for NETPrep; the precedence graph was checked for a cycle.',
+      'Original case-based question written for CS Prep; the precedence graph was checked for a cycle.',
     tags: ['transactions', 'serializability', 'concurrency'],
     learningObjective:
       'Determine conflict serializability from a transaction schedule.',
@@ -329,10 +329,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'A lost update happens when concurrent writes overwrite each other and one update disappears. A dirty read reads a value written by an uncommitted transaction; an unrepeatable read occurs when a transaction re-reads an item and finds it changed by another committed transaction; a phantom read occurs when a re-executed range query returns a different set of rows. The stem describes overwriting without seeing the prior write, which is the lost-update anomaly.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original concurrency question written for NETPrep; the anomaly definitions were checked against standard transaction-isolation descriptions.',
+      'Original concurrency question written for CS Prep; the anomaly definitions were checked against standard transaction-isolation descriptions.',
     tags: ['transactions', 'concurrency', 'anomalies'],
     learningObjective:
       'Distinguish lost update from dirty, unrepeatable and phantom reads.',

@@ -27,10 +27,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Teaching is broader than instruction: it is an intentional, goal-directed activity that includes diagnosing needs, planning, guiding learning, assessing progress and reflecting on outcomes, while instruction refers more narrowly to the delivery of content or a planned sequence of learning activities. Option B is too broad because not every human interaction is teaching, and instruction is not confined to formal classrooms. Option C wrongly reduces teaching to transmission and makes discovery a defining feature of instruction, and Option D conflates the two terms by treating both as mere presentation of subject matter.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the distinction was checked against standard teacher-education usage and the options were reviewed for a single defensible key.',
+      'Original question written for CS Prep; the distinction was checked against standard teacher-education usage and the options were reviewed for a single defensible key.',
     tags: ['teaching-aptitude', 'nature-of-teaching', 'instruction'],
     learningObjective:
       'Distinguish the broader process of teaching from the narrower concept of instruction.',
@@ -62,10 +62,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       "A revised Bloom objective uses verbs to signal the intended cognitive process. 'Calculate' asks students to carry out a procedure with a given data set, which is the apply level; interpreting the result may also involve understanding or analysing, but the verb named in the question is calculate. Remember would require only recalling a formula or definition, understand would require explaining or classifying the concept, and create would require producing an original design, product or hypothesis. The other options therefore describe different cognitive processes rather than the one signalled by calculate.",
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original objective written for NETPrep; the verb classification was checked against the revised Bloom taxonomy and the stem was worded to isolate the verb calculate.',
+      'Original objective written for CS Prep; the verb classification was checked against the revised Bloom taxonomy and the stem was worded to isolate the verb calculate.',
     tags: ['teaching-aptitude', 'objectives', 'blooms-taxonomy'],
     learningObjective:
       "Classify an instructional objective by its Bloom's revised taxonomy cognitive level.",
@@ -97,10 +97,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       "The scenario describes eliciting prior conceptions, creating a discrepant event and supporting revision, which are hallmarks of constructivist teaching aimed at conceptual change. The teacher is not simply transmitting facts; she is using students' existing ideas as the starting point for reorganising understanding. Option A describes transmission, the opposite of this approach. Option C focuses on order and silence, which are management concerns rather than the design shown, and Option D describes terminal assessment rather than the ongoing elicitation and revision of ideas.",
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original classroom scenario written for NETPrep; the interpretation was checked against constructivist and conceptual-change principles in teacher education.',
+      'Original classroom scenario written for CS Prep; the interpretation was checked against constructivist and conceptual-change principles in teacher education.',
     tags: ['teaching-aptitude', 'conceptual-change', 'constructivism'],
     learningObjective:
       'Recognise teaching that deliberately builds on and revises learners’ prior conceptions.',
@@ -132,10 +132,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       "Gardner's multiple intelligences include linguistic, logical-mathematical, spatial, musical, bodily-kinaesthetic, interpersonal, intrapersonal and naturalistic intelligences. Emotional intelligence is a different construct popularised by Goleman and is not one of Gardner's separate intelligences, although it draws on interpersonal and intrapersonal capacities. Linguistic, spatial and musical intelligence are explicitly part of Gardner's list. The question therefore asks for the exception, which is emotional intelligence.",
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original recall question written for NETPrep; the list of intelligences was checked against Gardner’s theory and the negative stem was emphasised in bold.',
+      'Original recall question written for CS Prep; the list of intelligences was checked against Gardner’s theory and the negative stem was emphasised in bold.',
     tags: ['teaching-aptitude', 'multiple-intelligences', 'learner-characteristics'],
     learningObjective:
       "Identify which capacities belong to Gardner's multiple intelligences and which do not.",
@@ -167,10 +167,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       "The student's preference for concept maps, colour-coded timelines and seeing the structure of a topic points to a visual learning preference: she uses spatial and graphic representations to organise information. Auditory preference would show up in learning through listening, discussion or oral explanation; kinaesthetic preference would involve movement, manipulation and hands-on activity; verbal-linguistic preference would centre on reading, writing and word-based explanation. Learning-style labels describe preferences, not fixed abilities, so the teacher should use them as one input rather than as a rigid diagnosis.",
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original learner scenario written for NETPrep; the preference was mapped to common visual, auditory, kinaesthetic and verbal-linguistic descriptions and checked for a single best fit.',
+      'Original learner scenario written for CS Prep; the preference was mapped to common visual, auditory, kinaesthetic and verbal-linguistic descriptions and checked for a single best fit.',
     tags: ['teaching-aptitude', 'learning-styles', 'learner-characteristics'],
     learningObjective:
       'Infer a learner’s dominant learning preference from observed study behaviour.',
@@ -202,10 +202,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Classification by two criteria and seriation of sticks are concrete-operational accomplishments, typically seen from about seven to eleven years, when children can reason logically about tangible objects and events but still struggle with abstract hypothetical propositions. Sensorimotor intelligence is infancy and is organised around action and perception; preoperational thought is symbolic but lacks conservation and consistent classification; formal-operational thought is precisely the stage in which systematic hypothetical and abstract reasoning appears. The described limitations therefore place the child in the concrete-operational stage.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original stage-description question written for NETPrep; the behavioural markers were checked against Piaget’s concrete- and formal-operational criteria.',
+      'Original stage-description question written for CS Prep; the behavioural markers were checked against Piaget’s concrete- and formal-operational criteria.',
     tags: ['teaching-aptitude', 'piaget', 'cognitive-development'],
     learningObjective:
       'Match observed reasoning abilities to the appropriate Piagetian cognitive stage.',
@@ -239,10 +239,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The zone of proximal development is the distance between what a learner can do independently and what the learner can do with skilled assistance. The student can subtract without regrouping alone but can complete the regrouping problem with guiding questions and a first step, so the task is in the ZPD and temporary scaffolding is appropriate; the aim is to fade support as competence grows. Option A misreads scaffolding as dependence and ignores the evidence that the student completed the task with help. Option C introduces an unrelated stage claim, and Option D confuses the ZPD with the learner’s current independent level and would deny the student appropriate challenge.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original case written for NETPrep; the ZPD interpretation was checked against Vygotsky’s definition and the scaffolding evidence described in the passage.',
+      'Original case written for CS Prep; the ZPD interpretation was checked against Vygotsky’s definition and the scaffolding evidence described in the passage.',
     tags: ['teaching-aptitude', 'vygotsky', 'zpd', 'scaffolding'],
     learningObjective:
       'Apply the zone of proximal development to a classroom decision about scaffolding.',
@@ -274,10 +274,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Learner-related factors are those that reside in the students themselves, such as prior knowledge, motivation, self-efficacy, self-regulation, interests and learning preferences. Option A lists only such factors. Option B describes physical and environmental conditions of the classroom; Option C lists teacher-related factors such as subject knowledge, questioning and feedback; and Option D lists institutional or resource factors. Recognising these categories helps a teacher decide which influence can be addressed through pedagogy and which requires institutional support.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original classification question written for NETPrep; the factor categories were checked against standard analyses of variables affecting classroom teaching.',
+      'Original classification question written for CS Prep; the factor categories were checked against standard analyses of variables affecting classroom teaching.',
     tags: ['teaching-aptitude', 'factors-affecting-teaching', 'learner-factors'],
     learningObjective:
       'Classify influences on teaching as learner, teacher, environmental or institutional factors.',
@@ -309,10 +309,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The scenario stresses fixed furniture, poor ventilation and noise, all of which are physical and environmental conditions that shape what activities are possible and how comfortable students are. Option A concerns learner motivation and achievement, which are not the features described, even though restlessness may be a consequence. Option C concerns the teacher’s pedagogical content knowledge, and Option D concerns curriculum and examination policy; neither is the direct barrier described. The question asks which category is most directly impeding teaching, and the room conditions point to the physical environment.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original classroom scenario written for NETPrep; the factor category was checked against the physical/environmental dimension of teaching-learning contexts.',
+      'Original classroom scenario written for CS Prep; the factor category was checked against the physical/environmental dimension of teaching-learning contexts.',
     tags: ['teaching-aptitude', 'factors-affecting-teaching', 'learning-environment'],
     learningObjective:
       'Identify physical and environmental constraints on classroom teaching.',
@@ -344,10 +344,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The contrast is in the relational climate: Teacher X builds rapport, gives specific encouragement and communicates high but attainable expectations, and students respond with greater participation and persistence. This supports the well-established idea that supportive relationships and appropriately high expectations foster engagement. Option A is contradicted by the scenario because both teachers cover the syllabus yet produce different participation. Option B is an unsupported attribution about student ability, and Option D misstates the mechanism by suggesting that greeting students necessarily reduces content coverage and thereby improves results.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original comparative scenario written for NETPrep; the interpretation was checked against teacher-expectation and teacher-student relationship research summarised in standard pedagogy texts.',
+      'Original comparative scenario written for CS Prep; the interpretation was checked against teacher-expectation and teacher-student relationship research summarised in standard pedagogy texts.',
     tags: ['teaching-aptitude', 'factors-affecting-teaching', 'teacher-rapport'],
     learningObjective:
       'Evaluate competing explanations for differences in student engagement across classrooms.',
@@ -379,10 +379,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Discussion is best suited to goals that require students to articulate, compare and defend ideas, because it exposes them to multiple perspectives and requires them to organise reasons publicly. Option A describes that kind of higher-order goal. Option B describes a lecture or presentation, which is more efficient for transmitting a large body of facts. Option C describes drill or direct instruction aimed at a single procedure, and Option D describes copying, which assesses transcription rather than understanding. The method should be chosen to match the intended learning outcome, not used as a universal default.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original method-selection question written for NETPrep; the strengths of discussion were checked against standard teaching-method comparisons.',
+      'Original method-selection question written for CS Prep; the strengths of discussion were checked against standard teaching-method comparisons.',
     tags: ['teaching-aptitude', 'teaching-methods', 'discussion'],
     learningObjective:
       'Select a discussion method for a higher-order instructional goal.',
@@ -414,10 +414,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Problem-based learning begins with an authentic, often ill-structured problem and uses it to drive the learning agenda: students identify gaps, investigate, propose and justify solutions, and reflect on what they learned. Option D captures that cycle. Option A is transmission followed by recall; Option B is teacher demonstration followed by imitation; Option C is passive media consumption followed by summarisation. None of those makes the problem the organising centre of the work or requires students to decide what they need to learn.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original sequence question written for NETPrep; the PBL cycle was checked against standard problem-based learning descriptions.',
+      'Original sequence question written for CS Prep; the PBL cycle was checked against standard problem-based learning descriptions.',
     tags: ['teaching-aptitude', 'teaching-methods', 'problem-based-learning'],
     learningObjective:
       'Identify the characteristic sequence of activities in problem-based learning.',
@@ -449,10 +449,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'A flipped classroom relocates first exposure to new content, often through a short video or reading, so that class time can be used for application, discussion, collaboration and feedback. Option B captures both halves of that design. Option A is not a flip because it removes structured content and replaces it with unstructured group work. Option C shows a video during the same class period, which is still in-class presentation rather than pre-class preparation. Option D changes the amount of testing without changing when or how learning happens.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original design question written for NETPrep; the definition was checked against the standard pre-class preparation plus active class-time model of flipped learning.',
+      'Original design question written for CS Prep; the definition was checked against the standard pre-class preparation plus active class-time model of flipped learning.',
     tags: ['teaching-aptitude', 'teaching-methods', 'flipped-classroom'],
     learningObjective:
       'Distinguish flipped learning from superficially similar uses of technology or group work.',
@@ -484,10 +484,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Positive interdependence means that group members perceive their success as linked: each person’s outcome depends on the group’s shared work, and the group depends on each member’s contribution. The reason states exactly that mutual dependence and accountability, so it explains why positive interdependence is essential. Option B is wrong because the reason is not merely an additional true statement; it identifies the mechanism behind the assertion. Option C is wrong because the reason is true, and Option D is wrong because the assertion itself is a standard principle of cooperative learning.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original assertion-reason item written for NETPrep; both statements were checked against the core elements of cooperative learning, including positive interdependence and individual accountability.',
+      'Original assertion-reason item written for CS Prep; both statements were checked against the core elements of cooperative learning, including positive interdependence and individual accountability.',
     tags: ['teaching-aptitude', 'teaching-methods', 'cooperative-learning', 'assertion-reason'],
     learningObjective:
       'Explain why positive interdependence is central to cooperative learning.',
@@ -519,10 +519,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The objective concerns the three-dimensional arrangement of orbitals, which is spatial information. A physical or manipulable model lets students rotate, inspect and relate parts, directly supporting spatial understanding. An audio recording conveys spoken explanation but not the spatial arrangement; a printed list of names and definitions gives verbal information without the structure; and a terminology quiz assesses recall rather than understanding of shape. The aid should therefore be selected for its fit with the specific learning objective, not merely for convenience or novelty.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original aid-selection question written for NETPrep; the choice was checked against the principle that instructional media should match the representational demands of the objective.',
+      'Original aid-selection question written for CS Prep; the choice was checked against the principle that instructional media should match the representational demands of the objective.',
     tags: ['teaching-aptitude', 'teaching-aids', 'instructional-media'],
     learningObjective:
       'Choose an instructional aid that matches a spatial learning objective.',

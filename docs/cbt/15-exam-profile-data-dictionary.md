@@ -2,12 +2,12 @@
 
 | | |
 |---|---|
-| **Document** | NETPrep Unified CBT — Exam Profile Data Dictionary & Configuration Templates |
+| **Document** | CS Prep Unified CBT — Exam Profile Data Dictionary & Configuration Templates |
 | **Series** | Phase B — Examination rules verification (Prompt 3) |
 | **Schema version documented** | `EXAM_PROFILE_SCHEMA_VERSION = 1` (implementation: `src/lib/exam/types.ts`) |
 | **Rule provenance** | Every field below cites the rule IDs of [`13-exam-rule-verification-register.md`](./13-exam-rule-verification-register.md) |
 
-> **Independence statement.** NETPrep is an independent preparation platform, not affiliated with NTA, UGC, the IITs or IISc. Profiles encode the authorities' published rules for practice purposes only.
+> **Independence statement.** CS Prep is an independent preparation platform, not affiliated with NTA, UGC, the IITs or IISc. Profiles encode the authorities' published rules for practice purposes only.
 
 ---
 
@@ -37,7 +37,7 @@ The engine is configuration-driven: a profile is **pure data**; the scoring, del
 | `id` | `string` | kebab-case, stable, unique | — | e.g. `gate-cs-2027`; never reused |
 | `code` | `string` | canonical public code | §Doc12-6.2 | `UGC-NET-DEC-2026` (session-qualified because UGC NET runs two cycles/year), `GATE-CS-2027`, `GATE-DA-2027` |
 | `family` | enum | `UGC_NET` \| `GATE` | `UG-01` / `GC-01` | Drives nothing in scoring; used for grouping/UI |
-| `authority` | enum | `NTA` \| `IIT_MADRAS` | `UG-01` / `GC-01` | Authority of the *cited pattern*, not of NETPrep |
+| `authority` | enum | `NTA` \| `IIT_MADRAS` | `UG-01` / `GC-01` | Authority of the *cited pattern*, not of CS Prep |
 | `name`, `shortName` | `string` | non-empty | — | Display only |
 | `subjectCode` | `string \| null` | UGC subject code or GATE paper code | `UG-08`, `GCS-01`, `GDA-01` | `87`, `CS`, `DA` |
 | `subjectName` | `string \| null` | — | same | |
@@ -103,7 +103,7 @@ Sections form an ordered tree. **Leaf sections hold `questionRules`; group secti
 | `incorrect.multiple` | object | `{mode:'none', partialMarking:false, requiresExactMatch:true}` | GATE MSQ exact-combination, no partial (`GC-10`) |
 | `incorrect.numeric` | object | `{mode:'none', partialMarking:false}` | NAT no negative, no partial (`GC-11`) |
 | `numeric.precision` | `int` 0–6 | default decimal places for NAT comparison | GATE stems may override per question (`GC-11`) |
-| `numeric.defaultTolerance` / `toleranceMode` | `number` / enum | default tolerance policy | Platform default `0` / `none`; per-question override allowed — labelled a NETPrep policy (officials don't publish tolerance) |
+| `numeric.defaultTolerance` / `toleranceMode` | `number` / enum | default tolerance policy | Platform default `0` / `none`; per-question override allowed — labelled a CS Prep policy (officials don't publish tolerance) |
 | `droppedQuestion` | enum | `award-all` \| `award-attempted` \| `none` | **UGC: `award-attempted`** (`UG-15` — +2 only to attempted; see finding F-1). **GATE: `award-all` = platform policy** (rule `GC-26` — not published by the authority) |
 
 **Exact arithmetic.** Negative-marking fractions are stored as `Rational {numerator, denominator}` (e.g. 1/3, 2/3) and evaluated with exact rational arithmetic (`src/lib/exam/fractions.ts`) so totals like 64⅔ are never corrupted by floating point. Rounding to `result.roundingDecimals` happens only at presentation.
@@ -139,7 +139,7 @@ Sections form an ordered tree. **Leaf sections hold `questionRules`; group secti
 | `questionOrder` / `optionOrder` | `fixed` | `fixed` | official papers are fixed-order |
 | `calculator` | `none` | `virtual` | `UG-38` (no calculator); `GC-14` (virtual scientific only) |
 
-**Palette status model** (engine-level, both families — statuses and evaluation semantics verified for UGC by `UG-20`/`UG-12`; mirrored by the official GATE mocks, `GC-25`): `Not Visited`, `Not Answered`, `Answered`, `Marked for Review`, `Answered & Marked for Review`; only the two "Answered…" states are evaluated. Colour encoding is a NETPrep UI choice (`UG-20` provenance note).
+**Palette status model** (engine-level, both families — statuses and evaluation semantics verified for UGC by `UG-20`/`UG-12`; mirrored by the official GATE mocks, `GC-25`): `Not Visited`, `Not Answered`, `Answered`, `Marked for Review`, `Answered & Marked for Review`; only the two "Answered…" states are evaluated. Colour encoding is a CS Prep UI choice (`UG-20` provenance note).
 
 ### 5.3 `ResultConfig`
 

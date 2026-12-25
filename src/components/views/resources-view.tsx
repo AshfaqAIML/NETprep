@@ -55,7 +55,7 @@ export function ResourcesView() {
         <div className="flex items-start gap-2">
           <ShieldCheck className="h-4 w-4 text-amber-600 mt-0.5 shrink-0" />
           <div>
-            <span className="font-medium text-foreground">Disclaimer:</span> NETPrep Hub is independently operated. External links are provided for reference. We are not affiliated with NTA, UGC, or any third-party platform unless explicitly stated.
+            <span className="font-medium text-foreground">Disclaimer:</span> CS Prep is independently operated. External links are provided for reference. We are not affiliated with NTA, UGC, or any third-party platform unless explicitly stated.
           </div>
         </div>
       </div>

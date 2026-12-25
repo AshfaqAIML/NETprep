@@ -26,10 +26,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Plagiarism is presenting another person’s words, ideas or work as one’s own without adequate acknowledgement; copying a paragraph without quotation marks or a citation does exactly that. Paraphrasing an argument in one’s own words while citing the source is legitimate use. Direct quotation with quotation marks and a citation is also properly attributed. Depositing a dataset with a licence and DOI is an act of open data sharing and does not misrepresent authorship.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; checked against standard definitions of plagiarism and correct attribution.',
+      'Original question written for CS Prep; checked against standard definitions of plagiarism and correct attribution.',
     tags: ['plagiarism', 'research-ethics', 'attribution'],
     learningObjective:
       'Distinguish plagiarism from properly attributed quotation, paraphrase and data sharing.',
@@ -61,10 +61,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Reusing substantial portions of one’s own published text can misrepresent the new article as original work and may also raise copyright and duplicate-publication issues, so it is treated as self-plagiarism or inappropriate text recycling. Authorship does not remove the need for transparency: the earlier article should be cited and the editor informed, within the journal’s policy. Changing a few words does not cure the overlap, and journals examine similarity against the author’s own prior work as well as against other authors.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original scenario written for NETPrep; the judgement checked against standard publication-ethics guidance on self-plagiarism and text recycling.',
+      'Original scenario written for CS Prep; the judgement checked against standard publication-ethics guidance on self-plagiarism and text recycling.',
     tags: ['self-plagiarism', 'text-recycling', 'research-ethics'],
     learningObjective:
       'Recognise self-plagiarism and the need to disclose and cite reused published text.',
@@ -96,10 +96,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Informed consent is a process of giving prospective participants the information they need and confirming that they understand it and participate voluntarily, including the right to withdraw. Statement I therefore correctly lists core elements. Statement II is false because a signature records consent but cannot make consent informed if material risks were withheld; concealing risks to avoid bias is deceptive and generally requires a properly approved debrief or a justified waiver, not silent omission.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original assertion-reason item written for NETPrep; consent requirements checked against standard research-ethics principles.',
+      'Original assertion-reason item written for CS Prep; consent requirements checked against standard research-ethics principles.',
     tags: ['informed-consent', 'research-ethics', 'assertion-reason'],
     learningObjective:
       'Distinguish the substance of informed consent from the mere presence of a signature.',
@@ -131,10 +131,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Fabrication means inventing data or results and recording or reporting them as though they were real, which is exactly what happened when values were created for the 12 missing responses. Falsification involves manipulating, changing or deleting existing data, not creating cases that never existed. Plagiarism is the misappropriation of another person’s words or ideas, and honest error is an unintentional mistake rather than the deliberate invention of observations.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original scenario written for NETPrep; the classification checked against standard definitions of fabrication, falsification and plagiarism.',
+      'Original scenario written for CS Prep; the classification checked against standard definitions of fabrication, falsification and plagiarism.',
     tags: ['research-misconduct', 'fabrication', 'research-ethics'],
     learningObjective:
       'Distinguish data fabrication from falsification, plagiarism and honest error.',
@@ -167,10 +167,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Zotero is a reference manager used to collect, store and format bibliographic records, so A matches 1. Turnitin compares submitted text with databases and web sources to produce a similarity report, so B matches 2. NVivo supports coding and analysis of qualitative material such as interview transcripts, audio and video, so C matches 3. R is a statistical computing environment, so D matches 4. The other options confuse reference management with similarity checking or assign statistical computing to a qualitative-analysis tool.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original matching item written for NETPrep; each tool-function pair checked against the tools’ standard documented uses.',
+      'Original matching item written for CS Prep; each tool-function pair checked against the tools’ standard documented uses.',
     tags: ['ict-in-research', 'reference-management', 'match'],
     learningObjective:
       'Match common research software tools to their principal functions.',
@@ -202,10 +202,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Parentheses group the two synonymous phrases and OR allows either one, after which AND requires the record also to contain “higher education”. Option B uses AND between the synonyms, so it retrieves only records containing both phrases, which is far narrower than requested. Option C uses OR throughout, so it also retrieves records that mention only “higher education” and neither classroom phrase. Option D uses NOT, which deliberately excludes the higher-education records the researcher wants.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original search-strategy question written for NETPrep; the Boolean logic checked for the stated inclusion conditions.',
+      'Original search-strategy question written for CS Prep; the Boolean logic checked for the stated inclusion conditions.',
     tags: ['boolean-search', 'search-strategy', 'ict-in-research'],
     learningObjective:
       'Translate a precise inclusion condition into a Boolean search string.',
@@ -237,10 +237,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The similarity percentage is $\\frac{450}{5000}\\times100=9\\%$. A similarity report is a screening aid, not a verdict: matches may come from correctly quoted and cited material, reference lists, standard phrases or the author’s own prior work, so the passages must be examined in context. Automatic rejection ignores that context. The 11.1% figure reverses the division and misreads what the percentage measures, while 0.9% is a decimal-place error and the conclusion that no attribution check is needed is unsafe at any reported value.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original calculation-and-interpretation item written for NETPrep; the percentage was independently recomputed by the bank validator, and the interpretation checked against standard similarity-report guidance.',
+      'Original calculation-and-interpretation item written for CS Prep; the percentage was independently recomputed by the bank validator, and the interpretation checked against standard similarity-report guidance.',
     verification: {
       kind: 'math',
       expression: '450 / 5000 * 100',
@@ -281,10 +281,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'This is patchwriting: the sentence follows the source’s structure and phrasing very closely, with only synonym substitutions. A citation acknowledges the idea but does not license verbatim borrowing, so exact wording must be placed in quotation marks or the passage must be genuinely restructured and expressed in the student’s own voice, with the source cited. A closing citation alone is therefore insufficient, and word substitution does not make the text original. There is no universal 10% threshold that defines plagiarism.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original case scenario written for NETPrep; the assessment checked against standard guidance on paraphrasing, quotation and patchwriting.',
+      'Original case scenario written for CS Prep; the assessment checked against standard guidance on paraphrasing, quotation and patchwriting.',
     tags: ['plagiarism', 'paraphrasing', 'case-based'],
     learningObjective:
       'Recognise patchwriting and choose an appropriate quotation or paraphrase remedy.',
@@ -315,10 +315,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Predatory journals typically prioritise fees over scholarship, promise unrealistically rapid acceptance and publication, and lack rigorous peer review, indexing and transparent editorial policies. Double-blind review and a correction policy are positive signals of editorial quality. Being open access and charging an article processing charge is a legitimate business model used by many reputable journals, so the charge alone proves nothing. Indexing in a recognised citation database and assigning DOIs are also indicators of good practice, not warning signs.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the warning signs checked against standard publication-ethics guidance on predatory journals.',
+      'Original question written for CS Prep; the warning signs checked against standard publication-ethics guidance on predatory journals.',
     tags: ['predatory-journals', 'publication-ethics', 'research-ethics'],
     learningObjective:
       'Distinguish predatory-journal warning signs from legitimate open-access practices.',
@@ -350,10 +350,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Responsible use of generative AI in research combines transparency, verification and accountability: the researcher should follow the applicable disclosure policy, check every factual claim and citation against primary sources, and remain answerable for the final manuscript. An AI tool cannot take responsibility for the work and therefore does not meet the requirements for authorship. Submitting generated text as entirely one’s own work conceals the tool’s role, and including unverified references is dangerous because generative tools can fabricate plausible-looking citations.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original scenario written for NETPrep; the recommended practice checked against standard academic-integrity principles for generative AI use.',
+      'Original scenario written for CS Prep; the recommended practice checked against standard academic-integrity principles for generative AI use.',
     tags: ['generative-ai', 'ict-in-research', 'academic-integrity'],
     learningObjective:
       'Apply transparency, verification and accountability when using generative AI in research writing.',

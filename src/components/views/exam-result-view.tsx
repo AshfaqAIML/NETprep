@@ -102,11 +102,11 @@ const DEFECT_CATEGORIES = [
 ] as const
 
 function sourceLabel(question: CbtReviewQuestion): string {
-  if (question.isPYQ == null) return 'NETPrep bank'
+  if (question.isPYQ == null) return 'CS Prep bank'
   if (question.isPYQ) {
     return question.pyqYear ? `PYQ ${question.pyqYear}` : 'Previous year question'
   }
-  return 'NETPrep original'
+  return 'CS Prep original'
 }
 
 function difficultyTone(difficulty?: string | null): string {
@@ -471,7 +471,7 @@ export function ExamResultView() {
               <Award className="h-4 w-4" />
             </div>
             <div>
-              <div className="text-sm font-semibold">NETPrep Examination Centre</div>
+              <div className="text-sm font-semibold">CS Prep Examination Centre</div>
               <div className="text-[11px] text-slate-600">
                 Computer-based test · Result
               </div>
@@ -1140,7 +1140,7 @@ export function ExamResultView() {
               Report a defective question
             </DialogTitle>
             <DialogDescription className="text-xs text-slate-600">
-              Your report goes to the NETPrep question team. The examination,
+              Your report goes to the CS Prep question team. The examination,
               its result and your score are never modified — the report only
               flags the bank question for editorial review.
             </DialogDescription>

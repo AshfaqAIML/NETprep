@@ -8,7 +8,7 @@
  * This is the CBT UI package's embeddable interface: a compact, responsive
  * examination runner that speaks STRICTLY to the portable /api/cbt/v1
  * namespace with a signed identity assertion. It deliberately has no
- * dependency on NETPrep's site routes, navigation store or internal API —
+ * dependency on CS Prep's site routes, navigation store or internal API —
  * it renders inside any host website via an iframe (or directly).
  *
  * Lifecycle events (postMessage to the configured host origin):
@@ -494,9 +494,9 @@ export default function EmbedCbtPage() {
         className={`flex flex-wrap items-center justify-between gap-2 border-b px-3 py-2 text-sm ${theme.line}`}
       >
         <div className="min-w-0">
-          <p className="truncate font-semibold">{paper?.profileName ?? 'NETPrep CBT'}</p>
+          <p className="truncate font-semibold">{paper?.profileName ?? 'CS Prep CBT'}</p>
           <p className={`truncate text-xs ${theme.muted}`}>
-            NETPrep CBT · embedded examination
+            CS Prep CBT · embedded examination
           </p>
         </div>
         <div className="flex items-center gap-3">
@@ -541,7 +541,7 @@ export default function EmbedCbtPage() {
           <p className="text-3xl font-bold">
             {score.score} / {score.maxMarks}
           </p>
-          <p className="text-sm opacity-70">{score.percent}% · evaluated by the standard NETPrep engine</p>
+          <p className="text-sm opacity-70">{score.percent}% · evaluated by the standard CS Prep engine</p>
         </div>
       )}
       {phase === 'submitted' && !score && (

@@ -30,7 +30,7 @@
 
 [B] pre-exam gate — welcome, instructions, pattern, time & marks…
   ok    the gate names its profile code
-  ok    the gate welcome carries NETPrep branding
+  ok    the gate welcome carries CS Prep branding
   ok    the gate serves the frozen profile instruction list
   ok    the gate embeds the ordinary engine profile detail
   ok    pattern facts cover exam pattern essentials
@@ -44,8 +44,8 @@
   ok    GATE DA pattern facts name all three formats including NAT
   ok    GATE DA time-and-marks facts disclose the 1/3 MCQ penalty
 
-[C] branding fidelity — NETPrep, never official…
-  ok    the welcome title carries NETPrep branding
+[C] branding fidelity — CS Prep, never official…
+  ok    the welcome title carries CS Prep branding
   ok    the welcome greets the candidate by name
   ok    the disclaimer is a fixed, versioned text (three lines)
   ok    the disclaimer disclaims official NTA/GATE status explicitly

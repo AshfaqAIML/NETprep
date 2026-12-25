@@ -27,10 +27,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'A central university is created by an Act of Parliament and is financed primarily by the Union Government. Option B describes a state university, option C describes the route by which an institution is declared deemed-to-be university, and option D describes a private university set up through state legislation. The establishing law, the funding source and the approving authority together identify the category to which a university belongs.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; the categories of universities were checked against standard published descriptions of the Indian higher education system.',
+      'Original question authored for CS Prep; the categories of universities were checked against standard published descriptions of the Indian higher education system.',
     tags: ['higher-education', 'universities', 'governance'],
     learningObjective:
       'Identify the legal and financial features that define a central university.',
@@ -62,10 +62,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Section 3 of the UGC Act empowers the Central Government, acting on the advice of the UGC, to declare an institution of higher learning as a deemed-to-be university. Such an institution is not created by legislation — Parliament establishes central universities by statute — and neither state governments nor affiliating universities can confer this status. The phrase means the institution is treated as a university for academic purposes, including the award of its own degrees.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; the provision on deemed-to-be universities was checked against the widely published framework of the UGC Act, 1956.',
+      'Original question authored for CS Prep; the provision on deemed-to-be universities was checked against the widely published framework of the UGC Act, 1956.',
     tags: ['higher-education', 'deemed-university', 'ugc'],
     learningObjective:
       'Explain how deemed-to-be university status is conferred and by which authority.',
@@ -97,10 +97,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'An autonomous college frames its own courses of study, curricula and modes of examination, while remaining affiliated to the parent university, which continues to award the degrees. The autonomy is academic rather than financial, so option A is wrong; only universities, not colleges, award degrees, which rules out option C; and autonomous colleges are still expected to undergo accreditation, which rules out option D.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; the scope of college autonomy was checked against standard published descriptions of the UGC autonomous colleges scheme.',
+      'Original question authored for CS Prep; the scope of college autonomy was checked against standard published descriptions of the UGC autonomous colleges scheme.',
     tags: ['higher-education', 'autonomous-colleges', 'ugc'],
     learningObjective:
       'Describe what academic autonomy of a college covers and what it does not.',
@@ -132,10 +132,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'IGNOU was established by an Act of Parliament in 1985 as a national open university charged with providing flexible, cost-effective higher education to large and dispersed populations, including working learners and disadvantaged groups. The year 1975 predates the open-university movement in India, while 1995 and 2005 are later milestones of distance education with which the founding year is sometimes confused.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; the founding year of IGNOU was checked against widely published accounts of Indian open and distance learning.',
+      'Original question authored for CS Prep; the founding year of IGNOU was checked against widely published accounts of Indian open and distance learning.',
     tags: ['higher-education', 'ignou', 'open-distance-learning'],
     learningObjective:
       'Recall the year of establishment of IGNOU and its role in open learning.',
@@ -169,10 +169,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The All India Council for Technical Education regulates technical education, including engineering, pharmacy and management courses, so (a)-(ii). The National Council for Teacher Education regulates teacher education, so (b)-(iv). The Bar Council of India sets standards for legal education, so (c)-(i). The Indian Nursing Council regulates nursing education and practice, so (d)-(iii). The remaining options swap one or more council–domain pairings.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; each council–domain pairing was checked against standard published accounts of professional education regulation in India.',
+      'Original question authored for CS Prep; each council–domain pairing was checked against standard published accounts of professional education regulation in India.',
     tags: ['professional-councils', 'aicte', 'regulation'],
     learningObjective:
       'Map the major professional councils to the fields of education they regulate.',
@@ -203,10 +203,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'The UGC is a statutory body created by the University Grants Commission Act, 1956; it coordinates, determines and maintains standards of teaching, examination and research in university education and provides grants to eligible institutions. It is not a constitutional body, because its existence flows from legislation rather than from the Constitution itself; a cabinet-resolution body belongs to a different category; and the regulation of technical and management education is the mandate of the AICTE, not the UGC.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; the statutory basis and functions of the UGC were checked against widely published accounts of higher education governance in India.',
+      'Original question authored for CS Prep; the statutory basis and functions of the UGC were checked against widely published accounts of higher education governance in India.',
     tags: ['ugc', 'governance', 'regulation'],
     learningObjective:
       'State the legal basis and the core functions of the University Grants Commission.',
@@ -238,10 +238,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'NAAC assesses and accredits institutions of higher education as a whole, whereas the NBA accredits individual programmes of study, principally in engineering, technology and allied fields. Option A wrongly limits the clientele of each agency, since NAAC accredits colleges as well as universities; option B reverses the two domains; and option C is incorrect because the two bodies have different origins and perform different functions rather than the identical one.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; the scopes of NAAC and NBA were checked against standard published accounts of the two accreditation systems.',
+      'Original question authored for CS Prep; the scopes of NAAC and NBA were checked against standard published accounts of the two accreditation systems.',
     tags: ['accreditation', 'naac', 'nba'],
     learningObjective:
       'Distinguish institutional accreditation by NAAC from programme accreditation by NBA.',
@@ -273,10 +273,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'NIRF, launched by the Ministry of Education in 2015, ranks institutions annually on parameters such as teaching-learning resources, research, graduation outcomes, outreach and perception. A rank conveys relative standing among peers, not certification against standards, which is what accreditation by NAAC or the NBA provides. The reason states exactly this distinction between ordering and certifying, so it is the correct explanation of the assertion.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; the nature of NIRF rankings and of accreditation was checked against standard published descriptions of Indian quality assurance mechanisms.',
+      'Original question authored for CS Prep; the nature of NIRF rankings and of accreditation was checked against standard published descriptions of Indian quality assurance mechanisms.',
     tags: ['nirf', 'rankings', 'accreditation'],
     learningObjective:
       'Explain why a ranking and an accreditation are conceptually different exercises.',
@@ -308,10 +308,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The Radhakrishnan Commission was the first education commission appointed by the Government of independent India, and its terms of reference centred on university education — its aims, standards of teaching and research, courses of study and governance. Secondary education was the subject of the later Mudaliar Commission (1952–53), while primary schooling and trade training lay outside its mandate, so the other options describe concerns of other bodies.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; the mandate of the University Education Commission was checked against widely published accounts of post-independence education commissions.',
+      'Original question authored for CS Prep; the mandate of the University Education Commission was checked against widely published accounts of post-independence education commissions.',
     tags: ['commissions', 'radhakrishnan-commission', 'higher-education'],
     learningObjective:
       'Recall the mandate and chairperson of the University Education Commission of 1948–49.',
@@ -343,10 +343,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'The Education Commission of 1964–66, chaired by D. S. Kothari, recommended that national expenditure on education should rise to about six per cent of GDP, a goal later endorsed in the National Policy on Education, 1968. Operation Blackboard and Navodaya Vidyalayas are programmes associated with the National Policy on Education, 1986, and the 5+3+3+4 curricular structure is a feature of the National Education Policy, 2020. The distractors therefore attribute to the Kothari Commission provisions that belong to later policies.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; the recommendation was checked against widely published accounts of the Education Commission of 1964–66.',
+      'Original question authored for CS Prep; the recommendation was checked against widely published accounts of the Education Commission of 1964–66.',
     tags: ['commissions', 'kothari-commission', 'education-policy'],
     learningObjective:
       'Associate the six per cent GDP expenditure goal with the Kothari Commission.',
@@ -378,10 +378,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'A committee headed by Acharya Ramamurti reviewed the National Policy on Education, 1986 and submitted its report in 1990; following this review, the revised policy together with an updated Programme of Action was adopted in 1992. The years 1990, 1995 and 1998 are close to related milestones but are not the year in which the revision came into effect.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; the revision of the 1986 policy was checked against widely published accounts of Indian education policy.',
+      'Original question authored for CS Prep; the revision of the 1986 policy was checked against widely published accounts of Indian education policy.',
     tags: ['npe-1986', 'education-policy', 'programme-of-action'],
     learningObjective:
       'Recall the year in which the National Policy on Education, 1986 was revised.',
@@ -413,10 +413,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The National Education Policy, 2020 sets the goal of raising the Gross Enrolment Ratio in higher education, including vocational education, to at least 50 per cent by 2035. The policy envisages reaching this target through measures such as expanding open and distance learning, offering multiple entry and exit options, adding new institutional capacity and mainstreaming vocational education. The remaining options pair incorrect targets with incorrect deadlines.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; the GER target was checked against the widely published text of the National Education Policy, 2020.',
+      'Original question authored for CS Prep; the GER target was checked against the widely published text of the National Education Policy, 2020.',
     tags: ['nep-2020', 'ger', 'higher-education'],
     learningObjective:
       'Recall the GER target and its deadline under the National Education Policy, 2020.',

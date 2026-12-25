@@ -101,8 +101,8 @@ function assertImportable(question: GateDaQuestion): void {
   if (question.examName !== 'GATE DA') {
     throw new Error(`${question.code}: examName must be GATE DA`)
   }
-  if (question.sourceType !== 'practice' || question.source !== 'NETPrep GATE-DA original practice bank') {
-    throw new Error(`${question.code}: source must be NETPrep GATE-DA original practice bank`)
+  if (question.sourceType !== 'practice' || question.source !== 'CS Prep GATE-DA original practice bank') {
+    throw new Error(`${question.code}: source must be CS Prep GATE-DA original practice bank`)
   }
   if (question.gateSection !== 'data-science-ai' || question.paper !== 'II') {
     throw new Error(`${question.code}: DA bank rows must be data-science-ai / paper II`)
@@ -295,12 +295,12 @@ for (const question of questions) {
     source: question.source,
     sourceUrl: question.sourceUrl ?? null,
     sourceReference: question.code,
-    answerKeyRef: question.verification ? 'NETPrep verification harness' : null,
+    answerKeyRef: question.verification ? 'CS Prep verification harness' : null,
     verificationStatus: 'unverified',
     answerConfidence: 'medium',
     answerSource: question.verification
-      ? 'NETPrep independent verification harness'
-      : 'NETPrep editorial review',
+      ? 'CS Prep independent verification harness'
+      : 'CS Prep editorial review',
     fingerprint: `gate-da-bank-${question.code}`,
     isCurrentSyllabus: true,
     syllabusVersion: '2027',

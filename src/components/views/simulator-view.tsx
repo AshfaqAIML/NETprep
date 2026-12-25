@@ -6,7 +6,7 @@
  *
  * This view owns everything that happens BEFORE a simulation starts:
  *
- *   1. the candidate welcome screen (NETPrep branding, greeting, disclaimer);
+ *   1. the candidate welcome screen (CS Prep branding, greeting, disclaimer);
  *   2. the examination instructions;
  *   3. the exam pattern;
  *   4. the time and marks details;
@@ -712,7 +712,7 @@ export function CbtSimulatorView() {
               </li>
             </ul>
             <p className="mt-3 border-t border-slate-200 pt-3 text-xs text-slate-500">
-              Simulations run on the same examination engine as every NETPrep
+              Simulations run on the same examination engine as every CS Prep
               mock test — identical session model, answer persistence,
               evaluator and scored review.
             </p>
@@ -788,7 +788,7 @@ export function CbtSimulatorView() {
                   {profile.name}
                 </h1>
                 <p className="text-xs text-slate-500">
-                  NETPrep CBT Simulator · pre-examination steps
+                  CS Prep CBT Simulator · pre-examination steps
                 </p>
               </div>
             </div>
@@ -1061,7 +1061,7 @@ export function CbtSimulatorView() {
         <div className="flex items-start gap-2 text-xs text-slate-500">
           <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
           <p>
-            NETPrep CBT Simulator — a NETPrep practice environment following
+            CS Prep CBT Simulator — a CS Prep practice environment following
             publicly documented official exam patterns; not an official NTA or
             GATE examination system.
           </p>

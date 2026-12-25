@@ -35,10 +35,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The array name a decays to a pointer to its first element, so a + 2 points at element index 2 (value 30). Adding 1 to p advances it by one int, and dereferencing gives element index 3, which is 40. Option B is the value p already points at, and option A or D miscounts the offsets by one in the wrong direction.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original pointer question written for NETPrep; the indexing was executed by the validation harness, which printed 40 for the equivalent program.',
+      'Original pointer question written for CS Prep; the indexing was executed by the validation harness, which printed 40 for the equivalent program.',
     verification: {
       kind: 'code',
       language: 'javascript',
@@ -75,10 +75,10 @@ export const questions: GateQuestion[] = [
     numericPrecision: 0,
     explanation:
       'The loop adds every integer from 1 to 10 into s, so it prints the triangular number 10 × 11 / 2 = 55. Entering 45 would stop one iteration early, and 50 would drop the contribution of 5.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original loop question written for NETPrep; the program was executed by the validation harness, which printed 55.',
+      'Original loop question written for CS Prep; the program was executed by the validation harness, which printed 55.',
     verification: {
       kind: 'code',
       language: 'javascript',
@@ -118,10 +118,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Each call with n > 1 spawns two calls with n − 1, so the activation tree is a full binary tree: T(1) = 1 and T(n) = 1 + 2·T(n−1) gives T(4) = 1 + 2 + 4 + 8 = 15 total invocations. Option B would be the leaf count doubled rather than the node count, option C is the invocation total for f(5), and option D for f(6).',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original recursion question written for NETPrep; the invocation counter was executed by the validation harness, which reported 15 calls for the equivalent program.',
+      'Original recursion question written for CS Prep; the invocation counter was executed by the validation harness, which reported 15 calls for the equivalent program.',
     verification: {
       kind: 'code',
       language: 'javascript',
@@ -161,10 +161,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'In-order traversal visits the left subtree, then the node, then the right subtree; because every key in the left subtree is smaller and every key in the right subtree is larger, the visit order is ascending sorted order. Insertion order is generally lost, level-order is produced by breadth-first traversal, and descending order would require a reversed traversal.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original BST question written for NETPrep; the property was checked by constructing and traversing several three- and five-node BSTs during authoring.',
+      'Original BST question written for CS Prep; the property was checked by constructing and traversing several three- and five-node BSTs during authoring.',
     tags: ['tree', 'bst', 'traversal'],
     learningObjective:
       'State the sorted-order property of in-order traversal on a BST.',
@@ -197,10 +197,10 @@ export const questions: GateQuestion[] = [
     correctOptions: ['A', 'B', 'D'],
     explanation:
       'In the standard array layout the root sits at index 0 and the children of index i are at 2i + 1 and 2i + 2, so the parent is at floor((i − 1)/2); the minimum sits at the root by the heap-order property, and a complete binary tree on n nodes has height Θ(log n). Option C is the false converse of a true fact: an ascending array is one valid heap, but heaps only require each parent to dominate its children, so arrangements such as [1, 3, 2] are valid min-heaps without being sorted.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original heap question written for NETPrep; the index arithmetic was verified on a seven-element heap laid out in an array during authoring.',
+      'Original heap question written for CS Prep; the index arithmetic was verified on a seven-element heap laid out in an array during authoring.',
     tags: ['tree', 'heap', 'arrays'],
     learningObjective:
       'Recall the array representation and ordering properties of a binary heap.',
@@ -235,10 +235,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Reversing 1 → 2 → 3 → 4 produces 4 → 3 → 2 → 1: the old tail 4 becomes the head, and the second node of the reversed list is the old third node with value 3. Option A is the new tail, option C is the second node of the original list, and option D is the new head.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original reversal question written for NETPrep; the reversal was executed by the validation harness on the equivalent array program, printing the second reversed element as 3.',
+      'Original reversal question written for CS Prep; the reversal was executed by the validation harness on the equivalent array program, printing the second reversed element as 3.',
     verification: {
       kind: 'code',
       language: 'javascript',
@@ -275,10 +275,10 @@ export const questions: GateQuestion[] = [
     numericPrecision: 0,
     explanation:
       'A binary tree with every level filled has 1 + 2 + 4 = 2^L − 1 nodes for L levels, so three levels give 2³ − 1 = 7 nodes. Entering 6 forgets the root, and 8 treats the count as 2^L rather than 2^L − 1.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original tree question written for NETPrep; the count was recomputed independently by the validation harness (2 × 2 × 2 − 1 = 7).',
+      'Original tree question written for CS Prep; the count was recomputed independently by the validation harness (2 × 2 × 2 − 1 = 7).',
     verification: {
       kind: 'math',
       expression: '2*2*2 - 1',
@@ -316,10 +316,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'BFS explores vertices level by level, so the vertices discovered earliest must be visited first; that first-in-first-out discipline is exactly a queue. A stack enforces last-in-first-out and produces depth-first order, while a heap or hash table would impose priority or lookup behaviour rather than the level order BFS requires.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original traversal question written for NETPrep; the queue-versus-stack contrast was checked against standard algorithm descriptions.',
+      'Original traversal question written for CS Prep; the queue-versus-stack contrast was checked against standard algorithm descriptions.',
     tags: ['stacks-queues', 'graphs', 'traversal'],
     learningObjective:
       'Match BFS with the data structure that produces its visit order.',
@@ -353,10 +353,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Working left to right: push 6, 2, 3; "+" pops 2 and 3 to push 5; "-" pops 6 and 5 to push 6 − 5 = 1; push 3, 8, 2; "/" pops 8 and 2 to push 4; "+" pops 3 and 4 to push 7; finally "*" pops 1 and 7 and pushes 7. The stack ends with the single value 7. Option 18 pairs the operands differently, option C would result from reading the minus backwards as 5 − 6, and option D misplaces a division.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original postfix question written for NETPrep; the expression was evaluated by the validation harness with an explicit stack program that printed 7.',
+      'Original postfix question written for CS Prep; the expression was evaluated by the validation harness with an explicit stack program that printed 7.',
     verification: {
       kind: 'code',
       language: 'javascript',
@@ -396,10 +396,10 @@ export const questions: GateQuestion[] = [
     correctOptions: ['A', 'B', 'D'],
     explanation:
       'C stores a 2-D array row by row: arr has 4 rows of 5 ints, its total size is 4 × 5 × sizeof(int), and arr + 1 skips one entire row, that is 5 × sizeof(int) bytes, not one int. The row-major address formula base + (i·5 + j)·sizeof(int) is therefore correct, which makes A, B and D true and C false.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original C array question written for NETPrep; the row size 4 × 5 = 20 ints was recomputed independently by the validation harness.',
+      'Original C array question written for CS Prep; the row size 4 × 5 = 20 ints was recomputed independently by the validation harness.',
     verification: {
       kind: 'code',
       language: 'javascript',

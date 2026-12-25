@@ -29,10 +29,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Quantitative data are expressed numerically and support arithmetic operations, so the number of patients admitted is quantitative. Colour of eyes, reasons for migration and type of occupation describe qualities or categories, so they are qualitative.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original item written for NETPrep; the quantitative-qualitative distinction was checked against standard data-type definitions.',
+      'Original item written for CS Prep; the quantitative-qualitative distinction was checked against standard data-type definitions.',
     tags: ['table', 'quantitative-data', 'data-types'],
     learningObjective: 'Identify quantitative data among a set of items.',
     batch: 'P1-U07-B3',
@@ -65,10 +65,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'A satisfaction level described as good or poor is a categorical quality, so it is qualitative data. Height, weight and age are all measured numerically and are therefore quantitative.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original item written for NETPrep; the quantitative-qualitative distinction was checked against standard data-type definitions.',
+      'Original item written for CS Prep; the quantitative-qualitative distinction was checked against standard data-type definitions.',
     tags: ['table', 'qualitative-data', 'data-types'],
     learningObjective: 'Identify qualitative data among a set of items.',
     batch: 'P1-U07-B3',
@@ -101,10 +101,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Open-ended responses describe experiences and meanings in words rather than numbers, so they are qualitative data. Age, income and number of friends are all counted or measured numerically, so they are quantitative.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original case-based item written for NETPrep; the classification was checked against standard data-type definitions.',
+      'Original case-based item written for CS Prep; the classification was checked against standard data-type definitions.',
     tags: ['qualitative-data', 'case-based', 'data-types'],
     learningObjective: 'Classify variables in a described research scenario.',
     batch: 'P1-U07-B3',
@@ -135,10 +135,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Statement II is true because quantitative data are numerical. That numerical form is exactly what makes arithmetic and statistical summarisation possible, so Statement II explains Statement I and both statements are true.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original assertion-reason item written for NETPrep; the reasoning was checked against standard data-type definitions.',
+      'Original assertion-reason item written for CS Prep; the reasoning was checked against standard data-type definitions.',
     tags: ['quantitative-data', 'assertion-reason', 'data-types'],
     learningObjective: 'Explain why quantitative data support statistical summarisation.',
     batch: 'P1-U07-B3',
@@ -166,10 +166,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The profit values are 12, 9, 15, 18 and 22 lakh, so 2020 with 9 lakh is the lowest. The year 2019 is the second lowest, while 2021 and 2023 are higher.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original trend-analysis item written for NETPrep; the minimum value was checked against the plotted data.',
+      'Original trend-analysis item written for CS Prep; the minimum value was checked against the plotted data.',
     tags: ['table', 'trend-analysis'],
     learningObjective: 'Identify the minimum value in a time series.',
     batch: 'P1-U07-B3',
@@ -197,10 +197,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The total profit is 12 + 9 + 15 + 18 + 22 = 76 lakh, and dividing by 5 years gives 76 / 5 = 15.2 lakh. The value 14.0 omits 2023, 16.4 omits 2020, and 17.6 averages only the last three years.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original trend-analysis item written for NETPrep; the average was independently evaluated by the bank validator.',
+      'Original trend-analysis item written for CS Prep; the average was independently evaluated by the bank validator.',
     verification: {
       kind: 'math',
       expression: '(12 + 9 + 15 + 18 + 22) / 5',
@@ -234,10 +234,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The 2021 to 2023 profits are 15, 18 and 22 lakh, so only 2022 and 2023 meet or exceed Rs 16 lakh. The value 1 counts only 2023, 3 includes 2021 incorrectly, and 4 includes years outside the specified period.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original trend-analysis item written for NETPrep; the count was checked against the plotted data.',
+      'Original trend-analysis item written for CS Prep; the count was checked against the plotted data.',
     tags: ['table', 'trend-analysis', 'data-based-decision'],
     learningObjective: 'Count the periods that satisfy a decision threshold.',
     batch: 'P1-U07-B3',
@@ -270,10 +270,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'The 2021 to 2023 profits are 15, 18 and 22 lakh, whose average is (15 + 18 + 22) / 3 = 18.33 lakh, which meets the Rs 16 lakh threshold, and the sequence 15, 18, 22 shows no decline. Therefore both conditions are met. Option B miscalculates the average, option C misreads the trend, and option D cites a year outside the decision period.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original case-based item written for NETPrep; the decision conditions were independently evaluated by the bank validator.',
+      'Original case-based item written for CS Prep; the decision conditions were independently evaluated by the bank validator.',
     verification: {
       kind: 'math',
       expression: '(15 + 18 + 22) / 3',
@@ -311,10 +311,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'The requirement must be defined first, then suitable sources are identified, a collection method is chosen, data are collected, and finally they are validated and stored. Option B identifies sources before the requirement is known, option C selects a method before sources are identified, and option D collects data before choosing a method.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original sequencing item written for NETPrep; the order was checked against the conventional data-acquisition process.',
+      'Original sequencing item written for CS Prep; the order was checked against the conventional data-acquisition process.',
     tags: ['data-acquisition', 'sequence', 'data-sources'],
     learningObjective: 'Order the stages of data acquisition.',
     batch: 'P1-U07-B3',
@@ -347,10 +347,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Percentages of a whole are naturally shown by a pie chart, so A matches 2. Trends over time are shown by a line graph, so B matches 1. Comparisons across categories suit a bar chart, so C matches 3. A relationship between two variables is displayed by a scatter plot, so D matches 4. The other options swap these standard pairings.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original matching item written for NETPrep; each display-purpose pair was checked against standard graphical conventions.',
+      'Original matching item written for CS Prep; each display-purpose pair was checked against standard graphical conventions.',
     tags: ['data-interpretation', 'match', 'graphical-display'],
     learningObjective: 'Match a data purpose to an appropriate graphical display.',
     batch: 'P1-U07-B3',
@@ -381,10 +381,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'The initial ratio is 1200 / 40 = 30.00 and the final ratio is 1500 / 45 = 33.33, so the number of students per faculty increased and the ratio worsened. Option B reverses the division, option C introduces an unnecessary budget condition, and option D adds a full-time condition that is not required by the ratio calculation.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original case-based item written for NETPrep; the ratios were independently evaluated by the bank validator.',
+      'Original case-based item written for CS Prep; the ratios were independently evaluated by the bank validator.',
     verification: {
       kind: 'math',
       expression: '(1500 / 45) - (1200 / 40)',

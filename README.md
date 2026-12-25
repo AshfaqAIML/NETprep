@@ -1,4 +1,4 @@
-# NETPrep — Exam Preparation & Unified CBT Platform
+# CS Prep — Exam Preparation & Unified CBT Platform
 
 **UGC NET (December 2026) · GATE Computer Science & IT (2027) · GATE Data Science & AI (2027)**
 
@@ -50,7 +50,7 @@ NETprep/
 ├── prisma/                # Database schema (60 models), migrations, and seed scripts
 ├── scripts/               # Bank import/publish/validate, verification harnesses, load tests, QA suite
 ├── tests/                 # Unit test suites (29 files, 562 tests)
-├── packages/cbt-sdk/      # Portable CBT SDK for embedding NETPrep exams in third-party hosts
+├── packages/cbt-sdk/      # Portable CBT SDK for embedding CS Prep exams in third-party hosts
 ├── examples/              # Integration examples — CBT host page and websocket session guard
 ├── mini-services/         # Reserved for auxiliary services (currently a placeholder)
 ├── ugc-net-books-module/  # Standalone Books & Reading module (own README, config, install, integration docs)
@@ -182,7 +182,7 @@ Bank health evidence lives in [docs/cbt/ugc-bank-reports/](docs/cbt/ugc-bank-rep
 | [`prisma/seed.ts`](prisma/seed.ts) | Study-platform seed; specialised seeds for PYQs (`seed-pyqs-expanded.ts`), CS exam info, PYQ sources |
 | [`scripts/`](scripts) | Bank pipeline: `import-*-bank.ts` / `publish-*-bank.ts` / `validate-*-bank.ts` per exam; `sync-exam-profiles.ts`, `assign-banks.ts`, `seed-cbt-content.ts`, `sweep-expired-attempts.ts`, `promote-admin.ts`, `books-importer.ts`; ~20 `verify-*.ts` harnesses; [`loadtest/`](scripts/loadtest), [`worker/`](scripts/worker), [`qa/`](scripts/qa) |
 | [`tests/unit/`](tests/unit) | 29 unit-test files — 562 tests covering scoring, sessions, security, simulators, banks, maintenance, adaptive engine, … |
-| [`packages/cbt-sdk/`](packages/cbt-sdk) | The portable CBT SDK ([README](packages/cbt-sdk/README.md)) for embedding NETPrep exams in third-party hosts |
+| [`packages/cbt-sdk/`](packages/cbt-sdk) | The portable CBT SDK ([README](packages/cbt-sdk/README.md)) for embedding CS Prep exams in third-party hosts |
 | [`examples/`](examples) | [`cbt-host`](examples/cbt-host/index.html) — a static HTML host example; [`websocket`](examples/websocket/server.ts) — multi-tab session-guard example |
 | [`ugc-net-books-module/`](ugc-net-books-module/README.md) | The standalone Books & Reading module — [configuration](ugc-net-books-module/CONFIGURATION.md), [installation](ugc-net-books-module/INSTALLATION.md), [integration](ugc-net-books-module/INTEGRATION.md), [troubleshooting](ugc-net-books-module/TROUBLESHOOTING.md) |
 | [`BUUK/`](BUUK) | The source PDF books ingested into the library (Paper I, Paper II syllabus, Paper II part 1) |
@@ -419,7 +419,7 @@ Every stage is idempotent and leaves an audit trail; every published question ca
 | Take an exam as a candidate | [Candidate guide](docs/cbt/CANDIDATE-GUIDE.md) |
 | Run exams as staff / admin | [Admin guide](docs/cbt/ADMIN-GUIDE.md) |
 | Author or review questions | [Question-bank guide](docs/cbt/QUESTION-BANK-GUIDE.md) and the [authoring template](content/ugc-net/AUTHORING.md) |
-| Integrate NETPrep exams elsewhere | [API reference](docs/cbt/API-REFERENCE.md) · [SDK](packages/cbt-sdk/README.md) · [host example](examples/cbt-host/index.html) |
+| Integrate CS Prep exams elsewhere | [API reference](docs/cbt/API-REFERENCE.md) · [SDK](packages/cbt-sdk/README.md) · [host example](examples/cbt-host/index.html) |
 | Deploy to production | [Production deployment](docs/cbt/PRODUCTION-DEPLOYMENT.md) · [standalone deployment](docs/cbt/STANDALONE-DEPLOYMENT.md) |
 | Understand the architecture | [System architecture](docs/cbt/06-system-architecture.md) · [database design](docs/cbt/07-database-design.md) · [API contracts](docs/cbt/08-api-contracts.md) |
 | Study the GATE CS & IT course | [Course map](GATE%20CS%20&%20IT/README.md) · [official syllabus](GATE%20CS%20&%20IT/00-Course-Guide/official-syllabus.md) · [curriculum blueprint](GATE%20CS%20&%20IT/00-Course-Guide/curriculum-blueprint.md) |
@@ -431,7 +431,7 @@ Every stage is idempotent and leaves an audit trail; every published question ca
 
 MIT License — see [LICENSE](LICENSE).
 
-NETPrep is an independent educational platform and is **not affiliated with, endorsed by, or sponsored by** the National Testing Agency (NTA), the University Grants Commission (UGC), the Indian Institute of Science (IISc), or any government body. "UGC NET" and "GATE" are public examination names; all references are for educational purposes only.
+CS Prep is an independent educational platform and is **not affiliated with, endorsed by, or sponsored by** the National Testing Agency (NTA), the University Grants Commission (UGC), the Indian Institute of Science (IISc), or any government body. "UGC NET" and "GATE" are public examination names; all references are for educational purposes only.
 
 ---
 

@@ -1,6 +1,6 @@
 # 02 — Existing Examination Capabilities
 
-**Scope:** Everything in NETPrep that touches questioning, testing, examination delivery, scoring, and exam analytics, as verified in source. Three distinct generations of exam functionality coexist:
+**Scope:** Everything in CS Prep that touches questioning, testing, examination delivery, scoring, and exam analytics, as verified in source. Three distinct generations of exam functionality coexist:
 
 1. **Practice engine** (per-question MCQ drilling with immediate feedback) — fully working, live.
 2. **Legacy mock-test engine** (`MockTest*` models, client-timed) — working, live, deliberately left untouched.

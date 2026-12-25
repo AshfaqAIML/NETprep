@@ -72,7 +72,7 @@ export function BooksView() {
         <div className="flex items-start gap-2">
           <ShieldCheck className="h-4 w-4 text-amber-600 mt-0.5 shrink-0" />
           <div>
-            <span className="font-medium text-foreground">Content Rights Notice:</span> NETPrep Hub lists book metadata for reference only. We do not host or distribute copyrighted PDFs. Always purchase books from authorised sellers.
+            <span className="font-medium text-foreground">Content Rights Notice:</span> CS Prep lists book metadata for reference only. We do not host or distribute copyrighted PDFs. Always purchase books from authorised sellers.
           </div>
         </div>
       </div>

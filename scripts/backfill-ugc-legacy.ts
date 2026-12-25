@@ -30,7 +30,7 @@ for (const unit of units) {
         marks: 2,
         batch: 'legacy',
         provenance:
-          'Legacy NETPrep seed content migrated into the UGC bank metadata; reviewed for syllabus-unit alignment.',
+          'Legacy CS Prep seed content migrated into the UGC bank metadata; reviewed for syllabus-unit alignment.',
       },
     })
     index += 1

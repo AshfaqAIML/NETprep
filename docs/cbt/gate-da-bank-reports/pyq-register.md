@@ -10,7 +10,7 @@ administered 2024-02-03, organized by IISc Bengaluru). Exactly **three**
 official DA administrations exist as of this register — GATE 2024, GATE 2025
 and GATE 2026. There are **no earlier DA papers**, and this register does not
 invent any: any product claiming DA papers before 2024 is mislabelling
-content from other papers. NETPrep ships none of the actual paper content
+content from other papers. CS Prep ships none of the actual paper content
 (the GATE organisers' terms do not permit verbatim third-party reuse); each
 year below links to the official question papers and final answer keys so
 candidates can practise against the primary sources, while the platform's
@@ -55,14 +55,14 @@ own bank is entirely original practice material.
 | Pattern | 65 q / 100 marks / 180 min; GA 15 marks + DA subject 85 marks; MCQ/MSQ/NAT; verified in [`12-official-exam-blueprints.md`](../12-official-exam-blueprints.md) §4 |
 | Syllabus | Seven DA sections (GATE-DA-S01…S07), transcribed in [`14-syllabus-taxonomy.md`](../14-syllabus-taxonomy.md) §5; the organising IIT warns the syllabus is revised for 2027 — re-verify before relying on older-year topic maps. |
 
-## How the register maps to the NETPrep bank
+## How the register maps to the CS Prep bank
 
 - Every `GDA-*` bank row is **original practice material** (`isPYQ: false`)
   written against the GATE 2027 DA syllabus structure — never a reproduced
   2024/2025/2026 paper question.
 - The year-wise coverage above is deliberately a **register of official
   primary sources**: candidates should work the official papers from the
-  organisers' sites, then use the NETPrep bank for topic-wise practice and
+  organisers' sites, then use the CS Prep bank for topic-wise practice and
   full-length CBT simulation.
 - If a future prompt licenses or otherwise secures reproducible PYQ content,
   the `isPYQ / pyqYear / pyqSession / pyqPaperId` columns in the question

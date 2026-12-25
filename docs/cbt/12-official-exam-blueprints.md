@@ -2,13 +2,13 @@
 
 | | |
 |---|---|
-| **Document** | NETPrep Unified CBT — Official Examination Blueprints |
+| **Document** | CS Prep Unified CBT — Official Examination Blueprints |
 | **Series** | Phase B — Examination rules verification (Prompt 3) |
 | **Status** | Ready for review. No frontend implementation has started. |
 | **All rules verified on** | 2026-12-12 |
 | **Register** | Every rule in this document carries a rule ID (e.g. `UG-01`) resolved to an official source in [`13-exam-rule-verification-register.md`](./13-exam-rule-verification-register.md) |
 
-> **Independence statement.** NETPrep is an independent examination-preparation platform. NETPrep, this repository and its authors are **not affiliated with, endorsed by, or connected to the National Testing Agency (NTA), the University Grants Commission (UGC), the Indian Institutes of Technology (IITs), or IISc**. All examination rules reproduced below are cited from the authorities' public documents solely to build a faithful practice environment. "UGC NET", "GATE" and related marks belong to their respective authorities.
+> **Independence statement.** CS Prep is an independent examination-preparation platform. CS Prep, this repository and its authors are **not affiliated with, endorsed by, or connected to the National Testing Agency (NTA), the University Grants Commission (UGC), the Indian Institutes of Technology (IITs), or IISc**. All examination rules reproduced below are cited from the authorities' public documents solely to build a faithful practice environment. "UGC NET", "GATE" and related marks belong to their respective authorities.
 
 > **Verification discipline.** Rules below are tagged `VERIFIED` (official source quoted), `PARTIALLY VERIFIED` (official source confirms the substance but not the exact wording/behaviour) or `UNVERIFIED` (official source not found; platform decision — must not be presented to candidates as an official rule). No coaching website was used as the final authority for any rule.
 
@@ -122,7 +122,7 @@ From Annexure IX "Procedure for Appearing in Computer Based Test (CBT)" (bulleti
 
 **Engine invariants:** `navigation.allowBackwardNavigation = true`, `allowSectionSwitching = true`, `allowReviewMarking = true`, `allowAnswerChange = true`, `autoSubmitOnExpiry = true`, `sectionLocking = 'none'`, `showQuestionPalette = true`, `showSectionTimer = false` (single shared timer), `questionOrder = fixed`, `optionOrder = fixed`, `calculator = 'none'`.
 
-> **PARTIALLY VERIFIED.** Colour/symbol styling of the five statuses is "shown in the instructions displayed after login" (bulletin, Annexure IX §4) — the *statuses and evaluation semantics* are textual and verified; the exact on-screen colours are not published in the bulletin and are therefore a UI-design choice (see Doc 15, `paletteStatus` fields). NETPrep's palette must reproduce the five-state model exactly, with its own visual encoding.
+> **PARTIALLY VERIFIED.** Colour/symbol styling of the five statuses is "shown in the instructions displayed after login" (bulletin, Annexure IX §4) — the *statuses and evaluation semantics* are textual and verified; the exact on-screen colours are not published in the bulletin and are therefore a UI-design choice (see Doc 15, `paletteStatus` fields). CS Prep's palette must reproduce the five-state model exactly, with its own visual encoding.
 
 ### 2.7 Languages — `UG-16`
 
@@ -152,7 +152,7 @@ All VERIFIED from U1 (Chapter 1.3(a), bulletin pp. 9–10; Chapter 11.3, bulleti
 - **Slot rule:** "The number of candidates to be qualified for eligibility for Assistant Professor shall be equal to **6% of the candidates appeared** in NET (in both the papers)".
 - **Aggregate thresholds:** appeared in both papers and at least **40%** aggregate (General/EWS) or **35%** (SC/ST/OBC-NCL/PwD-PwBD/Third gender) in both papers taken together; then category-wise cut-offs derived from slot allocation (Step IV).
 - **Reporting:** result declared in marks along with Percentile Score; each subject planned in a single shift (percentile per Annexure X); equi-percentile normalization (Annexure XI) if a subject runs in multiple shifts. Percentile is *reported* but not used for qualification.
-- **Transparency:** question paper + recorded responses displayed before results (challenge window for provisional answer keys). NETPrep practice reports should mirror this by always exposing the question paper, the candidate's recorded responses and the final key.
+- **Transparency:** question paper + recorded responses displayed before results (challenge window for provisional answer keys). CS Prep practice reports should mirror this by always exposing the question paper, the candidate's recorded responses and the final key.
 
 ### 2.10 Rough work and materials — `UG-38`
 
@@ -347,9 +347,9 @@ These must never be shown to candidates as official rules; the engine either lea
 |---|---|---|
 | GATE CS/DA subject component: exact split of 1-mark vs 2-mark questions (EM 13 M / core 72 M / DA 85 M) | **NOT PUBLISHED** — only *marks* are fixed, not counts (`GCS-06`, `GDA-05`) | Engine enforces section marks and the 55-question subject total; the 1/2-mark mix inside a component is blueprint data, not an official rule |
 | GATE question palette colours, exact on-screen control set | **PARTIALLY VERIFIED** (official mock tests demonstrate; brochure is silent) | Mirror the official mock interface; do not cite "official colours" |
-| GATE dropped/withdrawn question policy | **NOT PUBLISHED** in GATE 2027 documents | Platform default `award-all` — labelled as a NETPrep policy, not an official rule |
+| GATE dropped/withdrawn question policy | **NOT PUBLISHED** in GATE 2027 documents | Platform default `award-all` — labelled as a CS Prep policy, not an official rule |
 | GATE score normalization / scorecard formula | Not published in the brochure section verified | Out of practice-engine scope; do not fabricate "GATE score" outputs |
-| UGC NET Paper II unit-wise question distribution | **NOT PUBLISHED** (unlike Paper I's 5-per-module rule, `UG-35`) | Practice blueprints may distribute questions across the 10 units but must label the distribution as a NETPrep choice |
+| UGC NET Paper II unit-wise question distribution | **NOT PUBLISHED** (unlike Paper I's 5-per-module rule, `UG-35`) | Practice blueprints may distribute questions across the 10 units but must label the distribution as a CS Prep choice |
 | UGC NET on-screen palette colours/symbols | **NOT PUBLISHED** (bulletin defers to login instructions) | Same approach as GATE: reproduce the five-state model, own visual encoding |
 | UGC NET exact shift timings | "To be Intimated later" (`UG-39`) | Calendar metadata only |
 

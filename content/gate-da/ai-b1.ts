@@ -35,10 +35,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'BFS is optimal for path length (number of edges): it visits every node at depth d before any node at depth d + 1. That guarantee converts into minimum path cost exactly when all steps cost the same — otherwise a two-edge path through expensive edges can cost more than a three-edge path of cheap edges. For varying step costs the informed-choice analogue is uniform-cost search (expand by smallest g), which is why option A over-claims and option C is irrelevant to optimality.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original uninformed-search question written for NETPrep; the optimality condition was checked against the standard search-algorithm properties during authoring.',
+      'Original uninformed-search question written for CS Prep; the optimality condition was checked against the standard search-algorithm properties during authoring.',
     tags: ['search', 'bfs'],
     learningObjective: 'State when BFS path optimality transfers from depth to cost.',
     batch: 'AI-B1',
@@ -70,10 +70,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'A* ranks nodes by the sum of the realised cost and the estimate: f(n) = 4 + 3 = 7. With an admissible heuristic (h never overestimates the true remaining cost), this best-first ordering guarantees that the first time A* pops a goal it holds an optimal path — the estimate compensates for what g alone cannot see ahead. Option D wrongly subtracts the estimate, which would abandon promising near-complete paths.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original A* question written for NETPrep; the evaluation value was recomputed by the verification harness as executable evidence.',
+      'Original A* question written for CS Prep; the evaluation value was recomputed by the verification harness as executable evidence.',
     verification: {
       kind: 'math',
       expression: '4+3',
@@ -108,10 +108,10 @@ export const questions: GateDaQuestion[] = [
     numericPrecision: 0,
     explanation:
       'Minimax alternates: each MIN node picks the smallest of its leaves, giving min(3,5) = 3, min(2,9) = 2 and min(1,6) = 1. The MAX root then takes the largest of these: max(3, 2, 1) = 3, which is the value of the game under optimal play by both sides. The backed-up value 3 corresponds to the first MIN child, so the root plays toward that branch.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original minimax question written for NETPrep; the two-ply minimax computation was recomputed by the executable code harness as evidence.',
+      'Original minimax question written for CS Prep; the two-ply minimax computation was recomputed by the executable code harness as evidence.',
     verification: {
       kind: 'code',
       language: 'python',
@@ -149,10 +149,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'The first MIN returns 4, so alpha becomes 4. In the second MIN, the first leaf 3 already drops its value to 3 ≤ alpha = 4 — the root would never prefer this branch — so the remaining leaves 8 and 6 are pruned (2 leaves). In the third MIN, 5 keeps beta above alpha, but the next leaf 2 falls to 2 ≤ alpha, so the trailing 9 is pruned (1 leaf). Total: 3 pruned evaluations, with the root still computed correctly as 4. Pruning never changes the minimax value, only the work needed to find it.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original alpha-beta question written for NETPrep; the pruning trace was simulated by the executable code harness as evidence.',
+      'Original alpha-beta question written for CS Prep; the pruning trace was simulated by the executable code harness as evidence.',
     verification: {
       kind: 'code',
       language: 'python',
@@ -190,10 +190,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Work from the atoms: since Q is FALSE, ¬Q is TRUE — which already sinks option A. The antecedent P ∧ ¬Q is then TRUE ∧ TRUE = TRUE. An implication with a TRUE antecedent and TRUE consequent is TRUE — the only way an implication fails is a TRUE antecedent with a FALSE consequent, so the presence of a FALSE atom (option B) does not by itself make a compound formula false.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original propositional-logic question written for NETPrep; the formula was evaluated by the Boolean harness over the full truth table as executable evidence.',
+      'Original propositional-logic question written for CS Prep; the formula was evaluated by the Boolean harness over the full truth table as executable evidence.',
     verification: {
       kind: 'boolean',
       expression: '!(P && !Q) || !Q',
@@ -236,10 +236,10 @@ export const questions: GateDaQuestion[] = [
     correctOptions: ['A', 'B', 'C'],
     explanation:
       'A is De Morgan\u2019s law for disjunction, B is the definitional equivalence of implication with disjunction — both hold for all eight assignments of P and Q. C is the distributivity of ∧ over ∨, verifiable by expanding both sides. D fails: with P = TRUE and Q = R = FALSE the left side is TRUE (P absorbs the conjunction) while the right side is FALSE, so it is not a tautology — the R on the right is outside the disjunction.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original equivalence question written for NETPrep; the falsifying assignment for option D (P true, Q and R false) was verified by the Boolean harness as executable evidence.',
+      'Original equivalence question written for CS Prep; the falsifying assignment for option D (P true, Q and R false) was verified by the Boolean harness as executable evidence.',
     verification: {
       kind: 'boolean',
       expression: '(P || (Q && R)) === ((P || Q) && R)',
@@ -280,10 +280,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'B',
     explanation:
       '"Not every x satisfies P" means "some x fails to satisfy P": the universal quantifier flips to an existential and the predicate negates, giving ∃x ¬P(x). Option A over-negates — it claims P fails for every x, which contradicts ∀x P(x) but is stronger than its negation. Option C is the negation of the negation (it re-asserts the original), and option D is implied by the original but is not its negation. The duality ∀x P(x) ≡ ¬∃x ¬P(x) is the workhorse rule behind both directions.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original predicate-logic question written for NETPrep; the quantifier duality rule was checked against the standard first-order logic laws during authoring.',
+      'Original predicate-logic question written for CS Prep; the quantifier duality rule was checked against the standard first-order logic laws during authoring.',
     tags: ['logic', 'predicate', 'quantifiers'],
     learningObjective: 'Negate a universally quantified statement correctly.',
     batch: 'AI-B1',

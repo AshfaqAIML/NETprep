@@ -12,7 +12,7 @@ import { ApkDownloadPrompt } from "@/components/apk/apk-download-prompt";
  *
  * status: undefined = not fetched yet (loading), null = fetch failed.
  *
- * NETPrep adaptation: while no APK artifact is published yet, the prompt stays
+ * CS Prep adaptation: while no APK artifact is published yet, the prompt stays
  * completely silent (no "unavailable" modal) — except the `apkPrompt=1` QA
  * override, which force-shows it for preview. The moment an artifact becomes
  * reachable at the configured URL, eligible visitors start seeing the prompt

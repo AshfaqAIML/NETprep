@@ -5,14 +5,14 @@
 Prompt 18 (from `CBT NET & GATE.pdf`, pp. 47–50) required converting the
 Unified CBT System into an independently deployable, reusable module: a
 versioned REST namespace covering discovery through results and
-question-bank administration, authentication adapters (NETPrep,
+question-bank administration, authentication adapters (CS Prep,
 standalone, trusted external issuers — never raw browser-supplied user
 ids), an embedding surface (React package, iframe, responsive container,
 secure session handoff, theme + allowed-origin configuration, host
 communication events), and portability assets (environment configuration,
 migrations, Dockerfile, Compose, API documentation, a sample integration
 application, backup/restore and deployment instructions). Completion
-criteria: the same examination running inside NETPrep and in an isolated
+criteria: the same examination running inside CS Prep and in an isolated
 test host, with independent authentication configuration and the same
 scoring results.
 
@@ -33,7 +33,7 @@ prompt adds the portability surface rather than re-laying foundations:
 | Results & Analytics | `result` builder, `dashboard.ts`, `result-analytics.ts` (Prompts 15–16) | none |
 | Authentication Adapter | `src/lib/cbt/v1/identity.ts` + `src/lib/cbt/candidate.ts` | NextAuth only at the edge (in-app mode) |
 | Database Adapter | Prisma (`prisma/schema.prisma`, migrations under `prisma/migrations/`) | Prisma only |
-| UI Package | `src/app/embed/cbt/page.tsx` + `src/components/cbt/calculator.tsx` + in-app runner views | React; **no** dependency on NETPrep site routes or store |
+| UI Package | `src/app/embed/cbt/page.tsx` + `src/components/cbt/calculator.tsx` + in-app runner views | React; **no** dependency on CS Prep site routes or store |
 | Integration SDK | `packages/cbt-sdk` (vanilla + React + issuer helper) | framework-free ES modules |
 
 The core domain modules import neither React nor Next.js; the only
@@ -87,13 +87,13 @@ Resolution order in `resolveV1Identity` (`src/lib/cbt/v1/http.ts`):
    external identity providers integrate by minting assertions from their
    own backend after validating their own OIDC flow — the CBT accepts
    only the signed result, never a browser-supplied user id.
-2. **The NETPrep session** (mode A): the existing NextAuth cookie and
+2. **The CS Prep session** (mode A): the existing NextAuth cookie and
    `getCbtIdentity()`.
 
 A present-but-invalid assertion never falls back to a weaker identity —
 it is always 401. Staff calls resolve through `requireV1Admin`: an
 assertion carrying `roles: ['admin'|'reviewer']` maps onto the same
-role/permission matrix the in-app admin routes enforce, or a NETPrep
+role/permission matrix the in-app admin routes enforce, or a CS Prep
 staff session resolves identically.
 
 `POST /api/cbt/v1/auth/demo-assertion` exists solely so the sample host
@@ -111,7 +111,7 @@ generates the subject id server-side.
   status, clear response, mark for review, MCQ/MSQ/NAT rendering, the
   virtual calculator where the paper provides one, examination summary
   with unanswered/marked counts, submission confirmation and automatic
-  finalization at expiry. It imports no NETPrep route, store or internal
+  finalization at expiry. It imports no CS Prep route, store or internal
   API client.
 - **Secure session handoff** — the host embeds
   `/embed/cbt?session=…&token=…&origin=…&theme=…`; the container verifies
@@ -179,7 +179,7 @@ bun run build                                      # compiled; 15 v1 routes + /e
 `verify-cbt-portable-api.ts` pins the completion criteria directly:
 **(A)** assertion mint/verify plus six rejection classes, and proof that
 session creation carries no user id; **(B)** GATE-CS-2027 started twice —
-once as the NETPrep identity (`startAttempt`), once as the assertion
+once as the CS Prep identity (`startAttempt`), once as the assertion
 identity through the v1 facades (`createSession`) — with the same
 answering policy; **(C)** scoring parity: both papers freeze the identical
 section structure, marks and navigation policy, both results are produced
@@ -202,7 +202,7 @@ bodies.
 - The embed container implements the examination workspace (palette,
   timer, save/clear/MFR, summary, calculator, submission) but not the full
   in-app runner's display settings, multi-tab guard or language toggle —
-  hosts needing those embed the authenticated NETPrep app itself.
+  hosts needing those embed the authenticated CS Prep app itself.
 - No standalone single-binary distribution: "independently deployable"
   is delivered as the standalone Next.js Docker image + the v1 namespace,
   which is how the codebase's deployment story works everywhere else.

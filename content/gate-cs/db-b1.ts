@@ -35,10 +35,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'WHERE filters individual rows before grouping, GROUP BY forms the groups, aggregate functions are then computed, and HAVING filters the resulting groups using aggregate predicates such as COUNT(*) > 2. ORDER BY merely sorts the output, so it cannot discard groups.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original SQL question written for NETPrep; a grouped query with a HAVING clause was executed by the validation harness to confirm the grouping semantics.',
+      'Original SQL question written for CS Prep; a grouped query with a HAVING clause was executed by the validation harness to confirm the grouping semantics.',
     verification: {
       kind: 'sql',
       schema:
@@ -80,10 +80,10 @@ export const questions: GateQuestion[] = [
     numericPrecision: 0,
     explanation:
       'DISTINCT collapses duplicates before returning rows: Mumbai, Delhi and Pune each survive once, so the result has 3 rows even though the table has 5. Entering 5 ignores the duplicate elimination, and 2 or 4 would drop or invent a city.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original SQL question written for NETPrep; the query was executed by the validation harness against the equivalent in-memory table and returned 3 rows.',
+      'Original SQL question written for CS Prep; the query was executed by the validation harness against the equivalent in-memory table and returned 3 rows.',
     verification: {
       kind: 'sql',
       schema:
@@ -123,10 +123,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'A candidate key is a superkey with the minimality property: no attribute can be removed without losing uniqueness. Option A describes a superkey (which need not be minimal), option C contradicts the uniqueness requirement, and option D confuses keys with incoming references.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original key-definition question written for NETPrep; the candidate-key/superkey distinction was checked against the standard relational-model definitions.',
+      'Original key-definition question written for CS Prep; the candidate-key/superkey distinction was checked against the standard relational-model definitions.',
     tags: ['relational-model', 'keys', 'normalization'],
     learningObjective: 'Define a candidate key precisely.',
     batch: 'DB-B1',
@@ -158,10 +158,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'BCNF requires every determinant of a non-trivial dependency to be a superkey, so no non-key attribute can determine anything. Option B confuses determinants with references, option C is a syntactic restriction BCNF never imposes, and option D reverses the roles of the two sides of the dependency.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original normal-form question written for NETPrep; the BCNF condition was checked against the standard decomposition theory.',
+      'Original normal-form question written for CS Prep; the BCNF condition was checked against the standard decomposition theory.',
     tags: ['normalization', 'functional-dependencies'],
     learningObjective: 'State the BCNF condition on determinants.',
     batch: 'DB-B1',
@@ -193,10 +193,10 @@ export const questions: GateQuestion[] = [
     correctOptions: ['A', 'C'],
     explanation:
       'Option A is a plain filtered projection and option C is a legal aggregate with no grouping — both execute. Option B uses HAVING without GROUP BY on a non-aggregated column, which is invalid in standard SQL (row filters belong in WHERE), and option D is not valid syntax: DELETE removes whole rows and takes no column list. The harness executed the valid forms against the in-memory table as evidence.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original SQL question written for NETPrep; the valid query forms were executed by the validation harness against the equivalent in-memory table.',
+      'Original SQL question written for CS Prep; the valid query forms were executed by the validation harness against the equivalent in-memory table.',
     verification: {
       kind: 'sql',
       schema:
@@ -235,10 +235,10 @@ export const questions: GateQuestion[] = [
     numericPrecision: 0,
     explanation:
       'The Cartesian product pairs every tuple of A with every tuple of B, so its cardinality is 4 × 5 = 20. Entering 9 adds the sizes (a union-style count), and 5 or 4 would only hold if one relation were a singleton.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original algebra question written for NETPrep; the product was recomputed independently by the validation harness (4 × 5 = 20).',
+      'Original algebra question written for CS Prep; the product was recomputed independently by the validation harness (4 × 5 = 20).',
     verification: {
       kind: 'math',
       expression: '4 * 5',
@@ -274,10 +274,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Atomicity is the all-or-nothing guarantee: the recovery subsystem undoes every partial effect if a transaction fails. Once committed, the changes are durable and not rollback candidates (that would be a compensating transaction), durability concerns surviving crashes, not memory limits, and isolation tolerates concurrency as long as the result equals a serial order.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original transaction question written for NETPrep; the ACID definitions were checked against standard transaction-management texts.',
+      'Original transaction question written for CS Prep; the ACID definitions were checked against standard transaction-management texts.',
     tags: ['transactions', 'acid'],
     learningObjective: 'Recognise the precise meaning of each ACID property.',
     batch: 'DB-B1',
@@ -309,10 +309,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'A B+ tree keeps its internal nodes free of records: they contain only routing keys, while every leaf holds the search keys with the record pointers (or clustered records themselves) and leaves are linked for efficient range scans. Option B describes a B tree, not a B+ tree, and option A is the opposite of the actual layout.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original indexing question written for NETPrep; the B versus B+ tree layouts were checked against standard file-organisation material.',
+      'Original indexing question written for CS Prep; the B versus B+ tree layouts were checked against standard file-organisation material.',
     tags: ['indexing', 'b-trees'],
     learningObjective:
       'Contrast B+ tree internal and leaf node contents.',
@@ -345,10 +345,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'By transitivity A → B and B → C give A → B → C, so A functionally determines all three attributes and is therefore a superkey; since A alone cannot be reduced further, it is a candidate key. B fails to determine A, and C determines nothing, so neither is a key, and the composite AB is a superkey but not a candidate because it is not minimal.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original dependency question written for NETPrep; the attribute closure A+ = {A, B, C} was computed by hand and re-checked with the transitivity rule.',
+      'Original dependency question written for CS Prep; the attribute closure A+ = {A, B, C} was computed by hand and re-checked with the transitivity rule.',
     tags: ['normalization', 'functional-dependencies', 'keys'],
     learningObjective:
       'Use attribute closure over a set of dependencies to find a candidate key.',
@@ -381,10 +381,10 @@ export const questions: GateQuestion[] = [
     correctOptions: ['A', 'B', 'D'],
     explanation:
       '2PL orders every transaction’s life into a lock-acquisition phase followed by a lock-release phase; any schedule in which all transactions obey this discipline is conflict-serializable, which is why options A, B and D are true. The protocol does not order competing lock requests, so two transactions can still hold what the other wants and deadlock — option C is false (that guarantee belongs to timestamp-based schemes).',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original concurrency question written for NETPrep; the phase rules were checked against the standard 2PL definition and a two-transaction deadlock trace was used to refute option C.',
+      'Original concurrency question written for CS Prep; the phase rules were checked against the standard 2PL definition and a two-transaction deadlock trace was used to refute option C.',
     tags: ['transactions', 'concurrency', 'locking'],
     learningObjective:
       'State the phase rules, guarantees and limits of 2PL.',

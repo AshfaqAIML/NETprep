@@ -14,8 +14,8 @@ through the CBT engine — without borrowing UGC practice content.
 GATE examination papers and answer keys are published by the administering
 institute under terms that do not permit verbatim reuse in third-party
 products. This bank therefore contains **zero actual previous-year
-questions**: every row is authored for NETPrep, marked `sourceType: practice`
-with source `NETPrep GATE-DA original practice bank`, `isPYQ: false`, and a
+questions**: every row is authored for CS Prep, marked `sourceType: practice`
+with source `CS Prep GATE-DA original practice bank`, `isPYQ: false`, and a
 per-question provenance statement. The validator enforces the discipline
 mechanically (any text claiming to be a past examination question fails
 validation), and the DB verification suite re-checks it on stored rows. The

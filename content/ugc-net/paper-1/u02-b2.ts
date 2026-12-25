@@ -26,10 +26,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Qualitative research is oriented towards meaning, interpretation and context; it typically works with words, images, documents and observations gathered in natural settings rather than numerical measurement alone. Large probability samples and inferential statistics are hallmarks of quantitative survey research. Manipulating an independent variable under controlled conditions describes an experiment, and testing numerical hypotheses derived from a formal model is a deductive quantitative strategy.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; reviewed against standard contrasts between qualitative and quantitative research.',
+      'Original question written for CS Prep; reviewed against standard contrasts between qualitative and quantitative research.',
     tags: ['qualitative-research', 'research-methods', 'epistemology'],
     learningObjective:
       'Recognise the defining features of qualitative research.',
@@ -62,10 +62,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'An experiment is defined by manipulation of a treatment and comparison with a control condition, so A matches 1. A correlational design measures variables and examines their co-variation without manipulation, so B matches 2. Ethnography involves prolonged immersion to understand a group’s culture and practices, so C matches 3. A case study investigates one bounded instance in depth using multiple sources of evidence, so D matches 4. The distractors swap manipulation with co-variation or confuse prolonged immersion with a bounded case.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original matching item written for NETPrep; each design-feature pair checked against standard research-design descriptions.',
+      'Original matching item written for CS Prep; each design-feature pair checked against standard research-design descriptions.',
     tags: ['research-design', 'experimental-design', 'match'],
     learningObjective:
       'Distinguish experimental, correlational, ethnographic and case-study designs by their core features.',
@@ -96,10 +96,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'A leading question embeds the answer the researcher expects and pressures the respondent to agree; “Don’t you agree … much better” does exactly that by presupposing improvement. Asking how often someone uses the library is a neutral frequency question. Asking how satisfied someone is with current hours is also neutral, although it would need a clearly labelled response scale. Asking which service is used most often invites the respondent to choose among services without implying a preferred answer.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; item wording checked against standard questionnaire-design guidance on leading questions.',
+      'Original question written for CS Prep; item wording checked against standard questionnaire-design guidance on leading questions.',
     tags: ['questionnaire', 'leading-question', 'survey-design'],
     learningObjective:
       'Identify a leading questionnaire item and distinguish it from neutral items.',
@@ -131,10 +131,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Maturation refers to changes within participants over time, such as natural cognitive or physical development, that can produce a post-test gain even without the programme. Because there is no comparison group, the improvement cannot be separated from that normal growth. Instrumentation would require a change in the measuring instrument or its administration, which is not described. History refers to a specific external event occurring between measurements, and selection concerns differences between groups, whereas this design has only one group.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original scenario written for NETPrep; the validity threat checked against standard internal-validity categories.',
+      'Original scenario written for CS Prep; the validity threat checked against standard internal-validity categories.',
     tags: ['internal-validity', 'maturation', 'experimental-design'],
     learningObjective:
       'Identify maturation as a threat in a single-group pre-test–post-test design.',
@@ -166,10 +166,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Mixed-methods triangulation can strengthen credibility because interviews, observations or documents and numerical measures capture different aspects of a phenomenon and are vulnerable to different errors; agreement across them is therefore more persuasive than a single source. Statement II states precisely this rationale, so it explains Statement I rather than being merely a separate true claim. Statement I is not false, and the two statements are not unrelated, which rules out the remaining options.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original assertion-reason item written for NETPrep; the triangulation rationale checked against standard mixed-methods literature.',
+      'Original assertion-reason item written for CS Prep; the triangulation rationale checked against standard mixed-methods literature.',
     tags: ['mixed-methods', 'triangulation', 'assertion-reason'],
     learningObjective:
       'Explain how methodological triangulation can strengthen confidence in research conclusions.',
@@ -201,10 +201,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The Results chapter reports what was found, whereas the Discussion interprets those findings, compares them with prior research, explains possible mechanisms and draws out implications and limitations. A descriptive-statistics table and a response-rate statement are factual descriptions of the data, so they belong in Results. Naming the statistical test and reporting its observed value is also a factual account of the analysis, not an interpretation of what the pattern means.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; chapter functions checked against standard empirical-thesis conventions.',
+      'Original question written for CS Prep; chapter functions checked against standard empirical-thesis conventions.',
     tags: ['thesis-writing', 'discussion-chapter', 'research-report'],
     learningObjective:
       'Distinguish reporting of results from interpretation in a thesis structure.',
@@ -236,10 +236,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'An abstract is a concise, self-contained summary that lets readers decide whether the full paper is relevant; for an empirical study it normally states the purpose, method, principal findings and main conclusion. A full review of every source with the reference list would duplicate the paper and far exceed a normal abstract length. Raw questionnaires and complete data tables belong in appendices, not in a summary. Acknowledgements, funding and biographies are separate front or back matter and do not summarise the research.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; abstract content checked against standard reporting conventions for empirical papers.',
+      'Original question written for CS Prep; abstract content checked against standard reporting conventions for empirical papers.',
     tags: ['abstract', 'academic-writing', 'research-report'],
     learningObjective:
       'Identify the core components of an empirical research abstract.',
@@ -271,10 +271,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'A systematic search begins with a focused question, because the question determines the concepts, eligibility criteria and databases. Once the databases are chosen, the search string is built using their fields and syntax, records are screened against the criteria, and only the included studies are extracted and synthesised. Option A selects databases before defining the question, and option B builds the string before deciding which databases and interfaces it must fit. Option C starts with the search string and delays synthesis until after screening has been completed in the wrong position.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original sequencing item written for NETPrep; order checked against standard systematic-review search procedures.',
+      'Original sequencing item written for CS Prep; order checked against standard systematic-review search procedures.',
     tags: ['literature-search', 'search-strategy', 'ict-in-research'],
     learningObjective:
       'Order the stages of a systematic literature search from question to synthesis.',
@@ -307,10 +307,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Transparent reporting preserves the integrity of the test: the original hypothesis and the non-significant result should be reported, with discussion of power, measurement, context and other explanations. Rewriting the hypothesis after seeing the results is hypothesising after the results are known (HARKing), which misrepresents an exploratory observation as a confirmed prediction. Dropping the non-significant analysis is selective reporting, and altering scores is data falsification rather than a legitimate response to an inconvenient result.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original case scenario written for NETPrep; the recommended conduct checked against standard research-integrity guidance on HARKing and selective reporting.',
+      'Original case scenario written for CS Prep; the recommended conduct checked against standard research-integrity guidance on HARKing and selective reporting.',
     tags: ['thesis-writing', 'harking', 'research-integrity'],
     learningObjective:
       'Choose transparent reporting when results fail to support the original hypothesis.',
@@ -343,10 +343,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'APA uses an author-date system, so A matches 1. MLA typically uses author and page number, so B matches 2. IEEE uses bracketed numbers assigned in order of first appearance, so C matches 3. Chicago notes-bibliography uses notes, often indicated by a superscript number, so D matches 4. The distractors reverse the author-date and author-page conventions or assign the numbered IEEE convention to the wrong style.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original matching item written for NETPrep; the four citation conventions checked against their standard style manuals.',
+      'Original matching item written for CS Prep; the four citation conventions checked against their standard style manuals.',
     tags: ['citation', 'referencing', 'match'],
     learningObjective:
       'Match major citation styles to their characteristic in-text conventions.',

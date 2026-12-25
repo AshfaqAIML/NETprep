@@ -27,10 +27,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Phishing relies on deception: the attacker masquerades as a trusted entity to persuade the victim to disclose passwords or other sensitive data. A DDoS attack floods a service with traffic, brute force tries many passwords, and SQL injection exploits database queries; none of those depends on tricking the user into volunteering credentials.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original security question authored for NETPrep; the attack definitions were checked against standard cybersecurity terminology.',
+      'Original security question authored for CS Prep; the attack definitions were checked against standard cybersecurity terminology.',
     tags: ['security', 'phishing', 'social-engineering'],
     learningObjective:
       'Distinguish phishing from other common cyberattacks.',
@@ -62,10 +62,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'A worm is a standalone malicious program that spreads over networks on its own. A virus attaches to a host file and activates when that file runs, a Trojan horse disguises itself as legitimate software, and spyware secretly gathers information. The key distinction here is self-replication without a host file, which defines a worm.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original security question authored for NETPrep; the malware classifications were checked against standard definitions.',
+      'Original security question authored for CS Prep; the malware classifications were checked against standard definitions.',
     tags: ['security', 'malware', 'worm'],
     learningObjective:
       'Differentiate worms, viruses, Trojans and spyware.',
@@ -97,10 +97,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'In asymmetric cryptography, the sender encrypts with the receiver public key, and only the matching private key held by the receiver can decrypt it. The sender keys are used for signing, not for decrypting a message sent to someone else. Using the receiver public key for decryption would defeat the purpose of keeping the private key secret.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original cryptography question authored for NETPrep; the key roles were checked against standard public-key descriptions.',
+      'Original cryptography question authored for CS Prep; the key roles were checked against standard public-key descriptions.',
     tags: ['security', 'cryptography', 'public-key'],
     learningObjective:
       'Identify which key performs decryption in public-key cryptography.',
@@ -132,10 +132,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'The Information Technology Act was enacted in 2000, providing a legal framework for electronic governance and recognising digital signatures. 1999 predates the Act, while 2008 and 2013 refer to later amendments rather than the original enactment.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original cyber-law question authored for NETPrep; the enactment year was checked against the published statute.',
+      'Original cyber-law question authored for CS Prep; the enactment year was checked against the published statute.',
     tags: ['cyber-ethics', 'it-act', 'digital-signature'],
     learningObjective:
       'Recall the enactment year of India Information Technology Act.',
@@ -167,10 +167,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'A firewall inspects and filters incoming and outgoing network traffic according to a set of security rules. Encrypting stored data is handled by encryption tools, physical intrusion by physical security, and backup by backup systems. The other options describe important but unrelated controls.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original security question authored for NETPrep; the firewall function was checked against standard network-security descriptions.',
+      'Original security question authored for CS Prep; the firewall function was checked against standard network-security descriptions.',
     tags: ['security', 'firewall', 'network'],
     learningObjective:
       'Identify the primary function of a firewall.',
@@ -202,10 +202,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Machine learning builds models from data so that the system can perform or improve a task without hand-coded rules for every case. Explicit rules describe traditional programming, hardware acceleration is an implementation detail, and manual data entry is unrelated to how the model learns.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original emerging-technology question authored for NETPrep; the machine-learning definition was checked against standard AI descriptions.',
+      'Original emerging-technology question authored for CS Prep; the machine-learning definition was checked against standard AI descriptions.',
     tags: ['emerging-tech', 'machine-learning', 'ai'],
     learningObjective:
       'Define machine learning in contrast to rule-based programming.',
@@ -237,10 +237,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The commonly cited fifth V is Value: the useful insight or benefit extracted from large datasets. Validity, visibility and volatility appear in some extended lists, but the standard fifth V paired with volume, velocity, variety and veracity is Value.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      "Original big-data question authored for NETPrep; the 5 V's were checked against standard big-data references.",
+      "Original big-data question authored for CS Prep; the 5 V's were checked against standard big-data references.",
     tags: ['emerging-tech', 'big-data', '5vs'],
     learningObjective:
       'Recall the fifth V of big data.',
@@ -274,10 +274,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'G2C serves citizens, so (a)-(i). G2B serves businesses, so (b)-(ii). G2G connects government departments, so (c)-(iii). G2E serves government employees, so (d)-(iv). The other options confuse citizen-facing services with business or inter-government ones.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original e-governance question authored for NETPrep; each model-example pairing was checked against standard e-governance typologies.',
+      'Original e-governance question authored for CS Prep; each model-example pairing was checked against standard e-governance typologies.',
     tags: ['digital-governance', 'e-governance', 'g2c', 'g2b'],
     learningObjective:
       'Classify e-governance services into G2C, G2B, G2G and G2E.',
@@ -309,10 +309,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'DigiLocker is a cloud-based platform for storing and sharing official documents such as driving licences and academic certificates. It is not a browser, wallet or conferencing tool, so options B, C and D describe unrelated services.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original digital-governance question authored for NETPrep; the DigiLocker purpose was checked against the official service description.',
+      'Original digital-governance question authored for CS Prep; the DigiLocker purpose was checked against the official service description.',
     tags: ['digital-governance', 'digilocker', 'digital-india'],
     learningObjective:
       'Identify the purpose of DigiLocker.',
@@ -344,10 +344,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'IoT connects physical objects equipped with sensors, actuators and software so they can collect and exchange data. It is not limited to smartphones, nor is it a social platform or a language, so options A, C and D are too narrow or off-topic.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original emerging-technology question authored for NETPrep; the IoT definition was checked against standard descriptions.',
+      'Original emerging-technology question authored for CS Prep; the IoT definition was checked against standard descriptions.',
     tags: ['emerging-tech', 'iot'],
     learningObjective:
       'Define the Internet of Things.',
@@ -379,10 +379,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Cloud computing shifts infrastructure ownership to the provider, so organisations need not buy and maintain their own servers. The pay-as-you-use delivery model is precisely what makes that shift economical, so R explains A. Options B, C and D are incorrect because both statements are true and R is the underlying justification.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original assertion-reason question authored for NETPrep; the cloud benefit claim was checked against standard cloud definitions.',
+      'Original assertion-reason question authored for CS Prep; the cloud benefit claim was checked against standard cloud definitions.',
     tags: ['cloud', 'iaas', 'benefits'],
     learningObjective:
       'Relate cloud delivery models to reduced on-premise infrastructure.',
@@ -416,10 +416,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Only an LMS coupled with an assessment platform supports registration, randomisation, response capture, auto-evaluation and analytics together. A word processor cannot capture or grade responses, email cannot randomise or auto-evaluate at scale, and printed papers with manual grading remove the automation and analytics requirements entirely.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original case-based question authored for NETPrep; the tool mapping was checked against standard assessment-platform capabilities.',
+      'Original case-based question authored for CS Prep; the tool mapping was checked against standard assessment-platform capabilities.',
     tags: ['ict-education', 'assessment', 'lms', 'case-based'],
     learningObjective:
       'Select an ICT solution that satisfies multiple assessment requirements.',

@@ -45,7 +45,7 @@
 
 :root {
   --radius: 0.75rem;
-  /* NETPrep Hub brand: warm academic emerald + amber accents */
+  /* CS Prep brand: warm academic emerald + amber accents */
   --background: oklch(0.99 0.005 95);
   --foreground: oklch(0.18 0.01 95);
   --card: oklch(1 0 0);

@@ -35,10 +35,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Python slices a[start:stop] include the index at start and exclude the index at stop. So a[1:4] collects the elements at indices 1, 2 and 3, which are 2, 3 and 4. The upper bound of 4 is deliberately excluded (option C), and the element at index 0 is deliberately excluded (option D) — half-open intervals are a defining convention of Python slicing.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original Python question written for NETPrep; the snippet was executed by the verification harness as evidence, and the slice semantics follow the language reference.',
+      'Original Python question written for CS Prep; the snippet was executed by the verification harness as evidence, and the slice semantics follow the language reference.',
     verification: {
       kind: 'code',
       language: 'python',
@@ -78,10 +78,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'A stack is a last-in-first-out structure: push adds to the top and pop removes from the top. After pushing 1, 2 and 3, the top of the stack is 3, so pop() returns 3. Options A and B describe queue (first-in-first-out) behaviour, which is the opposite convention. The list-based idiom append/pop at the same end is the standard way to simulate a stack in Python.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original stack question written for NETPrep; the snippet was executed by the verification harness as evidence.',
+      'Original stack question written for CS Prep; the snippet was executed by the verification harness as evidence.',
     verification: {
       kind: 'code',
       language: 'python',
@@ -119,10 +119,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Each comparison halves the remaining interval, so the worst case is the number of halvings until one element remains: ceil(log₂ 1000) = 10, since 2⁹ = 512 < 1000 ≤ 1024 = 2¹⁰. After 10 probes every element has been ruled out or found. Linear search (option B) would need up to 1000 probes — the logarithmic advantage is exactly why sortedness is worth maintaining.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original binary-search question written for NETPrep; ceil(log₂ 1000) = 10 was recomputed by the executable code harness as evidence.',
+      'Original binary-search question written for CS Prep; ceil(log₂ 1000) = 10 was recomputed by the executable code harness as evidence.',
     verification: {
       kind: 'code',
       language: 'python',
@@ -160,10 +160,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Bubble sort compares every adjacent pair in each of the first n − 1 passes: (n − 1) + (n − 2) + … + 1 = n(n − 1)/2. For n = 5 this is 5 × 4/2 = 10 comparisons. Option A squares the count, option C counts only one pass, and option D counts only the shrinking of a single pass. The quadratic growth is why bubble sort is used for teaching, not production sorting.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original bubble-sort question written for NETPrep; n(n − 1)/2 for n = 5 was recomputed by the verification harness as executable evidence.',
+      'Original bubble-sort question written for CS Prep; n(n − 1)/2 for n = 5 was recomputed by the verification harness as executable evidence.',
     verification: {
       kind: 'math',
       expression: '5*4/2',
@@ -198,10 +198,10 @@ export const questions: GateDaQuestion[] = [
     numericPrecision: 0,
     explanation:
       'When 44 is inserted, slot 0 already holds 22 and slot 1 already holds 33 (which probed past 22). The probe sequence for 44 is: slot 0 (occupied — collision), slot 1 (occupied — collision), slot 2 (free — placed). That is 3 probe attempts in total. Linear probing resolves collisions by stepping to the next slot, and clustering grows the probe count for every later key that hashes into the block — the primary-clustering effect that motivates quadratic probing and double hashing.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original linear-probing question written for NETPrep; the insertion sequence was simulated by the executable code harness as evidence.',
+      'Original linear-probing question written for CS Prep; the insertion sequence was simulated by the executable code harness as evidence.',
     verification: {
       kind: 'code',
       language: 'python',
@@ -239,10 +239,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'With the last element as pivot, a sorted array makes every pivot the maximum of its subarray: each partition peels off exactly one element, giving n − 1 comparisons per level across n levels — Θ(n²) in total. Random inputs give the expected Θ(n log n), and all-equal elements trigger quadratic work for this scheme only when the partition is not three-way (some variants run linear there). Randomised or median-of-three pivot selection exists precisely to defeat the adversarial sorted case.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original quicksort question written for NETPrep; the partition behaviour on sorted input was checked against the standard Lomuto-scheme analysis during authoring.',
+      'Original quicksort question written for CS Prep; the partition behaviour on sorted input was checked against the standard Lomuto-scheme analysis during authoring.',
     tags: ['sorting', 'complexity', 'quicksort'],
     learningObjective: 'Identify the worst-case input for a fixed last-element pivot rule.',
     batch: 'PDA-B1',
@@ -274,10 +274,10 @@ export const questions: GateDaQuestion[] = [
     correctOptions: ['A', 'D'],
     explanation:
       'In any full binary tree every internal node contributes exactly 2 edges, so the edge count is 2 × 50 = 100. A tree with N nodes has N − 1 edges, so N − 1 = 100 and N = 101 (D). The leaves are the remaining nodes: 101 − 50 = 51 (A), equivalently the standard identity L = I + 1. Option C subtracts the internal count twice, and B confuses the edge count with the leaf count.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original full-binary-tree question written for NETPrep; the node identities N = 2I + 1 = 101 and L = I + 1 = 51 were recomputed by the verification harness as executable evidence.',
+      'Original full-binary-tree question written for CS Prep; the node identities N = 2I + 1 = 101 and L = I + 1 = 51 were recomputed by the verification harness as executable evidence.',
     verification: {
       kind: 'math',
       expression: '2*50+1',

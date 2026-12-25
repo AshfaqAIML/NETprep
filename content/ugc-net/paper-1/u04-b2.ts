@@ -27,10 +27,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Mass communication transmits messages to a large, scattered and anonymous audience through a technological medium such as radio, television or the internet, and its feedback is usually delayed and indirect. Interpersonal communication is typically two-way, immediate and face-to-face. Options A and D describe interpersonal communication, while C wrongly narrows mass communication to speech even though it includes print, image and digital forms.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; the mass versus interpersonal distinction was checked against standard communication typologies.',
+      'Original question authored for CS Prep; the mass versus interpersonal distinction was checked against standard communication typologies.',
     tags: ['mass-communication', 'mass-media', 'audience'],
     learningObjective:
       'Distinguish mass communication from interpersonal communication.',
@@ -62,10 +62,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Mass communication is usually one-way, uses a technological medium, reaches a large and heterogeneous audience, and produces delayed or indirect feedback. Immediate and personal feedback is the hallmark of interpersonal communication, not mass communication. Options A, B and D are standard characteristics, so C is the one that does not belong.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; the characteristic list was checked against standard mass communication descriptions.',
+      'Original question authored for CS Prep; the characteristic list was checked against standard mass communication descriptions.',
     tags: ['mass-communication', 'characteristics', 'feedback'],
     learningObjective:
       'Identify which feature is not typical of mass communication.',
@@ -99,10 +99,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       "In Berlo's SMCR model, the source is shaped by communication skills, attitudes, knowledge, social system and culture; the message consists of content, elements, treatment, structure and code; the channel is the five senses; and the receiver decodes through attention, perception and decoding. Option A preserves these pairings, while the others confuse source attributes with message structure or senses with decoding.",
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      "Original matching question authored for NETPrep; each SMCR pairing was checked against Berlo's model.",
+      "Original matching question authored for CS Prep; each SMCR pairing was checked against Berlo's model.",
     tags: ['communication-models', 'berlo', 'smcr'],
     learningObjective:
       "Map the components of Berlo's SMCR model to their elements.",
@@ -134,10 +134,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       "Aristotle's model, rooted in rhetoric and public speaking, centres on the speaker, the speech, the occasion, the audience and the effect. The linear source-message-channel-receiver-feedback description fits Shannon-Weaver and similar linear models, the circular interchangeable-roles description fits the transactional model, and the mathematical transmission description fits Shannon-Weaver. Thus B is the precise match.",
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; the model descriptions were checked against standard communication theory typologies.',
+      'Original question authored for CS Prep; the model descriptions were checked against standard communication theory typologies.',
     tags: ['communication-models', 'aristotle', 'rhetoric'],
     learningObjective:
       "Identify the focus of Aristotle's communication model.",
@@ -169,10 +169,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The Johari window divides self-knowledge into open, blind, hidden and unknown areas and is used to understand self-disclosure and feedback in interpersonal relationships. It does not measure channel bandwidth, classify media noise or schedule classroom sessions, so D is the only accurate description.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; the Johari window definition was checked against standard interpersonal communication references.',
+      'Original question authored for CS Prep; the Johari window definition was checked against standard interpersonal communication references.',
     tags: ['interpersonal-communication', 'johari-window', 'self-disclosure'],
     learningObjective:
       'Define the purpose of the Johari window.',
@@ -204,10 +204,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Oculesics is the study of eye behaviour such as eye contact, gaze and pupil dilation as a non-verbal channel. Touch is haptics, use of time is chronemics, and use of space is proxemics, so none of the other options names oculesics.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; the term was checked against standard non-verbal communication classifications.',
+      'Original question authored for CS Prep; the term was checked against standard non-verbal communication classifications.',
     tags: ['non-verbal', 'oculesics', 'eye-contact'],
     learningObjective:
       'Define oculesics and distinguish it from other non-verbal categories.',
@@ -239,10 +239,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Verbal communication includes both spoken and written words and requires a shared language or code; its meaning is shaped by context, culture and interpretation. Words are not automatically precise, so A overstates their reliability; written forms are verbal, so C is false; and verbal messages can be disrupted by physical or semantic noise, so D is false.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; the verbal communication features were checked against standard communication references.',
+      'Original question authored for CS Prep; the verbal communication features were checked against standard communication references.',
     tags: ['verbal-communication', 'language', 'context'],
     learningObjective:
       'Explain the dependence of verbal communication on a shared code and context.',
@@ -276,10 +276,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Fear of evaluation, lack of trust and status anxiety are psychological barriers because they arise inside the communicator rather than in the environment, the code or the structure. The colleagues are not separated by distance or noise, the jargon is not the problem, and no formal rule blocks speech; the block is the junior member\'s internal fear, which makes C the best fit.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original classroom scenario authored for NETPrep; the barrier classification was checked against standard psychological barrier descriptions.',
+      'Original classroom scenario authored for CS Prep; the barrier classification was checked against standard psychological barrier descriptions.',
     tags: ['barriers', 'psychological-barrier', 'fear'],
     learningObjective:
       'Identify psychological barriers in a workplace communication episode.',
@@ -311,10 +311,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       "Concreteness in effective communication means anchoring ideas in specific facts, examples and precise data rather than vague generalisations. Option A is the opposite, option C describes conciseness, and option D describes consideration or courtesy. Therefore B is the principle of concreteness.",
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; the 7 Cs of communication were checked against standard business communication references.',
+      'Original question authored for CS Prep; the 7 Cs of communication were checked against standard business communication references.',
     tags: ['effective-communication', 'concreteness', '7cs'],
     learningObjective:
       "Apply the principle of concreteness in effective communication.",
@@ -346,10 +346,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'The assertion reflects the view that teaching is a meaning-making process rather than simple transmission, and the reason gives the mechanism: the teacher reads learners\' responses and revises explanations, which is exactly what makes classroom communication transactional. Both statements are accurate and R explains A, so A is correct and B, C and D are not.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original assertion-reason question authored for NETPrep; the transactional view of teaching was checked against standard classroom communication descriptions.',
+      'Original assertion-reason question authored for CS Prep; the transactional view of teaching was checked against standard classroom communication descriptions.',
     tags: ['classroom-communication', 'transactional-model', 'meaning-making'],
     learningObjective:
       'Relate the transactional model to teaching as shared meaning-making.',
@@ -381,10 +381,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Gatekeeping is the selection and filtering of information by editors, producers and other media actors before it reaches the audience, shaping what becomes news. It is not a blanket legal ban on foreign content, not direct unmediated transmission, and not audience control, although audiences do influence media through feedback.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; the gatekeeping concept was checked against standard mass communication theory.',
+      'Original question authored for CS Prep; the gatekeeping concept was checked against standard mass communication theory.',
     tags: ['mass-communication', 'gatekeeping', 'media'],
     learningObjective:
       'Define gatekeeping in mass communication.',

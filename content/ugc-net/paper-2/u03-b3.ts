@@ -29,10 +29,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Imperative programs are sequences of state-changing commands, so A matches 1. Functional programs build results from pure functions without side effects, so B matches 2. Logic programs derive answers from facts and rules using unification, so C matches 3. Object-oriented programs structure state and behaviour into objects, so D matches 4. The distractors swap imperative with functional or object-oriented characteristics.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original matching item written for NETPrep; each paradigm-characteristic pair was checked against standard programming-language theory.',
+      'Original matching item written for CS Prep; each paradigm-characteristic pair was checked against standard programming-language theory.',
     tags: ['programming-paradigms', 'paradigm-characteristics', 'match'],
     learningObjective:
       'Match programming paradigms to their defining characteristics.',
@@ -64,10 +64,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Lexical analysis scans the source characters and groups them into tokens such as identifiers, keywords and operators. An abstract syntax tree is produced by parsing, intermediate code by code generation, and machine code by the final code-generation or assembly phase. The lexer therefore yields a token stream.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original compiler-phase item written for NETPrep; the phase outputs were checked against the standard compiler pipeline.',
+      'Original compiler-phase item written for CS Prep; the phase outputs were checked against the standard compiler pipeline.',
     tags: ['language-translation', 'lexical-analysis', 'compiler'],
     learningObjective:
       'Identify the output of the lexical analysis phase.',
@@ -95,7 +95,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The recursive Fibonacci function returns 0 for 0 and 1 for 1, and otherwise sums the two preceding values, giving the sequence 0, 1, 1, 2, 3, 5, 8. Thus fib(6) = 8. The values 5, 13 and 21 are fib(5), fib(7) and fib(8) respectively. The validator executes the exact Python snippet and confirms the output.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original recursive code question; the Python snippet was executed by the bank validator and produced 8.',
@@ -139,10 +139,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'C uses call by value, so the function receives a copy of x and its assignment affects only that copy. To change the caller\'s variable, the function must take a pointer or the caller must pass the address. Option A misstates C\'s parameter-passing rule, Option C confuses static storage with pass-by-reference, and Option D would actually prohibit modification rather than enable it.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original case-based item written for NETPrep; the pass-by-value rule and pointer remedy were checked against C semantics.',
+      'Original case-based item written for CS Prep; the pass-by-value rule and pointer remedy were checked against C semantics.',
     tags: ['c-semantics', 'parameter-passing', 'pointers', 'case-based'],
     learningObjective:
       'Explain C call-by-value semantics and the pointer remedy for modifying a caller variable.',
@@ -170,7 +170,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The spread operator performs a shallow copy: the top-level object is new, but the nested object `y` is shared between `a` and `b`. Mutating `b.y.z` therefore changes `a.y.z` as well, printing 9. A deep copy would have printed 2. The validator executes the exact snippet and confirms the output.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original shallow-copy code question; the JavaScript snippet was executed by the bank validator and produced 9.',
@@ -207,7 +207,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Substituting gives $p_0 = 2 \\times 6 - 10 = 12 - 10 = 2$. The value 4 is $\\Delta y - 2$, 10 is $\\Delta x$ alone, and 12 is $2\\Delta y$ without subtracting $\\Delta x$. The initial decision parameter determines the first pixel-selection branch.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original Bresenham calculation; the expression was independently evaluated by the bank validator.',
@@ -244,7 +244,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The projected x-coordinate is $x/z = 3/6 = 0.5$. The value 0.667 is $y/z$ or $4/6$, 1.5 is $z/x$, and 2.0 is $z/y$-style reciprocals. Perspective division by depth is what creates the foreshortening effect.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original projection calculation; the quotient was independently evaluated by the bank validator.',
@@ -286,10 +286,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Liang-Barsky formulates the line parametrically and computes entering and leaving parameters, which avoids the repeated clipping steps of Cohen-Sutherland. Option B describes Cohen-Sutherland, Option C describes Sutherland-Hodgman, and Option D is false because Liang-Barsky assumes a rectangular (convex) clip window. The distinction lies in parametric clipping versus region-code subdivision.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original clipping-comparison item written for NETPrep; the algorithm properties were checked against standard references.',
+      'Original clipping-comparison item written for CS Prep; the algorithm properties were checked against standard references.',
     tags: ['clipping', 'liang-barsky', 'cohen-sutherland'],
     learningObjective:
       'Distinguish parametric clipping from region-code-based clipping.',
@@ -321,10 +321,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Ray tracing follows rays through the scene to capture reflections, refractions and shadows accurately, at higher computational cost. Rasterization converts geometric primitives into pixels efficiently, which suits real-time rendering. Option A is false because ray tracing is typically slower, Option B reverses the methods, and Option C is false because rasterization is primarily used for polygonal scenes.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original rendering-comparison item written for NETPrep; the method characteristics were checked against standard graphics references.',
+      'Original rendering-comparison item written for CS Prep; the method characteristics were checked against standard graphics references.',
     tags: ['rendering', 'ray-tracing', 'rasterization'],
     learningObjective:
       'Contrast ray tracing with rasterization in terms of quality and speed.',
@@ -358,10 +358,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Flat shading colours an entire polygon from one normal, causing the faceted look. Using the available vertex normals with Gouraud or Phong shading interpolates lighting across the surface and removes the faceting without necessarily increasing geometry. Option A keeps flat shading and only adds polygons, Option C would break visibility, and Option D would not produce a shaded surface at all. The normals already present make per-vertex or per-pixel shading the direct remedy.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original case-based rendering item written for NETPrep; the shading remedies were checked against standard graphics pipeline descriptions.',
+      'Original case-based rendering item written for CS Prep; the shading remedies were checked against standard graphics pipeline descriptions.',
     tags: ['rendering', 'shading', 'case-based'],
     learningObjective:
       'Select an appropriate shading strategy to remove faceting in a rendered mesh.',

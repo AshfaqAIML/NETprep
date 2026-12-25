@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 /**
- * NETPrep Next.js configuration.
+ * CS Prep Next.js configuration.
  *
  * Prompt 19 security headers:
  *   - X-Content-Type-Options: nosniff — blocks MIME-type sniffing.

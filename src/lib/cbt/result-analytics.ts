@@ -45,7 +45,7 @@ function pct(numerator: number, denominator: number): number {
 }
 
 const PRIVACY_NOTE =
-  'All comparisons are against your own previous attempts only. NETPrep does not estimate percentiles, All-India ranks or official cut-offs.'
+  'All comparisons are against your own previous attempts only. CS Prep does not estimate percentiles, All-India ranks or official cut-offs.'
 
 // ---------------------------------------------------------------------------
 // Pure rollups over the stored review rows

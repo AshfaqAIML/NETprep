@@ -270,7 +270,7 @@ function toNumberSafe(value: Fraction): number {
 export const NETPREP_STANDARD_V1: ScoringStrategy = {
   id: 'netprep-standard',
   version: 1,
-  name: 'NETPrep standard marking (MCQ/MSQ/NAT)',
+  name: 'CS Prep standard marking (MCQ/MSQ/NAT)',
   responseTypes: ['single', 'multiple', 'numeric'],
   partialMarking: false,
 

@@ -27,10 +27,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Each binary digit represents a power of 2. Reading $110101_2$ from right to left gives $1\\cdot2^0 + 0\\cdot2^1 + 1\\cdot2^2 + 0\\cdot2^3 + 1\\cdot2^4 + 1\\cdot2^5 = 1+0+4+0+16+32 = 53$. Option B (45) drops the $2^4$ term, C (55) treats the leading 0 as 1, and D (61) adds an extra $2^3$ term.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original number-system question authored for NETPrep; the conversion was independently evaluated by the bank validator.',
+      'Original number-system question authored for CS Prep; the conversion was independently evaluated by the bank validator.',
     verification: {
       kind: 'math',
       expression: '1*2**0 + 0*2**1 + 1*2**2 + 0*2**3 + 1*2**4 + 1*2**5',
@@ -67,10 +67,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'With A = 10 and F = 15, the value is $10\\cdot16^2 + 3\\cdot16^1 + 15\\cdot16^0 = 2560 + 48 + 15 = 2623$. Option A reverses the digit order, C uses 16 instead of 15 for F, and D omits the contribution of the middle digit.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original number-system question authored for NETPrep; the conversion was independently evaluated by the bank validator.',
+      'Original number-system question authored for CS Prep; the conversion was independently evaluated by the bank validator.',
     verification: {
       kind: 'math',
       expression: '10*16**2 + 3*16**1 + 15*16**0',
@@ -107,10 +107,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The calculation is $5 \\times 1024 \\times 1024 = 5,242,880$ bytes. Option A uses decimal 1000-based units, B stops after converting to kilobytes, and D introduces an extra factor of 1024.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original storage-capacity question authored for NETPrep; the product was independently evaluated by the bank validator.',
+      'Original storage-capacity question authored for CS Prep; the product was independently evaluated by the bank validator.',
     verification: {
       kind: 'math',
       expression: '5 * 1024 * 1024',
@@ -148,10 +148,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The file size in megabits is $50 \\times 8 = 400\\text{ Mb}$, and dividing by $10\\text{ Mbps}$ gives $40\\text{ s}$. Option A confuses megabytes with megabits, B multiplies the size by 2, and C divides the raw megabyte size by the rate without converting units.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original bandwidth question authored for NETPrep; the division was independently evaluated by the bank validator.',
+      'Original bandwidth question authored for CS Prep; the division was independently evaluated by the bank validator.',
     verification: {
       kind: 'math',
       expression: '(50 * 8) / 10',
@@ -188,10 +188,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'The compression ratio is uncompressed size divided by compressed size: $24 / 3 = 8$, i.e. $8:1$. Option B halves the ratio, C uses the difference of the two sizes, and D doubles it.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original compression question authored for NETPrep; the ratio was independently evaluated by the bank validator.',
+      'Original compression question authored for CS Prep; the ratio was independently evaluated by the bank validator.',
     verification: {
       kind: 'math',
       expression: '24 / 3',
@@ -229,10 +229,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The path component /courses/index.html names the specific resource. The scheme https indicates the protocol, www.example.com is the host, and port 443 is the default HTTPS port; none of those identifies the individual page.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original web question authored for NETPrep; the URL component roles were checked against standard URI syntax.',
+      'Original web question authored for CS Prep; the URL component roles were checked against standard URI syntax.',
     tags: ['internet', 'url', 'web'],
     learningObjective:
       'Identify the path component of a URL and distinguish it from scheme, host and port.',
@@ -264,10 +264,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'HTTPS is HTTP layered over TLS, so the data exchanged between client and server is encrypted and authenticated in transit. The default port differs, but that is a consequence rather than the defining feature. HTTP is not newer, and HTTPS works on all devices, not only mobile ones.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original web question authored for NETPrep; the HTTPS/TLS relationship was checked against standard web-protocol descriptions.',
+      'Original web question authored for CS Prep; the HTTPS/TLS relationship was checked against standard web-protocol descriptions.',
     tags: ['internet', 'https', 'tls', 'security'],
     learningObjective:
       'Explain that HTTPS adds TLS encryption and authentication to HTTP.',
@@ -301,10 +301,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Quotation marks request an exact phrase, so (a)-(iii). The site: operator restricts results to a domain, so (b)-(i). The filetype: operator limits results to a format, so (c)-(iv). The minus operator excludes a term, so (d)-(ii). The other options swap the domain, format or exclusion roles.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original matching question authored for NETPrep; each operator-function pairing was checked against standard search-engine syntax.',
+      'Original matching question authored for CS Prep; each operator-function pairing was checked against standard search-engine syntax.',
     tags: ['search', 'operators', 'web'],
     learningObjective:
       'Map common search operators to their functions.',
@@ -336,10 +336,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Formative assessment depends on timely feedback that lets learners adjust their understanding. Auto-graded quizzes with immediate feedback provide that loop. A static syllabus, an enrolment roster and branding do not generate or return performance information, so they do not directly support formative assessment.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original ICT-in-education question authored for NETPrep; the LMS feature was checked against standard formative-assessment principles.',
+      'Original ICT-in-education question authored for CS Prep; the LMS feature was checked against standard formative-assessment principles.',
     tags: ['ict-education', 'lms', 'formative-assessment'],
     learningObjective:
       'Identify the LMS feature that directly enables formative assessment.',
@@ -371,10 +371,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The flipped classroom moves the first exposure to content, often through video or reading, to independent study before class, so that class time can be used for active learning, collaboration and feedback. Options A, C and D are the in-class activities that the model is designed to protect.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original ICT-in-education question authored for NETPrep; the flipped-classroom sequence was checked against standard blended-learning descriptions.',
+      'Original ICT-in-education question authored for CS Prep; the flipped-classroom sequence was checked against standard blended-learning descriptions.',
     tags: ['ict-education', 'flipped-classroom', 'blended-learning'],
     learningObjective:
       'Describe what is shifted outside class time in a flipped classroom.',
@@ -408,10 +408,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'IaaS provides raw infrastructure, so (a)-(ii) Amazon EC2. PaaS provides a managed platform for building applications, so (b)-(iii) Google App Engine. SaaS delivers finished applications, so (c)-(i) Google Docs. FaaS runs individual functions, so (d)-(iv) AWS Lambda. The other options confuse infrastructure with platform or application layers.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original cloud question authored for NETPrep; each model-example pairing was checked against standard cloud service definitions.',
+      'Original cloud question authored for CS Prep; each model-example pairing was checked against standard cloud service definitions.',
     tags: ['cloud', 'iaas', 'paas', 'saas', 'faas'],
     learningObjective:
       'Classify cloud offerings into IaaS, PaaS, SaaS and FaaS using concrete examples.',
@@ -443,10 +443,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Rapid elasticity is the ability to acquire and release resources quickly and, in some cases, automatically, so capacity matches demand. Measured service refers to pay-per-use metering, broad network access to availability over the network, and resource pooling to shared multi-tenant infrastructure. None of those three specifically describes automatic scaling.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original cloud question authored for NETPrep; the NIST cloud characteristics were checked against standard cloud definitions.',
+      'Original cloud question authored for CS Prep; the NIST cloud characteristics were checked against standard cloud definitions.',
     tags: ['cloud', 'elasticity', 'scalability'],
     learningObjective:
       'Identify rapid elasticity among the essential cloud characteristics.',

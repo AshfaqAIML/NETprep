@@ -194,7 +194,7 @@ export function evaluateSystemChecks(facts: CbtSystemCheckFacts): CbtSystemCheck
           label: 'Browser cookies',
           status: 'fail',
           detail:
-            'Cookies are blocked. NETPrep needs cookies to keep you signed in during the paper',
+            'Cookies are blocked. CS Prep needs cookies to keep you signed in during the paper',
           required: true,
         },
   )

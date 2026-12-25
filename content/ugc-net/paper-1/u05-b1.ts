@@ -22,10 +22,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Each term is one less than a perfect square: $2^2-1=3$, $3^2-1=8$, $4^2-1=15$, $5^2-1=24$, $6^2-1=35$. The next term is $7^2-1=48$. Option A is $7^2-5$, option B is $7^2-2$ and option C is $7^2+1$, so each distractor comes from an off-by error in the same square pattern.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original series question written for NETPrep; the closed form n^2-1 was evaluated for n = 7 by the bank validator.',
+      'Original series question written for CS Prep; the closed form n^2-1 was evaluated for n = 7 by the bank validator.',
     verification: {
       kind: 'math',
       expression: '7^2 - 1',
@@ -57,10 +57,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Each term is one more than a perfect square: $1^2+1=2$, $2^2+1=5$, $3^2+1=10$, $4^2+1=17$, $5^2+1=26$. The next term is $6^2+1=37$. The distractors are the values immediately below or above this square-plus-one result.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original series question written for NETPrep; the closed form n^2+1 was evaluated for n = 6 by the bank validator.',
+      'Original series question written for CS Prep; the closed form n^2+1 was evaluated for n = 6 by the bank validator.',
     verification: {
       kind: 'math',
       expression: '6^2 + 1',
@@ -92,10 +92,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The terms are factorials: $1! = 1$, $2! = 2$, $3! = 6$, $4! = 24$, $5! = 120$. The next term is $6! = 720$. Option A is $3 \\times 120$, option B is $7 \\times 120$ and option C is $8 \\times 120$, all plausible multipliers that do not match the factorial rule.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original series question written for NETPrep; the product 1 x 2 x 3 x 4 x 5 x 6 was evaluated by the bank validator.',
+      'Original series question written for CS Prep; the product 1 x 2 x 3 x 4 x 5 x 6 was evaluated by the bank validator.',
     verification: {
       kind: 'math',
       expression: '1 * 2 * 3 * 4 * 5 * 6',
@@ -127,10 +127,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The first differences are $1, 2, 3, 4, 5$, so the next difference is $6$ and the next term is $16 + 6 = 22$. Options A and B add too small a difference, while option D adds one too many.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original series question written for NETPrep; the next difference was verified by the bank validator.',
+      'Original series question written for CS Prep; the next difference was verified by the bank validator.',
     verification: {
       kind: 'math',
       expression: '16 + 6',
@@ -162,10 +162,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Shifting each letter one place forward gives D to E, E to F, L to M, H to I and I to J, so the code is "EFMIJ". Option A shifts backward, option B leaves the word unchanged and option D shifts forward by two places.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original coding-decoding question written for NETPrep; the letter shift was checked by direct substitution.',
+      'Original coding-decoding question written for CS Prep; the letter shift was checked by direct substitution.',
     tags: ['coding-decoding', 'letter-shift'],
     learningObjective: 'Apply a fixed one-place forward letter shift.',
     batch: 'P1-U05-B1',
@@ -191,10 +191,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Replacing the symbols gives $6 \\times 4 - 3 + 2 = 24 - 3 + 2 = 23$. Option A evaluates $24 - 3 - 2$, option B evaluates $24 - 5$ and option D evaluates $24 - 3 + 4$, each changing one operator or constant.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original symbolic-operations question written for NETPrep; the expression was evaluated by the bank validator.',
+      'Original symbolic-operations question written for CS Prep; the expression was evaluated by the bank validator.',
     verification: {
       kind: 'math',
       expression: '6 * 4 - 3 + 2',
@@ -226,10 +226,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The grandfather\'s only son is Ravi\'s father, and the daughter of that father is Ravi\'s sister. Option A would require the girl to be Ravi\'s mother, option B would make her a cousin and option C would make her an aunt, none of which follows from the stated chain.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original blood-relation question written for NETPrep; the family chain was checked by direct relation tracing.',
+      'Original blood-relation question written for CS Prep; the family chain was checked by direct relation tracing.',
     tags: ['blood-relations', 'family-tree'],
     learningObjective: 'Trace a family relation through a chain of relatives.',
     batch: 'P1-U05-B1',
@@ -255,10 +255,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The East and West movements cancel: $4 - 4 = 0$. The North-South movements leave $3 - 2 = 1$ km North. Thus he is 1 km North of the start. Option A reverses the remaining direction, option B uses $3 - 1$ and option C ignores the unmatched 1 km North.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original direction-sense question written for NETPrep; the net displacement was verified by the bank validator.',
+      'Original direction-sense question written for CS Prep; the net displacement was verified by the bank validator.',
     verification: {
       kind: 'math',
       expression: '3 - 2',
@@ -290,10 +290,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The total parts are $5 + 3 = 8$, so girls form $3/8$ of the class: $3/8 \\times 40 = 15$. Option A is $3/10 \\times 40$, option C is the number of boys and option D is $5/8 \\times 40$.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original ratio question written for NETPrep; the count was verified by the bank validator.',
+      'Original ratio question written for CS Prep; the count was verified by the bank validator.',
     verification: {
       kind: 'math',
       expression: '3 / (5 + 3) * 40',
@@ -325,10 +325,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Taking the original price as $100$, after a $25\\%$ increase it is $125$, and after a $20\\%$ decrease it is $125 \\times 0.8 = 100$. The net change is $0\\%$. Option A adds the percentages, option B assumes the decrease dominates and option C doubles the smaller percentage.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original percentage question written for NETPrep; the net change was verified by the bank validator.',
+      'Original percentage question written for CS Prep; the net change was verified by the bank validator.',
     verification: {
       kind: 'math',
       expression: '(1.25 * 0.8 - 1) * 100',
@@ -360,10 +360,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Speed in m/s is $150 / 15 = 10$ m/s. Converting to km/h gives $10 \\times 18/5 = 36$ km/h. Option A uses $150 / 18$, option C uses $150 / (15/3.6)$ and option D uses $150 / 10 \\times 3$.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original time-speed-distance question written for NETPrep; the conversion was verified by the bank validator.',
+      'Original time-speed-distance question written for CS Prep; the conversion was verified by the bank validator.',
     verification: {
       kind: 'math',
       expression: '150 / 15 * 18 / 5',
@@ -395,10 +395,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Their combined rate is $1/12 + 1/18 = 5/36$ of the work per day, so the time taken is $1 / (5/36) = 36/5 = 7.2$ days. Option A is the harmonic mean of 12 and 18 divided by 2, option B rounds the exact value and option C uses $12 \\times 18 / 24$.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original work-rate question written for NETPrep; the combined time was verified by the bank validator.',
+      'Original work-rate question written for CS Prep; the combined time was verified by the bank validator.',
     verification: {
       kind: 'math',
       expression: '1 / (1 / 12 + 1 / 18)',

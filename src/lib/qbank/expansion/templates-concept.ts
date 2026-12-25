@@ -7,7 +7,7 @@
  * statement up in THIS registry through its own code path and checks that the
  * stamped answer matches — option-order bugs, duplicate options and wrong
  * letters cannot survive that check. Registry content mirrors the official
- * syllabus statements (doc 14 taxonomy) and was authored for NETPrep.
+ * syllabus statements (doc 14 taxonomy) and was authored for CS Prep.
  */
 
 import type { CandidateDifficulty, ExpansionResponseType, TemplateTopic } from './templates'

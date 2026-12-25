@@ -378,8 +378,8 @@ Generated: ${new Date().toISOString()}
 
 ## Authoring standard
 
-- The bank is **original practice material authored for NETPrep**. Every
-  authored question carries \`sourceType: 'practice'\`, \`source: 'NETPrep
+- The bank is **original practice material authored for CS Prep**. Every
+  authored question carries \`sourceType: 'practice'\`, \`source: 'CS Prep
   original practice bank'\` and a per-question provenance statement.
 - The bank never claims to reproduce an official previous-year paper. The
   validator hard-fails any question text or explanation containing

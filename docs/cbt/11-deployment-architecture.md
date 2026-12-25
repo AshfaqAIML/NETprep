@@ -1,6 +1,6 @@
 # 11 — Deployment Architecture for the Unified CBT System
 
-**Scope:** How the CBT runs inside the existing NETPrep application, how it runs as a separately deployed service, how both modes integrate (REST, iframe/embedding), and the CI/CD, observability and rollback story. Decision framework for "modular monolith first" (ADR in 06 §8).
+**Scope:** How the CBT runs inside the existing CS Prep application, how it runs as a separately deployed service, how both modes integrate (REST, iframe/embedding), and the CI/CD, observability and rollback story. Decision framework for "modular monolith first" (ADR in 06 §8).
 
 ---
 
@@ -10,7 +10,7 @@
 |---|---|---|---|
 | **M1 — Integrated** | The CBT modules run inside the existing Next.js app on Vercel (or Docker/VPS). One database, one identity, one domain. | Default. Current and near-term scale. | Primary design target |
 | **M2 — Standalone service** | The same codebase deployed as a second instance, feature-flagged exam-only (`NEXT_PUBLIC_CBT_STANDALONE=true`), pointing at the same or an independent PostgreSQL. | Extraction triggers met (§6); exam windows with independent scaling; isolated institutional tenancy. | Designed-for, not needed now |
-| **M3 — Embedded** | External hosts embed the runner via iframe (`/embed/exam?token=…`) or integrate via `/api/v1/cbt/**` + `@netprep/cbt-embed`. | Partner LMS/institutional portals using NETPrep CBT without hosting the UI. | Additive capability |
+| **M3 — Embedded** | External hosts embed the runner via iframe (`/embed/exam?token=…`) or integrate via `/api/v1/cbt/**` + `@netprep/cbt-embed`. | Partner LMS/institutional portals using CS Prep CBT without hosting the UI. | Additive capability |
 
 ```mermaid
 flowchart TB

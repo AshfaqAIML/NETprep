@@ -10,7 +10,7 @@
  *      envelope versions and browser-forged claims. Browsers can never
  *      supply an arbitrary user id: only signed assertions resolve.
  *   B. Same examination, two hosts — GATE-CS-2027 runs once through the
- *      in-app path (startAttempt with the NETPrep identity) and once
+ *      in-app path (startAttempt with the CS Prep identity) and once
  *      through the isolated-host path (assertion identity + the v1
  *      facades), with independent authentication configurations.
  *   C. Same scoring results — both papers carry identical frozen
@@ -60,7 +60,7 @@ const TEST_SECRET_TWO = 'second-issuer-secret-0123456789a'
 
 /** In-app identity (mode A). */
 const USER_A = 'verify-portable-netprep'
-const CANDIDATE_A = { name: 'NETPrep Candidate', id: 'VERIFY-PORT-A' }
+const CANDIDATE_A = { name: 'CS Prep Candidate', id: 'VERIFY-PORT-A' }
 
 /** Isolated-host identity (mode B/C/D) — assertion-minted, independent. */
 const USER_B = 'verify-portable-host-user'
@@ -216,7 +216,7 @@ async function main(): Promise<void> {
   // B. Same examination, two hosts, independent authentication
   // -----------------------------------------------------------------
   console.log('\n[B] GATE-CS-2027 through both hosts…')
-  // Path A: the in-app NETPrep path.
+  // Path A: the in-app CS Prep path.
   const pathA = await startAttempt({
     userId: USER_A,
     candidate: CANDIDATE_A,
@@ -224,7 +224,7 @@ async function main(): Promise<void> {
     now,
   })
   createdAttemptIds.push(pathA.attempt.id)
-  check(pathA.resumed === false && pathA.attempt.profileCode === EXAM, 'the NETPrep host starts the examination')
+  check(pathA.resumed === false && pathA.attempt.profileCode === EXAM, 'the CS Prep host starts the examination')
 
   // Path B: the isolated host — assertion identity + v1 facades.
   const pathB = await createSession(USER_B, CANDIDATE_B, EXAM)
@@ -328,7 +328,7 @@ async function main(): Promise<void> {
   const roundTo2 = (value: number) => Math.round(value * 100) / 100
   check(
     roundTo2(rollupA) === roundTo2(resultA.totals.finalScore),
-    'the NETPrep result total equals its per-question rollup',
+    'the CS Prep result total equals its per-question rollup',
   )
   check(
     roundTo2(rollupB) === roundTo2(resultB.totals.finalScore),
@@ -362,19 +362,19 @@ async function main(): Promise<void> {
   await expectAttemptError(
     () => getAttemptPayload(pathB.attempt.id, USER_A),
     'ATTEMPT_NOT_FOUND',
-    'the NETPrep identity cannot read the isolated host session',
+    'the CS Prep identity cannot read the isolated host session',
   )
   await expectAttemptError(
     () => getAttemptResult(pathA.attempt.id, USER_B),
     'ATTEMPT_NOT_FOUND',
-    'the isolated host identity cannot read the NETPrep result',
+    'the isolated host identity cannot read the CS Prep result',
   )
   const historyA = await getExaminationHistory(USER_A, now, 10, 0)
   const historyB = await getExaminationHistory(USER_B, now, 10, 0)
   check(
     historyA.history.some((row) => row.attemptId === pathA.attempt.id) &&
       !historyA.history.some((row) => row.attemptId === pathB.attempt.id),
-    'the NETPrep history contains only its own attempt',
+    'the CS Prep history contains only its own attempt',
   )
   check(
     historyB.history.some((row) => row.attemptId === pathB.attempt.id) &&

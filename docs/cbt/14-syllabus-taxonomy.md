@@ -2,12 +2,12 @@
 
 | | |
 |---|---|
-| **Document** | NETPrep Unified CBT — Syllabus Taxonomy |
+| **Document** | CS Prep Unified CBT — Syllabus Taxonomy |
 | **Series** | Phase B — Examination rules verification (Prompt 3) |
 | **Syllabus sources verified on** | 2026-12-12 |
 | **Scope** | UGC NET Paper I (code 00), UGC NET Paper II Computer Science & Applications (code 87), GATE 2027 CS, GATE 2027 DA, GATE 2027 GA (common) |
 
-> **Independence statement.** NETPrep is an independent preparation platform, not affiliated with NTA, UGC, the IITs or IISc. Syllabi below are transcribed from the authorities' official documents (source IDs U4, U5, G4, G5, G6 — see [`13-exam-rule-verification-register.md`](./13-exam-rule-verification-register.md) §2) so that every question in the banks can be mapped to an official, year-verified syllabus node.
+> **Independence statement.** CS Prep is an independent preparation platform, not affiliated with NTA, UGC, the IITs or IISc. Syllabi below are transcribed from the authorities' official documents (source IDs U4, U5, G4, G5, G6 — see [`13-exam-rule-verification-register.md`](./13-exam-rule-verification-register.md) §2) so that every question in the banks can be mapped to an official, year-verified syllabus node.
 
 > **2027 revision warning.** "The syllabi for the GATE 2027 test papers have been revised." (GATE 2027 official website, rule `GC-17`). The GATE sections below are the **2027** lists. Any question bank seeded from pre-2027 GATE syllabi must be re-mapped before use. The UGC NET syllabus documents (U4/U5) are the current NET Bureau issues referenced by the December 2026 bulletin (rule `UG-08` context).
 
@@ -174,7 +174,7 @@ Verified topic-level overlaps between the official syllabi (identical or near-id
 | GATE CS subject component | Marks only: EM **13** + core **72**; question counts per component **not published** | G1 §7.3, `GCS-02`, `GCS-06` |
 | GATE DA subject component | Marks only: **85**; 1/2-mark question split **not published** | G2, `GDA-02`, `GDA-05` |
 
-Consequence for practice blueprints: NETPrep must label any intra-component 1/2-mark split or Paper II unit weighting as a **NETPrep blueprint choice**, displayed as such, never as an official rule.
+Consequence for practice blueprints: CS Prep must label any intra-component 1/2-mark split or Paper II unit weighting as a **CS Prep blueprint choice**, displayed as such, never as an official rule.
 
 ---
 

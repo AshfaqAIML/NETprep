@@ -26,10 +26,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Upamana is comparison: learning what a gavaya is by being told it resembles a cow, then recognising it. Perception is pratyaksha, verbal testimony is shabda, and inference from a mark is anumana. Option B captures the comparative relation central to upamana.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the meaning of upamana was checked against standard Indian-logic references.',
+      'Original question written for CS Prep; the meaning of upamana was checked against standard Indian-logic references.',
     tags: ['indian-logic', 'pramanas', 'upamana'],
     learningObjective: 'Describe upamana as the pramana of comparison.',
     batch: 'P1-U06-B2',
@@ -59,10 +59,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'An argument provides premises intended to establish the truth of a conclusion, whereas an explanation starts from an accepted fact and gives causes or mechanisms. Option B is false because explanations do contain reasons; Option C reverses the aims; Option D ignores the distinct purposes and burdens of proof.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the distinction was checked against standard critical-thinking usage.',
+      'Original question written for CS Prep; the distinction was checked against standard critical-thinking usage.',
     tags: ['argument-structure', 'argument-vs-explanation'],
     learningObjective: 'Distinguish an argument from an explanation by purpose.',
     batch: 'P1-U06-B2',
@@ -92,10 +92,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Inductive strength depends on sample size, randomness and representativeness. Option C uses a random sample of reasonable size, so its projection is comparatively strong. Option A and D generalise from unrepresentative or tiny samples; Option B is a familiar but non-random projection that ignores possible disruption. None is deductively certain, but C is strongest.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the strength criteria were checked against standard inductive-logic principles.',
+      'Original question written for CS Prep; the strength criteria were checked against standard inductive-logic principles.',
     tags: ['inductive-reasoning', 'sample', 'strength'],
     learningObjective: 'Evaluate inductive arguments by sample quality and representativeness.',
     batch: 'P1-U06-B2',
@@ -125,10 +125,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The terms are products of consecutive integers: 1x2, 2x3, ..., 5x6 = 30; the next is 6x7 = 42. Option 40 assumes a constant difference of 10; 48 and 56 overcount the growing difference.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original series written for NETPrep; the closed form n(n+1) was independently evaluated for n = 6.',
+      'Original series written for CS Prep; the closed form n(n+1) was independently evaluated for n = 6.',
     verification: {
       kind: 'math',
       expression: '6 * (6 + 1)',
@@ -164,10 +164,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'A valid syllogism must have exactly three terms. Option C uses "banks" in two different senses, creating four distinct terms and an invalid conclusion. Options A, B and D are standard valid syllogisms with three terms.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the four-terms defect was checked against syllogistic rules.',
+      'Original question written for CS Prep; the four-terms defect was checked against syllogistic rules.',
     tags: ['syllogism', 'four-terms', 'validity'],
     learningObjective: 'Detect the fallacy of four terms in a syllogism.',
     batch: 'P1-U06-B2',
@@ -198,10 +198,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Students studying at least one subject = 75 + 60 - 30 = 105. Therefore neither = 120 - 105 = 15. Option 25 forgets to remove the intersection correctly; 30 is the number studying both; 10 is an undercount from mishandling the overlap.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original set-cardinality question written for NETPrep; the inclusion-exclusion result was independently computed.',
+      'Original set-cardinality question written for CS Prep; the inclusion-exclusion result was independently computed.',
     verification: {
       kind: 'math',
       expression: '120 - (75 + 60 - 30)',
@@ -238,10 +238,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       "The form is denying the antecedent: from P implies Q and not-P, not-Q does not follow. The reason correctly names this formal fallacy and explains why A is true. Option B would imply the reason is unrelated; Option C and D are wrong because both statements are true.",
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original assertion-reason item written for NETPrep; the fallacy name and validity were checked against standard logic.',
+      'Original assertion-reason item written for CS Prep; the fallacy name and validity were checked against standard logic.',
     tags: ['fallacies', 'formal-fallacy', 'denying-antecedent'],
     learningObjective: 'Identify denying the antecedent as a formal fallacy.',
     batch: 'P1-U06-B2',
@@ -273,10 +273,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Pratyaksha is perception (Q), anumana is inference (S), upamana is comparison (R), and shabda is verbal testimony (P). Option A matches all four. Option B swaps perception and testimony; Option C swaps inference and comparison; Option D scrambles all meanings.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original matching item written for NETPrep; each pramana was checked against its standard meaning.',
+      'Original matching item written for CS Prep; each pramana was checked against its standard meaning.',
     tags: ['indian-logic', 'pramanas', 'match'],
     learningObjective: 'Match the four Nyaya pramanas to their core meanings.',
     batch: 'P1-U06-B2',
@@ -308,10 +308,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       "The conclusion attributes the rise to the new method, but class size and tutoring also changed. The argument assumes these confounders did not cause the improvement, that is, the method alone caused it. Option B and C are possible but not required; Option D is stronger than needed and is not assumed, since other measures may exist.",
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original case written for NETPrep; the required assumption was checked against the confounders described in the passage.',
+      'Original case written for CS Prep; the required assumption was checked against the confounders described in the passage.',
     tags: ['critical-thinking', 'assumptions', 'confounding'],
     learningObjective: 'Identify a required assumption in a causal conclusion.',
     batch: 'P1-U06-B2',
@@ -342,10 +342,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Ad hominem attacks the person instead of the claim. Straw man misrepresents the opponent\'s argument; false dilemma presents only two options when more exist; slippery slope asserts an inevitable chain without evidence. Only ad hominem targets the arguer.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the fallacy definitions were checked against standard critical-thinking references.',
+      'Original question written for CS Prep; the fallacy definitions were checked against standard critical-thinking references.',
     tags: ['fallacies', 'informal-fallacy', 'ad-hominem'],
     learningObjective: 'Identify ad hominem among informal fallacies.',
     batch: 'P1-U06-B2',
@@ -375,10 +375,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Hypothetical syllogism chains conditionals: P implies Q and Q implies R yield P implies R. Option B affirms the consequent in the second premise; Option C confuses sufficient conditions; Option D introduces an unrelated conclusion. Only A has the required chain.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the form was checked against standard propositional-logic rules.',
+      'Original question written for CS Prep; the form was checked against standard propositional-logic rules.',
     tags: ['deductive-reasoning', 'hypothetical-syllogism', 'validity'],
     learningObjective: 'Recognise a valid hypothetical syllogism.',
     batch: 'P1-U06-B2',

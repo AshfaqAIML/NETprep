@@ -137,7 +137,7 @@ summarize() {
 }
 
 : > "$SUMMARY"
-note "NETPrep CBT acceptance suite — started $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+note "CS Prep CBT acceptance suite — started $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
 note "database: ${DATABASE_URL}"
 
 case "$PHASE" in

@@ -11,8 +11,8 @@
  *      a configured issuer secret. This is the "independently deployed
  *      backend connected to another frontend" and "trusted external
  *      identity provider" mode.
- *   2. The existing NETPrep session (NextAuth cookie) — mode A, the CBT
- *      running inside NETPrep.
+ *   2. The existing CS Prep session (NextAuth cookie) — mode A, the CBT
+ *      running inside CS Prep.
  *
  * Issuer secrets are configured server-side via CBT_IDENTITY_SECRETS
  * (a JSON object mapping issuer -> secret). No signing key is ever

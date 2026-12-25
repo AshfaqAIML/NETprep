@@ -2,14 +2,14 @@
 
 | | |
 |---|---|
-| **Document** | NETPrep Unified CBT — Prompt 13 deliverable |
+| **Document** | CS Prep Unified CBT — Prompt 13 deliverable |
 | **Series** | Phase C — Question-bank expansion (Prompt 13) |
 | **Implemented on** | 2026-12-15 |
 | **Scope** | All supported examinations: UGC NET, GATE CS & IT, GATE DS & AI |
 
 > **Objective (Prompt 13).** Allow administrators to continuously expand the
 > question banks without compromising reliability — as a controlled content
-> operation inside NETPrep, never a bulk-publish shortcut.
+> operation inside CS Prep, never a bulk-publish shortcut.
 
 ---
 

@@ -1,5 +1,5 @@
 /**
- * Independent validator for the NETPrep GATE-DA original practice bank.
+ * Independent validator for the CS Prep GATE-DA original practice bank.
  *
  * Run: bun scripts/validate-gate-da-bank.ts
  *      bun scripts/validate-gate-da-bank.ts --area PS
@@ -291,8 +291,8 @@ function validateStructure(question: GateDaQuestion, file: string): void {
   if (!question.batch.startsWith(question.area)) {
     fail(`${label}: batch must start with ${question.area}`)
   }
-  if (question.source !== 'NETPrep GATE-DA original practice bank') {
-    fail(`${label}: source must be NETPrep GATE-DA original practice bank`)
+  if (question.source !== 'CS Prep GATE-DA original practice bank') {
+    fail(`${label}: source must be CS Prep GATE-DA original practice bank`)
   }
   if (question.sourceType !== 'practice') fail(`${label}: sourceType must be practice`)
   if (!isNonEmpty(question.provenance)) fail(`${label}: provenance is required`)

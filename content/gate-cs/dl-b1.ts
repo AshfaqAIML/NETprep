@@ -35,10 +35,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Using the absorption identity X + X\'Y = X + Y, the expression reduces to A OR B: whenever A is 1 the whole expression is 1 anyway, and when A is 0 it equals B. Option A drops the second term entirely (wrong for A = 0, B = 1), option C complements the wrong variable, and option D is a product instead of a sum.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original simplification question written for NETPrep; the identity was re-evaluated by the validation harness on the full truth table of the original expression.',
+      'Original simplification question written for CS Prep; the identity was re-evaluated by the validation harness on the full truth table of the original expression.',
     verification: {
       kind: 'boolean',
       expression: 'A || (!A && B)',
@@ -83,10 +83,10 @@ export const questions: GateQuestion[] = [
     correctOptions: ['A', 'C'],
     explanation:
       'NAND and NOR are each functionally complete: with NAND alone one can build NOT (tie inputs), AND (NAND followed by NOT) and OR (De Morgan), and the dual argument works for NOR. AND alone cannot even produce a negation, and XOR alone cannot produce the constant 1 without a complemented input, so neither AND nor XOR is universal by itself.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original gate-set question written for NETPrep; the constructions of NOT, AND and OR from NAND (and from NOR) were derived step by step during authoring.',
+      'Original gate-set question written for CS Prep; the constructions of NOT, AND and OR from NAND (and from NOR) were derived step by step during authoring.',
     verification: {
       kind: 'boolean',
       expression: '!(A && B)',
@@ -131,10 +131,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Minterms 0, 2, 4 and 6 in binary are 000, 010, 100 and 110; every one of them has B = 0 while A and C take both values, so the function is 1 exactly when B is 0, that is F = B\'. On a Karnaugh map these four cells form one full row covering the entire B = 0 half. The complements of C or A would each cover only two of the minterms, and B covers none of them.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original minterm question written for NETPrep; all eight assignments of the function !B were re-evaluated by the validation harness against the listed minterms.',
+      'Original minterm question written for CS Prep; all eight assignments of the function !B were re-evaluated by the validation harness against the listed minterms.',
     verification: {
       kind: 'boolean',
       expression: '!B',
@@ -183,10 +183,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'A multiplexer with 2^k inputs needs k select lines, because each distinct select pattern must choose one input. For 4 = 2² inputs, two select lines suffice: the four patterns 00, 01, 10 and 11 address the four data inputs. Option A addresses only two inputs, and options B and D address more inputs than the multiplexer has.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original multiplexer question written for NETPrep; the address-count relation 2^k inputs to k selects was applied directly.',
+      'Original multiplexer question written for CS Prep; the address-count relation 2^k inputs to k selects was applied directly.',
     tags: ['combinational', 'multiplexer'],
     learningObjective:
       'Relate the number of multiplexer inputs to the required select lines.',
@@ -219,10 +219,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The three one-bit inputs add to 1 + 1 + 1 = 3 = 11 in binary, so the sum bit is the low bit, 3 mod 2 = 1, and the carry-out is 1. Hence S = 1, which is option D. Option A (0) would be the sum when the inputs add to 2, option B states a label rather than a bit value, and option C is wrong because every input is fully specified.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original full-adder question written for NETPrep; the arithmetic was recomputed independently by the validation harness ((1 + 1 + 1) mod 2 = 1).',
+      'Original full-adder question written for CS Prep; the arithmetic was recomputed independently by the validation harness ((1 + 1 + 1) mod 2 = 1).',
     verification: {
       kind: 'math',
       expression: '(1 + 1 + 1) % 2',
@@ -261,10 +261,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The inputs 1 + 0 + 1 add to 2 = 10 in binary, so the sum bit is 0 and the carry-out is 1; option B states exactly this. Options A and D give a sum of 1, which happens only when an odd number of inputs is 1 (here two inputs are 1), and option C drops the carry that two active inputs must always generate.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original full-adder question written for NETPrep; the majority function for the carry was re-evaluated by the validation harness on the assignment A = 1, B = 0, Cin = 1.',
+      'Original full-adder question written for CS Prep; the majority function for the carry was re-evaluated by the validation harness on the assignment A = 1, B = 0, Cin = 1.',
     verification: {
       kind: 'boolean',
       expression: '(A && B) || (Cin && ((!A && B) || (A && !B)))',
@@ -307,10 +307,10 @@ export const questions: GateQuestion[] = [
     numericPrecision: 0,
     explanation:
       'Expanding the bits by their positional weights gives 128 + 0 + 32 + 16 + 0 + 4 + 0 + 1 = 181. Entering 173 would drop the 16-weight bit, 189 would add the 8-weight bit that is actually 0, and 55 would keep only the low nibble.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original conversion question written for NETPrep; the weighted sum was recomputed independently by the validation harness (128 + 32 + 16 + 4 + 1 = 181).',
+      'Original conversion question written for CS Prep; the weighted sum was recomputed independently by the validation harness (128 + 32 + 16 + 4 + 1 = 181).',
     verification: {
       kind: 'math',
       expression: '128 + 32 + 16 + 4 + 1',
@@ -348,10 +348,10 @@ export const questions: GateQuestion[] = [
     correctOptions: ['A', 'C', 'D'],
     explanation:
       'A D flip-flop samples the D input at the active clock edge and holds that value until the next edge, so it stores exactly one bit and has a single data input. Option B describes a transparent D latch, which is level-sensitive; the flip-flop is edge-triggered by definition.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original flip-flop question written for NETPrep; edge-triggered versus level-sensitive behaviour was checked against standard digital-logic terminology.',
+      'Original flip-flop question written for CS Prep; edge-triggered versus level-sensitive behaviour was checked against standard digital-logic terminology.',
     tags: ['sequential', 'flip-flops'],
     learningObjective:
       'Distinguish edge-triggered flip-flop behaviour from latch behaviour.',

@@ -33,10 +33,10 @@ console.log(total / completedStoryPoints.length)`,
     correctAnswer: 'A',
     explanation:
       'The loop sums the completed points, $8 + 12 + 17 + 13 + 12 = 62$, and the program prints $62/5 = 12.4$, the mean completed points per sprint — the usual definition of velocity used for forecasting how much work future sprints can absorb. Option B is the intermediate total rather than the printed average. Option C is the divisor, not the output. Option D picks a single observation that the program never isolates.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the program was executed and its output independently verified by the harness code check printing the same value.',
+      'Original question written for CS Prep; the program was executed and its output independently verified by the harness code check printing the same value.',
     tags: ['software-engineering', 'agile', 'velocity', 'estimation', 'calculation'],
     learningObjective:
       'Read a velocity computation and interpret its output for planning.',
@@ -82,10 +82,10 @@ console.log(total / completedStoryPoints.length)`,
     correctAnswer: 'C',
     explanation:
       'The chains are A→B→E→F with length $3+5+2+3 = 13$ and A→C→D→F with length $3+4+2+3 = 12$. The critical path is the longest chain, so it is A→B→E→F at 13 weeks. Option A truncates the first chain before F, option B is exactly the shorter chain’s length, and option D overstates the longest chain by one. The arithmetic was independently re-computed by the verification harness.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; both dependency chains were traced by hand and the critical-path length was independently verified by the harness expression 3 + 5 + 2 + 3.',
+      'Original question written for CS Prep; both dependency chains were traced by hand and the critical-path length was independently verified by the harness expression 3 + 5 + 2 + 3.',
     tags: ['software-engineering', 'project-management', 'critical-path', 'calculation'],
     learningObjective:
       'Compute the critical path of a small task network.',
@@ -123,10 +123,10 @@ console.log(total / completedStoryPoints.length)`,
     correctAnswer: 'A',
     explanation:
       'Risk exposure is probability times loss: $0.30 \\times 2{,}00{,}000 = 60{,}000$ rupees. Option B is the raw loss with the probability ignored, option C is the complement-weighted loss instead of the expected loss, and option D multiplies by a factor instead of the probability. The arithmetic was independently re-computed by the verification harness.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the risk-exposure formula follows standard risk-management practice and the product was independently verified by the harness expression 0.30 * 200000.',
+      'Original question written for CS Prep; the risk-exposure formula follows standard risk-management practice and the product was independently verified by the harness expression 0.30 * 200000.',
     tags: ['software-engineering', 'risk', 'risk-exposure', 'calculation'],
     learningObjective: 'Compute risk exposure from probability and loss.',
     batch: 'P2-U06-B3',
@@ -164,10 +164,10 @@ console.log(total / completedStoryPoints.length)`,
     correctAnswer: 'C',
     explanation:
       'Organic mode in basic COCOMO covers small teams of experienced developers working on familiar, flexible problems with relaxed requirements; embedded mode is tightly constrained by hardware, interfaces and regulations; and semi-detached mode lies between the two, typically with a mixed-experience team on a medium product. Option A describes embedded, option B describes semi-detached, and option D invents a mode that the model does not define.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the three basic-COCOMO modes follow the original model description and the distractors name the other modes.',
+      'Original question written for CS Prep; the three basic-COCOMO modes follow the original model description and the distractors name the other modes.',
     tags: ['software-engineering', 'estimation', 'cocomo'],
     learningObjective:
       'Recognise the COCOMO project mode from a project profile.',
@@ -199,10 +199,10 @@ console.log(total / completedStoryPoints.length)`,
     correctAnswer: 'D',
     explanation:
       'The value adjustment factor is $0.65 + 0.01 \\times 35 = 0.65 + 0.35 = 1.0$, so the adjusted total is $320 \\times 1.0 = 320$. Option A applies only the base rate $0.65$, option B subtracts the characteristics influence from the total, and option C adds the influence once instead of scaling — none of which equals the product demanded by the formula. The arithmetic was independently re-computed by the verification harness.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the function-point formula follows standard measurement practice and the values were chosen so the adjustment factor is exactly 1.0; the product was independently verified by the harness expression 320 * (0.65 + 0.01 * 35).',
+      'Original question written for CS Prep; the function-point formula follows standard measurement practice and the values were chosen so the adjustment factor is exactly 1.0; the product was independently verified by the harness expression 320 * (0.65 + 0.01 * 35).',
     tags: ['software-engineering', 'estimation', 'function-points', 'calculation'],
     learningObjective:
       'Apply the function-point adjustment formula and interpret a factor of 1.0.',
@@ -240,10 +240,10 @@ console.log(total / completedStoryPoints.length)`,
     correctAnswer: 'D',
     explanation:
       'Adapting to an environment change (new API) is adaptive maintenance (a–q); fixing a reported fault (the crash) is corrective maintenance (b–p); improving internal structure without changing external behaviour is perfective maintenance (c–s); and reworking code to forestall future failures is preventive maintenance (d–r). Options A, B and C each misclassify at least one scenario, for example treating refactoring as preventive or an environment change as a fault fix.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the maintenance classification follows the ISO/IEC taxonomy and each scenario was written to exhibit exactly one category.',
+      'Original question written for CS Prep; the maintenance classification follows the ISO/IEC taxonomy and each scenario was written to exhibit exactly one category.',
     tags: ['software-engineering', 'maintenance', 'match'],
     learningObjective:
       'Classify maintenance activities using the standard taxonomy.',
@@ -275,10 +275,10 @@ console.log(total / completedStoryPoints.length)`,
     correctAnswer: 'B',
     explanation:
       'Reverse engineering analyses an existing system to recover representations at a higher level of abstraction (here, design and documentation), typically without changing it; re-engineering then examines and restructures the system to improve it while preserving its external behaviour. Option A swaps the definitions. Option C misuses the term forward engineering, which describes normal development from specifications. Option D confuses static recovery with behaviour observation.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the two terms follow standard software-maintenance terminology and the scenario stages them in the correct order.',
+      'Original question written for CS Prep; the two terms follow standard software-maintenance terminology and the scenario stages them in the correct order.',
     tags: ['software-engineering', 'maintenance', 'reverse-engineering', 're-engineering'],
     learningObjective:
       'Distinguish reverse engineering from re-engineering in a legacy-system scenario.',
@@ -310,10 +310,10 @@ console.log(total / completedStoryPoints.length)`,
     correctAnswer: 'C',
     explanation:
       'A baseline is a formally agreed snapshot of configuration items at a point in time; from that moment onward, changes to baselined items flow only through formal change control. Option B overstates the freeze — baselines are changeable through the procedure, not forever immutable. Option A describes a mere label without any enforcement, which a baseline is not. Option D confuses review with correctness; baselines discipline change, they do not certify defect freedom.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the baseline concept follows standard configuration-management theory and distractors were drawn from common misconceptions.',
+      'Original question written for CS Prep; the baseline concept follows standard configuration-management theory and distractors were drawn from common misconceptions.',
     tags: ['software-engineering', 'scm', 'baseline', 'change-control'],
     learningObjective:
       'Explain the effect of baselining in configuration management.',
@@ -345,10 +345,10 @@ console.log(total / completedStoryPoints.length)`,
     correctAnswer: 'B',
     explanation:
       'Both statements are true and R supplies exactly the justification for A: the frequent integrations that define CI are only useful when each integration is automatically verified, which is the pipeline’s job; delivery is a later stage about keeping the artifact release-ready. Option A cuts the definitional link. Option C denies the automated-verification core of CI. Option D denies the pipeline need while affirming its cause, which is incoherent.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the CI and CD definitions follow standard DevOps terminology and the pair isolates automated verification as the distinguishing requirement.',
+      'Original question written for CS Prep; the CI and CD definitions follow standard DevOps terminology and the pair isolates automated verification as the distinguishing requirement.',
     tags: ['software-engineering', 'devops', 'continuous-integration', 'ci-cd'],
     learningObjective:
       'Distinguish continuous integration from continuous delivery by their defining practices.',
@@ -380,10 +380,10 @@ console.log(total / completedStoryPoints.length)`,
     correctAnswer: 'D',
     explanation:
       'Both statements are true and R is the reasoning that makes A defensible: the debt metaphor is useful precisely because it forces an explicit trade-off between immediate value and future interest, and a deliberate, time-boxed debt can be rational when shipping first wins more than the interest costs. Option B removes the cost-benefit link that makes the acceptance rational. Option C denies the interest mechanism at the heart of the metaphor. Option A denies the possibility of rational debt, which the reason’s own framing supports.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the technical-debt metaphor and its trade-off logic follow standard software-engineering usage and the options were reviewed for a single defensible key.',
+      'Original question written for CS Prep; the technical-debt metaphor and its trade-off logic follow standard software-engineering usage and the options were reviewed for a single defensible key.',
     tags: ['software-engineering', 'technical-debt', 'refactoring', 'maintenance'],
     learningObjective:
       'Evaluate when taking on technical debt is a rational decision.',

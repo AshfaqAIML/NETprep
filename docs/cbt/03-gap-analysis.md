@@ -7,7 +7,7 @@
 - **M — Entirely missing**
 - **V — Requires verification in a live environment** (cannot be confirmed from source alone)
 
-Target capabilities come from the brief: UGC NET Paper I & II, GATE CS&IT, GATE DA&AI, future examinations, multiple independent question banks, configurable patterns & marking rules, standalone and integrated deployment, existing NETPrep accounts & dashboard integration.
+Target capabilities come from the brief: UGC NET Paper I & II, GATE CS&IT, GATE DA&AI, future examinations, multiple independent question banks, configurable patterns & marking rules, standalone and integrated deployment, existing CS Prep accounts & dashboard integration.
 
 ---
 

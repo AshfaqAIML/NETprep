@@ -36,10 +36,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'In a chain A → B → C, the middle node screens off the ends: once R is known, C tells you nothing further about W, so C ⊥ W | R (option B). Unconditionally C and W are correlated — clouds raise the chance of wet grass through rain — so A is false, and C gets the direction wrong: knowing the grass is wet leaves clouds informative about rain, which propagates back to the cloud variable. The structure-asserted independence is what lets variable elimination prune whole factors.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original conditional-independence question written for NETPrep; the chain-screening property was checked against the standard d-separation rules during authoring.',
+      'Original conditional-independence question written for CS Prep; the chain-screening property was checked against the standard d-separation rules during authoring.',
     tags: ['inference', 'bayes-net', 'conditional-independence'],
     learningObjective: 'Read the independence assumptions encoded by a Bayes-net chain.',
     batch: 'AI-B2',
@@ -69,10 +69,10 @@ export const questions: GateDaQuestion[] = [
     numericPrecision: 3,
     explanation:
       'Marginalise clouds first: P(R) = 0.8 × 0.3 + 0.1 × 0.7 = 0.31. Then P(R ∧ W) = P(W | R)P(R) = 0.9 × 0.31 = 0.279 and P(¬R ∧ W) = P(W | ¬R)P(¬R) = 0.2 × 0.69 = 0.138. Bayes\u2019 rule gives P(R | W) = 0.279/(0.279 + 0.138) = 0.279/0.417 ≈ 0.669. The unknown cloud state is summed away — exactly the enumeration step variable elimination performs with a single factor product — and observing the wet grass raises the rain probability from the prior 0.31 to about two-thirds.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original inference question written for NETPrep; the posterior was recomputed by the executable code harness as evidence.',
+      'Original inference question written for CS Prep; the posterior was recomputed by the executable code harness as evidence.',
     verification: {
       kind: 'code',
       language: 'python',
@@ -110,10 +110,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Each sample independently sets R = rain with probability 0.31, so the expected count over 100 samples is 100 × 0.31 = 31 — the mean of a Binomial(100, 0.31) distribution whose law-of-large-numbers convergence is precisely why approximate inference by sampling works. Option B inverts the probability, and D overstates what is needed: the marginal already encodes the answer for the non-evidence query.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original sampling question written for NETPrep; the expected count 100 × 0.31 was recomputed by the verification harness as executable evidence.',
+      'Original sampling question written for CS Prep; the expected count 100 × 0.31 was recomputed by the verification harness as executable evidence.',
     verification: {
       kind: 'math',
       expression: '100*0.31',
@@ -150,10 +150,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Uniform-cost search generalises BFS by ordering the frontier on g(n) — the accumulated cost — rather than depth, so when a goal is first popped, no cheaper path to it can remain on the frontier; the optimality proof carries over from Dijkstra\u2019s algorithm (assuming positive step costs). DFS is not optimal at all, BFS only when costs are equal, and greedy best-first orders on the heuristic h alone, which is fast but returns whatever path it stumbles on first.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original uninformed-search question written for NETPrep; the frontier-ordering optimality condition was checked against the standard search-property table during authoring.',
+      'Original uninformed-search question written for CS Prep; the frontier-ordering optimality condition was checked against the standard search-property table during authoring.',
     tags: ['search', 'uniform-cost'],
     learningObjective: 'Select the uninformed strategy that is cost-optimal under unequal step costs.',
     batch: 'AI-B2',
@@ -185,10 +185,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Admissibility requires the heuristic never to overestimate: h(n) ≤ h*(n) for every node, where h* is the true remaining cost. Option B satisfies 2 ≤ 4, 3 ≤ 3 and 5 ≤ 6 — estimates may touch the truth but never exceed it. Each other option has at least one overestimate (5 > 4, 4 > 3 and 7 > 6, 6 > 4), which can make A* settle for a suboptimal goal. Tighter admissible heuristics expand fewer nodes, which is why they are prized.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original admissibility question written for NETPrep; every candidate was compared against the true costs node-by-node during authoring.',
+      'Original admissibility question written for CS Prep; every candidate was compared against the true costs node-by-node during authoring.',
     tags: ['search', 'astar', 'heuristic'],
     learningObjective: 'Test heuristic functions for admissibility against true costs.',
     batch: 'AI-B2',
@@ -220,10 +220,10 @@ export const questions: GateDaQuestion[] = [
     correctOptions: ['A', 'B', 'D'],
     explanation:
       'Variable elimination rearranges the sum over the joint using the distributive law, pushing factors inward and summing variables out one at a time — exact, though its cost is exponential in the largest intermediate factor (A). Sampling estimates converge by the law of large numbers, so more samples mean lower variance (B). That caveat is exactly why C is false: inference in arbitrary networks is NP-hard, and the factorisation helps in practice without making it always cheap. Likelihood weighting fixes the evidence in every sample and compensates with the evidence likelihood as a weight (D), avoiding the waste of rejection sampling.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original inference-comparison question written for NETPrep; the statements were checked against the standard exact/approximate inference results during authoring.',
+      'Original inference-comparison question written for CS Prep; the statements were checked against the standard exact/approximate inference results during authoring.',
     tags: ['inference', 'variable-elimination', 'sampling'],
     learningObjective: 'Compare exact and approximate inference methods for Bayes nets.',
     batch: 'AI-B2',
@@ -255,10 +255,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The implication P → Q is true unless P is true and Q is false, which is exactly the truth table of the disjunction ¬P ∨ Q: either P fails (making the implication vacuously true) or Q holds. Option A is the (invalid) converse, option B is the contrapositive — equivalent to the original, not to P → Q\u2019s expansion — and D conjoins the two atoms, a much stronger statement. This equivalence is the basis for clause form in automated reasoning.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original implication question written for NETPrep; the equivalence was verified by the Boolean harness over the full truth table as executable evidence.',
+      'Original implication question written for CS Prep; the equivalence was verified by the Boolean harness over the full truth table as executable evidence.',
     verification: {
       kind: 'boolean',
       expression: '(!P || Q) === (!(P && !Q))',

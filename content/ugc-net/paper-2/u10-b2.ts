@@ -27,10 +27,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Modus ponens derives $Q$ from the implication $P \\rightarrow Q$ together with its antecedent $P$. Option A is the fallacy of affirming the consequent, since $Q$ may hold for other reasons even when $P$ is false. Option B is the fallacy of denying the antecedent. Option C misuses a disjunction: knowing $P$ says nothing against $Q$; from $P \\lor Q$ and $\\lnot P$ one could instead conclude $Q$ by disjunctive syllogism. Only Option D follows the defining shape of the rule.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the valid pattern and the two named fallacies follow standard propositional logic.',
+      'Original question written for CS Prep; the valid pattern and the two named fallacies follow standard propositional logic.',
     tags: ['logic', 'inference-rules', 'modus-ponens'],
     learningObjective:
       'Recognise modus ponens and distinguish it from its characteristic formal fallacies.',
@@ -62,10 +62,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'The described behaviour is forward chaining: it begins with the available facts (the symptoms) and applies rules in a data-driven way until conclusions appear. Backward chaining instead starts from a goal such as a suspected diagnosis and works backwards, asking whether the facts that would support it hold — which matches Option C’s description but not the scenario. Option B attaches the correct description to the wrong strategy name, and Option D describes resolution refutation, a proof procedure for logic rather than a rule-chaining strategy for expert systems.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the two chaining strategies were cross-checked against standard rule-based inference descriptions.',
+      'Original question written for CS Prep; the two chaining strategies were cross-checked against standard rule-based inference descriptions.',
     tags: ['knowledge-representation', 'chaining', 'expert-systems'],
     learningObjective:
       'Distinguish data-driven forward chaining from goal-driven backward chaining.',
@@ -97,10 +97,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The numerator is $0.99 \\times 0.01 = 0.0099$. The denominator adds the false positives from the $99\\%$ healthy majority: $0.09 \\times 0.99 = 0.0891$, so $P(+) = 0.099$. Hence $P(D \\mid +) = 0.0099 / 0.099 = 0.1$. Option A is $P(+)$ itself, Option D is the sensitivity $P(+ \\mid D)$ — confusing the reverse directions of conditioning — and Option C is close to the plain average of the two rates. With a rare disease even an accurate test leaves most positives healthy.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      "Original question written for NETPrep; the posterior probability was independently recomputed with Bayes' rule by the bank validator.",
+      "Original question written for CS Prep; the posterior probability was independently recomputed with Bayes' rule by the bank validator.",
     verification: {
       kind: 'math',
       expression: '(0.99 * 0.01) / (0.99 * 0.01 + 0.09 * 0.99)',
@@ -138,10 +138,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'A semantic network represents knowledge as labelled nodes (concepts or objects) joined by labelled edges such as is-a relations, so (a)-3. A frame is a record-like structure whose slots hold fillers and default values, supporting property inheritance, so (b)-2. An ontology is a shared, formal specification of the concepts and relations of a domain, so (c)-1. Production rules are IF–THEN condition–action pairs that a forward- or backward-chaining engine fires, so (d)-4. Together these formalisms span the classic structured-representation approaches.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original matching question written for NETPrep; the formalism descriptions follow standard knowledge-representation terminology.',
+      'Original matching question written for CS Prep; the formalism descriptions follow standard knowledge-representation terminology.',
     tags: ['knowledge-representation', 'semantic-networks', 'frames'],
     learningObjective:
       'Match representation formalisms with the kind of knowledge structure each provides.',
@@ -173,10 +173,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Default rules support conclusions only in the absence of contrary evidence, so learning that Tweety is a penguin legitimately retracts the earlier conclusion — the hallmark of non-monotonic reasoning, formalised in default logic and circumscription. Classical monotonic logic (Option A) never withdraws entailments, which is why plain universally quantified rules cannot model defaults like this. Option B confuses defaults with graded probabilities, and Option C is wrong because the more specific rule still yields the new conclusion “Tweety does not fly”; the base remains usable.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the default-reasoning scenario follows the standard treatment of non-monotonic logic.',
+      'Original question written for CS Prep; the default-reasoning scenario follows the standard treatment of non-monotonic logic.',
     tags: ['knowledge-representation', 'non-monotonic-reasoning'],
     learningObjective:
       'Recognise non-monotonic reasoning when newly added facts defeat default conclusions.',
@@ -208,10 +208,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Unification matches the arguments position by position: binding $y$ to the constant $John$ equates the first arguments, and binding $x$ to the constant $Bill$ equates the second arguments, so both atoms become $Knows(John, Bill)$ and the MGU is $\\{y/John,\\ x/Bill\\}$. Option A equates neither position, Option B leaves the first arguments as $John$ and $Bill$, and Option C leaves the second arguments as $x = John$ against $Bill$. The MGU makes only the necessary bindings and avoids the occurs-check problem because neither variable occurs inside the substituted terms.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original unification question written for NETPrep; each candidate substitution was checked by applying it to both atoms by hand.',
+      'Original unification question written for CS Prep; each candidate substitution was checked by applying it to both atoms by hand.',
     tags: ['logic', 'unification', 'resolution'],
     learningObjective:
       'Compute the most general unifier of two first-order atoms.',
@@ -243,10 +243,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Grouping unlabelled records is the canonical unsupervised learning task: an algorithm such as k-means or hierarchical clustering must discover the grouping itself, since no target labels exist. Option A describes supervised classification, which needs pre-labelled examples; here the groups are not known in advance, let alone labelled. Option C confuses the setting with an agent learning behaviour from delayed rewards, and Option D would apply only if a labelled continuous target such as next month’s spend were to be predicted.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the paradigm descriptions follow standard machine-learning terminology.',
+      'Original question written for CS Prep; the paradigm descriptions follow standard machine-learning terminology.',
     tags: ['machine-learning', 'unsupervised-learning', 'paradigms'],
     learningObjective:
       'Map an unlabelled grouping task to the correct learning paradigm.',
@@ -280,10 +280,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The parent entropy is $-(0.5\\ln 0.5 + 0.5\\ln 0.5) = \\ln 2 \\approx 0.693$ nats. Each child set is pure, so both child entropies are 0 and the weighted average child entropy is 0. Information gain is therefore $0.693 - 0 = 0.693$ nats. Option A mistakes pure children for zero gain, Option B is exactly half of $\\ln 2$, and Option D is the same entropy expressed in bits (logarithm base 2) rather than nats.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original dataset question written for NETPrep; the parent entropy and information gain were independently recomputed in nats by the bank validator.',
+      'Original dataset question written for CS Prep; the parent entropy and information gain were independently recomputed in nats by the bank validator.',
     verification: {
       kind: 'math',
       expression: '-(0.5 * ln(0.5) + 0.5 * ln(0.5)) - (3/6 * 0 + 3/6 * 0)',
@@ -322,10 +322,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The decomposition in R is the standard bias-variance-noise decomposition and is true. But A is false: a very flexible, low-bias model typically has high variance, so it can fit the noise in one training sample and err badly on unseen data. Low bias controls only one of the error terms, so it guarantees nothing about generalisation on its own. Regularisation deliberately accepts a little bias to obtain a large reduction in variance, which is exactly the trade-off that the guarantee in A ignores.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original assertion-reason question written for NETPrep; the error decomposition follows the standard bias-variance trade-off result.',
+      'Original assertion-reason question written for CS Prep; the error decomposition follows the standard bias-variance trade-off result.',
     tags: ['machine-learning', 'bias-variance', 'overfitting'],
     learningObjective:
       'Judge whether low bias alone guarantees good generalisation using the bias-variance decomposition.',
@@ -357,10 +357,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'k-means first fixes k initial centroids, then alternates: assign every point to its nearest centroid, recompute each centroid as the mean of its assigned points, and repeat until the assignments stabilise — giving the order b, a, c, d. Option C updates centroids before any assignment exists, Option B assigns points before centroids are chosen, and Option D inverts the two repeating steps. The procedure converges to a local optimum of the within-cluster sum of squares, which is why the result is sensitive to the initial centroid choice.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original sequencing question written for NETPrep; the step order follows the standard Lloyd’s k-means algorithm.',
+      'Original sequencing question written for CS Prep; the step order follows the standard Lloyd’s k-means algorithm.',
     tags: ['machine-learning', 'k-means', 'clustering'],
     learningObjective:
       'Order the steps of the k-means clustering algorithm correctly.',

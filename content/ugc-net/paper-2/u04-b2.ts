@@ -29,10 +29,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'GROUP BY course forms one group per course with counts DBMS=2, OS=1, AI=1. HAVING COUNT(*) > 1 keeps only DBMS, so the result is DBMS with count 2. Option A and C are groups whose count is not greater than 1; Option D incorrectly keeps OS despite its count being 1.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original SQL question written for NETPrep; the schema and query were executed in an in-memory SQLite database by the bank validator.',
+      'Original SQL question written for CS Prep; the schema and query were executed in an in-memory SQLite database by the bank validator.',
     tags: ['sql', 'aggregation', 'group-by'],
     learningObjective:
       'Predict the result of GROUP BY with a HAVING filter.',
@@ -73,10 +73,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'NOT NULL is the constraint whose sole purpose is to forbid NULL in a column. PRIMARY KEY also forbids NULL, but it additionally enforces uniqueness and identifies the row; the question asks for the constraint that directly prevents NULL. UNIQUE forbids duplicate non-NULL values but allows NULL, and CHECK enforces a Boolean condition rather than nullability.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original SQL-constraints question written for NETPrep; the constraint semantics were checked against standard SQL definitions.',
+      'Original SQL-constraints question written for CS Prep; the constraint semantics were checked against standard SQL definitions.',
     tags: ['constraints'],
     learningObjective:
       'Identify the constraint that enforces non-nullability.',
@@ -108,10 +108,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'The standard estimate is $|R| \\times |S| / V$, where $V$ is the number of distinct values of the join attribute, giving $1000 \\times 500 / 50 = 10000$. Option B uses $|R| \\times |S| / 100$, Option C adds the sizes instead of multiplying, and Option D multiplies without dividing by the distinct-value count.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original calculation question written for NETPrep; the estimate was independently evaluated by the bank validator.',
+      'Original calculation question written for CS Prep; the estimate was independently evaluated by the bank validator.',
     tags: ['relational-model', 'join', 'calculation'],
     learningObjective:
       'Estimate the size of an equijoin from relation sizes and distinct values.',
@@ -149,10 +149,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Decomposing into $R_1(A,B)$ and $R_2(B,C)$ preserves $A \\to B$ in $R_1$ and $B \\to C$ in $R_2$, and is lossless because the common attribute B is a key of $R_2$. Option A loses $B \\to C$ because B and C are never together; Option C loses $A \\to B$; Option D leaves the transitive dependency $A \\to C$ through B, so the relation is not in 3NF/BCNF.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original normalisation question written for NETPrep; the decomposition properties were checked against lossless and dependency-preserving criteria.',
+      'Original normalisation question written for CS Prep; the decomposition properties were checked against lossless and dependency-preserving criteria.',
     tags: ['normalisation', 'bcnf', 'decomposition'],
     learningObjective:
       'Identify a lossless, dependency-preserving BCNF decomposition.',
@@ -184,10 +184,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Selection $\\sigma_{dept=CS}$ keeps only CS students, and projection $\\pi_{name}$ then discards all attributes except name, so the result is the set of names. Option B describes selection alone, Option C projects the wrong attribute, and Option D would require an aggregate count rather than projection.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original relational-algebra question written for NETPrep; the operator semantics were checked against standard relational algebra.',
+      'Original relational-algebra question written for CS Prep; the operator semantics were checked against standard relational algebra.',
     tags: ['relational-algebra', 'selection', 'projection'],
     learningObjective:
       'Interpret a selection followed by a projection.',
@@ -219,10 +219,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Because a clustered index defines one physical ordering of the records, a table can have at most one. Option A is false for the same reason. Option C is false because clustered indexes are especially good for range queries, and Option D describes a secondary (unclustered) index, which stores pointers rather than dictating row order.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original indexing question written for NETPrep; the clustered-index property was checked against standard index definitions.',
+      'Original indexing question written for CS Prep; the clustered-index property was checked against standard index definitions.',
     tags: ['indexing', 'clustered-index'],
     learningObjective:
       'Explain the one-clustered-index limit and its physical-ordering role.',
@@ -254,10 +254,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'A star schema has a central fact table containing measures and foreign keys, with dimension tables around it providing descriptive context. Option A describes a fact constellation (galaxy) schema, while index and log tables are implementation artefacts rather than schema components.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original data-warehousing question written for NETPrep; the star-schema structure was checked against standard warehouse modelling.',
+      'Original data-warehousing question written for CS Prep; the star-schema structure was checked against standard warehouse modelling.',
     tags: ['data-warehousing', 'star-schema'],
     learningObjective:
       'Identify the role of dimension tables in a star schema.',
@@ -289,10 +289,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Confidence is $\\text{support}(\\{X,Y,Z\\}) / \\text{support}(\\{X,Y\\}) = 24/40 = 0.60$. Option A is the support of the consequent itemset over all transactions ($24/200$), Option B is the support of the antecedent ($40/200$) rather than the conditional probability, and Option D inverts the ratio ($40/24$ capped).',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original data-mining question written for NETPrep; the confidence was independently evaluated by the bank validator.',
+      'Original data-mining question written for CS Prep; the confidence was independently evaluated by the bank validator.',
     tags: ['data-mining', 'association-rules', 'calculation'],
     learningObjective:
       'Compute the confidence of an association rule.',
@@ -331,10 +331,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Checkpoints limit how much of the log must be replayed or undone after a crash by flushing dirty pages and marking a consistent point. Reason (R) describes exactly that mechanism, so it explains the assertion. Option B is wrong because R is the cause of the reduced recovery time, Option C is wrong because checkpoints do flush dirty pages, and Option D is wrong because checkpoints genuinely speed up recovery.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original assertion-reason item written for NETPrep; the checkpoint mechanism was checked against standard recovery descriptions.',
+      'Original assertion-reason item written for CS Prep; the checkpoint mechanism was checked against standard recovery descriptions.',
     tags: ['recovery', 'checkpoints'],
     learningObjective:
       'Explain how checkpoints shorten recovery time.',

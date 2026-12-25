@@ -7,8 +7,8 @@ Generated: 2026-12-14
 GATE examination papers and answer keys are published by the administering
 institute (GATE 2027: IIT Madras; earlier years: IISc Bengaluru and the
 organising IITs) under terms that do not permit verbatim reuse in third-party
-products. NETPrep therefore ships **no actual GATE previous-year questions**
-in this bank. Every row is original practice material authored for NETPrep,
+products. CS Prep therefore ships **no actual GATE previous-year questions**
+in this bank. Every row is original practice material authored for CS Prep,
 and the validator enforces the discipline mechanically: any question or
 explanation text claiming to be a past examination question ("previous
 year", "past paper", "asked in gate", "official question", …) fails
@@ -26,7 +26,7 @@ never reproducing their content.
 | Exam | GATE DA (GATE 2027 Data Science and Artificial Intelligence) |
 | Rows | 98 (GDA-PS-001 … GDA-AI-014) |
 | sourceType | `practice` (all rows) |
-| source | `NETPrep GATE-DA original practice bank` (all rows) |
+| source | `CS Prep GATE-DA original practice bank` (all rows) |
 | isPYQ | `false` (all rows) |
 | syllabusVersion | 2027 |
 | Provenance | per-question authoring statement on every row |
@@ -41,7 +41,7 @@ never reproducing their content.
 These references configure the examination profile (GATE-DA-2027 v1.4.0);
 no question content is reproduced from them. The General Aptitude rows the
 profile draws come from the shared Prompt-11 bank
-(`NETPrep GATE-CS original practice bank`, also practice-only, see the
+(`CS Prep GATE-CS original practice bank`, also practice-only, see the
 GATE-CS source register).
 
 ## Authoring batches

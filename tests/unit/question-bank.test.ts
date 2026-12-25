@@ -9,7 +9,7 @@
  * - UGC-NET December 2026 Information Bulletin, Ch 3.5 item 6(c) (UG-15,
  *   VERIFIED): questions officially dropped as wrong/none-correct award
  *   marks **only to candidates who attempted them** -> `award-attempted`.
- * - GATE 2027 publishes no dropped-question policy (GC-26); NETPrep's
+ * - GATE 2027 publishes no dropped-question policy (GC-26); CS Prep's
  *   explicitly-labelled platform policy is `award-all`.
  */
 

@@ -36,7 +36,7 @@ function baseQuestion(
     codeSnippet: null,
     tableMarkdown: null,
     sourceType: 'practice',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceUrl: null,
     answerKeyRef: null,
     syllabusUnit: 'P1-U01',

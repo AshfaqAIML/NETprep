@@ -1,6 +1,6 @@
-# PRODUCTION-DEPLOYMENT — NETPrep Unified CBT System
+# PRODUCTION-DEPLOYMENT — CS Prep Unified CBT System
 
-Operational guide for running NETPrep with the unified CBT system in
+Operational guide for running CS Prep with the unified CBT system in
 production. Audience: the engineer who takes the repository to a live
 deployment and keeps it healthy.
 

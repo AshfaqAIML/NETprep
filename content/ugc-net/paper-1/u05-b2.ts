@@ -29,10 +29,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Evaluating each expression gives $5^2-4^2=9$, $4^2-3^2=7$, $6^2-5^2=11$ and $7^2-6^2=13$, so the matching is P-2, Q-1, R-3, S-4. Option B swaps the first two values, option C swaps the second and third and option D swaps the first and third.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original match question written for NETPrep; each difference of squares was verified by the bank validator.',
+      'Original match question written for CS Prep; each difference of squares was verified by the bank validator.',
     verification: {
       kind: 'math',
       expression: '5^2 - 4^2',
@@ -69,10 +69,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Converting to decimals gives $0.5, 0.6, 0.666\\ldots, 0.75$, so the ascending order is $\\frac{1}{2}, 0.6, \\frac{2}{3}, 0.75$. Option B places $0.6$ before $0.5$, option C places $\\frac{2}{3}$ before $0.6$ and option D is descending.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original sequence question written for NETPrep; the decimal conversions were checked directly.',
+      'Original sequence question written for CS Prep; the decimal conversions were checked directly.',
     tags: ['sequence', 'fractions', 'decimals'],
     learningObjective: 'Compare and order fractions and decimals.',
     batch: 'P1-U05-B2',
@@ -103,10 +103,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Starting from $100$, a $20\\%$ increase gives $120$ and a $20\\%$ decrease gives $120 \\times 0.8 = 96$, which is less than $100$. The reason correctly identifies that the decrease acts on the larger value $120$, so R explains A. Option B wrongly treats the reason as unrelated, option C is wrong because the reason is true and option D is wrong because the assertion is true.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original assertion-reason question written for NETPrep; the net value was verified by the bank validator.',
+      'Original assertion-reason question written for CS Prep; the net value was verified by the bank validator.',
     verification: {
       kind: 'math',
       expression: '100 * 1.2 * 0.8',
@@ -140,10 +140,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Initially there are $30$ litres of milk and $10$ litres of water. The $10$ litres removed contain $7.5$ litres of milk and $2.5$ litres of water, leaving $22.5$ litres of milk and $7.5$ litres of water. Adding $10$ litres of water gives $22.5$ litres of milk and $17.5$ litres of water, which simplifies to $9:7$. Option A ignores the milk removed, option C assumes no milk was removed and option D rounds the removed milk incorrectly.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original case-based mixture question written for NETPrep; the final amounts were verified by the bank validator.',
+      'Original case-based mixture question written for CS Prep; the final amounts were verified by the bank validator.',
     verification: {
       kind: 'math',
       expression: '30 - 10 * 30 / 40 + 0',
@@ -175,10 +175,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'There are $36$ equally likely outcomes and $6$ of them give a sum of $7$: $(1,6), (2,5), (3,4), (4,3), (5,2), (6,1)$. The probability is $6/36 = 1/6$. Option B counts $12$ outcomes, option C uses $9$ outcomes and option D assumes half of all outcomes.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original probability question written for NETPrep; the count of favourable outcomes was verified by the bank validator.',
+      'Original probability question written for CS Prep; the count of favourable outcomes was verified by the bank validator.',
     verification: {
       kind: 'math',
       expression: '6 / 36',
@@ -211,10 +211,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'The number of unordered pairs is $\\binom{5}{2} = \\frac{5 \\times 4}{2} = 10$. Option B treats the order of selection as important, option C squares the number of people and option D counts only one person.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original counting question written for NETPrep; the combination value was verified by the bank validator.',
+      'Original counting question written for CS Prep; the combination value was verified by the bank validator.',
     verification: {
       kind: 'math',
       expression: '5 * 4 / 2',
@@ -246,10 +246,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Let the son\'s age be $x$. Then $x + 3x = 40$, so $4x = 40$ and $x = 10$. The son is $10$ years old. Option A solves $4x = 32$, option B solves $4x = 48$ and option D assumes the father is $2.5$ times as old.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original age-puzzle question written for NETPrep; the linear equation was verified by the bank validator.',
+      'Original age-puzzle question written for CS Prep; the linear equation was verified by the bank validator.',
     verification: {
       kind: 'math',
       expression: '40 / (3 + 1)',
@@ -281,10 +281,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'At $3:00$ the minute hand points at $12$ and the hour hand points at $3$, which are one quarter of the circle apart: $360^\\circ / 4 = 90^\\circ$. Option A is the angle at $2:00$, option C is the angle at $4:00$ and option D is the straight angle at $6:00$.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original clock question written for NETPrep; the angle was verified by the bank validator.',
+      'Original clock question written for CS Prep; the angle was verified by the bank validator.',
     verification: {
       kind: 'math',
       expression: 'abs(30 * 3 + 0.5 * 0 - 6 * 0)',
@@ -316,10 +316,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'By alligation, the ratio of the cheaper to the dearer is $(60-50):(50-40) = 10:10 = 1:1$. Option B uses $(60-50):(60-40)$, option C reverses the ratio and option D uses $(60-40):(50-40)$.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original alligation question written for NETPrep; the ratio was verified by the bank validator.',
+      'Original alligation question written for CS Prep; the ratio was verified by the bank validator.',
     verification: {
       kind: 'math',
       expression: '(60 - 50) / (50 - 40)',
@@ -351,10 +351,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Upstream speed is $10 - 2 = 8$ km/h, so the time for $24$ km is $24 / 8 = 3$ hours. Option A uses the still-water speed, option C uses the downstream speed $12$ km/h and option D uses the stream speed alone.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original boat-and-stream question written for NETPrep; the travel time was verified by the bank validator.',
+      'Original boat-and-stream question written for CS Prep; the travel time was verified by the bank validator.',
     verification: {
       kind: 'math',
       expression: '24 / (10 - 2)',
@@ -386,10 +386,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The total of the $5$ numbers is $5 \\times 20 = 100$. Removing $10$ leaves $90$, whose average over $4$ numbers is $90 / 4 = 22.5$. Option A keeps the old average, option B divides $100$ by $4$ and option D divides $110$ by $4$.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original average question written for NETPrep; the new average was verified by the bank validator.',
+      'Original average question written for CS Prep; the new average was verified by the bank validator.',
     verification: {
       kind: 'math',
       expression: '(5 * 20 - 10) / 4',
@@ -421,10 +421,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'There are $3 + 5 = 8$ balls in total, of which $3$ are red, so the probability is $3/8$. Option A gives the probability of blue, option B assumes equal numbers and option C uses $2$ red balls.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original probability question written for NETPrep; the probability was verified by the bank validator.',
+      'Original probability question written for CS Prep; the probability was verified by the bank validator.',
     verification: {
       kind: 'math',
       expression: '3 / (3 + 5)',

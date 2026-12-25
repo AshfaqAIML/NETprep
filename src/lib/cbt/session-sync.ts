@@ -2,7 +2,7 @@
  * Cross-tab session guard for CBT attempts (Prompt 7).
  *
  * The official examinations run on locked-down clients where two windows
- * cannot show the same paper. NETPrep runs in an ordinary browser, so the
+ * cannot show the same paper. CS Prep runs in an ordinary browser, so the
  * runner needs a guard of its own: the first tab that opens an attempt owns
  * the session, and every further tab of the same browser profile mirrors it
  * read-only. The guard is advisory and client-side by design — the server

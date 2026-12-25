@@ -12,7 +12,7 @@
  *      from the same frozen engine profiles the mock-test catalogue serves.
  *   B. Pre-exam gate — welcome, instructions, pattern facts, time-and-marks
  *      facts and the availability/active-attempt passthrough.
- *   C. Branding fidelity — NETPrep branding plus the explicit not-official
+ *   C. Branding fidelity — CS Prep branding plus the explicit not-official
  *      disclaimer; simulation codes are a strict subset of engine profiles.
  *   D. Same-engine identity — starting a simulation goes through the very
  *      same startAttempt session model: the frozen paper, per-save
@@ -194,8 +194,8 @@ async function main(): Promise<void> {
   const gate = await getSimulatorProfileDetail(simIdentity, 'UGC-NET-DEC-2026', now)
   check(gate.code === 'UGC-NET-DEC-2026', 'the gate names its profile code')
   check(
-    gate.welcome.title === 'NETPrep CBT Simulator',
-    'the gate welcome carries NETPrep branding',
+    gate.welcome.title === 'CS Prep CBT Simulator',
+    'the gate welcome carries CS Prep branding',
   )
   check(
     gate.instructions.length >= 5 &&
@@ -298,9 +298,9 @@ async function main(): Promise<void> {
   // -----------------------------------------------------------------
   // C. Branding fidelity
   // -----------------------------------------------------------------
-  console.log('\n[C] branding fidelity — NETPrep, never official…')
+  console.log('\n[C] branding fidelity — CS Prep, never official…')
   const welcome = simulatorWelcome('Priya')
-  check(welcome.title.includes('NETPrep'), 'the welcome title carries NETPrep branding')
+  check(welcome.title.includes('CS Prep'), 'the welcome title carries CS Prep branding')
   check(
     welcome.intro.some((line) => line.includes('Priya')),
     'the welcome greets the candidate by name',
@@ -312,7 +312,7 @@ async function main(): Promise<void> {
   )
   const disclaimerText = welcome.disclaimer.join(' ')
   check(
-    disclaimerText.includes('NETPrep') &&
+    disclaimerText.includes('CS Prep') &&
       disclaimerText.includes('not an official NTA or GATE examination system'),
     'the disclaimer disclaims official NTA/GATE status explicitly',
   )

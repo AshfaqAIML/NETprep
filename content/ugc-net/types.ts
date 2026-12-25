@@ -1,7 +1,7 @@
 /**
- * Typed format for the NETPrep UGC-NET original practice bank.
+ * Typed format for the CS Prep UGC-NET original practice bank.
  *
- * Every question is authored for NETPrep. The bank never claims to reproduce
+ * Every question is authored for CS Prep. The bank never claims to reproduce
  * an official previous-year paper. `verification` is mandatory for questions
  * whose answer depends on a calculation, executable code, SQL, an automaton,
  * a graph or a Boolean circuit; `scripts/validate-ugc-bank.ts` independently
@@ -130,7 +130,7 @@ export interface UgcQuestion {
   options: UgcOptions
   correctAnswer: keyof UgcOptions
   explanation: string
-  source: 'NETPrep original practice bank'
+  source: 'CS Prep original practice bank'
   sourceType: 'practice'
   sourceUrl?: string
   /** Short statement of how the question and answer were checked. */

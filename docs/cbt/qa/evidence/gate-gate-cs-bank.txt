@@ -7,7 +7,7 @@
   PASS  no GATE-CS row claims a UGC syllabus unit code
   PASS  no GATE-CS row is flagged as a previous-year question
   PASS  every GATE-CS row is classified as original practice material
-  PASS  every GATE-CS row names the NETPrep GATE-CS original practice bank as source
+  PASS  every GATE-CS row names the CS Prep GATE-CS original practice bank as source
   PASS  every published GATE-CS row carries the editorial verified stamp
   PASS  63 GATE-CS rows carry executable verification evidence (63)
   PASS  MCQ count is 88 (88)

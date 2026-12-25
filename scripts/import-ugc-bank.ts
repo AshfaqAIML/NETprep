@@ -54,8 +54,8 @@ function assertImportable(question: UgcQuestion): void {
   if (!['A', 'B', 'C', 'D'].includes(question.correctAnswer)) {
     throw new Error(`${question.code}: invalid correct answer`)
   }
-  if (question.sourceType !== 'practice' || question.source !== 'NETPrep original practice bank') {
-    throw new Error(`${question.code}: source must be NETPrep original practice bank`)
+  if (question.sourceType !== 'practice' || question.source !== 'CS Prep original practice bank') {
+    throw new Error(`${question.code}: source must be CS Prep original practice bank`)
   }
 }
 
@@ -169,12 +169,12 @@ for (const question of questions) {
     source: question.source,
     sourceUrl: question.sourceUrl ?? null,
     sourceReference: question.code,
-    answerKeyRef: question.verification ? 'NETPrep verification harness' : null,
+    answerKeyRef: question.verification ? 'CS Prep verification harness' : null,
     verificationStatus: 'unverified',
     answerConfidence: 'medium',
     answerSource: question.verification
-      ? 'NETPrep independent verification harness'
-      : 'NETPrep editorial review',
+      ? 'CS Prep independent verification harness'
+      : 'CS Prep editorial review',
     fingerprint: `ugc-bank-${question.code}`,
     isCurrentSyllabus: true,
     syllabusVersion: '2026',

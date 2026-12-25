@@ -35,10 +35,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The determinant is 3·4 − 6·2 = 12 − 12 = 0, so A is singular and not invertible — the second row (2, 4) is exactly 2/3 of the first row (3, 6), making the rows linearly dependent and the rank 1. A symmetric matrix would require A = Aᵀ, i.e. equal off-diagonal entries, which is not the case here.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original determinant question written for NETPrep; the 2 × 2 determinant was recomputed by the verification harness as executable evidence.',
+      'Original determinant question written for CS Prep; the 2 × 2 determinant was recomputed by the verification harness as executable evidence.',
     verification: {
       kind: 'math',
       expression: '3*4-6*2',
@@ -74,10 +74,10 @@ export const questions: GateDaQuestion[] = [
     numericPrecision: 2,
     explanation:
       'The characteristic polynomial is det(A − λI) = (2 − λ)² − 1 = λ² − 4λ + 3 = (λ − 1)(λ − 3), so the eigenvalues are 1 and 3. The trace (4) equals the sum and the determinant (3) equals the product of the eigenvalues — quick checks: 1 + 3 = 4 and 1 × 3 = 3. The larger eigenvalue is 3.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original eigenvalue question written for NETPrep; the characteristic roots were recomputed by the executable code harness as evidence.',
+      'Original eigenvalue question written for CS Prep; the characteristic roots were recomputed by the executable code harness as evidence.',
     verification: {
       kind: 'code',
       language: 'python',
@@ -115,10 +115,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The rank–nullity theorem states rank(A) + nullity(A) = number of columns of A. Here nullity = 7 − 4 = 3. The dimension of the null space counts the free variables in the homogeneous system Ax = 0 — each free variable contributes one basis vector, so 4 pivots in 7 columns leave 3 free variables. Option D wrongly adds the row count instead of the column count.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original rank–nullity question written for NETPrep; the nullity was recomputed by the verification harness as executable evidence.',
+      'Original rank–nullity question written for CS Prep; the nullity was recomputed by the verification harness as executable evidence.',
     verification: {
       kind: 'math',
       expression: '7-4',
@@ -155,10 +155,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Solve (A − 3I)v = 0: [[−1, 1], [1, −1]]v = 0 forces v1 = v2, so every multiple of (1, 1) is an eigenvector for λ = 3. Directly, A(1,1) = (2·1 + 1·1, 1·1 + 2·1) = (3, 3) = 3·(1, 1). The vector (1, −1) is the eigenvector for λ = 1, since A(1,−1) = (1, −1), and the standard basis vectors are not eigenvectors of this matrix at all.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original eigenvector question written for NETPrep; the matrix–vector product A(1,1) = 3(1,1) was recomputed by the executable code harness as evidence.',
+      'Original eigenvector question written for CS Prep; the matrix–vector product A(1,1) = 3(1,1) was recomputed by the executable code harness as evidence.',
     verification: {
       kind: 'code',
       language: 'python',
@@ -197,10 +197,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'If Pv = λv for a nonzero v, applying P again gives P²v = P(λv) = λ²v, while idempotence gives P²v = Pv = λv; hence λ² = λ, so λ(λ − 1) = 0 and λ ∈ {0, 1}. Projection matrices are exactly the symmetric idempotent matrices, which is why every projection has eigenvalues 0 and 1 — the eigenvalue 1 marks the subspace being projected onto.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original idempotent-matrix question written for NETPrep; the eigenvalue restriction was derived from P² = P algebraically during authoring.',
+      'Original idempotent-matrix question written for CS Prep; the eigenvalue restriction was derived from P² = P algebraically during authoring.',
     tags: ['matrix', 'eigenvalue', 'idempotent'],
     learningObjective: 'Derive the eigenvalue constraint imposed by idempotence.',
     batch: 'LA-B1',
@@ -232,10 +232,10 @@ export const questions: GateDaQuestion[] = [
     correctOptions: ['A', 'C', 'D'],
     explanation:
       'Orthogonality is defined by QᵀQ = I (A), i.e. the columns are orthonormal. This forces ‖Qx‖² = xᵀQᵀQx = ‖x‖², so lengths and inner products are preserved (C). Taking determinants in QᵀQ = I gives (det Q)² = 1, so det Q = ±1 (D). Option B contradicts itself and is false: since every column has unit length, no entry of Q can exceed 1 in absolute value.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original orthogonal-matrix question written for NETPrep; the determinant consequence (det Q)² = 1 was checked algebraically during authoring.',
+      'Original orthogonal-matrix question written for CS Prep; the determinant consequence (det Q)² = 1 was checked algebraically during authoring.',
     tags: ['matrix', 'orthogonal'],
     learningObjective: 'Recall and derive the defining properties of orthogonal matrices.',
     batch: 'LA-B1',
@@ -267,10 +267,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The second vector is exactly twice the first — (2, 4, 6) = 2(1, 2, 3) — so it adds no new direction. The remaining two vectors, (1, 2, 3) and (1, 0, 1), are not multiples of each other, so the set spans a 2-dimensional subspace and has rank 2. A row-echelon reduction confirms two pivots: the set is dependent but not collinear, so the answer is neither 1 nor 3.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original rank question written for NETPrep; the rank was recomputed by the executable code harness as evidence.',
+      'Original rank question written for CS Prep; the rank was recomputed by the executable code harness as evidence.',
     verification: {
       kind: 'code',
       language: 'python',

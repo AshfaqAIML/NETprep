@@ -2,12 +2,12 @@
 
 | | |
 |---|---|
-| **Document** | NETPrep Unified CBT — Examination Rule Verification Register |
+| **Document** | CS Prep Unified CBT — Examination Rule Verification Register |
 | **Series** | Phase B — Examination rules verification (Prompt 3) |
 | **Register verified on** | 2026-12-12 (Asia/Calcutta) |
 | **Companion** | Rules are summarized in [`12-official-exam-blueprints.md`](./12-official-exam-blueprints.md); this register is the authoritative evidence record |
 
-> **Independence statement.** NETPrep is an independent preparation platform and is not affiliated with, endorsed by, or connected to NTA, UGC, the IITs or IISc. Official documents are cited only to reproduce examination rules faithfully for practice purposes.
+> **Independence statement.** CS Prep is an independent preparation platform and is not affiliated with, endorsed by, or connected to NTA, UGC, the IITs or IISc. Official documents are cited only to reproduce examination rules faithfully for practice purposes.
 
 ---
 
@@ -16,7 +16,7 @@
 1. Only the **official authorities' documents** were used as final authority: the NTA UGC-NET portal (ugcnet.nta.nic.in, cdnbbsr.s3waas.gov.in CDN uploads), the UGC NET Bureau syllabus service (ugcnetonline.in), and the GATE 2027 organizing institute (IIT Madras: gate2027.iitm.ac.in, gate2027ib.iitm.ac.in).
 2. Every source was retrieved on **2026-12-12** (HTTP 200, full document downloaded and text-extracted where a PDF). PDFs were parsed page-by-page; page references below are the printed page numbers inside the documents.
 3. Coaching/ aggregator websites that surfaced in search results were used **only to locate official URLs**, never as the authority for any rule.
-4. Each rule below records: rule ID, statement, value(s), source, exact supporting section/page, verification status and date. Statuses: **VERIFIED** (quoted/derived directly from an official document), **PARTIALLY VERIFIED** (official source confirms substance but not the exact behavioural detail), **UNVERIFIED** (no official source found — platform decision), **POLICY** (deliberate NETPrep choice where the authority publishes nothing).
+4. Each rule below records: rule ID, statement, value(s), source, exact supporting section/page, verification status and date. Statuses: **VERIFIED** (quoted/derived directly from an official document), **PARTIALLY VERIFIED** (official source confirms substance but not the exact behavioural detail), **UNVERIFIED** (no official source found — platform decision), **POLICY** (deliberate CS Prep choice where the authority publishes nothing).
 5. Domain observation: the brief's reference domain `ugcnet.nta.ac.in` serves legacy content (cycles up to June 2025 as of the verification date); the **active portal for the December 2026 cycle is `ugcnet.nta.nic.in`** (also NTA). Both are NTA properties; the register cites the active one.
 
 ---
@@ -165,8 +165,8 @@ Findings from comparing the register rules with `src/lib/exam/profiles/*`:
 | ID | Finding | Severity | Required action | Resolution |
 |---|---|---|---|---|
 | **F-1** | `ugcMarking()` in `src/lib/exam/profiles/common.ts` set `droppedQuestion: 'award-all'`; official rule UG-15 (bulletin Ch 3.5 item 6(c)) requires **+2 only to candidates who attempted** the dropped/wrong question ⇒ `droppedQuestion: 'award-attempted'`. *An earlier draft of this row claimed the fix for Prompt 4; git history shows `ugcMarking()` still returned `award-all` and the cited test did not exist — the claim was corrected here.* | High (scoring correctness) | Change the UGC profiles' marking config after blueprint review; corrected in the JSON templates in [`profiles/`](./profiles/) | **RESOLVED 2026-12-12 (Prompt 5, commit `feat(exam)`):** `ugcMarking()` returns `award-attempted` with the bulletin citation in code; conformance test `tests/unit/question-bank.test.ts` pins all 23 UGC profiles to `award-attempted`, GATE profiles to `award-all`, and exercises both policies through the scoring engine; all three JSON templates re-exported from the corrected seeds |
-| F-2 | GATE profiles use `droppedQuestion: 'award-all'`; GATE 2027 publishes no dropped-question policy (GC-26) | Low | Keep as explicitly-labelled platform policy (GC-26); document in candidate-facing UI as "NETPrep policy", never as an official GATE rule | Unchanged by design (platform policy); conformance test pins GATE profiles to `award-all` |
-| F-3 | UGC profile `instructions` say "Reviewed Hindi translations … otherwise the question falls back to English" — consistent with UG-16, but the bulletin's phrase is that papers are bilingual with English final; the platform nuance (reviewed translations only) is a NETPrep content standard, not an NTA rule | Info | Keep, but label as platform content standard | Open (candidate-facing labelling, Prompt 17 scope) |
+| F-2 | GATE profiles use `droppedQuestion: 'award-all'`; GATE 2027 publishes no dropped-question policy (GC-26) | Low | Keep as explicitly-labelled platform policy (GC-26); document in candidate-facing UI as "CS Prep policy", never as an official GATE rule | Unchanged by design (platform policy); conformance test pins GATE profiles to `award-all` |
+| F-3 | UGC profile `instructions` say "Reviewed Hindi translations … otherwise the question falls back to English" — consistent with UG-16, but the bulletin's phrase is that papers are bilingual with English final; the platform nuance (reviewed translations only) is a CS Prep content standard, not an NTA rule | Info | Keep, but label as platform content standard | Open (candidate-facing labelling, Prompt 17 scope) |
 | F-4 | GATE `gateNavigation()` asserts full palette/save/mark-for-review behaviour (GC-25) — official mock tests demonstrate it, the brochure does not state it | Info | Acceptable; keep "PARTIALLY VERIFIED" provenance in the profile sources | Unchanged (accepted) |
 
 No source code was modified while producing this register (Prompt 3 rule: no frontend implementation before review). Post-review code changes are recorded in the Resolution column above and in the worklog.
@@ -178,7 +178,7 @@ No source code was modified while producing this register (Prompt 3 rule: no fro
 | Date | Actor | Action | Result |
 |---|---|---|---|
 | 2026-11-15 | previous profile authoring pass | recorded initial source set in `src/lib/exam/profiles/common.ts` (`SOURCE_CHECKED_AT`) | superseded by this register |
-| 2026-12-12 | NETPrep verification pass (Prompt 3) | Downloaded and parsed U1 (100 pp), U2 (107 pp), U4, U5, G1 (143 pp), G4, G5, G6; fetched U3, U6, U7, G2, G3, G7, G8, G9, G10; confirmed G11 | 40 UGC rules, 27 GATE common rules, 6 CS rules, 6 DA rules registered; 4 conformance findings recorded |
-| 2026-12-12 | NETPrep verification pass | Re-validated GA 5×1+5×2 split against G1 §7.3.1; syllabus revision flag against G3/G10; compensatory time against G1 §6.5 and U1 Ch 4.2.4 | all VERIFIED entries carry exact section/page citations in §3–§6 |
+| 2026-12-12 | CS Prep verification pass (Prompt 3) | Downloaded and parsed U1 (100 pp), U2 (107 pp), U4, U5, G1 (143 pp), G4, G5, G6; fetched U3, U6, U7, G2, G3, G7, G8, G9, G10; confirmed G11 | 40 UGC rules, 27 GATE common rules, 6 CS rules, 6 DA rules registered; 4 conformance findings recorded |
+| 2026-12-12 | CS Prep verification pass | Re-validated GA 5×1+5×2 split against G1 §7.3.1; syllabus revision flag against G3/G10; compensatory time against G1 §6.5 and U1 Ch 4.2.4 | all VERIFIED entries carry exact section/page citations in §3–§6 |
 
 **Re-verification triggers:** (a) NTA publishes the June 2027 bulletin or a further corrigendum to the December 2026 cycle; (b) IIT Madras publishes admit-card dates or any GATE 2027 pattern addendum; (c) any `retrievedAt` older than 90 days at the time a profile version is published.

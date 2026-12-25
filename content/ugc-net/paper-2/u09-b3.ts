@@ -1,8 +1,8 @@
 /**
- * NETPrep UGC-NET original practice bank — Paper II, Unit P2-U09
+ * CS Prep UGC-NET original practice bank — Paper II, Unit P2-U09
  * Data Communication and Computer Networks — Batch B3 (questions 120-128).
  *
- * All questions are original practice material authored for NETPrep.
+ * All questions are original practice material authored for CS Prep.
  */
 
 import type { UgcQuestion } from '../types'
@@ -34,10 +34,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'In link-state routing every router describes its directly attached links and their costs in link-state advertisements, floods them reliably throughout the routing area, and stores them in an identical link-state database; each router then runs the Dijkstra shortest-path-first algorithm over that map to build its own routing table. Option A describes distance-vector routing (as in RIP), option B describes the path-vector protocol BGP used between autonomous systems, and option C describes circuit switching, which is a switching technique, not a routing algorithm.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; OSPF operation was checked against standard link-state routing descriptions.',
+      'Original question written for CS Prep; OSPF operation was checked against standard link-state routing descriptions.',
     tags: ['routing', 'ospf', 'link-state'],
     learningObjective:
       'Describe the LSA-flooding and Dijkstra-based operation of link-state routing.',
@@ -69,10 +69,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Real-time voice prefers timely delivery to completeness: a retransmitted sample arrives far too late to be played, so TCP with its connection setup, retransmissions, in-order delivery and congestion control only adds delay and jitter. UDP hands each sample to the network immediately, and the application simply skips samples that never arrive. Note that option C is still wrong: UDP guarantees nothing at all — it merely avoids adding delay, it does not bound it.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original scenario written for NETPrep; UDP and TCP service properties were checked against standard transport-layer descriptions.',
+      'Original scenario written for CS Prep; UDP and TCP service properties were checked against standard transport-layer descriptions.',
     tags: ['udp', 'tcp', 'transport-layer'],
     learningObjective:
       'Judge which transport protocol suits a delay-sensitive real-time application.',
@@ -104,10 +104,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'TCP connection establishment is the three-way handshake: the client first sends a SYN segment carrying its initial sequence number x; the server replies with a single SYN + ACK segment carrying its own initial sequence number y and acknowledgment number x + 1; finally the client sends an ACK with acknowledgment number y + 1. After these three exchanges both sides have synchronised sequence numbers in both directions and data transfer may begin. The other options split, invert or shuffle these steps and would leave at least one direction unsynchronised.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original sequencing question written for NETPrep; the handshake steps were checked against the standard TCP connection-establishment procedure.',
+      'Original sequencing question written for CS Prep; the handshake steps were checked against the standard TCP connection-establishment procedure.',
     tags: ['tcp', 'three-way-handshake', 'transport-layer'],
     learningObjective: 'Order the segments of the TCP three-way handshake.',
     batch: 'P2-U09-B3',
@@ -144,10 +144,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The standard well-known ports are HTTP on 80, SMTP on 25 for mail transfer, DNS on 53 (used for queries over UDP and zone transfers over TCP) and HTTPS on 443 for HTTP over TLS. Thus the mapping is 1-80, 2-25, 3-53, 4-443. Option B assigns SMTP 53 and DNS 25, option C swaps HTTP with HTTPS, and option A scrambles all four assignments.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original matching question written for NETPrep; the port numbers were checked against the standard IANA well-known port assignments.',
+      'Original matching question written for CS Prep; the port numbers were checked against the standard IANA well-known port assignments.',
     tags: ['ports', 'application-protocols', 'dns'],
     learningObjective:
       'Match common application protocols with their default port numbers.',
@@ -179,10 +179,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The exchange is remembered by the acronym DORA: the client first broadcasts DHCPDISCOVER to locate servers, one or more servers answer with DHCPOFFER carrying a proposed address and lease terms, the client broadcasts DHCPREQUEST accepting one of the offers, and the chosen server confirms with DHCPACK, after which the host may use the address for the lease period. The other orders cannot occur: a server cannot offer before it has been discovered, and it cannot acknowledge before the client has requested.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original sequencing question written for NETPrep; the DHCP message order was checked against the standard DORA exchange description.',
+      'Original sequencing question written for CS Prep; the DHCP message order was checked against the standard DORA exchange description.',
     tags: ['dhcp', 'dora', 'application-protocols'],
     learningObjective: 'Order the four DHCP messages of the DORA exchange.',
     batch: 'P2-U09-B3',
@@ -213,10 +213,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Symmetric ciphers such as AES use one shared secret key for both directions: they are fast but create the key-distribution problem. Asymmetric systems such as RSA use a mathematically related public/private key pair — anyone may encrypt to the recipient with the public key, and only the recipient can decrypt with the private key. Option A reverses the two schemes, option C states the key counts backwards (asymmetric cryptography needs a pair of keys per user), and option D is false because in practice public-key methods transport session keys while symmetric ciphers carry the bulk data.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; key properties were checked against standard symmetric and public-key cryptography descriptions.',
+      'Original question written for CS Prep; key properties were checked against standard symmetric and public-key cryptography descriptions.',
     tags: ['network-security', 'cryptography', 'public-key'],
     learningObjective:
       'State how key usage differs in symmetric and asymmetric cryptography.',
@@ -248,10 +248,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Both statements are true, and together they establish the claim in A. The signer hashes the message and encrypts the digest with the private key; any verifier decrypts the signature with the public key and compares it with a freshly computed digest. Integrity follows because any change to the message changes the digest, and origin (together with non-repudiation) follows because only the private-key holder can produce a signature that verifies under the matching public key. Note that this mechanism provides no confidentiality, since the message itself still travels in the clear.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original assertion-reason question written for NETPrep; the signature mechanism was checked against standard public-key cryptography descriptions.',
+      'Original assertion-reason question written for CS Prep; the signature mechanism was checked against standard public-key cryptography descriptions.',
     tags: ['network-security', 'digital-signatures', 'cryptography'],
     learningObjective:
       'Explain how private-key signing with public-key verification yields integrity and origin assurance.',
@@ -283,10 +283,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Only a stateful inspection firewall tracks the state of every TCP/UDP flow in a connection table, so it can admit inbound packets that belong to an internally initiated connection while rejecting unsolicited ones; its rule set blocks the prohibited site and its logging records every permitted flow. A stateless packet filter cannot distinguish a reply from a new inbound connection without opening broad port ranges, personal firewalls are host-local and cannot enforce one campus-wide policy, and an antivirus gateway inspects file content rather than controlling network access.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original scenario written for NETPrep; firewall capabilities were checked against standard network-security descriptions.',
+      'Original scenario written for CS Prep; firewall capabilities were checked against standard network-security descriptions.',
     tags: ['network-security', 'firewalls'],
     learningObjective:
       'Select the firewall technology that satisfies state tracking, filtering and logging requirements.',
@@ -323,10 +323,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'HTML is the structural markup language that defines page elements such as headings, paragraphs, lists and links; CSS is the stylesheet language that controls presentation — colours, fonts, spacing and layout; and JavaScript is the client-side scripting language that manipulates the document object model to validate forms and respond to events such as button clicks. Therefore P-HTML, Q-CSS, R-JavaScript is the correct assignment; the other options merely permute the three roles. Server-side scripting languages, by contrast, run on the server before a page reaches the browser.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original matching question written for NETPrep; the division of roles was checked against standard client-side web-technology descriptions.',
+      'Original matching question written for CS Prep; the division of roles was checked against standard client-side web-technology descriptions.',
     tags: ['web-technologies', 'html', 'css', 'javascript'],
     learningObjective:
       'Assign HTML, CSS and JavaScript to their roles in building a web page.',

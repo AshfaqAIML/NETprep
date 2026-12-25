@@ -1,7 +1,7 @@
 /**
  * Portable CBT v1 service facade (Prompt 18).
  *
- * Thin, validated facades over the production services the NETPrep
+ * Thin, validated facades over the production services the CS Prep
  * in-app flow already uses — catalogue, attempt/session lifecycle, results,
  * history and question-bank administration. The facade exists to give the
  * versioned API one place where its request contracts (zod schemas) live,

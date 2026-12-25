@@ -35,10 +35,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'BANANA has 6 letters with A repeated 3 times and N repeated 2 times. The number of distinct arrangements of a multiset is n! divided by the product of the factorials of each repetition count: 6!/(3!×2!) = 720/12 = 60. Dividing by 3! removes the internal orderings of the three A slots and by 2! the orderings of the two N slots, so only 60 of the 720 raw permutations are visible as different words.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original counting question written for NETPrep; the multinomial arrangement count was recomputed by the verification harness as executable evidence.',
+      'Original counting question written for CS Prep; the multinomial arrangement count was recomputed by the verification harness as executable evidence.',
     verification: {
       kind: 'math',
       expression: '720/(6*2)',
@@ -73,10 +73,10 @@ export const questions: GateDaQuestion[] = [
     numericPrecision: 0,
     explanation:
       'Choosing an unordered subset of 3 from 10 is the binomial coefficient C(10,3) = 10!/(3!·7!) = (10×9×8)/(3×2×1) = 720/6 = 120. Because order is irrelevant, every 3-feature set is counted once; had order mattered the answer would be the permutation 10×9×8 = 720.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original combinations question written for NETPrep; C(10,3) was recomputed by the verification harness as executable evidence.',
+      'Original combinations question written for CS Prep; C(10,3) was recomputed by the verification harness as executable evidence.',
     verification: {
       kind: 'math',
       expression: '(10*9*8)/(3*2*1)',
@@ -112,10 +112,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Sorting the values gives 1, 3, 5, 7, 9, 11. With an even number of observations (n = 6), the median is the average of the two middle values: (5 + 7)/2 = 6. The median is the value that splits the ordered data into halves, so it need not equal any observed value, which is why 6 is correct even though it does not appear in the data set.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original descriptive-statistics question written for NETPrep; the median computation was recomputed by the verification harness.',
+      'Original descriptive-statistics question written for CS Prep; the median computation was recomputed by the verification harness.',
     verification: {
       kind: 'math',
       expression: '(5+7)/2',
@@ -152,10 +152,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Mutually exclusive events cannot occur together, so P(A ∩ B) = 0 and the addition rule reduces to P(A ∪ B) = P(A) + P(B) = 0.30 + 0.25 = 0.55. Option C wrongly multiplies the probabilities, which would apply only if A and B were independent — and events with positive probabilities can never be both independent and mutually exclusive, since independence would force P(A ∩ B) = 0.075 ≠ 0.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original probability-axioms question written for NETPrep; the union computation was recomputed by the verification harness.',
+      'Original probability-axioms question written for CS Prep; the union computation was recomputed by the verification harness.',
     verification: {
       kind: 'math',
       expression: '0.30+0.25',
@@ -192,10 +192,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Conditioning on "first die = 5" shrinks the sample space to the 6 equally likely pairs (5,1) … (5,6). The sum is at least 9 for (5,4), (5,5) and (5,6), giving 3 favourable outcomes out of 6, so the conditional probability is 3/6 = 1/2. Conditional probability is always computed inside the reduced sample space, which is why the unconditional chance of a sum ≥ 9 (10/36) is irrelevant here.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original conditional-probability question written for NETPrep; the reduced sample space was enumerated and the fraction recomputed by the verification harness.',
+      'Original conditional-probability question written for CS Prep; the reduced sample space was enumerated and the fraction recomputed by the verification harness.',
     verification: {
       kind: 'math',
       expression: '3/6',
@@ -231,10 +231,10 @@ export const questions: GateDaQuestion[] = [
     numericPrecision: 4,
     explanation:
       "Bayes' theorem gives P(D|+) = P(+|D)P(D) / [P(+|D)P(D) + P(+|D')P(D')] = (0.95 × 0.01)/[(0.95 × 0.01) + (0.10 × 0.99)] = 0.0095/(0.0095 + 0.099) = 0.0095/0.1085 ≈ 0.0876. Even with a fairly accurate test, the low prior prevalence means most positives are false positives — the classic base-rate effect that makes screening tests on rare conditions look weaker than their sensitivity suggests.",
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      "Original Bayes'-theorem question written for NETPrep; the posterior was recomputed by the verification harness as executable evidence.",
+      "Original Bayes'-theorem question written for CS Prep; the posterior was recomputed by the verification harness as executable evidence.",
     verification: {
       kind: 'math',
       expression: '(0.01*0.95)/(0.01*0.95+0.99*0.10)',
@@ -272,10 +272,10 @@ export const questions: GateDaQuestion[] = [
     correctOptions: ['A', 'C', 'D'],
     explanation:
       'Independence is defined by P(A ∩ B) = P(A)P(B), so A is true. Complements inherit independence — P(A′ ∩ B′) = 1 − P(A) − P(B) + P(A)P(B) = (1 − P(A))(1 − P(B)) = P(A′)P(B′) — so C is true. Mutual exclusiveness gives P(A ∩ B) = 0, which would force P(A)P(B) = 0 under independence; with both probabilities positive this is impossible, so B is false and D is true. The two notions answer different questions: exclusiveness is about overlap of outcomes, independence about information.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original independence-properties question written for NETPrep; the complement identity was checked algebraically during authoring.',
+      'Original independence-properties question written for CS Prep; the complement identity was checked algebraically during authoring.',
     tags: ['probability', 'independence', 'events'],
     learningObjective: 'Distinguish independence from mutual exclusiveness and derive complement independence.',
     batch: 'PS-B1',
@@ -307,10 +307,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The correlation coefficient standardises covariance by both standard deviations: ρ = Cov(X,Y)/(σX·σY) = 3/(2 × 3) = 0.5. The numerator alone (covariance) depends on the units of X and Y, which is why correlation — the scale-free version — is the quantity that is always confined to [−1, 1]; here 0.5 indicates a moderate positive linear relationship.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original correlation question written for NETPrep; the standardised covariance was recomputed by the verification harness.',
+      'Original correlation question written for CS Prep; the standardised covariance was recomputed by the verification harness.',
     verification: {
       kind: 'math',
       expression: '3/(2*3)',

@@ -1,8 +1,8 @@
-# NETPrep UGC-NET original practice bank — authoring standard
+# CS Prep UGC-NET original practice bank — authoring standard
 
 This bank is **original practice material**. It must never claim to be an
 official previous-year question, a leaked paper or an actual UGC-NET question.
-Every question is written for NETPrep and labelled `sourceType: 'practice'`.
+Every question is written for CS Prep and labelled `sourceType: 'practice'`.
 
 ## Files and exports
 
@@ -53,7 +53,7 @@ Every question must include all fields in `UgcQuestion`:
 - `correctAnswer` — exactly one of A, B, C, D.
 - `explanation` — at least 80 characters; teach the concept, explain why the
   key is right and why the main distractors are wrong.
-- `source` — always `'NETPrep original practice bank'`.
+- `source` — always `'CS Prep original practice bank'`.
 - `sourceType` — always `'practice'`.
 - `provenance` — a short, truthful statement of how the question and answer
   were checked. Do not invent an external citation.

@@ -36,10 +36,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'For a 2×2 matrix the determinant is ad − bc, so here it is 3 × 4 − 1 × 2 = 12 − 2 = 10. Option A swaps the subtraction order incorrectly (2 − 12), option C adds the products instead of subtracting, and option D adds 2 instead of subtracting it.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original determinant problem written for NETPrep; the arithmetic was recomputed independently by the validation harness (3 × 4 − 2 × 1 = 10).',
+      'Original determinant problem written for CS Prep; the arithmetic was recomputed independently by the validation harness (3 × 4 − 2 × 1 = 10).',
     verification: {
       kind: 'math',
       expression: '3 * 4 - 2 * 1',
@@ -76,10 +76,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The trace of a matrix equals the sum of its eigenvalues, 2 + 5 = 7, and the determinant equals their product, 2 × 5 = 10. Options A and C confuse the two quantities, and option D uses the difference of the eigenvalues for the trace.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original eigenvalue question written for NETPrep; the trace identity was recomputed independently by the validation harness (2 + 5 = 7) and the determinant identity was confirmed on the diagonal matrix diag(2, 5).',
+      'Original eigenvalue question written for CS Prep; the trace identity was recomputed independently by the validation harness (2 + 5 = 7) and the determinant identity was confirmed on the diagonal matrix diag(2, 5).',
     verification: {
       kind: 'math',
       expression: '2 + 5',
@@ -115,10 +115,10 @@ export const questions: GateQuestion[] = [
     numericPrecision: 2,
     explanation:
       'Scaling one row of a matrix by a constant multiplies its determinant by that constant. Multiplying all 3 rows by 2 therefore multiplies the determinant by 2³ = 8, giving det(2A) = 8 × 2 = 16. Entering 4 (scaling once) or 8 (using 2²) undercounts the scaling factor.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original scaling question written for NETPrep; the factor was recomputed independently by the validation harness (2 × 2 × 2 × 2 = 16) and confirmed on a concrete 3 × 3 example.',
+      'Original scaling question written for CS Prep; the factor was recomputed independently by the validation harness (2 × 2 × 2 × 2 = 16) and confirmed on a concrete 3 × 3 example.',
     verification: {
       kind: 'math',
       expression: '2 * 2 * 2 * 2',
@@ -156,10 +156,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'A 2×2 system has a unique solution exactly when the determinant of its coefficient matrix is non-zero. Here the determinant is 1 · k − 2 · 1 = k − 2, which vanishes precisely at k = 2; at that value the left sides become proportional (the second equation doubles the first in form) and the system is either inconsistent or redundant, never uniquely solvable. For every other k the system has exactly one solution.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original linear-system question written for NETPrep; the determinant k − 2 was expanded by hand and the special case k = 2 was checked against both equations during authoring.',
+      'Original linear-system question written for CS Prep; the determinant k − 2 was expanded by hand and the special case k = 2 was checked against both equations during authoring.',
     tags: ['linear-algebra', 'systems'],
     learningObjective:
       'Determine when a small linear system loses uniqueness using the determinant.',
@@ -192,10 +192,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Factorising the numerator, (x² − 4)/(x − 2) = (x − 2)(x + 2)/(x − 2) = x + 2 for every x ≠ 2, so the limit is 2 + 2 = 4. Equivalently, the expression is the difference quotient of f(x) = x² at x = 2, whose limit is the derivative 2x = 4. Option A substitutes x = 2 into the unreduced fraction and reads the denominator, and option B reports the base point rather than the limit value.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original limit question written for NETPrep; the value was recomputed independently by the validation harness using the derivative form (2 × 2 = 4).',
+      'Original limit question written for CS Prep; the value was recomputed independently by the validation harness using the derivative form (2 × 2 = 4).',
     verification: {
       kind: 'math',
       expression: '2 * 2',
@@ -233,10 +233,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Completing the square gives f(x) = (x − 3)² + 1, whose smallest possible value is 1, attained at x = 3 (where the squared term is zero). Option A would require the square to equal −1, option B is f(1) rather than f(3), and option C is the y-intercept f(0).',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original optimisation question written for NETPrep; the vertex value was recomputed independently by the validation harness (3 × 3 − 6 × 3 + 10 = 1).',
+      'Original optimisation question written for CS Prep; the vertex value was recomputed independently by the validation harness (3 × 3 − 6 × 3 + 10 = 1).',
     verification: {
       kind: 'math',
       expression: '3 * 3 - 6 * 3 + 10',
@@ -274,10 +274,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Of the 36 equally likely outcomes, six give a sum of 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1). The probability is 6/36 = 1/6. Option C is the probability of a sum of 8 or 6, and options B and D do not correspond to any sum of two dice.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original probability question written for NETPrep; the value was recomputed independently by the validation harness (1/6 = 0.1666…) and the six favourable pairs were enumerated.',
+      'Original probability question written for CS Prep; the value was recomputed independently by the validation harness (1/6 = 0.1666…) and the six favourable pairs were enumerated.',
     verification: {
       kind: 'math',
       expression: '6 / 36',
@@ -317,10 +317,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'The conditioning event "at least one head" removes only the outcome (tails, tails), leaving three equally likely outcomes: HH, HT, TH. Exactly one of them is double heads, so the conditional probability is 1/3. Option B ignores the reduction of the sample space, option C is the unconditional probability, and option D inverts the count of favourable cases.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original conditional-probability question written for NETPrep; the ratio was recomputed independently by the validation harness (0.25/0.75 = 1/3) on the reduced sample space.',
+      'Original conditional-probability question written for CS Prep; the ratio was recomputed independently by the validation harness (0.25/0.75 = 1/3) on the reduced sample space.',
     verification: {
       kind: 'math',
       expression: '0.25 / 0.75',
@@ -360,10 +360,10 @@ export const questions: GateQuestion[] = [
     numericPrecision: 2,
     explanation:
       'The expectation is the probability-weighted sum of the values: E[X] = 0 × 0.5 + 1 × 0.3 + 2 × 0.2 = 0 + 0.3 + 0.4 = 0.7. Entering 0.5 would weight the values by the wrong probabilities, and 1.0 or 1.5 would correspond to a uniform or a heavier-tailed distribution than the one shown.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original expectation question written for NETPrep; the weighted sum was recomputed independently by the validation harness (0.5 × 0 + 0.3 × 1 + 0.2 × 2 = 0.7).',
+      'Original expectation question written for CS Prep; the weighted sum was recomputed independently by the validation harness (0.5 × 0 + 0.3 × 1 + 0.2 × 2 = 0.7).',
     verification: {
       kind: 'math',
       expression: '0.5 * 0 + 0.3 * 1 + 0.2 * 2',
@@ -402,10 +402,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The mean is (1 + 2 + 3 + 4 + 5)/5 = 3. The squared deviations are (1−3)² = 4, (2−3)² = 1, (3−3)² = 0, (4−3)² = 1, (5−3)² = 4, whose average is (4 + 1 + 0 + 1 + 4)/5 = 2. Option A divides by the wrong count after summing only part of the deviations, option C reports the standard deviation of a shifted set, and option D overcounts the mean deviation.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original variance question written for NETPrep; the arithmetic was recomputed independently by the validation harness ((4 + 1 + 0 + 1 + 4)/5 = 2).',
+      'Original variance question written for CS Prep; the arithmetic was recomputed independently by the validation harness ((4 + 1 + 0 + 1 + 4)/5 = 2).',
     verification: {
       kind: 'math',
       expression: '(4 + 1 + 0 + 1 + 4) / 5',

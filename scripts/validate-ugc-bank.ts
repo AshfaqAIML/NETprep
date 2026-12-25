@@ -1,5 +1,5 @@
 /**
- * Independent validator for the NETPrep UGC-NET original practice bank.
+ * Independent validator for the CS Prep UGC-NET original practice bank.
  *
  * Run: bun scripts/validate-ugc-bank.ts
  *      bun scripts/validate-ugc-bank.ts --unit P1-U05
@@ -575,8 +575,8 @@ function validateStructure(question: UgcQuestion, file: string): void {
   if (!isNonEmpty(question.batch) || !question.batch.startsWith(question.unit)) {
     fail(`${label}: batch must start with ${question.unit}`)
   }
-  if (question.source !== 'NETPrep original practice bank') {
-    fail(`${label}: source must be NETPrep original practice bank`)
+  if (question.source !== 'CS Prep original practice bank') {
+    fail(`${label}: source must be CS Prep original practice bank`)
   }
   if (question.sourceType !== 'practice') fail(`${label}: sourceType must be practice`)
   if (!isNonEmpty(question.provenance)) fail(`${label}: provenance is required`)

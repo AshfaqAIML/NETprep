@@ -1,7 +1,7 @@
 /**
- * Typed format for the NETPrep GATE-DA original practice bank (Prompt 12).
+ * Typed format for the CS Prep GATE-DA original practice bank (Prompt 12).
  *
- * Every question is authored for NETPrep. The bank never claims to reproduce
+ * Every question is authored for CS Prep. The bank never claims to reproduce
  * an official GATE paper; GATE examination papers and answer keys are
  * published by the administering institute under terms that do not permit
  * verbatim reuse in third-party products, so this bank is entirely original
@@ -162,7 +162,7 @@ export interface GateDaQuestion {
   numericToleranceMode?: 'absolute' | 'relative' | 'none'
   numericPrecision?: number
   explanation: string
-  source: 'NETPrep GATE-DA original practice bank'
+  source: 'CS Prep GATE-DA original practice bank'
   sourceType: 'practice'
   sourceUrl?: string
   /** Short statement of how the question and answer were checked. */

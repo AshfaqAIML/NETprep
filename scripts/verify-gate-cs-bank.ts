@@ -87,8 +87,8 @@ async function main(): Promise<void> {
     'every GATE-CS row is classified as original practice material',
   )
   check(
-    gateRows.every((row) => row.source === 'NETPrep GATE-CS original practice bank'),
-    'every GATE-CS row names the NETPrep GATE-CS original practice bank as source',
+    gateRows.every((row) => row.source === 'CS Prep GATE-CS original practice bank'),
+    'every GATE-CS row names the CS Prep GATE-CS original practice bank as source',
   )
   const verifiedRows = gateRows.filter((row) => row.verified === true)
   check(
@@ -157,7 +157,7 @@ async function main(): Promise<void> {
     }
     if (row.answerKeyRef) {
       check(
-        row.answerKeyRef === 'NETPrep verification harness',
+        row.answerKeyRef === 'CS Prep verification harness',
         `${row.questionCode}: answer key references the verification harness`,
       )
     }

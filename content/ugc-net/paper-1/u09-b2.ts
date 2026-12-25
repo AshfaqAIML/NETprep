@@ -27,10 +27,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Nutrient loading (iii) comes first: nitrates and phosphates act as fertiliser and trigger rapid algal growth (i). When the bloom dies, bacteria decompose the dead algae and consume large amounts of dissolved oxygen (ii), and fish kills follow from the resulting oxygen deficiency (iv). Option B begins with a bloom before any nutrients have arrived. Option C makes oxygen fall before there is any algae to decompose. Option D opens with decomposition of algae that have not yet bloomed, a chronology that cannot occur.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the causal chain follows the standard account of cultural eutrophication and options were reviewed for a single defensible key.',
+      'Original question written for CS Prep; the causal chain follows the standard account of cultural eutrophication and options were reviewed for a single defensible key.',
     tags: ['pollution', 'eutrophication', 'water'],
     learningObjective: 'Sequence the causal chain of events in cultural eutrophication.',
     batch: 'P1-U09-B2',
@@ -63,10 +63,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Carbon monoxide binds to haemoglobin with a far greater affinity than oxygen and so starves tissues of oxygen, giving (a) - (iii). Sulphur dioxide oxidises in the atmosphere into sulphuric acid, a principal agent of acid rain, giving (b) - (i). Nitrogen oxides react in sunlight to form photochemical smog and ground-level ozone, giving (c) - (iv). PM2.5 particles are fine enough to penetrate deep into the lungs and aggravate respiratory and cardiac disease, giving (d) - (ii). The other codes scramble these well-established pollutant–effect relationships.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; each pollutant-effect pairing was checked against standard air-pollution science and options were reviewed for a single defensible key.',
+      'Original question written for CS Prep; each pollutant-effect pairing was checked against standard air-pollution science and options were reviewed for a single defensible key.',
     tags: ['pollution', 'air-quality'],
     learningObjective:
       'Map major air pollutants to their characteristic environmental and health concerns.',
@@ -98,10 +98,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The decibel scale is logarithmic: each rise of about 10 dB represents roughly ten times the sound intensity, which listeners typically judge as about twice as loud. A doubling of intensity corresponds to only about 3 dB, so option A understates the step. Pitch is a frequency attribute measured in hertz, not decibels, so option B confuses two different quantities. A hundred-fold increase would require about 20 dB, not 10 dB, ruling out option C.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the decibel relation was checked against the standard logarithmic definition of the scale and options were reviewed for a single defensible key.',
+      'Original question written for CS Prep; the decibel relation was checked against the standard logarithmic definition of the scale and options were reviewed for a single defensible key.',
     tags: ['pollution', 'noise'],
     learningObjective:
       'Explain what a 10 dB increase represents on the logarithmic decibel scale.',
@@ -133,10 +133,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The hierarchy puts prevention first — not creating the waste at all (reduce) — followed by keeping products in use longer (reuse), then recycling the material, then recovering energy from what cannot be recycled, and only lastly disposal in a landfill. Option A simply reverses the order of preference. Option B swaps reuse and recycling, a very common slip: recycling still costs energy to reprocess material, so reuse ranks above it. Option D displaces reduction from the top of the hierarchy, where prevention of waste always belongs.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the ranking follows the widely taught waste-management hierarchy and options were reviewed for a single defensible key.',
+      'Original question written for CS Prep; the ranking follows the widely taught waste-management hierarchy and options were reviewed for a single defensible key.',
     tags: ['pollution', 'waste-management'],
     learningObjective:
       'Order the strategies of the solid-waste management hierarchy by environmental preference.',
@@ -168,10 +168,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Electronic waste carries lead in solder and old monitors, mercury in lamps and backlights, cadmium and chromium in components, together with brominated flame retardants; in a landfill these leach out and poison soil and groundwater. CFCs, option A, were refrigerants in old cooling equipment, not a component of computer casings. Circuit boards are not a radioactive hazard, so option C invents a risk that does not exist. Glass does not make a landfill saline, ruling out option D.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the contaminant list reflects standard e-waste composition and options were reviewed for a single defensible key.',
+      'Original question written for CS Prep; the contaminant list reflects standard e-waste composition and options were reviewed for a single defensible key.',
     tags: ['pollution', 'e-waste', 'waste-management'],
     learningObjective: 'Identify the primary contamination risk posed by e-waste in landfills.',
     batch: 'P1-U09-B2',
@@ -202,10 +202,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Modern biomedical waste rules rest on segregation at source — colour-coded bags and puncture-proof sharps containers — so that infectious, sharp, pharmaceutical and chemical wastes each receive the treatment suited to them, such as autoclaving or incineration. Dilution with city garbage (option A) exposes sanitation workers and the public to infection. Open burning (option B) releases toxic dioxins and furans; only properly engineered incinerators handle the right categories. Used syringes (option C) are sharps that must be disinfected and destroyed, never returned to use.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the practice reflects the segregation-at-source principle of biomedical waste rules and options were reviewed for a single defensible key.',
+      'Original question written for CS Prep; the practice reflects the segregation-at-source principle of biomedical waste rules and options were reviewed for a single defensible key.',
     tags: ['pollution', 'biomedical-waste'],
     learningObjective:
       'Select the practice that conforms to segregation and treatment requirements of biomedical waste management.',
@@ -237,10 +237,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Sunlight passes through the atmosphere and warms the surface; the warm surface radiates long-wave infrared back outward, and gases such as carbon dioxide, methane, nitrous oxide and water vapour absorb and re-emit this infrared in all directions, including downwards, warming the lower atmosphere. Reflecting visible light (option A) describes the albedo of clouds and ice, which cools rather than warms. Ultraviolet absorption (option B) is the ozone layer’s protective role, not the greenhouse mechanism. The atmosphere transfers heat by convection and radiation, not by conduction into the stratosphere, so option D is wrong as well.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the mechanism follows the standard account of short-wave and long-wave radiative transfer and options were reviewed for a single defensible key.',
+      'Original question written for CS Prep; the mechanism follows the standard account of short-wave and long-wave radiative transfer and options were reviewed for a single defensible key.',
     tags: ['environment', 'climate-change', 'greenhouse-effect'],
     learningObjective:
       'Explain the radiative mechanism that produces the natural greenhouse effect.',
@@ -274,10 +274,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The table highlights the defining contrast: Kyoto (1997) attached quantified, binding reductions to developed Annex B parties, while Paris (2015) asks every country to pledge and report nationally determined contributions, differentiated by circumstance, around the well-below-2°C goal. Option A reverses the Paris design, which does not single out developing countries for binding targets. Option C contradicts the adoption years in the first row of the table. Option D is impossible because the Paris Agreement is itself constructed on nationally determined pledges.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the agreement features were checked against their widely published terms and options were reviewed for a single defensible key.',
+      'Original question written for CS Prep; the agreement features were checked against their widely published terms and options were reviewed for a single defensible key.',
     tags: ['climate-change', 'global-agreements'],
     learningObjective:
       'Analyse a comparison of the Kyoto Protocol and the Paris Agreement to identify their defining difference.',
@@ -309,10 +309,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The Montreal Protocol, adopted in 1987 under the Vienna Convention framework, schedules the elimination of ozone-depleting substances — CFCs, halons and later HCFCs — and is widely regarded as the most successful environmental treaty ever concluded, having achieved universal ratification and putting the ozone layer on a recovery path. Greenhouse gases are the business of the Kyoto regime (option A), mercury and other heavy metals fall under instruments such as the Minamata Convention (option C), and DDT-class persistent organic pollutants are governed by the Stockholm Convention (option D).',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the protocol’s purpose was checked against its widely published terms and options were reviewed for a single defensible key.',
+      'Original question written for CS Prep; the protocol’s purpose was checked against its widely published terms and options were reviewed for a single defensible key.',
     tags: ['environment', 'ozone', 'montreal-protocol'],
     learningObjective: 'Recall the substance class that the Montreal Protocol phases out.',
     batch: 'P1-U09-B2',
@@ -345,10 +345,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'A sound footprint response is proportional to where the emissions are: the audit locates them in coal-based electricity and commuting fuel, and those are exactly what renewable power and better public transport cut. Paper use and canteen food waste are described as minor contributors, so options A and D tinker at the margins of the problem. An ornamental hedge (option B) is largely symbolic, because its carbon uptake is negligible for the effort involved.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original passage written for NETPrep; the prioritisation logic follows standard carbon-footprint auditing practice and options were reviewed for a single defensible key.',
+      'Original passage written for CS Prep; the prioritisation logic follows standard carbon-footprint auditing practice and options were reviewed for a single defensible key.',
     tags: ['climate-change', 'carbon-footprint'],
     learningObjective:
       'Match carbon-reduction actions to the emission sources identified in an audit.',
@@ -380,10 +380,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'A is false: water vapour is by far the most abundant greenhouse gas in the atmosphere, and carbon dioxide is present at far higher concentrations than methane, which remains a trace gas even though human activity has raised its level sharply. R is true: methane’s global-warming potential per unit mass is much higher than that of carbon dioxide over comparable horizons, which is why even small methane emissions matter greatly. Hence the correct code is that A is false while R is true; the other codes misjudge either the abundance or the potency claim.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the abundance and potency facts were checked against standard atmospheric-science summaries and options were reviewed for a single defensible key.',
+      'Original question written for CS Prep; the abundance and potency facts were checked against standard atmospheric-science summaries and options were reviewed for a single defensible key.',
     tags: ['climate-change', 'greenhouse-gases'],
     learningObjective:
       'Distinguish the abundance of greenhouse gases from their potency per unit mass.',
@@ -417,10 +417,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Adaptation means adjusting to the impacts of a changing climate: sea walls, mangrove buffers that absorb surge energy, and early-warning systems all protect the city from the floods it already faces, so (i) and (ii) belong together. Mitigation means reducing emissions or enhancing sinks, which is what electrified transport running on solar power achieves, so measure (iii) is mitigation and cannot be part of an adaptation pair. Measure (iv) would raise emissions and serves neither goal well, which rules out options C and D as firmly as option B.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original passage written for NETPrep; the adaptation-mitigation distinction follows standard climate-policy usage and options were reviewed for a single defensible key.',
+      'Original passage written for CS Prep; the adaptation-mitigation distinction follows standard climate-policy usage and options were reviewed for a single defensible key.',
     tags: ['climate-change', 'adaptation', 'mitigation'],
     learningObjective: 'Classify proposed climate measures as adaptation or mitigation.',
     batch: 'P1-U09-B2',

@@ -63,7 +63,7 @@
       "instructions": [
         "100 compulsory questions, 2 marks each, 200 marks total.",
         "No negative marking.",
-        "Official unit-wise question distribution is not published; NETPrep's blueprint distribution across the ten units is a platform choice."
+        "Official unit-wise question distribution is not published; CS Prep's blueprint distribution across the ten units is a platform choice."
       ]
     }
   ],
@@ -93,7 +93,7 @@
     "available": ["en", "hi"],
     "bilingual": true,
     "fallback": "en",
-    "note": "Papers are bilingual (English and Hindi); the English version is treated as final in case of any ambiguity. NETPrep shows reviewed Hindi translations where available and falls back to English otherwise."
+    "note": "Papers are bilingual (English and Hindi); the English version is treated as final in case of any ambiguity. CS Prep shows reviewed Hindi translations where available and falls back to English otherwise."
   },
   "navigation": {
     "allowBackwardNavigation": true,

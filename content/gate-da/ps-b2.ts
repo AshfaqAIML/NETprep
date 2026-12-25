@@ -34,10 +34,10 @@ export const questions: GateDaQuestion[] = [
     numericPrecision: 4,
     explanation:
       'The number of heads follows Binomial(n = 8, p = 0.5), so P(X = 5) = C(8,5)(0.5)^5(0.5)^3 = 56 × (0.5)^8 = 56/256 = 0.21875. The binomial coefficient counts the arrangements of the 5 heads among 8 tosses, and each specific sequence has probability (0.5)^8 because the tosses are independent.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original binomial question written for NETPrep; C(8,5)(0.5)^8 was recomputed by the verification harness as executable evidence.',
+      'Original binomial question written for CS Prep; C(8,5)(0.5)^8 was recomputed by the verification harness as executable evidence.',
     verification: {
       kind: 'math',
       expression: '56*pow(0.5,8)',
@@ -74,10 +74,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'For a Poisson random variable with mean λ, P(X = k) = e^(−λ)λ^k/k!. Setting k = 0 and λ = 3 gives P(X = 0) = e^(−3) ≈ 0.0498. Option D is the complement — the probability of at least one call — and C confuses the rate with its reciprocal. The Poisson model is appropriate precisely because it counts independent arrivals over a fixed interval from a rate parameter.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original Poisson question written for NETPrep; e^(−3) was recomputed by the verification harness as executable evidence.',
+      'Original Poisson question written for CS Prep; e^(−3) was recomputed by the verification harness as executable evidence.',
     verification: {
       kind: 'math',
       expression: 'exp(-3)',
@@ -114,10 +114,10 @@ export const questions: GateDaQuestion[] = [
     numericPrecision: 2,
     explanation:
       'The sample mean is (2 + 4 + 6 + 8 + 10)/5 = 6. The squared deviations are 16, 4, 0, 4, 16, which sum to 40. Dividing by n − 1 = 4 (Bessel\'s correction, the unbiased estimator) gives s² = 10. Dividing by n instead would give the population variance 8 and systematically underestimate the spread when the data are a sample.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original sample-variance question written for NETPrep; the mean, squared deviations and n − 1 division were recomputed by the verification harness.',
+      'Original sample-variance question written for CS Prep; the mean, squared deviations and n − 1 division were recomputed by the verification harness.',
     verification: {
       kind: 'math',
       expression: '((2-6)^2+(4-6)^2+(6-6)^2+(8-6)^2+(10-6)^2)/4',
@@ -154,10 +154,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Standardising gives z = (55 − 50)/5 = 1, so P(X > 55) = P(Z > 1) = 1 − Φ(1) ≈ 0.1587. Option C is the complement Φ(1), the probability of scoring at most 55, and D corresponds to z = 2. The symmetry of the normal distribution means the upper tail beyond one standard deviation is about 15.87%, a value worth remembering for quick sanity checks.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original normal-distribution question written for NETPrep; the tail probability was recomputed from the erf-based CDF by the executable code harness.',
+      'Original normal-distribution question written for CS Prep; the tail probability was recomputed from the erf-based CDF by the executable code harness.',
     verification: {
       kind: 'code',
       language: 'python',
@@ -195,10 +195,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The z-test for a mean requires the population standard deviation σ to be known (or a very large sample where the sample standard deviation approximates it reliably). With n = 15 and σ unknown, the extra uncertainty of estimating σ from the sample must be absorbed by the t-distribution, whose heavier tails widen the interval for small n. A chi-squared goodness-of-fit test compares observed and expected category counts, not a mean, and no proportions are involved here.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original test-selection question written for NETPrep; the z/t decision rule was checked against the standard conditions for each test during authoring.',
+      'Original test-selection question written for CS Prep; the z/t decision rule was checked against the standard conditions for each test during authoring.',
     tags: ['statistics', 'hypothesis-testing', 't-test'],
     learningObjective: 'Select the correct one-sample test when σ is unknown and n is small.',
     batch: 'PS-B2',
@@ -230,10 +230,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The exponential distribution is memoryless: P(X > s + t | X > s) = P(X > t). With mean 10 the rate is λ = 0.1, so the conditional probability equals P(X > 4) = e^(−0.1 × 4) = e^(−0.4) ≈ 0.670. The age of 6 years is irrelevant — that is precisely what memorylessness means, and it is what distinguishes the exponential from lifetime models with ageing such as the Weibull.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original memorylessness question written for NETPrep; e^(−0.4) was recomputed by the verification harness as executable evidence.',
+      'Original memorylessness question written for CS Prep; e^(−0.4) was recomputed by the verification harness as executable evidence.',
     verification: {
       kind: 'math',
       expression: 'exp(-0.1*4)',
@@ -274,10 +274,10 @@ export const questions: GateDaQuestion[] = [
     correctOptions: ['A', 'C', 'D'],
     explanation:
       'Under independence each expected count is (row total × column total)/grand total. For (Method A, Pass): 60 × 75/100 = 45, so A is true and B false. For (Method B, Fail): 40 × 25/100 = 10, so C is true. A 2 × 2 table contributes (r − 1)(c − 1) = 1 degree of freedom, so D is true. Note the contrast between the expected counts (45, 15, 30, 10) and the observed counts (50, 10, 25, 15) — the gaps feed the statistic Σ(O − E)²/E ≈ 5.56, which is compared against the chi-squared distribution with 1 degree of freedom.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original chi-squared question written for NETPrep; the expected counts 60×75/100 = 45 and 40×25/100 = 10 were recomputed by the verification harness.',
+      'Original chi-squared question written for CS Prep; the expected counts 60×75/100 = 45 and 40×25/100 = 10 were recomputed by the verification harness.',
     verification: {
       kind: 'math',
       expression: '(60*75/100) - (40*25/100)',
@@ -315,10 +315,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The central limit theorem concerns the distribution of the sample mean (a statistic), not the shape of the population itself — the population can be skewed, discrete, or multimodal. It states that for independent draws from a distribution with finite variance, the standardised sample mean converges in distribution to the standard normal as n grows. The population does not "become" normal (A), the sample mean is only an estimator of the population mean (C), and it is the variance of the sample mean, σ²/n, that shrinks with n — not necessarily by a linear factor on the standard deviation (D).',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original CLT question written for NETPrep; the statement was checked against the standard formulation (Lindeberg–Lévy) during authoring.',
+      'Original CLT question written for CS Prep; the statement was checked against the standard formulation (Lindeberg–Lévy) during authoring.',
     tags: ['statistics', 'clt', 'sampling'],
     learningObjective: 'State the central limit theorem precisely, distinguishing population shape from the sampling distribution.',
     batch: 'PS-B2',

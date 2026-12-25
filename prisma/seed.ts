@@ -1,5 +1,5 @@
 /**
- * Seed script for NETPrep Hub — UGC NET Preparation Platform
+ * Seed script for CS Prep — UGC NET Preparation Platform
  * Populates database with realistic UGC NET content.
  *
  * Run: `bun run db:seed` (or `bun prisma/seed.ts`)
@@ -9,7 +9,7 @@ import { PrismaClient } from '@prisma/client'
 const db = new PrismaClient()
 
 async function main() {
-  console.log('🌱 Seeding NETPrep Hub database...')
+  console.log('🌱 Seeding CS Prep database...')
 
   // -------------------------------------------------------------------------
   // Subjects
@@ -1547,7 +1547,7 @@ After analysing all UGC NET Paper I Research Aptitude questions from 2015 to 202
       { category: 'Exam Pattern', question: 'What is the duration of UGC NET?', answer: 'Both papers combined are conducted in a single 3-hour session (180 minutes), with no break between them.', sortOrder: 2 },
       { category: 'Exam Pattern', question: 'Is there negative marking in UGC NET?', answer: 'No. There is no negative marking in UGC NET. You should attempt all questions.', sortOrder: 3 },
       { category: 'Preparation', question: 'How many hours should I study daily for UGC NET?', answer: 'For 6 months of preparation, 4–6 focused hours daily is recommended. Consistency matters more than hours.', sortOrder: 1 },
-      { category: 'Preparation', question: 'Which books are best for Paper I?', answer: 'Trueman\'s UGC NET Paper I and KVS Madaan (Pearson) are widely recommended. Use NETPrep Hub notes for revision.', sortOrder: 2 },
+      { category: 'Preparation', question: 'Which books are best for Paper I?', answer: 'Trueman\'s UGC NET Paper I and KVS Madaan (Pearson) are widely recommended. Use CS Prep notes for revision.', sortOrder: 2 },
     ],
   })
 

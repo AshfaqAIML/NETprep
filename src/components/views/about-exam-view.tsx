@@ -124,7 +124,7 @@ export function AboutExamView() {
           <Card className="border-violet-500/20">
             <CardHeader><CardTitle className="text-base">Paper II — Subject Specific</CardTitle><p className="text-xs text-muted-foreground">Based on candidate&apos;s chosen subject — e.g. Computer Science 087</p></CardHeader>
             <CardContent className="text-sm text-muted-foreground">
-              <p>For NETPrep Hub, <strong className="text-foreground">Paper II is Computer Science & Applications (087)</strong> covering discrete structures, architecture, programming, DBMS, OS, networks, software engineering, algorithms, TOC/compilers and AI.</p>
+              <p>For CS Prep, <strong className="text-foreground">Paper II is Computer Science & Applications (087)</strong> covering discrete structures, architecture, programming, DBMS, OS, networks, software engineering, algorithms, TOC/compilers and AI.</p>
             </CardContent>
           </Card>
         </div>
@@ -361,7 +361,7 @@ export function AboutExamView() {
       {/* Who Should Use */}
       <section className="mx-auto max-w-[1800px] px-4 sm:px-6 py-6">
         <Card>
-          <CardHeader><CardTitle className="text-base">Who Should Use NETPrep Hub?</CardTitle></CardHeader>
+          <CardHeader><CardTitle className="text-base">Who Should Use CS Prep?</CardTitle></CardHeader>
           <CardContent className="flex flex-wrap gap-1.5">
             {['UGC NET beginners', 'Repeat aspirants', 'JRF aspirants', 'Assistant Professor aspirants', 'Computer Science 087 candidates', 'Paper I preparers', 'Paper II subject specialists'].map((t) => (
               <Badge key={t} variant="secondary" className="text-xs">{t}</Badge>
@@ -370,9 +370,9 @@ export function AboutExamView() {
         </Card>
       </section>
 
-      {/* Why NETPrep */}
+      {/* Why CS Prep */}
       <section className="mx-auto max-w-[1800px] px-4 sm:px-6 py-6">
-        <SectionTitle title="Why NETPrep Hub?" subtitle="Learn → Practice → Track — without guarantee claims" />
+        <SectionTitle title="Why CS Prep?" subtitle="Learn → Practice → Track — without guarantee claims" />
         <div className="grid sm:grid-cols-3 lg:grid-cols-6 gap-3">
           <WhyCard icon={BookOpen} title="Learn" desc="Structured syllabus, topic-wise notes" />
           <WhyCard icon={Target} title="Practice" desc="Topic-wise MCQs with explanations" />

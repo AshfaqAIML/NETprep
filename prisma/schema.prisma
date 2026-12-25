@@ -1,4 +1,4 @@
-// Prisma schema for NETPrep Hub — UGC NET Preparation Platform
+// Prisma schema for CS Prep — UGC NET Preparation Platform
 // PostgreSQL backend (works with Neon, Supabase, Vercel Postgres, Railway, etc.)
 
 generator client {
@@ -1384,7 +1384,7 @@ model AiExplanation {
 // ---------------------------------------------------------------------------
 // Annual examination update and question-bank maintenance (Prompt 26 / doc 38)
 //
-// Long-term maintenance records that let NETPrep adopt future examination
+// Long-term maintenance records that let CS Prep adopt future examination
 // years WITHOUT breaking existing question banks or candidate results:
 //
 //   - OfficialSourceWatch  — official authority documents and verified

@@ -26,10 +26,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Savyabhichara means the reason wanders: it occurs in cases where the probandum is absent, so it fails to establish the conclusion. Viruddha is contradicted by the conclusion; asiddha is unestablished; badhita is contradicted by a stronger pramana such as perception. Option B states the defect of savyabhichara.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the hetvabhasa types were checked against standard Nyaya classifications.',
+      'Original question written for CS Prep; the hetvabhasa types were checked against standard Nyaya classifications.',
     tags: ['indian-logic', 'hetvabhasa', 'fallacies'],
     learningObjective: 'Identify the defect defining savyabhichara.',
     batch: 'P1-U06-B3',
@@ -59,10 +59,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Arthapatti is postulation to explain an observed fact: Devadatta is fat yet does not eat at night, so he must eat during the day. Option A is anumana, Option B is upamana, and Option D is shabda. The distinguishing feature of arthapatti is the need to postulate an unobserved fact to make sense of what is observed.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the example was checked against standard Indian-logic illustrations.',
+      'Original question written for CS Prep; the example was checked against standard Indian-logic illustrations.',
     tags: ['indian-logic', 'pramanas', 'arthapatti'],
     learningObjective: 'Identify an example of arthapatti (postulation).',
     batch: 'P1-U06-B3',
@@ -92,10 +92,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Soundness requires both validity (correct form) and actually true premises. A true conclusion can occur in an invalid argument; true premises alone do not guarantee a true conclusion unless the form is valid; probability characterises inductive strength, not deductive soundness.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the definition of soundness was checked against standard logic.',
+      'Original question written for CS Prep; the definition of soundness was checked against standard logic.',
     tags: ['argument-structure', 'validity', 'soundness'],
     learningObjective: 'Define a sound argument in terms of validity and true premises.',
     batch: 'P1-U06-B3',
@@ -125,10 +125,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Disjunctive syllogism: from P or Q and not-P, infer Q (assuming inclusive or exclusive as appropriate). Option B is valid. Option A assumes exclusivity without stating it; Option C infers not-P from not-Q, which is invalid; Option D affirms P and concludes Q, which is invalid.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the form was checked against standard propositional-logic rules.',
+      'Original question written for CS Prep; the form was checked against standard propositional-logic rules.',
     tags: ['deductive-reasoning', 'disjunctive-syllogism', 'validity'],
     learningObjective: 'Recognise a valid disjunctive syllogism.',
     batch: 'P1-U06-B3',
@@ -158,10 +158,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Square, triangle and circle are two-dimensional (plane) figures; a cube is a three-dimensional solid. The odd one out is by dimensionality, not by number of sides.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original classification item written for NETPrep; the category boundary was checked for a single defensible odd one out.',
+      'Original classification item written for CS Prep; the category boundary was checked for a single defensible odd one out.',
     tags: ['classification', 'odd-one-out', 'geometry'],
     learningObjective: 'Classify figures by dimensionality and identify the outlier.',
     batch: 'P1-U06-B3',
@@ -191,10 +191,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       "I-type propositions (Some S are P) convert simply: Some P are S. Thus 'Some A are B' converts to 'Some B are A'. Option B is the converse of an A-type proposition, which is not valid; Option C is O-type; Option D is E-type; neither follows from conversion.",
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the conversion rule was checked against standard syllogistic logic.',
+      'Original question written for CS Prep; the conversion rule was checked against standard syllogistic logic.',
     tags: ['syllogism', 'conversion', 'venn-diagram'],
     learningObjective: 'Apply simple conversion to an I-type proposition.',
     batch: 'P1-U06-B3',
@@ -226,10 +226,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Example 1 attacks the person (ad hominem), Example 2 presents only two options (false dilemma), Example 3 asserts an unchecked chain (slippery slope), and Example 4 misrepresents the position (straw man). Option A matches all. The other options scramble the labels.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original matching item written for NETPrep; each example was checked against standard fallacy definitions.',
+      'Original matching item written for CS Prep; each example was checked against standard fallacy definitions.',
     tags: ['fallacies', 'informal-fallacy', 'match'],
     learningObjective: 'Match informal-fallacy examples to their names.',
     batch: 'P1-U06-B3',
@@ -260,10 +260,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'A Nyaya example should be a well-known, undisputed instance so it can serve as shared evidence. The reason correctly describes how the example shows the hetu accompanying the sadhya (and its absence where the sadhya is absent). Thus both statements are true and R explains A. Option B wrongly severs the link; Options C and D misstate the truth values.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original assertion-reason item written for NETPrep; the role of udaharana was checked against standard Nyaya descriptions.',
+      'Original assertion-reason item written for CS Prep; the role of udaharana was checked against standard Nyaya descriptions.',
     tags: ['indian-logic', 'nyaya', 'panchavayava', 'udaharana'],
     learningObjective: 'Explain the requirement and role of the udaharana in Nyaya.',
     batch: 'P1-U06-B3',
@@ -295,10 +295,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The study shows association, not causation. Without controlling for prior performance, reverse causation (better students sleep more) or confounding is possible. Option A overstates, Option B is a policy leap, and Option C introduces an unsupported claim. The key limitation is the causal inference.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original case written for NETPrep; the limitation was checked against the study design described in the passage.',
+      'Original case written for CS Prep; the limitation was checked against the study design described in the passage.',
     tags: ['critical-thinking', 'correlation-causation', 'study-limitation'],
     learningObjective: 'Identify a causal-inference limitation in a study.',
     batch: 'P1-U06-B3',
@@ -328,10 +328,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Students who like only tea = total tea lovers minus those who also like coffee = 50 - 15 = 35. Option 25 subtracts coffee lovers from tea lovers; Option 30 subtracts both from the total; Option 50 ignores the overlap. The overlap must be removed once.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original set-cardinality question written for NETPrep; the result was independently computed.',
+      'Original set-cardinality question written for CS Prep; the result was independently computed.',
     verification: {
       kind: 'math',
       expression: '50 - 15',

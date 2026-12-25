@@ -30,7 +30,7 @@ database and the shipped engine.
    `gate-cs-original`; every row carries an official `gateSection` tag and
    no row claims a UGC syllabus unit.
 2. **Provenance discipline** — zero rows reference previous-year material;
-   all rows are `sourceType: practice` from the NETPrep GATE-CS original
+   all rows are `sourceType: practice` from the CS Prep GATE-CS original
    practice bank with per-question provenance statements.
 3. **Evidence** — all 63 verification objects re-run: math/sql/dfa/graph/
    boolean in-process (pass), code recorded as CLI-only by design; every

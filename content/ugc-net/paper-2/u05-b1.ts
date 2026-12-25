@@ -27,10 +27,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Pass 1 scans the source, assigns locations to each statement and records every label together with its assigned address in the symbol table, which is exactly why it is built in pass 1. Pass 2 then generates object code and uses that table to resolve operand references, including forward references that pass 1 could not yet evaluate. Option A wrongly denies the symbol table, option C reverses the roles, and option D confuses the assembler with the linker, which resolves symbols between separately assembled modules, not within one assembly.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the pass responsibilities were checked against standard system-software terminology and options reviewed for a single defensible key.',
+      'Original question written for CS Prep; the pass responsibilities were checked against standard system-software terminology and options reviewed for a single defensible key.',
     tags: ['operating-systems', 'assemblers', 'two-pass'],
     learningObjective:
       'State which pass of a two-pass assembler builds the symbol table and why.',
@@ -62,10 +62,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Pass 1 first processes the source statements and assigns each one a location (step 3); while doing so it records labels in the symbol table and collects literals (step 2). Pass 2 then generates object code (step 1), and during that generation it resolves forward references by looking labels up in the symbol table (step 4). Option A puts forward-reference resolution before code generation, which cannot happen because code generation is the activity that needs the resolution. Options B and C begin with a table being built before any address is assigned, which is impossible since table entries store addresses.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the ordering follows the standard two-pass assembly model and each option was checked for exactly one consistent ordering.',
+      'Original question written for CS Prep; the ordering follows the standard two-pass assembly model and each option was checked for exactly one consistent ordering.',
     tags: ['operating-systems', 'assemblers', 'two-pass', 'sequence'],
     learningObjective:
       'Order the activities of a two-pass assembler across its two passes.',
@@ -97,10 +97,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The assertion is true: a relocating loader adds a relocation constant to address-sensitive fields so the program runs at its actual load address. The reason is false because an assembler can know the eventual address when absolute loading is used; the need for relocation arises from the loading policy that places programs at addresses chosen only at load time, not from any inherent ignorance of the assembler. Option A wrongly accepts R as the explanation, option B accepts an incorrect reason, and option D denies the loader behaviour that actually occurs.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; loader behaviour was checked against standard system-software usage and the assertion-reason pair was worded to isolate the load-time policy as the cause.',
+      'Original question written for CS Prep; loader behaviour was checked against standard system-software usage and the assertion-reason pair was worded to isolate the load-time policy as the cause.',
     tags: ['operating-systems', 'loaders', 'relocation'],
     learningObjective: 'Explain why and when a relocating loader adjusts addresses.',
     batch: 'P2-U05-B1',
@@ -131,10 +131,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Both statements are true and the reason genuinely explains the assertion: dynamic linking resolves symbols at load or run time, so library code lives in shared images that the operating system maps once into physical memory and reuses across processes, whereas static linking copies the library code into every executable. Option B breaks the explanatory link even though both statements hold. Options C and D deny one of the two true statements, contradicting the well-established sharing behaviour of dynamically linked libraries.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the sharing model of dynamically linked libraries was checked against standard operating-system texts and the distractors reviewed for a single defensible key.',
+      'Original question written for CS Prep; the sharing model of dynamically linked libraries was checked against standard operating-system texts and the distractors reviewed for a single defensible key.',
     tags: ['operating-systems', 'linkers', 'dynamic-linking'],
     learningObjective:
       'Evaluate how dynamic linking enables shared library code and saves memory.',
@@ -166,10 +166,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The PCB holds, among other things, the process state, saved CPU registers (with the program counter and stack pointer), scheduling information, memory limits and open-file details. Saving the registers lets the dispatcher restore the exact execution point at the next dispatch. The program code itself is not part of the PCB (option A), the launching shell is an unrelated process (option B), and an assembler is a build-time tool that no running process consults (option C).',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; PCB contents follow standard operating-system terminology and the distractors were chosen from common beginner misconceptions.',
+      'Original question written for CS Prep; PCB contents follow standard operating-system terminology and the distractors were chosen from common beginner misconceptions.',
     tags: ['operating-systems', 'processes', 'pcb'],
     learningObjective: 'Identify the execution state saved in a process control block.',
     batch: 'P2-U05-B1',
@@ -200,10 +200,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Under FCFS the processes run in arrival order. Waiting times are $0$ for $P_1$, $6$ for $P_2$ (it waits while $P_1$ runs), $6+8=14$ for $P_3$ and $6+8+7=21$ for $P_4$, giving an average of $(0+6+14+21)/4 = 41/4 = 10.25$ ms. Option B is merely the first burst, option C is the sum of the middle two waiting times, and option D is the total burst time rather than an average, so none of them is the average waiting time.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the waiting-time computation was re-derived by hand and independently verified by the harness expression (0 + 6 + 14 + 21) / 4.',
+      'Original question written for CS Prep; the waiting-time computation was re-derived by hand and independently verified by the harness expression (0 + 6 + 14 + 21) / 4.',
     tags: ['operating-systems', 'scheduling', 'fcfs', 'calculation'],
     learningObjective:
       'Compute average waiting time for a small FCFS schedule.',
@@ -241,10 +241,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'SJF runs the shortest burst first: order $3, 6, 7, 8$. The waiting times are $0$, $3$, $3+6=9$ and $3+6+7=16$, so the average is $(0+3+9+16)/4 = 28/4 = 7$ ms. Option A is the FCFS average for the same workload, option B is only the shortest burst, and option D does not correspond to any of the two schedules’ averages. SJF minimises average waiting time, which is exactly why its value is lower than the FCFS value of 10.25 ms.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the waiting-time computation was re-derived by hand and independently verified by the harness expression (0 + 3 + 9 + 16) / 4.',
+      'Original question written for CS Prep; the waiting-time computation was re-derived by hand and independently verified by the harness expression (0 + 3 + 9 + 16) / 4.',
     tags: ['operating-systems', 'scheduling', 'sjf', 'calculation'],
     learningObjective:
       'Compute average waiting time for a small non-preemptive SJF schedule.',
@@ -282,10 +282,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The timeline runs: $0$–$2$ $P_1$ (2 ms left), $2$–$4$ $P_2$ (1 ms left), $4$–$6$ $P_3$ (3 ms left), $6$–$8$ $P_1$ finishes its remaining 2 ms, so $P_1$ completes at 8 ms. Afterwards $P_2$ finishes at 9 ms and $P_3$ at 12 ms. Option A is when $P_1$ would finish if it kept the CPU back-to-back, option C is the completion of $P_2$ plus one, and option D is the completion time of $P_3$, not $P_1$.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the round-robin timeline was traced by hand and the completion instant was independently verified by the harness expression 2 + 2 + 2 + 2.',
+      'Original question written for CS Prep; the round-robin timeline was traced by hand and the completion instant was independently verified by the harness expression 2 + 2 + 2 + 2.',
     tags: ['operating-systems', 'scheduling', 'round-robin', 'calculation'],
     learningObjective:
       'Trace a small round-robin schedule and report a completion time.',
@@ -323,10 +323,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Both statements are true and R explains A: SJF is greedy on burst length, so continuous short arrivals indefinitely pre-empt the long process, which is the classic starvation scenario that aging counters by raising the priority of long-waiting processes. Option B severs a genuine explanatory link. Option C denies the selection rule that directly causes the starvation, and option D denies the starvation that SJF is well known to permit.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the starvation behaviour of SJF and the role of aging were checked against standard scheduling theory and the options reviewed for a single defensible key.',
+      'Original question written for CS Prep; the starvation behaviour of SJF and the role of aging were checked against standard scheduling theory and the options reviewed for a single defensible key.',
     tags: ['operating-systems', 'scheduling', 'starvation', 'aging'],
     learningObjective:
       'Analyse how SJF can starve long processes and how aging mitigates it.',

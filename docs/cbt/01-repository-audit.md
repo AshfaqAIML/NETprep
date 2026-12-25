@@ -1,4 +1,4 @@
-# 01 — Repository Audit: NETPrep Unified CBT Preflight
+# 01 — Repository Audit: CS Prep Unified CBT Preflight
 
 **Audit date:** 2026-12-12
 **Repository:** https://github.com/AshfaqAIML/NETprep.git (branch `main`, HEAD `5a17853`, last commit 2026-11-16)

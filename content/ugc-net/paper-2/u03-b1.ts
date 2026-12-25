@@ -27,10 +27,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Declarative programming focuses on the logic of the computation and the desired outcome, leaving the control flow to the language runtime, as in SQL or functional programs. Imperative and procedural paradigms centre on explicit state changes and step-by-step commands, while object-oriented programming organises behaviour around objects and messages. The stem asks for the paradigm that hides control flow, so declarative is the only fitting choice.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original paradigm-classification item written for NETPrep; the paradigm definitions were checked against standard programming-language theory.',
+      'Original paradigm-classification item written for CS Prep; the paradigm definitions were checked against standard programming-language theory.',
     tags: ['programming-paradigms', 'declarative', 'imperative'],
     learningObjective:
       'Distinguish declarative programming from imperative, procedural and object-oriented styles.',
@@ -64,10 +64,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'A compiler translates the whole high-level source into machine code ahead of execution, so A matches 1. An interpreter processes and executes statements sequentially, so B matches 2. An assembler converts symbolic assembly instructions into binary machine code, so C matches 3. A linker resolves external references and merges object files with libraries, so D matches 4. Option B swaps compiler and interpreter, Option C confuses interpreter with assembler, and Option D incorrectly assigns linking to the compiler.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original matching item written for NETPrep; each processor-role pair was checked against standard translator definitions.',
+      'Original matching item written for CS Prep; each processor-role pair was checked against standard translator definitions.',
     tags: ['language-translation', 'compiler', 'interpreter', 'match'],
     learningObjective:
       'Match language processors to their defining roles in the translation pipeline.',
@@ -94,7 +94,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Multiplication has higher precedence than addition, so the expression evaluates as $2 + (3 \\times 4) = 2 + 12 = 14$. The value 20 would result from evaluating strictly left to right, 11 from subtracting instead of adding, and 24 from multiplying all terms. Precedence, not left-to-right evaluation, governs the result.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original precedence question; the expression was independently evaluated by the bank validator.',
@@ -136,10 +136,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The post-increment operator returns the current value of the variable and then increments it. Thus `y` receives 5, and `x` becomes 6. Option A ignores the increment entirely, Option C treats the operator as pre-increment, and Option D reverses the assignment and increment effects. The distinction between value returned and side effect is the key tested concept.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original C-semantics item written for NETPrep; the post-increment rule was checked against the C standard evaluation order.',
+      'Original C-semantics item written for CS Prep; the post-increment rule was checked against the C standard evaluation order.',
     tags: ['c-semantics', 'increment', 'operators'],
     learningObjective:
       'Distinguish the value returned by post-increment from its side effect.',
@@ -167,7 +167,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The function multiplies n by fact(n-1) until the base case n=1 returns 1, so fact(5) = 5 x 4 x 3 x 2 x 1 = 120. The value 24 is 4!, 60 is 5 x 4 x 3, and 720 is 6!. The validator executes the exact snippet and confirms the printed value.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original recursive code question; the JavaScript snippet was executed by the bank validator and produced 120.',
@@ -209,10 +209,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Multiple inheritance is the feature that lets a class derive from two or more base classes. Single inheritance uses one base class, multilevel inheritance chains classes in a line, and hierarchical inheritance has one base class with several derived classes. Only multiple inheritance matches the stated property.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original inheritance-classification item written for NETPrep; the inheritance types were checked against standard OOP terminology.',
+      'Original inheritance-classification item written for CS Prep; the inheritance types were checked against standard OOP terminology.',
     tags: ['oop', 'inheritance', 'classes'],
     learningObjective:
       'Identify the inheritance form that supports more than one base class.',
@@ -244,10 +244,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'A virtual function makes the call depend on the dynamic type of the object, so the assertion is true. The reason states exactly that run-time selection by object type, which is the mechanism behind dynamic binding, so it explains the assertion. Option B wrongly separates the mechanism from the feature, Option C denies the run-time rule, and Option D denies the role of virtual functions.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original assertion-reason item written for NETPrep; both statements were checked against C++ virtual-function and dynamic-binding rules.',
+      'Original assertion-reason item written for CS Prep; both statements were checked against C++ virtual-function and dynamic-binding rules.',
     tags: ['oop', 'polymorphism', 'dynamic-binding', 'assertion-reason'],
     learningObjective:
       'Explain why virtual functions enable dynamic binding in C++.',
@@ -274,10 +274,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'DDA uses $\\Delta x = 6$ and $\\Delta y = 4$, so the number of steps is $\\max(|\\Delta x|, |\\Delta y|) = \\max(6,4) = 6$. The value 4 is $|\\Delta y|$ alone, 8 is the Manhattan distance $|\\Delta x|+|\\Delta y|$, and 5 is an off-by-one miscount. The validator evaluates the same maximum independently.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original DDA calculation written for NETPrep; the step count was independently computed by the bank validator.',
+      'Original DDA calculation written for CS Prep; the step count was independently computed by the bank validator.',
     verification: {
       kind: 'math',
       expression: 'Math.abs(8 - 2)',
@@ -316,10 +316,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       "Bresenham's algorithm chooses pixels using integer additions and a decision parameter, avoiding floating-point operations. DDA uses floating-point increments, the midpoint circle algorithm draws circles rather than lines, and Cohen-Sutherland performs line clipping rather than scan conversion. The question targets the integer-only line rasteriser.",
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original raster-algorithm item written for NETPrep; the algorithm roles were checked against standard computer-graphics references.',
+      'Original raster-algorithm item written for CS Prep; the algorithm roles were checked against standard computer-graphics references.',
     tags: ['graphics', 'bresenham', 'rasterization', 'line-drawing'],
     learningObjective:
       'Distinguish integer-based line rasterisation from floating-point and clipping methods.',
@@ -346,7 +346,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Substituting r = 8 gives p0 = 1 - 8 = -7. The value -8 would use p0 = -r, 0 would ignore the constant, and 1 would use p0 = r - r. The initial decision parameter sets the starting branch of the circle algorithm.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original midpoint-circle calculation; the expression was independently evaluated by the bank validator.',

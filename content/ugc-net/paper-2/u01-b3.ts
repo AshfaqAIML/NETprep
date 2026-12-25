@@ -29,7 +29,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'A group has one associative operation with identity and inverses. A ring adds a second operation with distributivity. A field strengthens a commutative ring by requiring inverses for nonzero elements. A lattice is an ordered set with meet and join, not an algebra with two arithmetic operations. Thus only B matches all four.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original algebraic-structures question; the matching was verified against standard definitions.',
@@ -63,7 +63,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Kruskal’s algorithm first sorts edges, then treats vertices as singleton components, then greedily adds safe edges, and terminates after $n-1$ edges. Sorting before processing is essential; initialising components can be viewed as part of setup but the canonical sequence begins with sorting. Options A, B and D either add edges before sorting or before components exist.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original graph-algorithm question; the step order was verified against the standard Kruskal procedure.',
@@ -110,7 +110,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The output is 1 exactly when the inputs differ, which is exclusive OR. Its sum-of-products is $\\bar A B + A \\bar B$. XNOR is the complement; OR is 1 in three rows; AND is 1 only in the last row.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original Boolean-algebra question; the canonical form was verified against every truth-table row.',
@@ -156,7 +156,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Each undirected edge contributes 1 to the degree of each of its two endpoints, so the degree sum is $2|E|=14$. 7 counts edges once; 21 and 28 are unrelated multiples.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original graph-theory question; the degree sum was independently evaluated by the bank validator.',
@@ -195,7 +195,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The residues modulo 3 among 1..6 are 0,1,2, giving three classes: {3,6}, {1,4}, {2,5}. 6 would treat each element as its own class; 2 and 1 undercount the residues.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original set-theory question; the number of classes was recomputed by enumerating residues.',
@@ -235,7 +235,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Enumerating the 8 assignments gives 4 satisfying ones: $(p,q,r)=(0,1,0),(0,1,1),(1,0,1),(1,1,1)$. 6 and 5 overcount by missing the interaction between the two clauses; 8 ignores the constraints entirely.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original propositional-logic question; the satisfying count was recomputed by exhaustive enumeration.',
@@ -275,7 +275,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Derangements satisfy $!n=(n-1)(!(n-1)+!(n-2))$ with $!0=1,!1=0$, giving $!2=1,!3=2,!4=9$. 24 is $4!$, counting all permutations; 6 and 12 are not derangement counts.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original combinatorics question; the derangement count was recomputed by recurrence.',
@@ -315,7 +315,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       '$V_4$ has four elements; the identity has order 1 and the other three each have order 2. Thus there are 3 non-identity elements of order 2. 4 incorrectly includes the identity.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original group-theory question; the count was recomputed by enumerating group elements.',
@@ -354,7 +354,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'By definition, the complement of 0 is 1 because $0\\lor 1=1$ and $0\\land 1=0$. The complement of 1 is 0. An arbitrary element $a$ is not the complement of 0 unless $a=1$.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original lattice-theory question; the result follows directly from the definition of complement.',
@@ -387,7 +387,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'In a complete graph every pair of vertices is adjacent, so each vertex needs a distinct color; hence $\\chi(K_n)=n$ and $\\chi(K_4)=4$. 2 and 3 are too few for a 4-clique; 5 is one more than necessary.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original graph-theory question; the chromatic number was independently evaluated by the bank validator.',

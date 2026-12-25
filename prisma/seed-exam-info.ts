@@ -116,9 +116,9 @@ UGC NET is conducted **twice a year** — typically in **June** and **December**
 1. **Official website:** [ugcnet.nta.ac.in](https://ugcnet.nta.ac.in)
 2. **NTA app** (available on iOS and Android)
 3. **Email/SMS alerts** — register on the NTA portal
-4. **NETPrep Hub** — we update the Resources section as new notices are published
+4. **CS Prep** — we update the Resources section as new notices are published
 
-> **Disclaimer:** NETPrep Hub is not affiliated with NTA. Dates shown here are indicative. Verify on the official NTA portal before planning.`,
+> **Disclaimer:** CS Prep is not affiliated with NTA. Dates shown here are indicative. Verify on the official NTA portal before planning.`,
       category: 'Dates',
       sortOrder: 3,
     },

@@ -29,7 +29,7 @@ tests/unit/cbt-simulator.test.ts:
 (pass) simulator profile derivation > pattern facts quote the frozen totals for both families [0.38ms]
 (pass) simulator profile derivation > time-and-marks facts disclose the 180-minute session and saving model [0.10ms]
 (pass) simulator branding > the welcome greets the candidate and carries the fixed disclaimer [0.06ms]
-(pass) simulator branding > the disclaimer disclaims official status under NETPrep branding [0.07ms]
+(pass) simulator branding > the disclaimer disclaims official status under CS Prep branding [0.07ms]
 
 tests/unit/qbank-verification.test.ts:
 (pass) validateQuestionStructure across response types > a single-response MCQ with distinct options passes [0.42ms]

@@ -1,7 +1,7 @@
 import type { GateSection } from './types'
 
 /**
- * Coverage plan for the NETPrep GATE-CS original practice bank (Prompt 11).
+ * Coverage plan for the CS Prep GATE-CS original practice bank (Prompt 11).
  *
  * The areas follow the official GATE 2027 CS & IT syllabus structure:
  * General Aptitude (verbal + numerical), Engineering Mathematics, and the ten

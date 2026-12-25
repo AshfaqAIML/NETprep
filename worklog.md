@@ -1,7 +1,7 @@
 # UGC NET Preparation Platform — Worklog
 
 ## Project Overview
-Building **NETPrep Hub** — a production-ready, modern full-stack UGC NET preparation platform on Next.js 16 + TypeScript + Tailwind + shadcn/ui + Prisma (SQLite).
+Building **CS Prep** — a production-ready, modern full-stack UGC NET preparation platform on Next.js 16 + TypeScript + Tailwind + shadcn/ui + Prisma (SQLite).
 
 The user can only see the `/` route, so the entire platform is built as a single-page application with client-side view switching (tabs/sections) backed by API routes for data.
 
@@ -1846,7 +1846,7 @@ npx eslint <changed files>             # clean
 
 ### What was requested (Prompt 15, from CBT NET & GATE.pdf, pp. 41–42)
 A complete candidate examination dashboard integrated with the existing
-NETPrep account system: fifteen dashboard modules (available / upcoming /
+CS Prep account system: fifteen dashboard modules (available / upcoming /
 previously attempted / saved examinations, history, latest scores, average
 performance, improvement and accuracy trends, strongest / weakest subjects,
 topic-wise and question-type performance, time management, recommended
@@ -2011,7 +2011,7 @@ bun run build                                     # compiled; routes present
 mode reproducing the authentic examination experience, with the hard
 constraint that it runs on the same actual engine, session model, answer
 persistence and evaluator as production mock exams (no disconnected
-frontend demonstration), under NETPrep's own branding without claiming
+frontend demonstration), under CS Prep's own branding without claiming
 to be an official NTA or GATE environment.
 
 ### Approach
@@ -2021,7 +2021,7 @@ to be an official NTA or GATE environment.
 - `src/lib/cbt/simulator.ts` — simulation catalogue + gate detail over the
   three frozen full-length profiles (UGC-NET-DEC-2026, GATE-CS-2027,
   GATE-DA-2027); facts (pattern, time & marks) derived from the profile
-  objects so cards cannot drift; fixed NETPrep disclaimer text; unknown
+  objects so cards cannot drift; fixed CS Prep disclaimer text; unknown
   and sectional practice codes rejected (full-length only).
 - `src/lib/cbt/system-check.ts` — browser probe (viewport, connectivity,
   cookies, storage, CSS support, server-clock skew via /api/health Date
@@ -2068,7 +2068,7 @@ bun run build                                   # compiled; /api/exams/simulator
 **Prompt 18 — Make the CBT system portable and embeddable.** A versioned
 REST namespace, authentication adapters, an embedding surface with a UI
 package and integration SDK, and portability assets — with the completion
-criteria of the same examination running in NETPrep and an isolated host
+criteria of the same examination running in CS Prep and an isolated host
 under independent authentication with identical scoring.
 
 ### Approach
@@ -2082,7 +2082,7 @@ under independent authentication with identical scoring.
   identity assertions (envelope cbt-identity-v1, issuer/secrets from
   CBT_IDENTITY_SECRETS, iat/exp, optional staff roles), verified with
   constant-time compare; tamper/expiry/unknown-issuer/foreign-envelope
-  rejection; NETPrep session fallback only when no bearer is present.
+  rejection; CS Prep session fallback only when no bearer is present.
   Browsers can never supply a raw user id; the demo minting endpoint is
   env-gated for the sample host only.
 - UI package: `/embed/cbt` compact responsive container speaking strictly
@@ -2576,7 +2576,7 @@ reload tested before and after the fix. Zero console errors.
 
 ## Task ID: 37 — Prompt 24: production release and integration
 
-**Deliverable.** Wire the unified CBT system into the live NETPrep
+**Deliverable.** Wire the unified CBT system into the live CS Prep
 website with canonical routes, prepare the production environment and
 ship the seven required guides, with final acceptance over the real
 production build.

@@ -68,13 +68,13 @@ export function ApkDownloadPrompt({
             {/* App identity */}
             <img
               src="/icons/icon-192.png"
-              alt="NETPrep Hub app icon"
+              alt="CS Prep app icon"
               width={72}
               height={72}
               className="mx-auto rounded-2xl shadow-md ring-1 ring-black/5"
             />
             <DialogTitle className="mt-3 text-2xl font-semibold tracking-tight">
-              NETPrep Hub
+              CS Prep
             </DialogTitle>
             <DialogDescription
               id="apk-prompt-desc"

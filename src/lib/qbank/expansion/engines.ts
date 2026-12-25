@@ -135,7 +135,7 @@ function basePayload(topic: TemplateTopic, difficulty: CandidateDifficulty): Omi
     learningObjective: '',
     cognitiveSkill: 'apply',
     sourceType: 'practice',
-    source: 'NETPrep original practice',
+    source: 'CS Prep original practice',
     sourceReference: null,
     questionCode: null,
   }

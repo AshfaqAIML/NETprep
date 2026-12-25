@@ -28,10 +28,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The grammar imposes no precedence or associativity, so a string containing two different operators can be structured in more than one way. For $id + id * id$ the root may be the + (tree for $(id + id) * id$) or the * (tree for $id + (id * id)$), giving exactly two parse trees. A string with a single operator, such as $id + id$, has only one tree, and the lone $id$ has exactly one tree (the production $E \\to id$). Option C has five distinct trees, since both operators occur more than once, so it does not have exactly two. The harness program counts the parse trees of each option by trying every operator as the root and prints the counts 1 1 2 5.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the number of distinct parse trees for every option was counted by hand and re-computed by a brute-force program executed by the bank validator.',
+      'Original question written for CS Prep; the number of distinct parse trees for every option was counted by hand and re-computed by a brute-force program executed by the bank validator.',
     verification: {
       kind: 'code',
       language: 'javascript',
@@ -71,10 +71,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Context-free languages are closed under union (introduce a new start symbol with $S \\to S_1 \\mid S_2$), concatenation ($S \\to S_1S_2$) and Kleene star ($S \\to SS_1 \\mid \\varepsilon$), all constructions on grammars. They are not closed under intersection: $\\{a^nb^nc^m\\}$ and $\\{a^nb^mc^m\\}$ are both context-free but their intersection is $\\{a^nb^nc^n\\}$, which is not. Complementation also fails, because closure under complement together with closure under union would force closure under intersection by the De Morgan laws. Options A, C and D each include one of the failing operations, which is the common confusion with the regular languages.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the closure claims were checked against the standard grammar constructions and the classic intersection counterexample for CFLs.',
+      'Original question written for CS Prep; the closure claims were checked against the standard grammar constructions and the classic intersection counterexample for CFLs.',
     tags: ['cfl', 'closure-properties', 'cfg'],
     learningObjective:
       'Recall which operations preserve context-freeness and which fail, in contrast with regular languages.',
@@ -106,10 +106,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Both acceptance modes characterise exactly the context-free languages. Given a final-state PDA, the conversion described in R simulates it while protecting the bottom with a special marker so that the stack cannot empty prematurely; from every final state, epsilon-moves then clear the stack, so the machine empties its stack exactly when the original accepts. Conversely, an empty-stack PDA is converted by entering a new final state when the marker is exposed. Hence R is precisely the construction that makes A true, not merely a true side remark. Option C would deny the construction, and D would deny the equivalence itself, which is a standard theorem.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the equivalence of the two acceptance modes and the marker-based construction were checked against the standard pushdown automaton conversion theorems.',
+      'Original question written for CS Prep; the equivalence of the two acceptance modes and the marker-based construction were checked against the standard pushdown automaton conversion theorems.',
     tags: ['pda', 'acceptance-modes', 'cfl'],
     learningObjective:
       'Relate the two pushdown automaton acceptance modes and the constructions that convert between them.',
@@ -141,10 +141,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'In a leftmost derivation the leftmost nonterminal is rewritten at each step. Starting from $S$, apply $S \\to aSb$ to obtain $aSb$; the only nonterminal is the inner $S$, so applying $S \\to aSb$ again gives $aaSbb$; finally $S \\to \\varepsilon$ yields $aabb$. Option A runs the forms backwards: a derivation can never shrink the sentential form by returning from $aaSbb$ to $aSb$. Option B skips a step, since reaching $aabb$ from $aSb$ in one move would need $S \\to ab$, which is not a production. Option D ends at $aaabbb$, which would require the inner $S$ to derive $ab$, again impossible; only the empty string or another $aSb$ can replace $S$.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; every listed derivation sequence was checked step by step against the two productions of the grammar.',
+      'Original question written for CS Prep; every listed derivation sequence was checked step by step against the two productions of the grammar.',
     tags: ['cfg', 'derivations', 'parse-trees'],
     learningObjective:
       'Construct a leftmost derivation and reject invalid sequences of sentential forms.',
@@ -176,10 +176,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The four length-three rules ($S \\to aBa$, $S \\to bBb$, $B \\to aBa$, $B \\to bBb$) each become a pair of binary productions, for example $S \\to T_aN_1$ and $N_1 \\to BT_a$, giving $4 \\times 2 = 8$ productions. The four length-two rules ($S \\to aa$, $S \\to bb$, $B \\to aa$, $B \\to bb$) each contribute one production with terminal variables, giving 4 more. Finally the two terminal rules $T_a \\to a$ and $T_b \\to b$ bring the total to $8 + 4 + 2 = 14$. The answer 12 forgets the two terminal rules; 13 miscounts one binarisation pair; 15 adds a fresh start symbol, which is unnecessary because $S$ never appears on a right-hand side of this grammar. The harness recomputes the total independently.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the converted grammar was written out production by production and the count was re-evaluated by the bank validator.',
+      'Original question written for CS Prep; the converted grammar was written out production by production and the count was re-evaluated by the bank validator.',
     verification: {
       kind: 'math',
       expression: '4 * 2 + 4 + 2',
@@ -217,10 +217,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'A universal Turing machine can simulate $M$ on $w$ and halts exactly when $M$ halts, so $L_{halt}$ is recursively enumerable: a recogniser enumerates all halting pairs. The diagonal argument shows no decider exists: if $L_{halt}$ were recursive, one could decide whether a machine halts on its own description and derive a contradiction with a machine that halts exactly when it should not. Hence it is r.e. but not recursive. Option A is impossible for any language, since every recursive language is r.e. by definition; option C is precisely the decidability that the diagonal argument rules out; option D contradicts the recogniser built from the universal machine.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the classification was checked against the standard universal-machine argument and the diagonal proof of undecidability.',
+      'Original question written for CS Prep; the classification was checked against the standard universal-machine argument and the diagonal proof of undecidability.',
     tags: ['turing-machines', 'halting-problem', 'decidability'],
     learningObjective:
       'Classify the halting problem language as recursively enumerable but not recursive.',
@@ -252,10 +252,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'R is the standard dovetailing theorem: run the two recognisers in parallel on the input; exactly one of them halts, and the one that halts tells you whether to accept or reject, which yields a decider. Since $L_{halt}$ is r.e. but not recursive, its complement cannot be r.e.; otherwise R would make $L_{halt}$ recursive, a contradiction. R is therefore not a side fact but exactly the theorem that forces A, so option A is correct. Option B wrongly separates the two; C denies the dovetailing theorem; D denies the well-known fact that the halting complement is not even r.e.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the dovetailing theorem and the status of the halting complement were checked against standard computability results.',
+      'Original question written for CS Prep; the dovetailing theorem and the status of the halting complement were checked against standard computability results.',
     tags: ['decidability', 'recursively-enumerable', 'halting-problem'],
     learningObjective:
       'Apply the theorem that a co-r.e. and r.e. language is recursive to classify the halting complement.',
@@ -287,10 +287,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The Rice theorem applies to non-trivial properties of the recognised language, and emptiness is such a property: some Turing machines accept nothing and others accept something, and the property depends only on the language. Options A and D are syntactic questions, decidable by inspecting the description of the machine without any computation. Option C is decidable because it is bounded: just simulate the machine for 100 moves and observe whether it halts. This is the key subtlety of applying the Rice theorem — the question must concern the language, not the machine text, and it must be unbounded.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; each option was classified as syntactic, bounded or semantic and the applicability of the Rice theorem was checked for each.',
+      'Original question written for CS Prep; each option was classified as syntactic, bounded or semantic and the applicability of the Rice theorem was checked for each.',
     tags: ['rice-theorem', 'undecidability', 'turing-machines'],
     learningObjective:
       'Decide which machine questions fall under the Rice theorem and which are decidable for syntactic or bounded reasons.',
@@ -322,10 +322,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'A reduction $A \\le_m B$ converts instances of $A$ into instances of $B$ computably and preserving membership. If $B$ had a decider, composing it with the reduction would decide $A$; contrapositive: if $A$ is undecidable, no decider for $B$ can exist, so $B$ is undecidable. This is how undecidability is propagated from the halting problem to other questions. Option A is the classic wrong direction: reducing an easy problem to a hard one tells you nothing about the easy one. Option C contradicts the correct direction of the same argument. Reductions are far from symmetric, so D is unjustified.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the direction of the contrapositive argument for many-one reductions was checked against the standard definition of a computable many-one reduction.',
+      'Original question written for CS Prep; the direction of the contrapositive argument for many-one reductions was checked against the standard definition of a computable many-one reduction.',
     tags: ['reductions', 'undecidability', 'computability'],
     learningObjective:
       'Determine which direction of undecidability transfer a many-one reduction justifies.',
@@ -357,10 +357,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'This pairing is the Chomsky hierarchy: finite automata accept exactly the regular languages (A-III); (nondeterministic) pushdown automata accept exactly the context-free languages (B-IV); linear bounded automata, which are Turing machines restricted to linear tape, accept exactly the context-sensitive languages (C-II); and unrestricted Turing machines accept exactly the recursively enumerable languages (D-I). Option B swaps the context-sensitive and recursively enumerable levels for C and D; option C attaches the context-sensitive class to finite automata; option A swaps the regular and context-free machines. Each level strictly contains the previous one in language power.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the machine-to-language-class pairings were checked against the standard Chomsky hierarchy characterisations.',
+      'Original question written for CS Prep; the machine-to-language-class pairings were checked against the standard Chomsky hierarchy characterisations.',
     tags: ['chomsky-hierarchy', 'language-classes', 'machine-models'],
     learningObjective:
       'Associate each machine model of the Chomsky hierarchy with its language class.',

@@ -32,10 +32,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Each P operation decrements the semaphore and each V operation increments it, so starting from 2 the sequence P, P, V gives 2 − 1 − 1 + 1 = 1. Option B forgets the final V, option C restores the initial value as if the two P operations had never run, and option D treats V as doubling the value instead of adding one. The blocking behaviour of P only matters if the value would drop below zero, which never happens here.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the semaphore arithmetic was re-derived by hand and independently verified by the harness expression 2 - 1 - 1 + 1.',
+      'Original question written for CS Prep; the semaphore arithmetic was re-derived by hand and independently verified by the harness expression 2 - 1 - 1 + 1.',
     tags: ['operating-systems', 'synchronisation', 'semaphores', 'calculation'],
     learningObjective:
       'Track the value of a counting semaphore across a sequence of P and V operations.',
@@ -73,10 +73,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The four necessary conditions for deadlock are mutual exclusion, hold-and-wait, no preemption (of resources), and circular wait. Preemptive CPU scheduling is not on the list; in fact the CPU is a preemptible resource, and its preemption is what allows processes to share it without deadlocking on the processor itself. Options A, B and D each name a genuine Coffman condition, so they cannot be the answer to a "not required" question.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the four necessary conditions for deadlock follow standard operating-system theory and the distractor was chosen to test confusion between scheduling and resource allocation.',
+      'Original question written for CS Prep; the four necessary conditions for deadlock follow standard operating-system theory and the distractor was chosen to test confusion between scheduling and resource allocation.',
     tags: ['operating-systems', 'deadlock', 'coffman-conditions'],
     learningObjective: 'Recognise the four necessary conditions for deadlock.',
     batch: 'P2-U05-B2',
@@ -114,10 +114,10 @@ Total resources in the system: (R1 = 6, R2 = 5). Currently allocated: (4, 4).`,
     correctAnswer: 'A',
     explanation:
       'Available = (6,5) − (4,4) = (2,1). Needs are P1 (2,1), P2 (2,2), P3 (1,2). P1 and P3 can finish with the available (2,1); P3 cannot, since its need (1,2) exceeds available in R2. Choose P1 first: it releases (1,1), available becomes (3,2); then P3 fits ((1,2) ≤ (3,2)) and releases (1,2), available becomes (4,4); then P2 fits. A safe sequence is therefore P1 → P3 → P2. Among the offered orders only option A names a workable sequence in its own arithmetic: with available (2,1), P3 cannot run first, so options B and D are wrong, and P2 also cannot run first, so option C fails too. The state is safe, which rules out option D entirely.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the Banker\'s state was worked through by hand, checking every offered order against the available-resource arithmetic.',
+      'Original question written for CS Prep; the Banker\'s state was worked through by hand, checking every offered order against the available-resource arithmetic.',
     tags: ['operating-systems', 'deadlock', 'bankers-algorithm', 'safe-state'],
     learningObjective:
       'Determine whether a Banker\'s-algorithm state is safe and exhibit a safe sequence.',
@@ -149,10 +149,10 @@ Total resources in the system: (R1 = 6, R2 = 5). Currently allocated: (4, 4).`,
     correctAnswer: 'C',
     explanation:
       'A monitor bundles shared data with procedures whose entry automatically acquires the monitor lock, so mutual exclusion is provided by the language construct instead of disciplined manual P/V calls — exactly what the scenario asks for. Option A defeats the purpose because a large semaphore value lets many threads enter together. Option B enforces exclusion but through wasteful spinning and still manual discipline. Option D is simply unsafe: schedulers interleave threads freely and do not serialise access to arbitrary data.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the monitor versus semaphore distinction was checked against standard synchronisation theory and distractors were drawn from common misconceptions.',
+      'Original question written for CS Prep; the monitor versus semaphore distinction was checked against standard synchronisation theory and distractors were drawn from common misconceptions.',
     tags: ['operating-systems', 'synchronisation', 'monitors'],
     learningObjective:
       'Choose the synchronisation primitive whose guarantee is provided by the language runtime.',
@@ -184,10 +184,10 @@ Total resources in the system: (R1 = 6, R2 = 5). Currently allocated: (4, 4).`,
     correctAnswer: 'B',
     explanation:
       'Internal fragmentation is wasted space inside an allocated unit — here the unused 0.2 KB within the fixed 4 KB frame. External fragmentation is free memory that exists but is broken into non-contiguous pieces too small for incoming requests — here the scattered free blocks. Option A reverses the definitions, while options C and D blur a distinction that depends on whether the waste lies inside allocated units or across free ones.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the fragmentation definitions follow standard memory-management terminology and the two scenarios were worded so that exactly one pairing is defensible.',
+      'Original question written for CS Prep; the fragmentation definitions follow standard memory-management terminology and the two scenarios were worded so that exactly one pairing is defensible.',
     tags: ['operating-systems', 'memory-management', 'fragmentation'],
     learningObjective: 'Distinguish internal from external fragmentation in scenarios.',
     batch: 'P2-U05-B2',
@@ -218,10 +218,10 @@ Total resources in the system: (R1 = 6, R2 = 5). Currently allocated: (4, 4).`,
     correctAnswer: 'B',
     explanation:
       'The page number occupies the upper $32 - 12 = 20$ bits of the virtual address, so the number of pages — and therefore of page-table entries — is $2^{20} = 1{,}048{,}576$. Option A is the page size in bytes, not the entry count, option C doubles the count by misusing 21 bits, and option D corresponds to an implausible 15-bit page number. The arithmetic was independently re-computed by the verification harness.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the entry count was re-derived by hand and independently verified by the harness expression 2^20.',
+      'Original question written for CS Prep; the entry count was re-derived by hand and independently verified by the harness expression 2^20.',
     tags: ['operating-systems', 'paging', 'page-table', 'calculation'],
     learningObjective: 'Compute the number of page-table entries for a given address space.',
     batch: 'P2-U05-B2',
@@ -259,10 +259,10 @@ Total resources in the system: (R1 = 6, R2 = 5). Currently allocated: (4, 4).`,
     correctAnswer: 'C',
     explanation:
       'A hit costs $20 + 100 = 120$ ns; a miss costs $20 + 100 + 100 = 220$ ns because the page-table access and the data access are separate memory reads. The effective time is $0.8 \\times 120 + 0.2 \\times 220 = 96 + 44 = 140$ ns. Option A is the hit cost alone, option B is only the weighted hit term, and option D is the miss cost alone. The computation was independently re-computed by the verification harness.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the effective-access-time computation was re-derived by hand and independently verified by the harness expression 0.8 * (20 + 100) + 0.2 * (20 + 100 + 100).',
+      'Original question written for CS Prep; the effective-access-time computation was re-derived by hand and independently verified by the harness expression 0.8 * (20 + 100) + 0.2 * (20 + 100 + 100).',
     tags: ['operating-systems', 'paging', 'tlb', 'calculation'],
     learningObjective:
       'Compute effective access time given TLB hit ratio and lookup costs.',
@@ -300,10 +300,10 @@ Total resources in the system: (R1 = 6, R2 = 5). Currently allocated: (4, 4).`,
     correctAnswer: 'A',
     explanation:
       'Both statements are true and R explains A: by always taking the tightest-fitting block, best fit slices small remainders off blocks, and those remainders accumulate as unusable fragments — the classic weakness of best fit. Option B wrongly cuts the causal link. Option C denies the smallest-remainder rule that defines best fit, and option D denies the fragmentation outcome that the strategy demonstrably produces.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the placement-strategy behaviour was checked against standard memory-management theory and the assertion-reason pair isolates the smallest-remainder mechanism.',
+      'Original question written for CS Prep; the placement-strategy behaviour was checked against standard memory-management theory and the assertion-reason pair isolates the smallest-remainder mechanism.',
     tags: ['operating-systems', 'memory-management', 'best-fit', 'fragmentation'],
     learningObjective:
       'Analyse why best-fit allocation produces small unusable remainders.',

@@ -29,7 +29,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'A left rotation by 2 turns [10,20,30,40,50] into [30,40,50,10,20], so index 1 holds 40. Equivalently, the new index i corresponds to the old index (i+k) mod n = (1+2) mod 5 = 3, and a[3]=40. Option 20 is the old index-1 value before rotation, 30 is the rotated first element, and 50 is the last original element.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original array-rotation question; the exact JavaScript snippet was executed by the bank validator and produced 40.',
@@ -69,7 +69,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Push 5, 1, 2; on + pop 2 and 1 to push 3; push 4; on * pop 4 and 3 to push 12; on + pop 12 and 5 to push 17; push 3; on - pop 3 and 17 to push 14. Thus the result is 14. Option 17 stops before the final subtraction, 23 adds 5 and 12 and 3 instead of subtracting, and 11 subtracts in the wrong order.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original postfix-evaluation question; the arithmetic was independently evaluated by the bank validator.',
@@ -108,7 +108,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'When both front and rear point to actual elements, the count is rear - front + 1 = 3 - 1 + 1 = 3. Option 2 forgets the +1, 4 counts the free slot between rear and front, and 5 assumes the queue is full.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original circular-queue question; the occupancy formula was independently evaluated by the bank validator.',
@@ -149,7 +149,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Traversing the list visits 4, 7, 1, 9; the values strictly greater than 5 are 7 and 9, so the count is 2. Option 1 counts only 9, 3 includes 4 or 1 by mistake, and 4 counts every node.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original linked-list traversal question; the exact JavaScript snippet was executed by the bank validator and produced 2.',
@@ -189,7 +189,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'A perfect binary tree of height h edges has $2^{h+1}-1$ nodes. Solving $2^{h+1}-1=15$ gives $2^{h+1}=16$, so h+1=4 and h=3. Option 2 is one level short, 4 confuses height with the number of levels, and 15 mistakes the node count for the height.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original binary-tree question; the height was independently evaluated by the bank validator.',
@@ -228,7 +228,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'For a 1-indexed heap, the parent of index i is $\\lfloor i/2 \\rfloor$. With i=7 this is $\\lfloor 7/2 \\rfloor = 3$. Option 2 uses $\\lfloor (i-1)/2 \\rfloor$ (the 0-indexed formula), 4 uses $\\lceil i/2 \\rceil$, and 6 uses i-1.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original heap-indexing question; the parent index was independently evaluated by the bank validator.',
@@ -267,7 +267,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The assertion is true: after inserting 10, 20, 30 the root 10 has balance factor -2, so a rotation is required. The reason is false because a right-heavy node with a right-heavy right child needs a left rotation, not a right rotation, at the root. Option A accepts the incorrect rotation direction, while B and D misstate the truth of the assertion.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original AVL-rotation question; the required rotation direction was checked against the AVL balance-factor rules.',
@@ -301,7 +301,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'BFS from A visits A first, then its neighbours B and C. From B it discovers D and E (C is already visited), and C has no new neighbour. The queue order is therefore A, B, C, D, E. Option A lists E before D, violating the order in which B discovers them; option B abandons the FIFO queue by visiting D before C; option C starts with the wrong neighbour order.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original BFS-order question; the traversal order was traced from the given adjacency list.',

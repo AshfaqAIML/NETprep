@@ -1,6 +1,6 @@
 # @netprep/cbt-sdk
 
-Integration SDK for the NETPrep Unified CBT System's portable namespace
+Integration SDK for the CS Prep Unified CBT System's portable namespace
 (`/api/cbt/v1`). Framework-free ES modules:
 
 | Entry | Purpose |
@@ -73,8 +73,8 @@ The v1 namespace accepts two identities, resolved in this order:
    // Hand `assertion` to the browser; it never sees the secret.
    ```
 
-2. **The NETPrep session cookie** (mode A): no assertion needed when the
-   SDK runs inside the NETPrep origin.
+2. **The CS Prep session cookie** (mode A): no assertion needed when the
+   SDK runs inside the CS Prep origin.
 
 Never accept a raw user id from a browser and never ship a signing secret
 to frontend code. Assertions expire; mint a fresh one per session handoff.
@@ -111,4 +111,4 @@ to frontend code. Assertions expire; mint a fresh one per session handoff.
 | `adminWorkflowAction(id, action)` | `POST /api/cbt/v1/admin/questions/{id}` |
 
 Admin methods require an assertion carrying `roles: ['admin' | 'reviewer']`
-or a NETPrep staff session.
+or a CS Prep staff session.

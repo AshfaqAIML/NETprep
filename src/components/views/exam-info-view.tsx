@@ -93,7 +93,7 @@ export function ExamInfoView() {
         <div className="flex items-start gap-2">
           <Info className="h-4 w-4 text-amber-600 mt-0.5 shrink-0" />
           <div>
-            <span className="font-medium text-foreground">Important:</span> NETPrep Hub is independently operated and is NOT affiliated with NTA or UGC. Exam information is provided for reference only. Always verify the latest details on the official NTA portal.
+            <span className="font-medium text-foreground">Important:</span> CS Prep is independently operated and is NOT affiliated with NTA or UGC. Exam information is provided for reference only. Always verify the latest details on the official NTA portal.
           </div>
         </div>
       </div>

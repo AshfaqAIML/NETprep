@@ -6,7 +6,7 @@
  *
  *   1. released CBT attempts (the same release-gated result snapshots the
  *      candidate dashboard reads — never the live bank),
- *   2. legacy NETPrep practice attempts (the classic practice view),
+ *   2. legacy CS Prep practice attempts (the classic practice view),
  *   3. completed adaptive PracticeSessions (this feature's own records).
  *
  * Nothing here writes to the database and nothing touches official

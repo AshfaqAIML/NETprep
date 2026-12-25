@@ -92,7 +92,7 @@ export class SmtpEmailAdapter implements EmailAdapter {
     this.port = parseInt(process.env.SMTP_PORT ?? '587', 10)
     this.user = process.env.SMTP_USER ?? ''
     this.pass = process.env.SMTP_PASSWORD ?? ''
-    this.from = process.env.SMTP_FROM ?? 'NETPrep Hub <noreply@netprephub.local>'
+    this.from = process.env.SMTP_FROM ?? 'CS Prep <noreply@netprephub.local>'
 
     if (!this.host || !this.user || !this.pass) {
       console.warn('[EmailService:smtp] SMTP_HOST, SMTP_USER, or SMTP_PASSWORD not set — email will fail')
@@ -146,7 +146,7 @@ export class ResendEmailAdapter implements EmailAdapter {
 
   constructor() {
     this.apiKey = process.env.RESEND_API_KEY ?? ''
-    this.from = process.env.RESEND_FROM ?? 'NETPrep Hub <noreply@netprephub.local>'
+    this.from = process.env.RESEND_FROM ?? 'CS Prep <noreply@netprephub.local>'
 
     if (!this.apiKey) {
       console.warn('[EmailService:resend] RESEND_API_KEY not set — email will fail')

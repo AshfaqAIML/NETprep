@@ -3,7 +3,7 @@
 **Status:** Complete · **Verified:** 2026-12-15 · **Scope:** candidate-facing read model + UI
 
 Prompt 15 (from `CBT NET & GATE.pdf`, pp. 41–42) required a complete
-candidate examination dashboard integrated with the existing NETPrep
+candidate examination dashboard integrated with the existing CS Prep
 account system, with fifteen dashboard modules, a fixed examination-card
 contract, result history that survives later bank edits, and ownership
 guarantees. This report documents the implementation, the invariants it

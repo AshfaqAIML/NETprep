@@ -27,10 +27,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'The sender first encodes the message, then transmits it through a channel; the receiver decodes it, and finally feedback returns to the sender. Option A preserves this order. Option B starts with transmission before encoding, option C decodes before transmitting, and option D begins with decoding, which is impossible.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original sequencing question authored for NETPrep; the stage order was checked against the standard communication process model.',
+      'Original sequencing question authored for CS Prep; the stage order was checked against the standard communication process model.',
     tags: ['communication-process', 'encoding', 'decoding', 'feedback'],
     learningObjective:
       'Order the stages of the communication process.',
@@ -62,10 +62,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Osgood and Schramm described communication as a circular process in which sender and receiver alternate roles and share overlapping fields of experience; meaning depends on that overlap. One-way linear transmission describes early linear models, mathematical transmission with noise describes Shannon-Weaver, and a public-speaking focus describes Aristotle\'s model.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; the Osgood-Schramm features were checked against standard model descriptions.',
+      'Original question authored for CS Prep; the Osgood-Schramm features were checked against standard model descriptions.',
     tags: ['communication-models', 'osgood-schramm', 'fields-of-experience'],
     learningObjective:
       'Identify the distinguishing feature of the Osgood-Schramm model.',
@@ -97,10 +97,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Haptics is the study of touch as a non-verbal channel, including handshakes, hugs and pats. Eye contact is oculesics, gestures belong to kinesics, and personal space is proxemics, so A is the only accurate label.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; the term was checked against standard non-verbal communication classifications.',
+      'Original question authored for CS Prep; the term was checked against standard non-verbal communication classifications.',
     tags: ['non-verbal', 'haptics', 'touch'],
     learningObjective:
       'Define haptics and distinguish it from other non-verbal categories.',
@@ -132,10 +132,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'In transactional analysis, a complementary transaction occurs when the response comes from the ego state that the stimulus addressed, so the exchange continues smoothly. A crossed transaction, where the response comes from an unexpected ego state, produces a breakdown; ulterior transactions carry hidden agendas. Thus A describes the complementary case.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; the transaction types were checked against Eric Berne\'s transactional analysis framework.',
+      'Original question authored for CS Prep; the transaction types were checked against Eric Berne\'s transactional analysis framework.',
     tags: ['interpersonal-communication', 'transactional-analysis', 'ego-states'],
     learningObjective:
       'Distinguish complementary transactions from crossed transactions.',
@@ -167,10 +167,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The question invites students to analyse a failure and generate improvements, so it is divergent and higher-order rather than asking for a single recalled fact or a single correct answer. It also expects a genuine response, so it is not rhetorical. Option C captures this best.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original classroom question authored for NETPrep; the questioning level was checked against standard Bloom-style questioning descriptions.',
+      'Original classroom question authored for CS Prep; the questioning level was checked against standard Bloom-style questioning descriptions.',
     tags: ['classroom-communication', 'questioning', 'higher-order'],
     learningObjective:
       'Classify a teacher question by its cognitive demand.',
@@ -204,10 +204,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Centralised decision-making, poor downward communication, infrequent meetings and lack of consultation are structural features of the organisation, so they constitute an organisational barrier. There is no distance or noise, no jargon problem and no hearing or health issue, so A, B and D do not fit.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original scenario authored for NETPrep; the organisational barrier classification was checked against standard barrier categories.',
+      'Original scenario authored for CS Prep; the organisational barrier classification was checked against standard barrier categories.',
     tags: ['barriers', 'organisational-barrier', 'structure'],
     learningObjective:
       'Identify organisational barriers in a university communication pattern.',
@@ -239,10 +239,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Constructive feedback is specific, timely and focused on observable behaviour rather than personal traits, and it is usually given privately. Delayed public feedback, personal attacks and avoidance of feedback all weaken the exchange, so D is the best practice.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; the feedback principles were checked against standard communication and coaching references.',
+      'Original question authored for CS Prep; the feedback principles were checked against standard communication and coaching references.',
     tags: ['effective-communication', 'feedback', 'constructive'],
     learningObjective:
       'Apply principles of constructive feedback.',
@@ -276,10 +276,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'A cyclone warning bulletin informs, a climate documentary educates, a comedy serial entertains, and an advertisement urging a vote persuades. Option A matches these functions, while the others swap informing with educating or entertaining with persuading.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original matching question authored for NETPrep; each function-example pairing was checked against standard mass media function lists.',
+      'Original matching question authored for CS Prep; each function-example pairing was checked against standard mass media function lists.',
     tags: ['mass-media', 'functions', 'inform-educate-entertain-persuade'],
     learningObjective:
       'Match mass media functions to representative examples.',
@@ -311,10 +311,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Denotative meaning is the literal, dictionary definition, while connotative meaning is the emotional or cultural association a word carries for a person or group. Option A describes denotation, and options C and D describe syntax and translation, neither of which is connotation.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; the denotation-connotation distinction was checked against standard semantics references.',
+      'Original question authored for CS Prep; the denotation-connotation distinction was checked against standard semantics references.',
     tags: ['verbal-communication', 'semantics', 'connotation'],
     learningObjective:
       'Distinguish connotative meaning from denotative meaning.',
@@ -346,10 +346,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Dance\'s helical model portrays communication as a spiral that expands over time: each message builds on earlier exchanges and the relationship grows, so communication is cumulative and irreversible. A straight line describes linear models, mathematical bits describe Shannon-Weaver, and a one-time event contradicts the model\'s cumulative nature.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; the helical model features were checked against standard communication theory references.',
+      'Original question authored for CS Prep; the helical model features were checked against standard communication theory references.',
     tags: ['communication-models', 'helical-model', 'cumulative'],
     learningObjective:
       'Characterise Dance\'s helical model of communication.',
@@ -383,10 +383,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Traditional mass media are largely one-way, but social media allow audience feedback, dialogue and message revision, making the campaign interactive and two-way. It does not eliminate all barriers, replace interpersonal communication or remove noise, so D is the most defensible description.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original scenario authored for NETPrep; the interactivity claim was checked against standard new media communication descriptions.',
+      'Original scenario authored for CS Prep; the interactivity claim was checked against standard new media communication descriptions.',
     tags: ['mass-media', 'new-media', 'interactivity', 'two-way'],
     learningObjective:
       'Evaluate how new media change the directionality of mass communication.',

@@ -34,10 +34,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'BFS explores level by level: from A it first enqueues the alphabetically ordered neighbours B then C, so level 1 is B, C. Dequeueing B discovers D (its only unvisited neighbour), then dequeueing C also reaches D, which is already marked, so level 2 is just D, and finally D discovers E. The visit order is A, B, C, D, E. Option A is the DFS order — depth-first plunges to D and E before ever returning to C.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original BFS question written for NETPrep; the traversal was simulated by the executable code harness as evidence.',
+      'Original BFS question written for CS Prep; the traversal was simulated by the executable code harness as evidence.',
     verification: {
       kind: 'code',
       language: 'python',
@@ -76,10 +76,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'DFS commits to one neighbour and explores as deep as possible before backtracking. From A it picks B (alphabetically first), and from B the only fresh neighbour D. At D the alphabetically first unvisited neighbour is C, so the recursion descends to C; C has no fresh neighbours, so the search unwinds to D and proceeds to E, giving the order A, B, D, C, E. The contrast with BFS (A, B, C, D, E) is exactly the stack-versus-queue difference between the two traversals: DFS finishes the entire B branch before C is ever touched.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original DFS question written for NETPrep; the traversal was simulated by the executable code harness as evidence, confirming A, B, D, C, E.',
+      'Original DFS question written for CS Prep; the traversal was simulated by the executable code harness as evidence, confirming A, B, D, C, E.',
     verification: {
       kind: 'code',
       language: 'python',
@@ -116,10 +116,10 @@ export const questions: GateDaQuestion[] = [
     numericPrecision: 0,
     explanation:
       'Each level halves the subarray size: 32 → 16 → 8 → 4 → 2 → 1. That is 5 halvings, i.e. log₂ 32 = 5 recursion levels. Since 32 is a power of two the count is exact; for general n the depth is ⌈log₂ n⌉. The total work is O(n) merging per level across O(log n) levels, which is how the O(n log n) bound of mergesort is built.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original mergesort question written for NETPrep; log₂ 32 was recomputed by the verification harness as executable evidence.',
+      'Original mergesort question written for CS Prep; log₂ 32 was recomputed by the verification harness as executable evidence.',
     verification: {
       kind: 'math',
       expression: 'log(32)/log(2)',
@@ -156,10 +156,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Dijkstra relaxes outward from S: after settling A (cost 1), the route S→A→B costs 1 + 2 = 3, beating the direct S→B (4); then S→A→B→T costs 3 + 3 = 6, beating S→A→T (1 + 6 = 7). The shortest path is S→A→B→T with length 6. Option B is the greedy trap — taking the A→T edge because A was settled first — while option A is impossible with these weights.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original shortest-path question written for NETPrep; the distance was recomputed by the harness graph engine with an independent Dijkstra implementation as evidence.',
+      'Original shortest-path question written for CS Prep; the distance was recomputed by the harness graph engine with an independent Dijkstra implementation as evidence.',
     verification: {
       kind: 'graph',
       directed: true,
@@ -206,10 +206,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'A deque used left-in/left-out behaves as a FIFO queue: popleft() removes the oldest element first. Two popleft calls discard a then b, leaving c at the front, which q[0] prints. If the structure were a stack (LIFO), the output would be b — the last remaining element would differ — so this question pins down which convention the code follows.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original queue question written for NETPrep; the snippet was executed by the verification harness as evidence.',
+      'Original queue question written for CS Prep; the snippet was executed by the verification harness as evidence.',
     verification: {
       kind: 'code',
       language: 'python',
@@ -246,10 +246,10 @@ export const questions: GateDaQuestion[] = [
     correctOptions: ['A', 'B', 'C'],
     explanation:
       'Insertion sort only shifts an element past strictly greater predecessors, so equal keys keep their relative order — it is stable (A). On sorted input each element is compared once with its in-place predecessor and never shifted, giving n − 1 comparisons and linear time (B). In the worst case (reverse-sorted input) every element shifts past all its predecessors, giving the triangular sum n(n − 1)/2 comparisons — O(n²) (C). The algorithm works in place with O(1) auxiliary space, so D is false.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original insertion-sort question written for NETPrep; the best-case comparison count n − 1 was recomputed by the executable code harness as evidence.',
+      'Original insertion-sort question written for CS Prep; the best-case comparison count n − 1 was recomputed by the executable code harness as evidence.',
     verification: {
       kind: 'code',
       language: 'python',
@@ -289,10 +289,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The function is the textbook Fibonacci recurrence with bases f(0) = 0 and f(1) = 1, so f(n) is the n-th Fibonacci number: 0, 1, 1, 2, 3, 5, 8, … and f(6) = 8. Each call spawns two sub-calls, which is why the naive recursion recomputes values exponentially — memoisation or iteration reduces it to linear work, but the returned value is unaffected.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original recursion question written for NETPrep; the snippet was executed by the verification harness as evidence.',
+      'Original recursion question written for CS Prep; the snippet was executed by the verification harness as evidence.',
     verification: {
       kind: 'code',
       language: 'python',

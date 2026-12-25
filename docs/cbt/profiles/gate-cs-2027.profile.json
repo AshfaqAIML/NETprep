@@ -104,7 +104,7 @@
       "language": { "default": "en", "available": ["en"] },
       "instructions": [
         "55 subject questions, 85 marks in total. Questions carry 1 or 2 marks each.",
-        "The 1-mark/2-mark split inside the subject components is not published officially; NETPrep's blueprint distribution is a platform choice."
+        "The 1-mark/2-mark split inside the subject components is not published officially; CS Prep's blueprint distribution is a platform choice."
       ]
     }
   ],
@@ -221,7 +221,7 @@
     "negativeMarkingFractions": "1/3 for 1-mark MCQ, 2/3 for 2-mark MCQ (exact rationals)",
     "msqNegativeMarking": false,
     "natNegativeMarking": false,
-    "droppedQuestionPolicy": "award-all (NETPrep platform policy; not published by GATE)",
+    "droppedQuestionPolicy": "award-all (CS Prep platform policy; not published by GATE)",
     "calculator": "virtual scientific (on-screen)",
     "compensatoryTimeMinutes": 60,
     "compensatoryTimeRule": "20 minutes per hour; 60 minutes for the 3-hour examination, automatic for scribe users",

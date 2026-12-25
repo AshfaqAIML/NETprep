@@ -26,7 +26,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The Cartesian product contains one pair for each combination of an element of $A$ and an element of $B$, so $|A\\times B|=|A|\\cdot|B|=4\\cdot3=12$. 7 adds the cardinalities, and 4 and 3 are just the individual sizes.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original set-theory question; the product of cardinalities was independently evaluated by the bank validator.',
@@ -64,7 +64,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'A partial order must be reflexive, antisymmetric and transitive. Strict less-than is irreflexive, so it is not a partial order (it is a strict order). Divisibility and $\\le$ are partial orders; equality is the discrete partial order.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original relation-theory question; each candidate was checked against reflexivity, antisymmetry and transitivity.',
@@ -99,7 +99,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The argument has the form "All P are L; Some L are M; therefore Some P are M", which is the fallacy of undistributed middle: the middle term L is not distributed in either premise. Validity is independent of the truth of premises, so D confuses validity with soundness.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original predicate-logic question; validity was checked by standard syllogistic rules.',
@@ -133,7 +133,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'By inclusion-exclusion, $|M\\cup P|=|M|+|P|-|M\\cap P|=25+20-10=35$. 45 double-counts the intersection; 30 subtracts it twice; 40 is the class size, not the union.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original combinatorics question; the union count was independently evaluated by the bank validator.',
@@ -172,7 +172,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Computing iteratively: $T(2)=1$, $T(3)=2$, $T(4)=3$, $T(5)=5$, $T(6)=8$. 5 is $T(5)$, 13 is $T(7)$, and 21 is $T(8)$, all off-by-one index errors.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original recurrence question; the term was recomputed by iterating the recurrence.',
@@ -212,7 +212,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       "Lagrange’s theorem requires subgroup order to divide group order. 5 does not divide 12, so no subgroup of order 5 can exist. 4, 6 and 3 all divide 12 and are possible.",
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original group-theory question; the divisibility condition was checked against the divisors of 12.',
@@ -245,7 +245,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Distributivity of meet over join is the defining identity (equivalently join over meet). Option A incorrectly uses meet on the right; C incorrectly uses join; D is commutativity, true in every lattice but not distributivity.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original lattice-theory question; the identity was checked against the definition of distributivity.',
@@ -278,7 +278,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Each minterm corresponds to one row of the truth table; with 4 variables there are $2^4=16$ rows. 8 and 4 are powers for 3 and 2 variables; 32 is $2^5$.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original Boolean-algebra question; the count was independently evaluated by the bank validator.',
@@ -317,7 +317,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Paths: A-B-D = 5, A-B-C-D = 4, A-C-D = 6. The minimum is 4. 5 is the A-B-D route; 6 is A-C-D; 3 is impossible because every A-D path uses at least two edges whose weights sum to at least 4.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original graph question; the shortest-path distance was recomputed from the edge list by the bank validator.',
@@ -364,7 +364,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'The fundamental theorem of linear programming states that if an optimum exists, it occurs at a vertex of the feasible polytope (or along an edge whose endpoints are vertices). The centroid, edge midpoint and interior are not generally optimal. This is why the simplex method moves along vertices.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original optimization question; the result follows from the fundamental theorem of linear programming.',

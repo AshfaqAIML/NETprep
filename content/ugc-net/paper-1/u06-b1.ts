@@ -26,10 +26,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Classical Nyaya accepts four independent pramanas: pratyaksha (perception), anumana (inference), upamana (comparison) and shabda (verbal testimony). Tarka is a supporting method of consistency checking used to remove doubts, not an independent source of knowledge. Pratyaksha, anumana and shabda are all primary pramanas, so they are not the exception.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the four Nyaya pramanas were checked against standard Indian-logic references and the options reviewed for a single defensible key.',
+      'Original question written for CS Prep; the four Nyaya pramanas were checked against standard Indian-logic references and the options reviewed for a single defensible key.',
     tags: ['indian-logic', 'pramanas', 'nyaya'],
     learningObjective: 'Identify the independent pramanas of Nyaya and distinguish supporting methods such as Tarka.',
     batch: 'P1-U06-B1',
@@ -60,10 +60,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       "The indicator word 'therefore' marks the conclusion, the claim the premises are meant to support. 'All birds have feathers' and 'A sparrow is a bird' are premises, while 'Birds and sparrows' is not a proposition in the argument. The conclusion follows by applying the general rule to the particular case.",
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the premise/conclusion roles were checked against standard argument-structure usage.',
+      'Original question written for CS Prep; the premise/conclusion roles were checked against standard argument-structure usage.',
     tags: ['argument-structure', 'premises-conclusions'],
     learningObjective: 'Distinguish the conclusion from the premises in a simple deductive argument.',
     batch: 'P1-U06-B1',
@@ -93,10 +93,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Option A is modus tollens: from P implies Q and not-Q we validly infer not-P. Option B affirms the consequent, Option C denies the antecedent, and Option D treats a disjunction as exclusive without justification; all three are invalid forms that can have true premises and a false conclusion.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the validity of each form was checked against standard propositional-logic rules.',
+      'Original question written for CS Prep; the validity of each form was checked against standard propositional-logic rules.',
     tags: ['deductive-reasoning', 'validity', 'modus-tollens'],
     learningObjective: 'Recognise modus tollens among common deductive argument forms.',
     batch: 'P1-U06-B1',
@@ -127,10 +127,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       "The argument has the form P implies Q, Q, therefore P, which is affirming the consequent. The machine might fail to start for reasons other than being faulty, such as a dead battery. Modus ponens would require asserting P, denying the antecedent would infer not-Q from not-P, and hypothetical syllogism chains two conditionals; none matches this error.",
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the fallacy was identified from the argument form and checked against standard fallacy definitions.',
+      'Original question written for CS Prep; the fallacy was identified from the argument form and checked against standard fallacy definitions.',
     tags: ['fallacies', 'formal-fallacy', 'affirming-consequent'],
     learningObjective: 'Identify affirming the consequent in a conditional argument.',
     batch: 'P1-U06-B1',
@@ -160,10 +160,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Barbara (AAA-1) is valid: the middle term M is distributed in the major premise and links S to P. In A and D the middle term is not distributed in either premise (undistributed middle); in B the middle term is the subject of both premises and the conclusion illicitly distributes P. Only C has the correct AAA-1 form.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the mood and figure were checked against standard syllogistic rules.',
+      'Original question written for CS Prep; the mood and figure were checked against standard syllogistic rules.',
     tags: ['syllogism', 'categorical', 'validity', 'barbara'],
     learningObjective: 'Recognise the valid Barbara form among first-figure syllogisms.',
     batch: 'P1-U06-B1',
@@ -193,10 +193,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       "The middle term B is not distributed in either premise (in 'All A are B', B is the undistributed predicate; in 'Some B are C', B is the undistributed subject). Therefore no conclusion follows. Option B and C overreach by assuming overlap between A and C; Option D contradicts the possible overlap shown by a Venn diagram.",
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the inference was checked against Venn-diagram and distribution rules.',
+      'Original question written for CS Prep; the inference was checked against Venn-diagram and distribution rules.',
     tags: ['syllogism', 'venn-diagram', 'validity'],
     learningObjective: 'Use distribution of the middle term to decide whether a syllogistic conclusion follows.',
     batch: 'P1-U06-B1',
@@ -227,10 +227,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       "The middle term 'graduates' is undistributed in both premises, so the syllogism commits the fallacy of undistributed middle. The conclusion may be true in fact, but it is not guaranteed by the premises. Option A and C wrongly accept it; Option B misidentifies the defect, since the minor term 'managers' is not illicitly distributed.",
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the defect was checked against the rules of distribution and Venn diagrams.',
+      'Original question written for CS Prep; the defect was checked against the rules of distribution and Venn diagrams.',
     tags: ['syllogism', 'venn-diagram', 'undistributed-middle'],
     learningObjective: 'Identify the fallacy of undistributed middle in a syllogism.',
     batch: 'P1-U06-B1',
@@ -261,10 +261,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The standard panchavayava order is pratijna, hetu, udaharana, upanaya, nigamana. Option A places the example before the reason, Option C starts with the reason and swaps application and conclusion, and Option D starts with the example; all disrupt the Nyaya order in which the thesis is stated first and the conclusion restated last.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original sequencing question written for NETPrep; the order was checked against the standard panchavayava structure.',
+      'Original sequencing question written for CS Prep; the order was checked against the standard panchavayava structure.',
     tags: ['indian-logic', 'nyaya', 'panchavayava', 'sequence'],
     learningObjective: 'Order the five members of a Nyaya syllogism correctly.',
     batch: 'P1-U06-B1',
@@ -294,10 +294,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'A doctor works in a hospital; a teacher works in a school. Patient and student are recipients rather than workplaces, and clinic is a smaller medical setting that does not parallel hospital for teaching.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original analogy written for NETPrep; the relation (professional : workplace) was checked for a single best completion.',
+      'Original analogy written for CS Prep; the relation (professional : workplace) was checked for a single best completion.',
     tags: ['analogies', 'verbal-analogy', 'classification'],
     learningObjective: 'Complete a verbal analogy by identifying the underlying relation.',
     batch: 'P1-U06-B1',
@@ -327,10 +327,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Rose, lotus and marigold are flowers; mango is a fruit. The classification is by botanical category rather than colour or size, so mango is the odd one out.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original classification item written for NETPrep; the category boundary was checked for a single defensible odd one out.',
+      'Original classification item written for CS Prep; the category boundary was checked for a single defensible odd one out.',
     tags: ['classification', 'odd-one-out', 'analogies'],
     learningObjective: 'Classify items by a common category and identify the outlier.',
     batch: 'P1-U06-B1',
@@ -362,10 +362,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       "The argument assumes the cameras caused the drop. If new street lighting was installed simultaneously, the observed reduction may be due to better lighting rather than cameras, undermining the causal inference. Cost and driver dislike are irrelevant to accident reduction, and the highway claim does not address intersection accidents.",
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original case written for NETPrep; the causal-inference flaw was checked and the options reviewed for a single best weakener.',
+      'Original case written for CS Prep; the causal-inference flaw was checked and the options reviewed for a single best weakener.',
     tags: ['critical-thinking', 'causal-inference', 'weakening'],
     learningObjective: 'Identify a confounding factor that weakens a causal argument.',
     batch: 'P1-U06-B1',

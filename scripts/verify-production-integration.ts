@@ -387,7 +387,7 @@ async function sectionHistory(outcomes: JourneyOutcome[]): Promise<void> {
 async function sectionPublicRoutes(base: string): Promise<void> {
   console.log('\nD. Public entry points over HTTP (production build)')
   const pageChecks: Array<{ route: string; marker: string | null }> = [
-    { route: '/', marker: 'NETPrep' },
+    { route: '/', marker: 'CS Prep' },
     { route: '/cbt', marker: 'Exam Dashboard' },
     { route: '/cbt/ugc-net', marker: 'Mock Tests' },
     { route: '/cbt/gate/cs', marker: 'Mock Tests' },

@@ -29,10 +29,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The predicate commission IS NULL matches Bilal and Chen, whose commission values are NULL; Asha and Deepa have non-NULL commissions. Using commission = NULL instead would return no rows because NULL comparisons yield UNKNOWN. Option A selects the non-NULL rows, Option C ignores the predicate, and Option D describes the result of the incorrect = NULL comparison.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original SQL question written for NETPrep; the schema and query were executed in an in-memory SQLite database by the bank validator.',
+      'Original SQL question written for CS Prep; the schema and query were executed in an in-memory SQLite database by the bank validator.',
     tags: ['sql', 'null', 'filtering'],
     learningObjective:
       'Use IS NULL correctly to retrieve missing values.',
@@ -75,10 +75,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'EXISTS keeps a student if any matching result row has marks at least 50 in DBMS: Asha (60) and Bilal (75) qualify, while Chen (45) does not. Option A omits Bilal, Option B omits Asha, and Option D includes Chen despite the failing mark.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original SQL question written for NETPrep; the schema and query were executed in an in-memory SQLite database by the bank validator.',
+      'Original SQL question written for CS Prep; the schema and query were executed in an in-memory SQLite database by the bank validator.',
     tags: ['sql', 'subquery', 'exists'],
     learningObjective:
       'Predict the result of a correlated EXISTS subquery.',
@@ -119,10 +119,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The number of index blocks is $\\lceil 10000 / 100 \\rceil = 100$. Option A divides by $1000$, Option B divides by $200$, and Option D multiplies by $100$ instead of dividing; each misapplies the entries-per-block value.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original calculation question written for NETPrep; the block count was independently evaluated by the bank validator.',
+      'Original calculation question written for CS Prep; the block count was independently evaluated by the bank validator.',
     tags: ['indexing', 'calculation'],
     learningObjective:
       'Compute the number of blocks in a dense index.',
@@ -160,10 +160,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Basic 2PL has a growing phase in which locks are acquired and a shrinking phase in which locks are released, and once a lock is released no new lock may be acquired. Option A violates the two-phase rule, Option C describes strict 2PL rather than basic 2PL, and Option D is false because reads also require shared locks in 2PL.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original transaction question written for NETPrep; the 2PL phase rule was checked against standard concurrency-control definitions.',
+      'Original transaction question written for CS Prep; the 2PL phase rule was checked against standard concurrency-control definitions.',
     tags: ['transactions', 'locking', 'concurrency'],
     learningObjective:
       'State the lock-acquisition and release rule of basic 2PL.',
@@ -197,10 +197,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The conflicting pairs in order are (R1, W2), (R2, W1) and (W1, W2): three pairs. Pairs within the same transaction or without a write are not conflicts. Option A counts only the write-write pair, Option B misses one of the read-write conflicts, and Option D also counts same-transaction or read-read pairs.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original calculation question written for NETPrep; the conflict count was independently computed by the bank validator.',
+      'Original calculation question written for CS Prep; the conflict count was independently computed by the bank validator.',
     tags: ['transactions', 'concurrency', 'calculation'],
     learningObjective:
       'Count conflicting operation pairs in a transaction schedule.',
@@ -239,10 +239,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Existential quantification expresses "at least one": the expression selects a student t for whom some course s exists in Takes. Option B uses universal quantification, which would require the student to have taken every course. Option C uses negation and would select students who have taken no course, and Option D lacks a quantifier and refers to an undefined s, so it is not a well-formed condition.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original relational-calculus question written for NETPrep; the quantifier semantics were checked against standard tuple-calculus definitions.',
+      'Original relational-calculus question written for CS Prep; the quantifier semantics were checked against standard tuple-calculus definitions.',
     tags: ['relational-calculus', 'tuple-calculus'],
     learningObjective:
       'Choose the correct quantifier for an "at least one" query in tuple calculus.',
@@ -274,10 +274,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'A many-to-many relationship cannot be represented by a single foreign key without redundancy, so it is mapped to a junction (associative) relation whose composite key is the pair of foreign keys. Option A or B can represent only a many-to-one relationship, and Option D would create repeating groups and violate 1NF.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original ER-mapping question written for NETPrep; the mapping rule was checked against standard ER-to-relational conversion.',
+      'Original ER-mapping question written for CS Prep; the mapping rule was checked against standard ER-to-relational conversion.',
     tags: ['er-model', 'relational-model', 'mapping'],
     learningObjective:
       'Map a many-to-many ER relationship to a relational schema.',
@@ -309,10 +309,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Classification learns a model from labelled examples to assign new records to known classes, whereas clustering groups records by similarity without predefined labels. Option B reverses the use of training data, Option C reverses the label requirement, and Option D is false because clustering is unsupervised.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original data-mining question written for NETPrep; the supervised/unsupervised distinction was checked against standard definitions.',
+      'Original data-mining question written for CS Prep; the supervised/unsupervised distinction was checked against standard definitions.',
     tags: ['data-mining', 'classification', 'clustering'],
     learningObjective:
       'Distinguish supervised classification from unsupervised clustering.',
@@ -346,10 +346,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Plan X costs roughly 1000*500 + 10000*200 = 500000 + 2000000 = 2500000 units, whereas Plan Y costs roughly 500*200 + 1000*1000 = 100000 + 1000000 = 1100000 units. Plan Y is cheaper because its first join yields a smaller intermediate result, and join order should minimise intermediate sizes. Option A incorrectly favours joining large relations first, Option C ignores the differing intermediate sizes, and Option D is wrong because the stated costs and intermediate sizes are sufficient to compare the plans.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original case-based question written for NETPrep; the cost comparison was checked arithmetically.',
+      'Original case-based question written for CS Prep; the cost comparison was checked arithmetically.',
     tags: ['query-processing', 'join-order', 'optimisation'],
     learningObjective:
       'Compare join orders using intermediate result sizes.',

@@ -18,7 +18,7 @@ import { z } from 'zod'
  * POST /api/cbt/v1/admin/questions — create a draft through the audited
  *       question repo.
  *
- * Authorization: a NETPrep staff session, or an identity assertion minted
+ * Authorization: a CS Prep staff session, or an identity assertion minted
  * with staff roles by a trusted issuer. Both go through requireV1Admin.
  */
 const listQuerySchema = z.object({

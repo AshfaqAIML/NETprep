@@ -1,7 +1,7 @@
 /**
- * Typed format for the NETPrep GATE-CS original practice bank (Prompt 11).
+ * Typed format for the CS Prep GATE-CS original practice bank (Prompt 11).
  *
- * Every question is authored for NETPrep. The bank never claims to reproduce
+ * Every question is authored for CS Prep. The bank never claims to reproduce
  * an official GATE paper; GATE historical papers carry reuse restrictions, so
  * this bank is entirely original practice material mapped to the official
  * GATE 2027 CS & IT syllabus structure.
@@ -160,7 +160,7 @@ export interface GateQuestion {
   numericToleranceMode?: 'absolute' | 'relative' | 'none'
   numericPrecision?: number
   explanation: string
-  source: 'NETPrep GATE-CS original practice bank'
+  source: 'CS Prep GATE-CS original practice bank'
   sourceType: 'practice'
   sourceUrl?: string
   /** Short statement of how the question and answer were checked. */

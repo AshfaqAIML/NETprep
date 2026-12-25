@@ -13,7 +13,7 @@
   ok    session creation carries no user id — the server owns the identity
 
 [B] GATE-CS-2027 through both hosts…
-  ok    the NETPrep host starts the examination
+  ok    the CS Prep host starts the examination
   ok    the isolated host starts the same examination
   ok    the isolated host carries its own candidate identity
   ok    both papers deliver MCQ questions to answer
@@ -32,15 +32,15 @@
   ok    both papers carry the identical section structure and marks
   ok    both papers freeze the identical navigation policy
   ok    both results review every delivered question
-  ok    the NETPrep result total equals its per-question rollup
+  ok    the CS Prep result total equals its per-question rollup
   ok    the isolated-host result total equals its per-question rollup (same evaluator)
   ok    both results roll their top-level sections up to the same total formula
   ok    both results stamp the same versioned evaluation strategy
 
 [D] isolation and request validation…
-  ok    the NETPrep identity cannot read the isolated host session
-  ok    the isolated host identity cannot read the NETPrep result
-  ok    the NETPrep history contains only its own attempt
+  ok    the CS Prep identity cannot read the isolated host session
+  ok    the isolated host identity cannot read the CS Prep result
+  ok    the CS Prep history contains only its own attempt
   ok    the isolated host history contains only its own attempt
   ok    session creation requires an exam code
   ok    a response patch must carry an answer, visit or telemetry field

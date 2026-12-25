@@ -6,9 +6,9 @@ Generated: 2026-12-14
 
 GATE examination papers and answer keys are published by the administering
 IIT (GATE 2027: IIT Madras) under terms that do not permit verbatim reuse in
-third-party products. NETPrep therefore ships **no actual GATE previous-year
+third-party products. CS Prep therefore ships **no actual GATE previous-year
 questions** in this bank. Every row is original practice material authored
-for NETPrep, and the validator enforces the discipline mechanically: any
+for CS Prep, and the validator enforces the discipline mechanically: any
 question or explanation text claiming to be a past examination question
 ("previous year", "past paper", "asked in gate", "official question", …)
 fails validation, and the DB verification suite re-checks the rule on the
@@ -22,7 +22,7 @@ stored rows.
 | Exam | GATE CS (GATE 2027 Computer Science and Information Technology) |
 | Rows | 120 (GCS-GA-001 … GCS-CN-010) |
 | sourceType | `practice` (all rows) |
-| source | `NETPrep GATE-CS original practice bank` (all rows) |
+| source | `CS Prep GATE-CS original practice bank` (all rows) |
 | isPYQ | `false` (all rows) |
 | syllabusVersion | 2027 |
 | Provenance | per-question authoring statement on every row |

@@ -38,10 +38,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The least-squares slope is β₁ = Σ(xᵢ − x̄)(yᵢ − ȳ)/Σ(xᵢ − x̄)². Here x̄ = 2.5 and ȳ = 5.5, giving numerator (−1.5)(−2.5) + (−0.5)(−0.5) + (0.5)(−0.5) + (1.5)(3.5) = 9 and denominator 2.25 + 0.25 + 0.25 + 2.25 = 5, so β₁ = 9/5 = 1.8 and β₀ = 5.5 − 1.8 × 2.5 = 1.0. The fitted line y = 1 + 1.8x is the unique line minimising the squared vertical residuals — the core model assumption is that the mean response is linear in x with constant-variance, independent errors around it.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original regression question written for NETPrep; the normal-equation slope was recomputed by the executable code harness as evidence.',
+      'Original regression question written for CS Prep; the normal-equation slope was recomputed by the executable code harness as evidence.',
     verification: {
       kind: 'code',
       language: 'python',
@@ -77,10 +77,10 @@ export const questions: GateDaQuestion[] = [
     numericPrecision: 2,
     explanation:
       'The squared L2 norm is ||w||² = 2² + 3² = 4 + 9 = 13, so the penalty is λ·||w||² = 0.5 × 13 = 6.5. The penalty grows with the squared weights, so ridge regression shrinks large coefficients, trading a little bias for a large reduction in variance — the standard remedy for multicollinearity and overfitting. Unlike the L1 penalty of the lasso, the L2 penalty shrinks weights smoothly but never exactly to zero.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original ridge-regression question written for NETPrep; the penalty value was recomputed by the verification harness as executable evidence.',
+      'Original ridge-regression question written for CS Prep; the penalty value was recomputed by the verification harness as executable evidence.',
     verification: {
       kind: 'math',
       expression: '0.5*(pow(2,2)+pow(3,2))',
@@ -117,10 +117,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'σ(ln 3) = 1/(1 + e^(−ln 3)) = 1/(1 + 1/3) = 1/(4/3) = 3/4 = 0.75. Equivalently, σ(z) = e^z/(1 + e^z) = 3/4. The sigmoid maps any real score into (0, 1) with σ(0) = 0.5 as the decision boundary, so a positive score of ln 3 pushes the probability above one half — here three chances in four for class 1.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original logistic-regression question written for NETPrep; the sigmoid value was recomputed by the verification harness as executable evidence.',
+      'Original logistic-regression question written for CS Prep; the sigmoid value was recomputed by the verification harness as executable evidence.',
     verification: {
       kind: 'math',
       expression: '3/(1+3)',
@@ -159,10 +159,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Euclidean distances from (0,0) are: P2 → √(0.81 + 0.04) ≈ 0.92, P1 → 1.0, P3 → √(4.01) ≈ 2.0, P4 → √(0.25 + 3.24) ≈ 1.87. The three nearest are P2 (A), P1 (A) and P4 (B), and the majority vote is A with 2 votes against 1. Plain kNN weights every neighbour equally, which is why option D is wrong, and k = 3 means all three neighbours vote, ruling out B.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original kNN question written for NETPrep; the distances and majority vote were recomputed by the executable code harness as evidence.',
+      'Original kNN question written for CS Prep; the distances and majority vote were recomputed by the executable code harness as evidence.',
     verification: {
       kind: 'code',
       language: 'python',
@@ -201,10 +201,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The linear stage computes z = wᵀx + b = 0.5 × 1 + 0.25 × 2 + 0.1 = 0.5 + 0.5 + 0.1 = 1.1. In a full neuron this value then passes through a nonlinearity (sigmoid, ReLU, tanh) — without such an activation, stacking any number of these layers would collapse into a single linear map, which is the whole point of the "non-linear" in a multi-layer perceptron.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original neural-network question written for NETPrep; the dot product plus bias was recomputed by the verification harness as executable evidence.',
+      'Original neural-network question written for CS Prep; the dot product plus bias was recomputed by the verification harness as executable evidence.',
     verification: {
       kind: 'math',
       expression: '0.5*1+0.25*2+0.1',
@@ -239,10 +239,10 @@ export const questions: GateDaQuestion[] = [
     numericPrecision: 2,
     explanation:
       "Bayes' theorem: P(spam | word) = P(word | spam)P(spam) / [P(word | spam)P(spam) + P(word | ham)P(ham)] = (0.6 × 0.4)/[(0.6 × 0.4) + (0.1 × 0.6)] = 0.24/(0.24 + 0.06) = 0.24/0.30 = 0.8. The classifier is 'naive' because it treats the occurrence of each word as conditionally independent given the class — the computation above is exactly the single-feature case of that independence assumption.",
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original naive-Bayes question written for NETPrep; the posterior was recomputed by the verification harness as executable evidence.',
+      'Original naive-Bayes question written for CS Prep; the posterior was recomputed by the verification harness as executable evidence.',
     verification: {
       kind: 'math',
       expression: '(0.4*0.6)/(0.4*0.6+0.6*0.1)',
@@ -279,10 +279,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The product y·f(x) = 0.5 falls short of the margin requirement of 1, so the loss is 1 − 0.5 = 0.5. Being on the correct side is not enough — hinge loss keeps penalising until the point is outside the margin band, which is what creates the support vectors. A point with y·f(x) ≥ 1 pays zero loss (option A would apply only then), and the loss is never negative.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original SVM question written for NETPrep; the hinge loss was recomputed by the verification harness as executable evidence.',
+      'Original SVM question written for CS Prep; the hinge loss was recomputed by the verification harness as executable evidence.',
     verification: {
       kind: 'math',
       expression: '1-0.5',
@@ -319,10 +319,10 @@ export const questions: GateDaQuestion[] = [
     correctOptions: ['A', 'B', 'C'],
     explanation:
       'Adding flexibility (more parameters, deeper trees) lets a model track the training data more closely: bias falls while sensitivity to the particular sample — variance — rises (A). Overfitting is precisely the gap where the model memorises noise: near-zero training error with much worse validation error (B). Regularisation constrains the weights, deliberately accepting a little bias to cut variance (C). Option D inverts the relationship — it is high variance, not high bias, that characterises overfitting; high bias is the signature of underfitting.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original bias-variance question written for NETPrep; the statements were checked against the standard decomposition of expected error during authoring.',
+      'Original bias-variance question written for CS Prep; the statements were checked against the standard decomposition of expected error during authoring.',
     tags: ['evaluation', 'bias-variance', 'overfitting', 'regularization'],
     learningObjective: 'Relate complexity, bias, variance, regularisation and overfitting.',
     batch: 'ML-B1',

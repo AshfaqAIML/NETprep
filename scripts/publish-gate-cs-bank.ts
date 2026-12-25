@@ -25,7 +25,7 @@ import { applyWorkflowAction, verifyStoredQuestion, type WorkflowOutcome } from 
 import { GATE_BANK_AREAS } from '../content/gate-cs/manifest'
 
 const OPERATOR_EMAIL = 'netprep-bank-ops@netprep.local'
-const OPERATOR_NAME = 'NETPrep bank-ops pipeline'
+const OPERATOR_NAME = 'CS Prep bank-ops pipeline'
 const APPROVAL_NOTE =
   'Approved from the CLI bank validator (scripts/validate-gate-cs-bank.ts): structure, distributions and independent verification objects all passed before import.'
 

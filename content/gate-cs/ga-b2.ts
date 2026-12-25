@@ -35,10 +35,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Initially the solution holds 0.10 × 40 = 4 litres of acid. After adding x litres of pure acid, the acid is 4 + x and the total is 40 + x, so (4 + x)/(40 + x) = 0.25. Solving gives 4 + x = 10 + 0.25x, hence 0.75x = 6 and x = 8 litres. Option D overshoots to about 27% and option A gives only about 20%.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original mixture problem written for NETPrep; the balance equation was solved and the root recomputed independently by the validation harness ((0.25 × 40 − 4)/(1 − 0.25) = 8).',
+      'Original mixture problem written for CS Prep; the balance equation was solved and the root recomputed independently by the validation harness ((0.25 × 40 − 4)/(1 − 0.25) = 8).',
     verification: {
       kind: 'math',
       expression: '(0.25 * 40 - 4) / (1 - 0.25)',
@@ -78,10 +78,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The four quarters total 120 + 150 + 90 + 140 = 500, so the average is 125. Q2 revenue is 150, which exceeds the average by (150 − 125)/125 = 0.20, that is 20%. Option C compares Q2 with the weakest quarter rather than with the average, and options A and B mis-scale the difference.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original data table written for NETPrep; the mean and the relative difference were recomputed independently by the validation harness ((150 − 125)/125 × 100 = 20).',
+      'Original data table written for CS Prep; the mean and the relative difference were recomputed independently by the validation harness ((150 − 125)/125 × 100 = 20).',
     verification: {
       kind: 'math',
       expression: '(150 - (120 + 150 + 90 + 140) / 4) / ((120 + 150 + 90 + 140) / 4) * 100',
@@ -121,10 +121,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The passage states that when a defect appears, the recorded history can be searched to find the introducing commit, which is exactly option B. Option A overstates the system’s role (it locates changes, it does not repair defects), option C contradicts the description of recorded messages, and option D is a restriction the passage never states.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original passage and inference question written for NETPrep; each distractor was checked to contradict or exceed what the passage states.',
+      'Original passage and inference question written for CS Prep; each distractor was checked to contradict or exceed what the passage states.',
     tags: ['verbal', 'comprehension', 'inference'],
     learningObjective:
       'Distinguish an inference supported by a passage from overstatements of it.',
@@ -157,10 +157,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'J2 occupies the first slot. The block J3-J1-J5 must then occupy three consecutive slots, and the only remaining positions 2-4 can hold it, leaving J4 to run last. The order is therefore J2, J3, J1, J5, J4, and the fourth job is J1. Any placement of the block that leaves J4 between the block and J2 would break the "immediately before" constraint.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original ordering puzzle written for NETPrep; the unique arrangement was checked by enumerating all 120 job orders against the three constraints during authoring.',
+      'Original ordering puzzle written for CS Prep; the unique arrangement was checked by enumerating all 120 job orders against the three constraints during authoring.',
     tags: ['logical', 'ordering', 'puzzle'],
     learningObjective:
       'Deduce a linear order from consecutive-position constraints.',
@@ -193,10 +193,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The rates add: A indexes 1/6 of the collection per hour and B indexes 1/12, so together they index 1/6 + 1/12 = 1/4 per hour and the whole job takes 4 hours. Option A is the time two equally fast servers would need, option B simply averages the two times, and option C exceeds the time of the faster server alone.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original work-rate problem written for NETPrep; the combined rate was recomputed independently by the validation harness (1/(1/6 + 1/12) = 4).',
+      'Original work-rate problem written for CS Prep; the combined rate was recomputed independently by the validation harness (1/(1/6 + 1/12) = 4).',
     verification: {
       kind: 'math',
       expression: '1 / (1/6 + 1/12)',
@@ -233,10 +233,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Growth compounds: after one quarter the count is 8000 × 1.25 = 10000 and after two quarters it is 10000 × 1.25 = 12500. Option A applies the 25% only once, option C adds 50% without compounding, and option D doubles the base.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original growth problem written for NETPrep; the compound product was recomputed independently by the validation harness (8000 × 1.25² = 12500).',
+      'Original growth problem written for CS Prep; the compound product was recomputed independently by the validation harness (8000 × 1.25² = 12500).',
     verification: {
       kind: 'math',
       expression: '8000 * 1.25 * 1.25',
@@ -272,10 +272,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Collective nouns such as "team" take a singular verb ("has") in standard usage, and the pronoun must agree in number ("its" rather than "their"). Option C is the only sentence where both the verb and the possessive pronoun are singular. Options A and D mix plural verbs with singular or inconsistent pronouns, and option B pairs a singular verb with a plural pronoun.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original grammar question written for NETPrep; agreement rules for collective nouns were checked against standard English grammar references.',
+      'Original grammar question written for CS Prep; agreement rules for collective nouns were checked against standard English grammar references.',
     tags: ['verbal', 'grammar', 'agreement'],
     learningObjective:
       'Apply subject-verb and pronoun agreement with collective nouns.',
@@ -310,10 +310,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The response time fell from 120 ms to 90 ms, an absolute drop of 30 ms, which is 30/120 = 25% of the original value. Option B divides by the final value instead of the initial one, option A compares R2 with R4, and option C miscomputes the base.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original trend table written for NETPrep; the relative improvement was recomputed independently by the validation harness ((120 − 90)/120 × 100 = 25).',
+      'Original trend table written for CS Prep; the relative improvement was recomputed independently by the validation harness ((120 − 90)/120 × 100 = 25).',
     verification: {
       kind: 'math',
       expression: '(120 - 90) / 120 * 100',
@@ -350,10 +350,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Each term follows the rule "double the previous term and add one": 3×2+1 = 7, 7×2+1 = 15, 15×2+1 = 31, so the next term is 31×2+1 = 63. Option A adds 16 (a constant second difference that does not fit), option B adds 24, and option D adds 40; only doubling with an increment reproduces every given term.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original series written for NETPrep; the recurrence was recomputed independently by the validation harness (31 × 2 + 1 = 63).',
+      'Original series written for CS Prep; the recurrence was recomputed independently by the validation harness (31 × 2 + 1 = 63).',
     verification: {
       kind: 'math',
       expression: '31 * 2 + 1',
@@ -390,10 +390,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The five numbers total 5 × 18 = 90 and the remaining four total 4 × 20 = 80, so the removed number is 90 − 80 = 10. Option C assumes the average stayed unchanged, option B subtracts the two averages directly, and option A corresponds to removing a number larger than 12 from a set whose total would then exceed 90.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original average problem written for NETPrep; the arithmetic was recomputed independently by the validation harness (5 × 18 − 4 × 20 = 10).',
+      'Original average problem written for CS Prep; the arithmetic was recomputed independently by the validation harness (5 × 18 − 4 × 20 = 10).',
     verification: {
       kind: 'math',
       expression: '5 * 18 - 4 * 20',

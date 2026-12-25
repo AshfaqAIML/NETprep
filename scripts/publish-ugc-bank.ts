@@ -22,7 +22,7 @@ import { db } from '../src/lib/db'
 import { applyWorkflowAction, verifyStoredQuestion, type WorkflowOutcome } from '../src/lib/qbank/admin-service'
 
 const OPERATOR_EMAIL = 'netprep-bank-ops@netprep.local'
-const OPERATOR_NAME = 'NETPrep bank-ops pipeline'
+const OPERATOR_NAME = 'CS Prep bank-ops pipeline'
 const APPROVAL_NOTE =
   'Approved from the CLI bank validator (scripts/validate-ugc-bank.ts): structure, distributions and independent verification objects all passed before import.'
 

@@ -5,9 +5,9 @@
  *
  *   1. An identity assertion minted by a trusted issuer carrying staff
  *      roles ('admin' | 'reviewer'). The assertion IS the trusted identity
- *      — roles in it are honoured exactly like a NETPrep staff account
+ *      — roles in it are honoured exactly like a CS Prep staff account
  *      with the same database role.
- *   2. The existing NETPrep staff session (database role wins, same as the
+ *   2. The existing CS Prep staff session (database role wins, same as the
  *      in-app admin routes).
  *
  * Raw role claims from a browser without a valid signature are never
@@ -61,7 +61,7 @@ export async function requireV1Admin(
     return actor
   }
 
-  // NETPrep session path — identical gate to the in-app admin routes.
+  // CS Prep session path — identical gate to the in-app admin routes.
   const session = await getServerSessionSafe().catch(() => null)
   return requireQbankActor(session, permission)
 }

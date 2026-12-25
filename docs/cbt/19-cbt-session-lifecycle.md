@@ -29,7 +29,7 @@ On top of the ack sits optimistic concurrency. Every runner save now sends `base
 
 ## 3. The cross-tab guard
 
-The official examinations run on locked-down clients where two windows cannot show the same paper; NETPrep runs in an ordinary browser, so the guard is a lease protocol between tabs of the same browser profile:
+The official examinations run on locked-down clients where two windows cannot show the same paper; CS Prep runs in an ordinary browser, so the guard is a lease protocol between tabs of the same browser profile:
 
 - **One owner.** The first tab to open an attempt claims a localStorage lease and broadcasts over a `BroadcastChannel`; storage events are the fallback transport (and carry the lease as the durable truth — the same mechanism serves browsers without `BroadcastChannel` support).
 - **Mirrors never write.** A tab that finds a fresh foreign lease renders read-only: banner, mirrored clock, mirrored position, mirrored save acknowledgement, disabled inputs and submit, no autosave/heartbeat/expiry finalization, and read-only server polls so responses stay honest. All runner write paths are gated on the role, and the mirror's periodic polls are GETs.

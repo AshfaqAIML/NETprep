@@ -27,10 +27,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The minterms 1, 3, 5 and 7 are exactly those with C = 1 (001, 011, 101, 111), so the function is independent of A and B and equals C. Option A is 1 only when all three inputs are 1, Option B ignores C, and Option D is the complement of the required function.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original K-map question written for NETPrep; the simplification was checked by evaluating the minterm sum for all assignments.',
+      'Original K-map question written for CS Prep; the simplification was checked by evaluating the minterm sum for all assignments.',
     verification: {
       kind: 'boolean',
       expression:
@@ -74,10 +74,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'In a ripple counter the clock propagates through all stages, so the worst-case settling delay is $4 \\times 20 = 80$ ns. Option A is the delay of one flip-flop, Option B assumes two stages, and Option C assumes three stages. The asynchronous nature means each stage waits for the previous one, unlike a synchronous counter where all flip-flops update together.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original counter question written for NETPrep; the delay product was independently recomputed by the bank validator.',
+      'Original counter question written for CS Prep; the delay product was independently recomputed by the bank validator.',
     verification: {
       kind: 'math',
       expression: '4 * 20',
@@ -115,10 +115,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Indexed addressing forms the effective address as $EA = \\text{base address} + \\text{index register contents} = 2000 + 150 = 2150$. Option A subtracts the index, Option B ignores the index register, and Option D multiplies the two values. The index register is added, not combined in any other way.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original addressing-mode question written for NETPrep; the effective address was independently recomputed by the bank validator.',
+      'Original addressing-mode question written for CS Prep; the effective address was independently recomputed by the bank validator.',
     verification: {
       kind: 'math',
       expression: '2000 + 150',
@@ -156,10 +156,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Effective CPI is $1 + 0.20 \\times 1 = 1.2$. Option A ignores stalls, Option C overestimates the stall penalty, and Option D assumes every instruction stalls. The stall contribution is the stall frequency multiplied by the stall cycles per affected instruction.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original pipeline-CPI question written for NETPrep; the effective CPI was independently recomputed by the bank validator.',
+      'Original pipeline-CPI question written for CS Prep; the effective CPI was independently recomputed by the bank validator.',
     verification: {
       kind: 'math',
       expression: '1 + 0.20 * 1',
@@ -197,10 +197,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Temporal locality is the tendency to reuse recently accessed data or instructions soon. Option B describes spatial locality, not temporal locality. Option C contradicts locality, which is the basis of caching, and Option D confuses locality with write-back policy.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original locality question written for NETPrep; the definition was checked against standard memory-hierarchy descriptions.',
+      'Original locality question written for CS Prep; the definition was checked against standard memory-hierarchy descriptions.',
     tags: ['memory-hierarchy', 'locality'],
     learningObjective:
       'Distinguish temporal locality from spatial locality.',
@@ -232,10 +232,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'An interrupt causes the processor to save the current execution context and jump to an interrupt service routine that handles the device. Option A would defeat the purpose of interrupts, Option C is unnecessary for a normal interrupt, and Option D is not a response to a routine device interrupt. Saving context allows the interrupted program to resume correctly.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original interrupt question written for NETPrep; the handling sequence was checked against standard I/O-organisation descriptions.',
+      'Original interrupt question written for CS Prep; the handling sequence was checked against standard I/O-organisation descriptions.',
     tags: ['io', 'interrupts'],
     learningObjective:
       'Describe the processor response to an I/O interrupt.',
@@ -267,10 +267,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The datapath contains the ALU, registers, multiplexers and buses that operate on data. Control memory belongs to a microprogrammed control unit, not to the datapath. Option A, B and C are all standard datapath elements, so the exception is control memory.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original datapath question written for NETPrep; the component classification was checked against standard CPU organisation descriptions.',
+      'Original datapath question written for CS Prep; the component classification was checked against standard CPU organisation descriptions.',
     tags: ['datapath', 'alu', 'control-unit'],
     learningObjective:
       'Distinguish datapath components from control-unit components.',
@@ -304,10 +304,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Non-pipelined time is $100 \\times 40 = 4000$ ns. Pipelined time is $(4 + 100 - 1) \\times 10 = 1030$ ns. The speedup is $4000 / 1030 \\approx 3.88$. Option A ignores pipelining, Option B underestimates the benefit, and Option D is the ideal speedup for an infinite instruction stream rather than 100 instructions.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original case-based pipelining question written for NETPrep; the speedup was independently recomputed by the bank validator.',
+      'Original case-based pipelining question written for CS Prep; the speedup was independently recomputed by the bank validator.',
     verification: {
       kind: 'math',
       expression: '(100 * 40) / ((4 + 100 - 1) * 10)',
@@ -346,10 +346,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'With 4-way interleaving, successive words can be accessed from different modules, so the effective interval is $100 / 4 = 25$ ns. Option B assumes 2-way interleaving, Option C ignores interleaving, and Option D multiplies instead of dividing. This assumes accesses hit different modules with no bank conflicts.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original interleaving question written for NETPrep; the quotient was independently recomputed by the bank validator.',
+      'Original interleaving question written for CS Prep; the quotient was independently recomputed by the bank validator.',
     verification: {
       kind: 'math',
       expression: '100 / 4',

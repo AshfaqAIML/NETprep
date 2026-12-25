@@ -27,10 +27,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Precision is $45/(45+5) = 0.90$ and recall is $45/(45+25) \\approx 0.643$. The F1 score is their harmonic mean, computed directly as $2TP/(2TP + FP + FN) = 90/120 = 0.75$. Option A is the precision, Option B is the recall, and Option D is close to the arithmetic mean, which always exceeds the harmonic mean when precision and recall differ. The harmonic mean punishes the weak recall, which is why F1 is preferred over plain accuracy when the classes are imbalanced.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; precision, recall and F1 were independently recomputed from the stated counts by the bank validator.',
+      'Original question written for CS Prep; precision, recall and F1 were independently recomputed from the stated counts by the bank validator.',
     verification: {
       kind: 'math',
       expression: '2 * 45 / (2 * 45 + 5 + 25)',
@@ -68,10 +68,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'A perceptron computes a weighted sum followed by a threshold, which realises exactly one linear decision boundary. AND and OR have convex, linearly separable output regions, but the XOR outputs alternate around the corners of the input square, so any line that separates one positive corner also separates a negative one. Adding a hidden layer (a multilayer perceptron) fixes the problem because two boundaries can be combined to enclose the positive region. Options A, B and C describe incidental properties of the algorithm rather than the geometric obstruction.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the linear-separability argument for XOR follows the standard perceptron result.',
+      'Original question written for CS Prep; the linear-separability argument for XOR follows the standard perceptron result.',
     tags: ['neural-networks', 'perceptron', 'linear-separability'],
     learningObjective:
       'Explain the perceptron’s XOR failure in terms of linear separability.',
@@ -102,10 +102,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'The sigmoid $\\sigma(z) = 1/(1+e^{-z})$ outputs values in (0, 1); tanh outputs values in (−1, 1); and ReLU outputs $\\max(0, z)$, so it is 0 for negative inputs and the identity for positive inputs. Options B and C swap or misstate the ranges, and Option D is wrong on both counts: ReLU is unbounded above and has no defined derivative at $z = 0$. Saturated sigmoid and tanh units also contribute to vanishing gradients, which is one of the reasons ReLU became popular in deep networks.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the ranges and definitions of the three activation functions follow standard deep-learning references.',
+      'Original question written for CS Prep; the ranges and definitions of the three activation functions follow standard deep-learning references.',
     tags: ['neural-networks', 'activation-functions'],
     learningObjective:
       'State the output ranges and formulas of sigmoid, tanh and ReLU activations.',
@@ -137,10 +137,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'At $w = 3$ the gradient is $\\nabla f(3) = 2 \\times 3 = 6$, so one update gives $w = 3 - 0.1 \\times 6 = 3 - 0.6 = 2.4$, moving downhill towards the minimum at $w = 0$. Option A (2.7) forgets the factor 2 in the derivative, Option C (3.6) adds the step instead of subtracting it, and Option D (0.3) simply multiplies the old weight by the learning rate. Each step moves a distance $\\eta |\\nabla f|$, so a learning rate that is too large can overshoot the minimum.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the gradient and the one-step update were independently recomputed by the bank validator.',
+      'Original question written for CS Prep; the gradient and the one-step update were independently recomputed by the bank validator.',
     verification: {
       kind: 'math',
       expression: '3 - 0.1 * 2 * 3',
@@ -178,10 +178,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'A pooling layer such as max pooling or average pooling replaces each small neighbourhood by a summary value, shrinking the spatial resolution of the feature maps. This cuts the computation and parameters in later layers and makes the representation tolerant to small shifts of the input. Option B describes the role of the convolution layer, Option D describes batch normalisation, and Option A is the opposite of the truth: pooling layers contain no trainable weights at all, so they add no parameters.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the layer roles follow standard convolutional network descriptions.',
+      'Original question written for CS Prep; the layer roles follow standard convolutional network descriptions.',
     tags: ['neural-networks', 'cnn', 'deep-learning'],
     learningObjective:
       'Describe the purpose of pooling layers in a convolutional network.',
@@ -213,10 +213,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Both statements are true and the reason explains the assertion. In backpropagation through time the same weights and activation derivatives are multiplied once per time step; when their magnitudes stay below one, the product decays exponentially — the vanishing-gradient problem and the direct cause of the poor long-range learning described in A. LSTM input, forget and output gates regulate what is written to, retained in and read from the cell state, letting gradients flow across many steps. Exploding gradients, the mirror-image problem, are handled instead by gradient clipping.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original assertion-reason question written for NETPrep; the vanishing-gradient account and the LSTM gating role follow standard recurrent-network theory.',
+      'Original assertion-reason question written for CS Prep; the vanishing-gradient account and the LSTM gating role follow standard recurrent-network theory.',
     tags: ['neural-networks', 'rnn-lstm', 'vanishing-gradients'],
     learningObjective:
       'Relate the vanishing-gradient problem to LSTM gating in recurrent networks.',
@@ -248,10 +248,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Tokenisation splits running text into units such as words or punctuation marks, so (a)-2. Stemming is a rule-based suffix stripper that can leave non-words like "studi", so (b)-3. Lemmatisation uses a dictionary and morphological analysis to return a proper base form such as "study", so (c)-1. Part-of-speech tagging labels each token with a grammatical category such as NOUN or VERB, so (d)-4. The classic confusion is swapping stemming and lemmatisation: stemming is fast and crude, while lemmatisation is slower but yields valid words.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original matching question written for NETPrep; the operation descriptions follow standard NLP preprocessing terminology.',
+      'Original matching question written for CS Prep; the operation descriptions follow standard NLP preprocessing terminology.',
     tags: ['nlp', 'stemming', 'lemmatisation'],
     learningObjective:
       'Distinguish tokenisation, stemming, lemmatisation and POS tagging by their outputs.',
@@ -283,10 +283,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The two central components of a classic expert system are the knowledge base, which holds the domain knowledge as rules and facts, and the inference engine, which chains those rules — forwards from data or backwards from a hypothesis — to derive conclusions. The explanation facility traces and justifies those conclusions rather than storing rules, the user interface is a peripheral component, and Option D describes a machine-learning pipeline rather than the expert-system architecture. Populating the knowledge base with human expertise remains the well-known knowledge acquisition bottleneck.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the component roles follow standard expert-system architecture descriptions.',
+      'Original question written for CS Prep; the component roles follow standard expert-system architecture descriptions.',
     tags: ['expert-systems', 'knowledge-base'],
     learningObjective:
       'Name the two core components of a classic expert system and their contents.',
@@ -318,10 +318,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The assertion correctly defines the knowledge acquisition bottleneck: expert knowledge is largely tacit, hard to articulate and slow to formalise, so acquiring it has always limited expert-system development. The reason is false — authoring and validation tools have eased the process, but expert elicitation and rule refinement by knowledge engineers remain necessary, so the bottleneck has been reduced rather than removed. Therefore A is true while R is false.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original assertion-reason question written for NETPrep; the definition of the knowledge acquisition bottleneck follows standard expert-system literature.',
+      'Original assertion-reason question written for CS Prep; the definition of the knowledge acquisition bottleneck follows standard expert-system literature.',
     tags: ['expert-systems', 'knowledge-acquisition'],
     learningObjective:
       'Define the knowledge acquisition bottleneck and assess claims about its removal.',
@@ -353,10 +353,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Tokenisation must come first because every later stage operates on tokens; normalisation such as lowercasing and stemming is then applied to those tokens; only after that can the vocabulary be counted into bag-of-words feature vectors; and fitting the classifier is the final step — giving b, d, a, c. Option C builds vectors before normalisation, Option D normalises text that has not yet been split, and Option A trains before any representation exists. Bag-of-words then discards word order entirely, keeping only which vocabulary words occur and how often.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original sequencing question written for NETPrep; the pipeline order follows standard bag-of-words text classification practice.',
+      'Original sequencing question written for CS Prep; the pipeline order follows standard bag-of-words text classification practice.',
     tags: ['nlp', 'bag-of-words', 'pipeline'],
     learningObjective:
       'Order the stages of a bag-of-words text classification pipeline.',

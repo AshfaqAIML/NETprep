@@ -92,13 +92,13 @@ export function Header() {
         <button
           onClick={() => handleNav('home')}
           className="flex items-center gap-2 group"
-          aria-label="NETPrep Hub home"
+          aria-label="CS Prep home"
         >
           <div className="relative flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-sm transition-transform group-hover:scale-105">
             <GraduationCap className="h-5 w-5" />
           </div>
           <div className="hidden sm:block text-left">
-            <div className="text-base font-bold tracking-tight leading-none">NETPrep Hub</div>
+            <div className="text-base font-bold tracking-tight leading-none">CS Prep</div>
           </div>
         </button>
 
@@ -203,7 +203,7 @@ export function Header() {
                   <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 text-white">
                     <GraduationCap className="h-4 w-4" />
                   </div>
-                  NETPrep Hub
+                  CS Prep
                 </SheetTitle>
               </SheetHeader>
               <div className="mt-4 space-y-1">

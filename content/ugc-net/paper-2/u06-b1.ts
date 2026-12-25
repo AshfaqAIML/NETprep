@@ -27,10 +27,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'The waterfall model arranges the life cycle as a strict sequence of phases — requirements, design, implementation, verification, maintenance — with each phase finished before the next starts, so late-discovered requirement changes are expensive to absorb. Option B describes incremental delivery, not waterfall. Option C describes the spiral model, whose distinguishing feature is risk analysis per cycle. Option D is wrong because requirements analysis is precisely the first waterfall phase.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the model characteristics were checked against standard software-engineering terminology and the distractors correspond to other named models.',
+      'Original question written for CS Prep; the model characteristics were checked against standard software-engineering terminology and the distractors correspond to other named models.',
     tags: ['software-engineering', 'sdlc', 'waterfall'],
     learningObjective:
       'State the defining property of the waterfall model and its main weakness.',
@@ -62,10 +62,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The canonical waterfall order is requirements, then design, then implementation, then integration and testing, and finally maintenance after delivery. Option B starts with design before requirements are known; option C tries to build code before the design exists; option A runs testing before implementation, which is impossible because there would be nothing to test. Only option 2, 4, 1, 5, 3 follows the document-driven sequence that defines the model.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the phase ordering follows the standard waterfall description and every alternative option was checked to break the sequence.',
+      'Original question written for CS Prep; the phase ordering follows the standard waterfall description and every alternative option was checked to break the sequence.',
     tags: ['software-engineering', 'sdlc', 'waterfall', 'sequence'],
     learningObjective: 'Order the phases of the waterfall life cycle.',
     batch: 'P2-U06-B1',
@@ -96,10 +96,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'A sprint begins with sprint planning (2), during which the team plans the work; the daily scrum (3) is held each day of the sprint to synchronise; at the sprint end the review (4) demonstrates the increment to stakeholders; the retrospective (1) closes the loop by inspecting and improving the process itself. Option B plans after work has started, option C holds the review before the sprint’s daily meetings, and option D holds the retrospective before the sprint has even begun.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the ceremony order follows the standard Scrum guide and each option was checked for exactly one consistent ordering.',
+      'Original question written for CS Prep; the ceremony order follows the standard Scrum guide and each option was checked for exactly one consistent ordering.',
     tags: ['software-engineering', 'agile', 'scrum', 'sequence'],
     learningObjective:
       'Order the Scrum ceremonies around a single sprint.',
@@ -131,10 +131,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'RAD thrives on modularity, component reuse, prototyping and tight timeboxes — the situations in A, C and D. When requirements are fixed for years and the scope cannot evolve through feedback, RAD’s core strength (rapid iterative adaptation) adds no value and its emphasis on speed can undermine contractual stability, making option B the least suitable match. The other three options each describe classic RAD enablers.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; RAD suitability criteria follow standard process-model theory and the options were reviewed for a single defensible key.',
+      'Original question written for CS Prep; RAD suitability criteria follow standard process-model theory and the options were reviewed for a single defensible key.',
     tags: ['software-engineering', 'sdlc', 'rad'],
     learningObjective: 'Judge when RAD is unsuitable from its enabling conditions.',
     batch: 'P2-U06-B1',
@@ -170,10 +170,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The V-model pairs each phase with a test level executed at the same level of abstraction: the requirements specification is validated by acceptance testing with the users (p); the system design, which defines the whole system’s behaviour and interfaces, is verified by system testing (q); and the module design is verified by unit testing of the individual module (r). Options A, C and D each misalign at least one level of abstraction, for instance by checking module code against user needs or system behaviour at unit level, which the V-shape explicitly avoids.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the V-model correspondences follow standard verification-and-validation theory and the matching was checked to have exactly one consistent pairing.',
+      'Original question written for CS Prep; the V-model correspondences follow standard verification-and-validation theory and the matching was checked to have exactly one consistent pairing.',
     tags: ['software-engineering', 'v-model', 'testing', 'match'],
     learningObjective:
       'Map development phases to their corresponding V-model test levels.',
@@ -205,10 +205,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'What the system must do — provide retrieval of discharge summaries — is functional; how well it must do it — respond within 3 seconds — is a non-functional performance constraint. Option B swaps the two categories, while options A and D each lose the distinction the question is testing: a single sentence can legitimately carry both a function and its quality constraint.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the functional versus non-functional split follows standard requirements-engineering terminology and the sentence was constructed to carry both facets unambiguously.',
+      'Original question written for CS Prep; the functional versus non-functional split follows standard requirements-engineering terminology and the sentence was constructed to carry both facets unambiguously.',
     tags: ['software-engineering', 'requirements', 'functional', 'non-functional'],
     learningObjective:
       'Separate the functional and non-functional content of a single requirement.',
@@ -240,10 +240,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'A good SRS is correct, complete, consistent, unambiguous and verifiable, among other qualities — each requirement should be testable by an objective criterion. Option A pollutes requirements with design decisions, which an SRS must avoid to stay implementation-neutral. Option B reverses the role of the document as the basis for design and testing, and option C celebrates exactly the ambiguity and mixture of concerns that reviews are meant to remove.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; SRS quality attributes follow standard requirements-engineering guidance and the distractors express well-known anti-patterns.',
+      'Original question written for CS Prep; SRS quality attributes follow standard requirements-engineering guidance and the distractors express well-known anti-patterns.',
     tags: ['software-engineering', 'requirements', 'srs'],
     learningObjective: 'Recognise desirable qualities of a requirements specification.',
     batch: 'P2-U06-B1',
@@ -274,10 +274,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The sentence follows the classic user-story template — as a ⟨role⟩, I want ⟨goal⟩ so that ⟨benefit⟩ — used in agile teams to keep requirements short and negotiable. Option A mislabels a functional wish as a quality constraint. Option C overstates the artefact: use cases are structured documents with actors, preconditions and flows, which this sentence is not. Option D confuses textual requirements with a process-modelling notation.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the user-story template was checked against standard agile practice and the distractors name other requirements artefacts.',
+      'Original question written for CS Prep; the user-story template was checked against standard agile practice and the distractors name other requirements artefacts.',
     tags: ['software-engineering', 'requirements', 'user-stories', 'agile'],
     learningObjective: 'Identify a user story from its role-goal-benefit structure.',
     batch: 'P2-U06-B1',
@@ -308,10 +308,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Both statements are true and R is the mechanism behind A: impact analysis is precisely the traversal of trace links outward from a changed requirement to the design, code and tests that realise it. Without those links (option C’s denial) impact analysis degenerates into manual search. Option A severs a genuinely explanatory relationship, and option D denies the benefit that motivates maintaining traceability in the first place.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the traceability and impact-analysis relationship follows standard requirements-engineering theory and the pair was worded to isolate link traversal as the cause.',
+      'Original question written for CS Prep; the traceability and impact-analysis relationship follows standard requirements-engineering theory and the pair was worded to isolate link traversal as the cause.',
     tags: ['software-engineering', 'requirements', 'traceability', 'impact-analysis'],
     learningObjective:
       'Explain how requirements traceability enables impact analysis.',
@@ -343,10 +343,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Functional cohesion — every element serving one well-defined function — is the strongest form, and M1 exhibits it; coincidental cohesion — unrelated elements bundled arbitrarily — is the weakest, and M2 is a textbook case of a grab-bag utility module. Option B reverses the judgement, option C assigns intermediate levels that neither module matches, and option D again picks a middle level that describes neither the single-purpose M1 nor the unrelated-purposes M2.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the cohesion ladder follows standard design-modularity theory and the two modules were written to sit at unambiguous extremes.',
+      'Original question written for CS Prep; the cohesion ladder follows standard design-modularity theory and the two modules were written to sit at unambiguous extremes.',
     tags: ['software-engineering', 'design', 'cohesion'],
     learningObjective: 'Classify module cohesion levels from module descriptions.',
     batch: 'P2-U06-B1',

@@ -1,7 +1,7 @@
 import type { GateDaSection } from './types'
 
 /**
- * Coverage plan for the NETPrep GATE-DA original practice bank (Prompt 12).
+ * Coverage plan for the CS Prep GATE-DA original practice bank (Prompt 12).
  *
  * The areas follow the official GATE 2027 Data Science and Artificial
  * Intelligence syllabus structure exactly (seven subject sections; the paper
@@ -301,5 +301,5 @@ export const GATE_DA_EDITORIAL_SUBJECT = {
   code: 'DA',
   paper: 'II',
   description:
-    'GATE Data Science and Artificial Intelligence (DA) — the seven official syllabus sections of GATE 2027 DA, hosting the NETPrep original practice bank.',
+    'GATE Data Science and Artificial Intelligence (DA) — the seven official syllabus sections of GATE 2027 DA, hosting the CS Prep original practice bank.',
 } as const

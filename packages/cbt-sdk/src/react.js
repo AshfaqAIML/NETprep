@@ -1,8 +1,8 @@
 /**
- * NETPrep CBT Integration SDK — React bindings.
+ * CS Prep CBT Integration SDK — React bindings.
  *
  * Copy this file into any React host (it has no build-time dependency on
- * NETPrep itself) or import it from the package:
+ * CS Prep itself) or import it from the package:
  *
  *   import { CbtExamEmbed, useCbtSession } from '@netprep/cbt-sdk/react'
  *

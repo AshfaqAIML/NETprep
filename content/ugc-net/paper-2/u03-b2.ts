@@ -22,7 +22,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Bresenham advances the dominant axis, whose length is $|\\Delta x| = 8$, while $|\\Delta y| = 3$. The number of steps is therefore $\\max(8,3) = 8$. The values 6 and 7 undercount, and 9 adds an extra step. The validator computes the same dominant-axis length.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original Bresenham calculation; the step count was independently computed by the bank validator.',
@@ -66,10 +66,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'DDA increments x and y by floating-point steps, so A matches 1. Bresenham selects pixels with an integer decision parameter, so B matches 2. The midpoint circle algorithm plots one octant and reflects it using 8-way symmetry, so C matches 3. Cohen-Sutherland classifies endpoints with four-bit region codes, so D matches 4. The distractors swap the arithmetic styles of DDA and Bresenham or misassign clipping to circle drawing.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original matching item written for NETPrep; each algorithm-characteristic pair was checked against standard graphics references.',
+      'Original matching item written for CS Prep; each algorithm-characteristic pair was checked against standard graphics references.',
     tags: ['graphics', 'rasterization', 'clipping', 'match'],
     learningObjective:
       'Match raster and clipping algorithms to their defining characteristics.',
@@ -96,7 +96,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Scaling gives $x = 2 \\times 3 = 6$, and the subsequent translation adds 4, giving $6 + 4 = 10$. The value 9 omits the translation, 11 adds before scaling, and 14 applies translation before scaling. Order matters in composite transformations, so the stated scale-then-translate sequence yields 10.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original transformation calculation; the result was independently evaluated by the bank validator.',
@@ -138,10 +138,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'A rotation or scaling about an arbitrary point is performed by translating that point to the origin, applying the scale, and translating back. Thus the correct order is 1, 2, 3. Option B scales before moving the centre to the origin, Option C translates back before scaling, and Option D reverses the entire sequence. The pivot must be at the origin during scaling.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original sequencing item written for NETPrep; the order was checked against the standard translate-scale-translate-back method.',
+      'Original sequencing item written for CS Prep; the order was checked against the standard translate-scale-translate-back method.',
     tags: ['transformations', 'composite', 'sequence', '2d'],
     learningObjective:
       'Order the transformations needed to scale about an arbitrary pivot point.',
@@ -173,10 +173,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Homogeneous coordinates add a third component so that translation, like scaling and rotation, can be expressed as a 3x3 matrix multiplication and composed uniformly. They do not reduce vertex counts, handle colour conversion, or remove the need for clipping. The extra coordinate is what makes the affine transformations composable.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original homogeneous-coordinate item written for NETPrep; the purpose was checked against standard transformation theory.',
+      'Original homogeneous-coordinate item written for CS Prep; the purpose was checked against standard transformation theory.',
     tags: ['transformations', 'homogeneous-coordinates', '2d'],
     learningObjective:
       'State the role of homogeneous coordinates in 2D transformations.',
@@ -208,10 +208,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Cohen-Sutherland assigns a four-bit code to each point, one bit for each of the top, bottom, left and right half-planes outside the viewport. A 1 means the point is outside that half-plane. The algorithm uses 4 bits, not 2, 8 or 3, and the bits encode spatial position rather than colour or depth.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original clipping item written for NETPrep; the region-code format was checked against the Cohen-Sutherland algorithm.',
+      'Original clipping item written for CS Prep; the region-code format was checked against the Cohen-Sutherland algorithm.',
     tags: ['clipping', 'cohen-sutherland', 'region-codes'],
     learningObjective:
       'Describe the format and meaning of Cohen-Sutherland region codes.',
@@ -238,7 +238,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'The segment has $\\Delta x = 4$ and $\\Delta y = 10$. On the top edge $y = 10$, the parameter is $t = (10 - 2)/10 = 0.8$, so $x = -2 + 0.8 \\times 4 = 1.2$. The value 2 is the original endpoint x, 0 is the left viewport edge, and 10 is the right edge; none follows from the parametric intersection.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original clipping calculation; the intersection coordinate was independently evaluated by the bank validator.',
@@ -280,10 +280,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Sutherland-Hodgman clips a polygon against each edge of the clip window in succession, producing a new polygon per edge. Cohen-Sutherland and Liang-Barsky clip individual line segments, while Weiler-Atherton handles non-convex clipping windows. The edge-by-edge polygon clipper is therefore Sutherland-Hodgman.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original polygon-clipping item written for NETPrep; the algorithm roles were checked against standard graphics references.',
+      'Original polygon-clipping item written for CS Prep; the algorithm roles were checked against standard graphics references.',
     tags: ['clipping', 'sutherland-hodgman', 'polygon-clipping'],
     learningObjective:
       'Identify the standard polygon-clipping algorithm.',
@@ -315,10 +315,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The Z-buffer (depth buffer) keeps the smallest z-value encountered for each pixel and updates the colour only when a closer surface arrives. The frame buffer stores final colours, the stencil buffer masks regions, and the accumulation buffer blends multiple samples. Only the Z-buffer directly resolves visibility by depth.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original rendering item written for NETPrep; the buffer roles were checked against standard graphics pipeline descriptions.',
+      'Original rendering item written for CS Prep; the buffer roles were checked against standard graphics pipeline descriptions.',
     tags: ['rendering', 'hidden-surface', 'z-buffer'],
     learningObjective:
       'Identify the buffer used for depth-based hidden-surface removal.',
@@ -350,10 +350,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Phong shading evaluates lighting per pixel from interpolated normals, giving smoother and more accurate highlights, so the assertion is true. The reason correctly contrasts vertex-colour interpolation in Gouraud shading with normal interpolation and per-pixel lighting in Phong shading, which is exactly why the highlights differ. Option B wrongly denies the causal link, while Options C and D deny true statements.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original assertion-reason item written for NETPrep; both statements were checked against standard shading-model descriptions.',
+      'Original assertion-reason item written for CS Prep; both statements were checked against standard shading-model descriptions.',
     tags: ['rendering', 'shading', 'phong', 'gouraud', 'assertion-reason'],
     learningObjective:
       'Explain why Phong shading yields smoother highlights than Gouraud shading.',

@@ -1,7 +1,7 @@
 {
   "name": "@netprep/cbt-sdk",
   "version": "1.0.0",
-  "description": "Integration SDK for the NETPrep Unified CBT System (/api/cbt/v1): client, embed container, React bindings and backend assertion minting.",
+  "description": "Integration SDK for the CS Prep Unified CBT System (/api/cbt/v1): client, embed container, React bindings and backend assertion minting.",
   "type": "module",
   "main": "src/client.js",
   "exports": {

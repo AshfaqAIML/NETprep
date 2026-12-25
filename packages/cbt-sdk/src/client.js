@@ -1,5 +1,5 @@
 /**
- * NETPrep CBT Integration SDK — client core (v1 namespace).
+ * CS Prep CBT Integration SDK — client core (v1 namespace).
  *
  * Framework-free ES module (browser + Node/bundlers). The SDK lets any
  * host application drive the portable CBT backend over /api/cbt/v1 with
@@ -179,7 +179,7 @@ export class CbtClient {
 }
 
 /**
- * Embed the NETPrep CBT examination container into a DOM element.
+ * Embed the CS Prep CBT examination container into a DOM element.
  *
  * Creates a responsive iframe pointed at /embed/cbt with a secure session
  * handoff (the identity assertion travels in the URL fragment-less query
@@ -232,7 +232,7 @@ export async function embedCbt(container, options) {
 
   const iframe = document.createElement('iframe')
   iframe.src = url.toString()
-  iframe.title = 'NETPrep CBT examination'
+  iframe.title = 'CS Prep CBT examination'
   iframe.setAttribute('allow', 'fullscreen')
   iframe.style.width = '100%'
   iframe.style.height = '100%'

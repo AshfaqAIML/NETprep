@@ -29,7 +29,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The first probe is at mid = 3 and examines a[3] = 18, which is less than 21, so lo becomes 4. The second probe is at mid = 5 and examines a[5] = 29, which exceeds 21, so hi becomes 4. The third probe is at mid = 4 and examines a[4] = 21 — the key is found. Hence 3 elements (18, 29 and 21) are compared. Option A undercounts by one probe, option B adds a phantom extra comparison, and option D is the cost of a full linear scan.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original binary-search question; the probe count was confirmed by executing counting code in the bank validator.',
@@ -71,7 +71,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'The pivot is 15. The scan finds 7, 10, 4 and 3 smaller than 15; they accumulate at positions 0-3 (each swap is with itself, and i ends at 3). The closing swap then exchanges a[4] = 20 with the pivot at a[5], producing [7, 10, 4, 3, 15, 20] with the pivot settled at index 4. This also shows 15 is the 5th smallest element, so quickselect recurses on the left part [7, 10, 4, 3] to obtain the 3rd smallest. Option B omits the closing swap, option C wrongly moves the pivot to the front as some Hoare-style schemes do, and option D is the fully sorted array, but partitioning only guarantees the pivot its final place.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original quickselect question; the partition result was confirmed by executing the Lomuto code in the bank validator.',
@@ -111,7 +111,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The 8 appends themselves contribute 8 writes. Regrowths happen when the 2nd, 3rd and 5th elements are appended: capacities 1, 2 and 4 are full, so $1 + 2 + 4 = 7$ elements are copied in total. The total is $8 + 7 = 15 = 2n - 1$, i.e. fewer than 2 writes per append on average, which refutes the $\\Theta(n^2)$ claim — appending is $O(1)$ amortised. Option A ignores copies, option B counts only copies, and option C wrongly regrows again at the 8th append (adding a non-existent copy of 8 elements).',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original amortised-analysis question; the total write count was recomputed by the bank validator math evaluator.',
@@ -152,7 +152,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Sorting by finish time gives Python basics (10:00), Web design (11:30), Data structures (12:00), AI workshop (12:30) and Cyber security (13:00). The greedy picks Python basics (nothing earlier conflicts), then Web design (starts 10:30 after 10:00; Data structures is skipped because it starts at 9:30), and finally Cyber security (starts 12:00 after 11:30; the AI workshop starts at 11:00 and is skipped). That is 3 sessions. The earliest-finish greedy is provably optimal for activity selection, so 3 is the maximum; option B stops too early, option C overlooks an overlap, and option D ignores the conflicts completely.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original activity-selection question; the greedy schedule was recomputed by executing the simulation in the bank validator.',
@@ -194,7 +194,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The subsequence BCBD appears in both strings: in X it uses the characters at positions 2, 3, 4 and 5 (B, C, B, D), and in Y the characters at positions 1, 3, 5 and 6 (B, C, B, D). So the LCS length is at least 4. A common subsequence of length 5 would have to be the whole string X (the shorter of the two), but X is not a subsequence of Y: after matching the A of X with the A of Y, no C remains in Y. Hence the LCS length is exactly 4. Option A misses one character (finding only BCB or BCD), option C wrongly assumes all of X fits into Y, and option D notices only the pair BD.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original LCS question; the subsequence length was confirmed by executing the dynamic-programming code in the bank validator.',
@@ -234,7 +234,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Memoisation is the top-down style that recurses and caches results, so (a)-(i). Tabulation is the bottom-up style that fills a DP table from the smallest subproblems, so (b)-(ii). Optimal substructure means an optimal solution is built from optimal subsolutions, and it is required by both DP and greedy algorithms, so (c)-(iii). The greedy choice property says a locally optimal choice is safe and never revised, which distinguishes greedy algorithms from DP, so (d)-(iv). Option B swaps the two properties — the most common confusion — while option A swaps the two implementation styles of DP.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original algorithm-design match question; each pairing was checked against standard definitions of the four terms.',
@@ -268,7 +268,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'A topological ordering places the tail of every edge before its head. In option D, M precedes N and O, both N and O precede P, P precedes Q, and O precedes R — every edge is respected, so it is valid. Option A violates M → N (N is listed first); option B violates O → P (P appears before O); option C violates P → Q (Q appears before P). Note that N and O are independent, so orders such as M, O, N, P, Q, R are also valid; the other three options, however, each break at least one edge. The validator independently confirms the graph is acyclic, so topological orderings exist.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original topological-sort question; the ordering was checked edge by edge and acyclicity was confirmed by the bank validator graph check.',

@@ -518,7 +518,7 @@ export interface CbtSimulatorWelcome {
   title: string
   intro: string[]
   /**
-   * Branding fidelity: NETPrep presents its own simulator and must never
+   * Branding fidelity: CS Prep presents its own simulator and must never
    * claim to be an official NTA or GATE examination environment.
    */
   disclaimer: string[]
@@ -671,7 +671,7 @@ export interface CbtResult {
   submittedAt: string
   submittedReason: CbtSubmittedReason
   durationSec: number
-  /** NETPrep-derived: wall-clock time between start and submission. */
+  /** CS Prep-derived: wall-clock time between start and submission. */
   timeSpentSec: number
   /** Languages the delivered paper offered, for the review language toggle. */
   language?: CbtPaperLanguage
@@ -687,9 +687,9 @@ export interface CbtResult {
   sections: SectionScore[]
   /** Official question-type performance rollup (Prompt 8). */
   responseTypes?: ResponseTypeScore[]
-  /** NETPrep-derived: present for UGC attempts; empty for patterns without paper sections. */
+  /** CS Prep-derived: present for UGC attempts; empty for patterns without paper sections. */
   papers?: CbtPaperPerformance[]
-  /** NETPrep-derived: official unit breakdown; present only for questions carrying a unit code. */
+  /** CS Prep-derived: official unit breakdown; present only for questions carrying a unit code. */
   units?: CbtUnitPerformance[]
   exact: {
     rawScore: { numerator: number; denominator: number }
@@ -1175,7 +1175,7 @@ export type AdaptiveReviewQuality = 0 | 1 | 2 | 3 | 4 | 5
 
 /**
  * One unified practice event. The engine folds three sources into this
- * shape: released CBT result snapshots (read-only), legacy NETPrep practice
+ * shape: released CBT result snapshots (read-only), legacy CS Prep practice
  * attempts, and adaptive PracticeSession items.
  */
 export interface AdaptivePracticeEvent {

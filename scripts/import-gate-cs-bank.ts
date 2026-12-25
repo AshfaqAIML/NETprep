@@ -63,8 +63,8 @@ function assertImportable(question: GateQuestion): void {
   if (question.examName !== 'GATE CS') {
     throw new Error(`${question.code}: examName must be GATE CS`)
   }
-  if (question.sourceType !== 'practice' || question.source !== 'NETPrep GATE-CS original practice bank') {
-    throw new Error(`${question.code}: source must be NETPrep GATE-CS original practice bank`)
+  if (question.sourceType !== 'practice' || question.source !== 'CS Prep GATE-CS original practice bank') {
+    throw new Error(`${question.code}: source must be CS Prep GATE-CS original practice bank`)
   }
   if (question.responseType === 'single' && !['A', 'B', 'C', 'D'].includes(question.correctAnswer ?? '')) {
     throw new Error(`${question.code}: invalid single-response answer`)
@@ -263,12 +263,12 @@ for (const question of questions) {
     source: question.source,
     sourceUrl: question.sourceUrl ?? null,
     sourceReference: question.code,
-    answerKeyRef: question.verification ? 'NETPrep verification harness' : null,
+    answerKeyRef: question.verification ? 'CS Prep verification harness' : null,
     verificationStatus: 'unverified',
     answerConfidence: 'medium',
     answerSource: question.verification
-      ? 'NETPrep independent verification harness'
-      : 'NETPrep editorial review',
+      ? 'CS Prep independent verification harness'
+      : 'CS Prep editorial review',
     fingerprint: `gate-cs-bank-${question.code}`,
     isCurrentSyllabus: true,
     syllabusVersion: '2027',

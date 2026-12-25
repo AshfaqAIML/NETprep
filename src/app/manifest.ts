@@ -2,14 +2,14 @@ import type { MetadataRoute } from "next";
 
 /**
  * PWA manifest — served at /manifest.webmanifest.
- * Makes NETPrep Hub installable (Add to Home Screen / standalone app shell)
+ * Makes CS Prep installable (Add to Home Screen / standalone app shell)
  * and provides the metadata Android APK wrappers (TWA/WebView) expect.
  * Additive only: no existing route or behavior is changed.
  */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "NETPrep Hub — UGC NET, GATE CS&IT & GATE DS&AI Preparation Platform",
-    short_name: "NETPrep",
+    name: "CS Prep — UGC NET, GATE CS&IT & GATE DS&AI Preparation Platform",
+    short_name: "CS Prep",
     description:
       "Exam-real CBT mock tests and sectional practice for UGC NET, GATE CS&IT and GATE DS&AI — plus books, notes, cheat sheets, PYQs and progress tracking in one unified platform.",
     start_url: "/",

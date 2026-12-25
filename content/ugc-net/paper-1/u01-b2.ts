@@ -27,10 +27,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       "Dale's Cone of Experience arranges media from the most concrete, direct experiences at the base to the most abstract verbal symbols at the top. The order is direct purposeful experience, then demonstration, then still pictures, then verbal symbols, so the correct sequence is 1 → 2 → 3 → 4. Option A places still pictures before demonstration, making the sequence more abstract too early. Option C begins with demonstration and puts verbal symbols before pictures, and Option D simply reverses the concrete-to-abstract direction. The cone is a guide to the kind of experience an aid offers, not a strict law of learning.",
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original sequencing question written for NETPrep; the order was checked against Dale’s cone from direct experience through demonstration and still pictures to verbal symbols.',
+      'Original sequencing question written for CS Prep; the order was checked against Dale’s cone from direct experience through demonstration and still pictures to verbal symbols.',
     tags: ['teaching-aptitude', 'teaching-aids', 'dales-cone', 'sequence'],
     learningObjective:
       'Order instructional experiences along Dale’s concrete-to-abstract continuum.',
@@ -64,10 +64,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The animation may be an appropriate visual aid, but the lesson used it passively: students watched and copied a labelled diagram, so they never had to explain the process or connect it to a local case. Option C identifies that missing elaboration and transfer. Option A blames the length of the animation, but duration alone does not explain why students could label without understanding. Option B is false because the water cycle is highly visual and can be represented effectively, and Option D overgeneralises by rejecting all digital aids rather than examining how the aid was used.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original classroom case written for NETPrep; the evaluation was checked against the principle that media support learning through active processing rather than passive exposure.',
+      'Original classroom case written for CS Prep; the evaluation was checked against the principle that media support learning through active processing rather than passive exposure.',
     tags: ['teaching-aptitude', 'teaching-aids', 'ict', 'case-based'],
     learningObjective:
       'Evaluate how the use of a teaching aid, rather than the aid itself, can limit understanding.',
@@ -99,10 +99,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Formative assessment is ongoing, low-stakes evidence used to adapt teaching and help students improve; an exit ticket that informs tomorrow’s reteaching is a clear example. Option B is summative because it comes at the end of a semester and assigns grades. Option C is norm-referenced ranking based on annual scores, which serves a different purpose, and Option D is selection or admission testing. The key distinction is not the format of the task but how the evidence is used: formative evidence feeds back into learning while it is still happening.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original example set written for NETPrep; each option was checked against the formative-versus-summative distinction and the intended use of the evidence.',
+      'Original example set written for CS Prep; each option was checked against the formative-versus-summative distinction and the intended use of the evidence.',
     tags: ['teaching-aptitude', 'classroom-assessment', 'formative-assessment'],
     learningObjective:
       'Distinguish formative assessment from summative, ranking and selection uses of tests.',
@@ -134,10 +134,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The teacher collects evidence during instruction, does not grade it, and uses it to change the next lesson; that is formative assessment, often called assessment for learning. Option A is summative because certification comes at the end of a course. Option B is norm-referenced because it would compare students with one another, which is not what the teacher does here. Option D is placement assessment because it would assign students to levels or groups. The defining feature in the scenario is the feedback loop from evidence to teaching.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original classroom scenario written for NETPrep; the classification was checked against the purpose and timing of formative, summative, norm-referenced and placement assessment.',
+      'Original classroom scenario written for CS Prep; the classification was checked against the purpose and timing of formative, summative, norm-referenced and placement assessment.',
     tags: ['teaching-aptitude', 'classroom-assessment', 'assessment-for-learning'],
     learningObjective:
       'Recognise assessment for learning from the way evidence is used to adjust instruction.',
@@ -169,10 +169,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Construct validity asks whether an assessment actually measures the construct named in the objective. Here the objective is to design a controlled experiment, but the test samples recall of definitions, so a high score would not show that students can design experiments. Option A is incorrect because multiple-choice items can be scored consistently; reliability is not automatically destroyed by item format. Option C is unsupported because nothing in the scenario shows a biased key, and Option D is not indicated because administration time is not discussed. The central problem is the mismatch between the intended ability and the evidence collected.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original validity scenario written for NETPrep; the diagnosis was checked against the distinction between construct validity and reliability, objectivity and practicality.',
+      'Original validity scenario written for CS Prep; the diagnosis was checked against the distinction between construct validity and reliability, objectivity and practicality.',
     tags: ['teaching-aptitude', 'classroom-assessment', 'validity'],
     learningObjective:
       'Diagnose a mismatch between a stated learning objective and the evidence a test collects.',
@@ -204,10 +204,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Criterion-referenced interpretation compares a student’s performance with a defined standard or set of learning outcomes, not with the performance of peers. The statement that 80 means mastery of specified outcomes is therefore criterion-referenced. Option A is the opposite because norm-referenced interpretation locates a score within a group distribution. Option B, ipsative interpretation, compares a student with their own earlier performance, and Option D refers to aptitude testing that predicts future potential. The wording “specified learning outcomes” is the decisive clue.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original score-report question written for NETPrep; the interpretation was checked against the standard norm-, criterion- and ipsative-referenced distinctions.',
+      'Original score-report question written for CS Prep; the interpretation was checked against the standard norm-, criterion- and ipsative-referenced distinctions.',
     tags: ['teaching-aptitude', 'evaluation', 'criterion-referenced'],
     learningObjective:
       'Identify criterion-referenced score interpretation from a report statement.',
@@ -239,10 +239,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Continuous and Comprehensive Evaluation combines continuity, meaning evidence gathered throughout the year, with comprehensiveness, meaning attention to scholastic and co-scholastic outcomes. Option D reflects both by using varied modes across the year and by using the evidence to guide remediation. Option A is terminal and narrow because it relies on one annual recall test. Option B uses public ranking, which is competitive and does not cover the full range of outcomes, and Option C removes teacher assessment and continuity by relying on a single external examination.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original practice-selection question written for NETPrep; the features were checked against the continuity and comprehensiveness dimensions of CCE.',
+      'Original practice-selection question written for CS Prep; the features were checked against the continuity and comprehensiveness dimensions of CCE.',
     tags: ['teaching-aptitude', 'evaluation', 'cce'],
     learningObjective:
       'Recognise practices that embody both continuity and comprehensiveness in evaluation.',
@@ -274,10 +274,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Effective feedback is specific, task-focused, timely and actionable: it identifies the gap between current performance and the goal and suggests a next step. Option C does exactly that by naming the problem in the conclusion and asking for a revision plus a disconfirming observation. Option A is generic praise that gives no information about what to improve. Option B attributes performance to fixed talent, which can reduce effort and does not guide revision, and Option D is non-specific criticism that gives no usable direction. Praise and criticism can accompany feedback, but they are not substitutes for it.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original feedback-evaluation question written for NETPrep; the options were checked against the specificity, task focus and actionability criteria of effective feedback.',
+      'Original feedback-evaluation question written for CS Prep; the options were checked against the specificity, task focus and actionability criteria of effective feedback.',
     tags: ['teaching-aptitude', 'evaluation', 'feedback'],
     learningObjective:
       'Select feedback that is specific, task-focused and actionable.',
@@ -311,10 +311,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Formative assessment is used during learning to adjust instruction, summative assessment at the end to judge achievement, diagnostic assessment to identify persistent difficulties, and placement assessment before instruction to determine entry level. The correct matching is therefore 1–Q, 2–R, 3–S, 4–P. Option B reverses formative and summative and misassigns the other two. Option C assigns placement to formative and diagnostic to summative, and Option D swaps summative with placement. The distinctions concern the purpose and timing of the evidence, not merely the test format.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original matching item written for NETPrep; each assessment type was checked against its standard timing and primary decision purpose.',
+      'Original matching item written for CS Prep; each assessment type was checked against its standard timing and primary decision purpose.',
     tags: ['teaching-aptitude', 'evaluation', 'assessment-purposes', 'match'],
     learningObjective:
       'Match formative, summative, diagnostic and placement assessment to their purposes.',
@@ -346,10 +346,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'A blueprint should align assessment tasks with the objectives and cognitive demands of the syllabus. If 60% of marks reward recall and no marks reward application or analysis, students are likely to study for recall and the paper will not provide valid evidence of the stated problem-solving objectives. Option A is unsupported because recall practice alone does not build transfer. Option B confuses ease of scoring with reliability, which concerns consistency rather than validity. Option C is wrong because covering more content does not fix a mismatch between the intended construct and the tasks used.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original blueprint scenario written for NETPrep; the consequence was checked against the alignment principle linking assessment tasks to intended learning outcomes.',
+      'Original blueprint scenario written for CS Prep; the consequence was checked against the alignment principle linking assessment tasks to intended learning outcomes.',
     tags: ['teaching-aptitude', 'classroom-assessment', 'blueprint', 'validity'],
     learningObjective:
       'Analyse the consequence of misaligning a question paper blueprint with stated objectives.',
@@ -381,10 +381,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'A letter grade compresses achievement into a symbol, which is useful for summary but loses information about what a student can do, where they struggled and what to work on next. A short narrative can supply that specific information, so Option D is the main advantage. Option A is false because narrative reporting still depends on assessment evidence. Option B is irrelevant because the purpose is not to make all grades identical, and Option C is wrong because narratives are generally less standardised and less comparable across schools than a common grade scale.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original reporting question written for NETPrep; the comparison of grades and narratives was checked against the informational limits of summary symbols.',
+      'Original reporting question written for CS Prep; the comparison of grades and narratives was checked against the informational limits of summary symbols.',
     tags: ['teaching-aptitude', 'evaluation', 'reporting'],
     learningObjective:
       'Explain the informational value of narrative reporting alongside grades.',
@@ -418,10 +418,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Diagnostic assessment goes beyond noting that an answer is wrong; it tries to identify the pattern or cause of the error so that instruction can target it. The teacher interviews the student, examines written work and discovers a specific misconception about denominators, then plans remediation, which is diagnostic assessment in action. Option A is summative because it would grade achievement at the end. Option B is norm-referenced because it would rank the student against others, and Option D is placement because it would decide entry level. The follow-up remediation is the clearest signal of diagnostic purpose.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original case written for NETPrep; the classification was checked against the diagnostic-assessment focus on identifying error patterns and planning remediation.',
+      'Original case written for CS Prep; the classification was checked against the diagnostic-assessment focus on identifying error patterns and planning remediation.',
     tags: ['teaching-aptitude', 'evaluation', 'diagnostic-assessment', 'case-based'],
     learningObjective:
       'Identify diagnostic assessment from a teacher’s investigation of a persistent error.',
@@ -453,10 +453,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Guided inquiry gives students a focused question and the opportunity to investigate, but the teacher provides structure, prompts and discussion rather than leaving them entirely alone. Option A matches that design. Option B is verification or copying because the conclusion is supplied in advance. Option C is unstructured discovery without a question, materials or support, which is not guided inquiry. Option D is direct transmission followed by a recall worksheet. The key feature is a balance between student investigation and teacher scaffolding.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original scenario-selection question written for NETPrep; the options were checked against the balance of student investigation and teacher scaffolding in guided inquiry.',
+      'Original scenario-selection question written for CS Prep; the options were checked against the balance of student investigation and teacher scaffolding in guided inquiry.',
     tags: ['teaching-aptitude', 'teaching-methods', 'inquiry-learning'],
     learningObjective:
       'Distinguish guided inquiry from transmission, verification and unstructured discovery.',
@@ -488,10 +488,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Wait time gives students time to process a higher-order question, retrieve relevant knowledge and formulate a response, and it tends to increase participation and the length and quality of answers. Option D states that benefit. Option A is the opposite because a pause does not reduce the question’s cognitive demand; it gives students a better chance to meet it. Option B is incorrect because wait time can broaden participation rather than restrict it to volunteers, and Option C is the opposite of what a pause is intended to do.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original questioning scenario written for NETPrep; the effect was checked against the standard rationale for increasing wait time after higher-order questions.',
+      'Original questioning scenario written for CS Prep; the effect was checked against the standard rationale for increasing wait time after higher-order questions.',
     tags: ['teaching-aptitude', 'teaching-methods', 'questioning', 'wait-time'],
     learningObjective:
       'Explain how wait time supports student thinking after a higher-order question.',

@@ -57,7 +57,7 @@ export function ArticleReaderView() {
             <Calendar className="h-3.5 w-3.5" />
             {new Date(article.publishedAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
           </span>
-          <span>NETPrep Editorial</span>
+          <span>CS Prep Editorial</span>
         </div>
       </header>
 

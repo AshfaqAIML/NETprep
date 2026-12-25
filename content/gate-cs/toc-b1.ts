@@ -35,10 +35,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The automaton must remember how much of the suffix 01 it has just seen: no progress (state q0), a trailing 0 (q1), and the completed suffix 01 (q2, accepting). Any fewer states cannot distinguish a trailing 0 from no progress, and the Myhill-Nerode classes of these three situations show that three states are also sufficient, so the minimum DFA has 3 states.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original automaton question written for NETPrep; the three-state transition table was executed by the validation harness on representative accepted and rejected strings.',
+      'Original automaton question written for CS Prep; the three-state transition table was executed by the validation harness on representative accepted and rejected strings.',
     verification: {
       kind: 'dfa',
       states: ['q0', 'q1', 'q2'],
@@ -93,10 +93,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'A pushdown automaton (or the grammar S → aSb | ε) matches each a with one b using its stack, so L is context-free. It is not regular: a finite automaton cannot count an unbounded number of a’s, which the pumping lemma for regular languages makes precise. Options C and D place L strictly above the context-free class, which is incorrect.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original classification question written for NETPrep; the grammar generates exactly the language and the regular-language impossibility was checked with the pumping-lemma argument during authoring.',
+      'Original classification question written for CS Prep; the grammar generates exactly the language and the regular-language impossibility was checked with the pumping-lemma argument during authoring.',
     tags: ['context-free', 'languages', 'hierarchy'],
     learningObjective:
       'Classify the equal-count language in the Chomsky hierarchy.',
@@ -131,10 +131,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Counting the 1s: option A has three, option B has three, option C has three — all odd, hence rejected — while option D (110011) has four 1s, an even number, and is therefore accepted. The 0s are irrelevant because the automaton only tracks the parity of 1s seen so far.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original parity question written for NETPrep; the two-state parity DFA was executed by the validation harness on all four option strings.',
+      'Original parity question written for CS Prep; the two-state parity DFA was executed by the validation harness on all four option strings.',
     verification: {
       kind: 'dfa',
       states: ['even', 'odd'],
@@ -186,10 +186,10 @@ export const questions: GateQuestion[] = [
     correctOptions: ['A', 'D'],
     explanation:
       'Even length is a parity condition trackable by a two-state DFA, and "contains 101" is detected by a finite scan for a fixed pattern, so both are regular. Equal counts of two symbols requires unbounded counting (the a^n b^n argument), which a DFA cannot do, and prime length is likewise non-regular by the pumping lemma; the corresponding languages are context-free (via a grammar) or, for primes, strictly harder.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original closure question written for NETPrep; the two DFAs were traced on small examples and the non-regularity arguments were checked against the pumping lemma during authoring.',
+      'Original closure question written for CS Prep; the two DFAs were traced on small examples and the non-regularity arguments were checked against the pumping lemma during authoring.',
     tags: ['regular-languages', 'closure'],
     learningObjective:
       'Separate regular conditions from counting conditions on strings.',
@@ -222,10 +222,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'The pumping lemma states that every regular language can be "pumped" within a bounded prefix; exhibiting one string that cannot be pumped therefore proves a language non-regular. The lemma is a necessary condition, so it cannot certify regularity — satisfying it does not make a language regular — which is why choosing "regular" is the classic misuse.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original theory question written for NETPrep; the necessary-versus-sufficient distinction was checked against standard automata-theory texts.',
+      'Original theory question written for CS Prep; the necessary-versus-sufficient distinction was checked against standard automata-theory texts.',
     tags: ['pumping-lemma', 'regular-languages'],
     learningObjective:
       'State the standard proof role of the pumping lemma for regular languages.',
@@ -256,10 +256,10 @@ export const questions: GateQuestion[] = [
     numericPrecision: 0,
     explanation:
       'The automaton cycles through the three remainders of the length modulo 3 — one state per residue class — and accepts on the residue-0 state, so it needs exactly 3 states. Two states could only distinguish even from odd lengths, and four or more states would be unreachable or equivalent to the three-state cycle.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original automaton question written for NETPrep; the three-state cycle DFA was executed by the validation harness on lengths 0 through 7, accepting exactly 0, 3 and 6.',
+      'Original automaton question written for CS Prep; the three-state cycle DFA was executed by the validation harness on lengths 0 through 7, accepting exactly 0, 3 and 6.',
     verification: {
       kind: 'dfa',
       states: ['r0', 'r1', 'r2'],
@@ -313,10 +313,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Each production wraps the same symbol around both ends (aSa or bSb) or terminates, so the grammar generates exactly the even-length palindromes: abba, baab and aabbaa are all even palindromes. The string aba is a palindrome of odd length — its middle character has no rule that could produce a lone symbol, so it is not generated.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original grammar question written for NETPrep; the four candidates were derived step by step from the productions and the even-palindrome characterisation was confirmed on strings of length two through six.',
+      'Original grammar question written for CS Prep; the four candidates were derived step by step from the productions and the even-palindrome characterisation was confirmed on strings of length two through six.',
     tags: ['grammar', 'context-free', 'languages'],
     learningObjective:
       'Characterise a grammar’s language and reject a non-member string.',
@@ -349,10 +349,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Recursively enumerable means some Turing machine accepts every member of L, but because L is not recursive there is no machine that halts on all inputs while deciding it; consequently any recogniser must fail to halt on at least one non-member. Option A would make L recursive, option C contradicts recursive enumerability, and option D adds an unbounded time guarantee the definition does not provide.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original decidability question written for NETPrep; the recogniser-versus-decoder distinction was checked against standard computability definitions.',
+      'Original decidability question written for CS Prep; the recogniser-versus-decoder distinction was checked against standard computability definitions.',
     tags: ['turing-machines', 'decidability'],
     learningObjective:
       'Distinguish recognising from deciding for non-recursive RE languages.',

@@ -36,10 +36,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'A compiler converts (translates) a program written in a source language into another form such as an intermediate representation or machine code. "Transmutes" implies magical transformation, "transposes" means to swap positions, and "transcribe" means to copy something verbatim; none of these describes what a compiler does.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original sentence written for NETPrep; the technical verb usage was checked against standard compiler terminology and the distractors were chosen from near-synonyms of "translate".',
+      'Original sentence written for CS Prep; the technical verb usage was checked against standard compiler terminology and the distractors were chosen from near-synonyms of "translate".',
     tags: ['verbal', 'grammar', 'word-choice'],
     learningObjective:
       'Select the precise technical verb for a compiler workflow sentence.',
@@ -72,10 +72,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Linear growth means the running time increases in direct proportion to the input size, so the correct completion is "proportional to". Exponential growth multiplies with each increment of the input, constant time does not grow at all, and inverse behaviour would shrink as the input grows; each contradicts the stated linear relationship.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original sentence written for NETPrep; the vocabulary was checked against standard algorithm-analysis usage and each distractor names a different growth family.',
+      'Original sentence written for CS Prep; the vocabulary was checked against standard algorithm-analysis usage and each distractor names a different growth family.',
     tags: ['verbal', 'technical-usage'],
     learningObjective:
       'Match the description of linear growth with the correct technical term.',
@@ -110,10 +110,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The passage defines a miss directly: the requested data is not found in the cache, so it has to be fetched from main memory. The other options describe events the passage never mentions (flushing, halting, or extending the cache), so they cannot be the definition of a miss.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original passage and question written for NETPrep; the terminology matches standard computer-architecture usage and the distractors avoid any wording used by the passage.',
+      'Original passage and question written for CS Prep; the terminology matches standard computer-architecture usage and the distractors avoid any wording used by the passage.',
     tags: ['verbal', 'comprehension', 'reading'],
     learningObjective:
       'Retrieve a directly stated definition from a short technical passage.',
@@ -146,10 +146,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'A 25% increase on 2400 adds 0.25 × 2400 = 600 requests, giving 2400 + 600 = 3000 requests. Option A adds about 19%, option B adds about 23%, and option D adds about 33%; each miscomputes the percentage.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original problem written for NETPrep; the arithmetic was recomputed independently by the validation harness (2400 × 1.25 = 3000).',
+      'Original problem written for CS Prep; the arithmetic was recomputed independently by the validation harness (2400 × 1.25 = 3000).',
     verification: {
       kind: 'math',
       expression: '2400 * 1.25',
@@ -186,10 +186,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'The parts of the ratio 3:2 sum to 5, so reads contribute 3/5 of all operations: 3/5 × 12000 = 7200 reads. Option B corresponds to 7 parts out of 12 rather than 3 out of 5, while options C and D would make the ratio approximately 1.6:1 and 1.7:1 instead of 3:2 = 1.5:1.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original problem written for NETPrep; the ratio split was recomputed independently by the validation harness (12000 × 3/5 = 7200).',
+      'Original problem written for CS Prep; the ratio split was recomputed independently by the validation harness (12000 × 3/5 = 7200).',
     verification: {
       kind: 'math',
       expression: '12000 * 3 / 5',
@@ -226,10 +226,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The exact count is 40 × 25 = 1000 servers, which is already a multiple of one hundred, so rounding to the nearest hundred leaves it unchanged at 1000. The remaining options would each require miscounting at least one hundred servers.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original estimation problem written for NETPrep; the product was recomputed independently by the validation harness (40 × 25 = 1000).',
+      'Original estimation problem written for CS Prep; the product was recomputed independently by the validation harness (40 × 25 = 1000).',
     verification: {
       kind: 'math',
       expression: '40 * 25',
@@ -268,10 +268,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The four values sum to 99.5 + 99.2 + 99.7 + 99.4 = 397.8, and dividing by four gives an average of 99.45%. Option B is the average of only two of the months and option C simply repeats the highest value, while option A subtracts rather than adds the deviations around 99.5.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original data table written for NETPrep; the average was recomputed independently by the validation harness ((99.5 + 99.2 + 99.7 + 99.4) / 4 = 99.45).',
+      'Original data table written for CS Prep; the average was recomputed independently by the validation harness ((99.5 + 99.2 + 99.7 + 99.4) / 4 = 99.45).',
     verification: {
       kind: 'math',
       expression: '(99.5 + 99.2 + 99.7 + 99.4) / 4',
@@ -309,10 +309,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The wireless switches are switches (they forward frames) and are also wireless devices, so at least those switches are wireless devices that forward frames; hence some wireless devices forward frames. Option A wrongly promotes "some" to "all", option B contradicts the given information, and option D directly contradicts the universal statement about switches.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original syllogism written for NETPrep; the deduction was verified with a small finite model of switches and wireless devices during authoring.',
+      'Original syllogism written for CS Prep; the deduction was verified with a small finite model of switches and wireless devices during authoring.',
     tags: ['logical', 'deduction', 'syllogism'],
     learningObjective:
       'Draw the valid particular conclusion from a universal and a particular premise.',
@@ -345,10 +345,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'A compiler consumes source code as its input material, so the analogy asks what a renderer consumes: a three-dimensional scene (or model), which it converts into a displayed image. Object code is the output of a compiler rather than the input to a renderer, while the graphics driver and image viewer are tools or programs, not raw input material.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original analogy written for NETPrep; the input-material relationship was checked against the standard meanings of compiling and rendering in graphics.',
+      'Original analogy written for CS Prep; the input-material relationship was checked against the standard meanings of compiling and rendering in graphics.',
     tags: ['verbal', 'analogy', 'technical-usage'],
     learningObjective:
       'Map an input-material relationship from one technical domain to another.',
@@ -381,10 +381,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Transfer time equals size divided by rate: 900 / 15 = 60 seconds. Option A corresponds to 20 MB/s, option C to 12 MB/s, and option D to 10 MB/s, so each uses a rate different from the one stated.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original rate problem written for NETPrep; the division was recomputed independently by the validation harness (900 / 15 = 60).',
+      'Original rate problem written for CS Prep; the division was recomputed independently by the validation harness (900 / 15 = 60).',
     verification: {
       kind: 'math',
       expression: '900 / 15',

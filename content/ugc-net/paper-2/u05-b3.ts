@@ -27,10 +27,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'The MMU must trap first (step 1) before any software action is possible; the OS then secures a frame, evicting a victim if needed (step 2), before it can read anything into it (step 3); the mapping must be updated (step 4) before the instruction is retried (step 5), otherwise the second attempt would fault again. Options B, C and D each attempt a disk read or an eviction before the trap has even occurred, which the hardware cannot do on its own.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the page-fault servicing order follows standard demand-paging theory and each option was checked for exactly one consistent ordering.',
+      'Original question written for CS Prep; the page-fault servicing order follows standard demand-paging theory and each option was checked for exactly one consistent ordering.',
     tags: ['operating-systems', 'virtual-memory', 'page-fault', 'sequence'],
     learningObjective: 'Order the steps of servicing a page fault.',
     batch: 'P2-U05-B3',
@@ -61,10 +61,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'References 1, 2, 3 fault (three faults). Reference 4 evicts page 1; reference 1 evicts page 2; reference 2 evicts page 3; reference 5 evicts page 4 — that is six more faults after the first three. Then 1 and 2 are hits (pages 1 and 2 are resident). Reference 3 evicts page 1, reference 4 evicts page 2, and reference 5 hits again. Total: 3 + 4 + 2 = 9 faults. Option A undercounts the tail, option C is the LRU total for the same string (which is higher), and option D counts every reference as a fault, ignoring the hits at positions 8, 9 and 12.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the FIFO simulation was traced frame by frame by hand and the fault total was independently verified by the harness expression 3 + 4 + 2.',
+      'Original question written for CS Prep; the FIFO simulation was traced frame by frame by hand and the fault total was independently verified by the harness expression 3 + 4 + 2.',
     tags: ['operating-systems', 'virtual-memory', 'fifo', 'page-replacement', 'calculation'],
     learningObjective:
       'Simulate FIFO page replacement on a reference string and count faults.',
@@ -102,10 +102,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Continuous paging activity combined with falling CPU utilisation as more processes are admitted is the signature of thrashing: every process has too few frames, so it faults constantly and the system spends its time servicing faults instead of computing. The standard remedy is to reduce the multiprogramming degree and give the survivors their full working sets. Option B invents a hardware failure the symptoms do not support, option C increases memory pressure rather than relieving it, and option D is backwards — slower disks worsen thrashing.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the thrashing diagnosis and the working-set remedy follow standard virtual-memory theory and distractors were drawn from common exam misconceptions.',
+      'Original question written for CS Prep; the thrashing diagnosis and the working-set remedy follow standard virtual-memory theory and distractors were drawn from common exam misconceptions.',
     tags: ['operating-systems', 'virtual-memory', 'thrashing', 'working-set'],
     learningObjective:
       'Diagnose thrashing from its symptoms and select the standard remedy.',
@@ -137,10 +137,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Contiguous allocation gives perfect direct access precisely because blocks are adjacent, but it suffers external fragmentation and is awkward when files grow — (a)–(p). Linked allocation grows trivially and never fragments externally, yet reaching an arbitrary block means walking the chain — (b)–(q). Indexed allocation stores all block pointers in an index block, giving both direct access and growth at the price of the index overhead — (c)–(r). Options A, C and D each break at least one of these standard correspondences.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the allocation-method properties follow standard file-system theory and the matching was checked to have exactly one consistent pairing.',
+      'Original question written for CS Prep; the allocation-method properties follow standard file-system theory and the matching was checked to have exactly one consistent pairing.',
     tags: ['operating-systems', 'file-systems', 'allocation', 'match'],
     learningObjective:
       'Match file-allocation methods with their characteristic trade-offs.',
@@ -172,10 +172,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'SSTF always serves the nearest pending request: from 53 it goes 65 (12), 67 (2), then 37 (30), 14 (23), then 98 (84), 122 (24), 124 (2) and finally 183 (59). The total is 12 + 2 + 30 + 23 + 84 + 24 + 2 + 59 = 236 cylinders. Option B is the FCFS total for this queue, option C is only part of the path, and option D mixes up service order. The arithmetic was independently re-computed by the verification harness.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the SSTF service order was traced by hand and the total movement was independently verified by the harness expression (65-53) + (67-65) + (67-37) + (37-14) + (98-14) + (122-98) + (124-122) + (183-124).',
+      'Original question written for CS Prep; the SSTF service order was traced by hand and the total movement was independently verified by the harness expression (65-53) + (67-65) + (67-37) + (37-14) + (98-14) + (122-98) + (124-122) + (183-124).',
     tags: ['operating-systems', 'disk-scheduling', 'sstf', 'calculation'],
     learningObjective:
       'Trace SSTF disk scheduling and total head movement for a small queue.',
@@ -214,10 +214,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'RAID 0 is plain striping with no redundancy — (a)–(p); RAID 1 is mirroring — (b)–(q); RAID 5 stripes parity across all disks so any single failure can be reconstructed with modest overhead — (c)–(r); RAID 10 stripes data across mirrored pairs — (d)–(s). Options B, C and D each swap at least one of these standard definitions.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the RAID level definitions follow standard storage-system terminology and the matching was checked to have exactly one consistent pairing.',
+      'Original question written for CS Prep; the RAID level definitions follow standard storage-system terminology and the matching was checked to have exactly one consistent pairing.',
     tags: ['operating-systems', 'raid', 'storage', 'match'],
     learningObjective: 'Match RAID levels with their defining properties.',
     batch: 'P2-U05-B3',
@@ -248,10 +248,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Both statements are true and R is precisely why A holds: because the DMA controller manages the word-by-word transfer and only raises a single completion interrupt, the CPU is freed from per-word polling or interrupt handling. Option B breaks the direct causal link. Option C denies the controller behaviour that defines DMA, and option D denies the CPU relief that DMA exists to provide.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; DMA operation was checked against standard I/O architecture descriptions and the assertion-reason pair isolates the controller-driven transfer as the cause.',
+      'Original question written for CS Prep; DMA operation was checked against standard I/O architecture descriptions and the assertion-reason pair isolates the controller-driven transfer as the cause.',
     tags: ['operating-systems', 'io', 'dma'],
     learningObjective: 'Explain how DMA offloads block transfers from the CPU.',
     batch: 'P2-U05-B3',
@@ -282,10 +282,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The disk holds $2^{40}/2^{12} = 2^{28}$ blocks, so the bitmap needs $2^{28}$ bits. Converting to bytes gives $2^{28}/8 = 2^{25} = 33{,}554{,}432$ bytes, which is 32 MiB. Option A forgets to divide by the block size first, option B stops at the bit count as if it were bytes, and option D inflates the result by orders of magnitude. The arithmetic was independently re-computed by the verification harness.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the bitmap size was re-derived by hand and independently verified by the harness expression 2^40 / 2^12 / 8.',
+      'Original question written for CS Prep; the bitmap size was re-derived by hand and independently verified by the harness expression 2^40 / 2^12 / 8.',
     tags: ['operating-systems', 'file-systems', 'bitmap', 'calculation'],
     learningObjective:
       'Compute the size of a free-space bitmap from disk and block sizes.',

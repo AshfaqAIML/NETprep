@@ -1,6 +1,6 @@
 # 38 · Annual examination update and question-bank maintenance (Prompt 26)
 
-A long-term maintenance system that lets NETPrep adopt future examination
+A long-term maintenance system that lets CS Prep adopt future examination
 years — new syllabus taxonomies, new examination profile versions, new PYQ
 imports and answer-key verifications — **without breaking existing question
 banks or candidate results**.

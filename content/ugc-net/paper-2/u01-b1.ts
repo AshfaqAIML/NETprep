@@ -27,7 +27,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'An equivalence relation must be reflexive, symmetric and transitive. $R_2$ satisfies all three: every integer is congruent to itself mod 3; congruence mod 3 is symmetric; and if $a\\equiv b$ and $b\\equiv c$ then $a\\equiv c$ mod 3. $R_1$ is not reflexive because $a-a=0$ is even. $R_3$ is neither reflexive nor symmetric. $R_4$ is symmetric but not reflexive and not transitive in general.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original relation-theory question; the equivalence properties of each candidate were checked against the definitions of reflexivity, symmetry and transitivity.',
@@ -61,7 +61,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Surjectivity requires every element of the codomain to be an image: both $a$ and $b$ are hit, so $f$ is surjective. Injectivity requires distinct inputs to have distinct outputs, but $f(1)=f(2)=a$, so $f$ is not injective. Hence it is surjective but not injective. Option A reverses the properties, B requires both, and D ignores that both codomain elements are covered.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original function-theory question; injectivity and surjectivity were verified directly from the given mapping.',
@@ -94,7 +94,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       '$p \\lor \\neg p$ is true for every truth assignment, so it is a tautology. $(p\\to q)\\land(q\\to p)$ is true only when $p$ and $q$ have the same value; $p\\land\\neg p$ is a contradiction; $p\\to q$ is false when $p$ is true and $q$ is false. The validator evaluates the expression for both assignments of $p$.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original propositional-logic question; the tautology was verified by evaluating the Boolean expression for all assignments.',
@@ -138,7 +138,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'If no $x$ satisfies $P$, the consequent is vacuously true. If some $x$ satisfies $P$, then by the universal premise that same $x$ satisfies $Q$, so some $x$ satisfies $Q$. Thus A holds. The reason correctly identifies the standard quantifier rules used in the derivation, so R explains A. The other options either deny a true implication or misattribute the explanation.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original predicate-logic question; validity was checked by case analysis on the existence of an element satisfying P.',
@@ -172,7 +172,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Choose and arrange 4 of 5 distinct digits: $P(5,4)=5\\cdot4\\cdot3\\cdot2=120$. 60 would be $5\\cdot4\\cdot3$, omitting one factor; 24 is $4!$, ignoring the choice of omitted digit; 10 is $5\\cdot2$, an unrelated product.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original combinatorics question; the permutation count was independently evaluated by the bank validator.',
@@ -210,7 +210,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Unordered selection gives $\\binom{8}{3}=\\frac{8\\cdot7\\cdot6}{3\\cdot2\\cdot1}=56$. 336 is the ordered count $P(8,3)$; 24 is $4!$; 8 ignores the selection size.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original combinatorics question; the combination count was independently evaluated by the bank validator.',
@@ -249,7 +249,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'This is an arithmetic progression with first term 3 and common difference 2, so $a_n=3+2n$. Thus $a_5=3+10=13$. 11 and 10 are off by one in the index; 15 uses $3+2\\cdot6$.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original recurrence question; the closed form was independently evaluated by the bank validator.',
@@ -287,7 +287,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'The order is the smallest positive $k$ with $k\\cdot 2 \\equiv 0 \\pmod 6$. $2\\cdot2=4$, $3\\cdot2=6\\equiv0$, so the order is 3. 2 would be the order of 3; 6 is the group order; 1 is the identity’s order.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original group-theory question; the element order was recomputed by exhaustive modular addition.',
@@ -327,7 +327,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'With $A=0$, both conjunctions contain $A$ and are 0, so their OR is 0. The expression actually simplifies to $A$, which is 0 here. Option A would result from ignoring the AND with $A$; C is the simplified form, not the numeric value for this assignment; D is impossible for a defined Boolean expression.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original Boolean-algebra question; the expression was evaluated for the stated assignment by the bank validator.',
@@ -368,7 +368,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'A graph is bipartite iff it has no odd cycle. The 4-cycle can be 2-coloured, e.g. $\\{A,C\\}$ and $\\{B,D\\}$, so it is bipartite. It is connected, and a 4-cycle contains no odd cycle, so A and B are wrong.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original graph question; bipartiteness was recomputed from the edge list by the bank validator.',

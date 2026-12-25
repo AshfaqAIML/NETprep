@@ -298,7 +298,7 @@ export function ExamInstructionsView() {
               <ShieldCheck className="h-4 w-4" />
             </div>
             <div>
-              <div className="text-sm font-semibold">NETPrep Examination Centre</div>
+              <div className="text-sm font-semibold">CS Prep Examination Centre</div>
               <div className="text-[11px] text-slate-600">
                 Computer-based test · Instructions
               </div>

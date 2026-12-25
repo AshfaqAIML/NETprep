@@ -28,10 +28,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The passage concludes that the challenge is not to stop innovation but to align it with safety, fairness and accountability, and it endorses deploying AI as a decision-support tool rather than an autonomous decision-maker. Option A contradicts the passage’s insistence that clinicians retain responsibility. Option C overstates the concerns, which are about bias and generalisation rather than universal inaccuracy. Option D contradicts the call for regulation to keep pace with capability.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original passage and question written for NETPrep; the central argument was checked against the final two sentences.',
+      'Original passage and question written for CS Prep; the central argument was checked against the final two sentences.',
     tags: ['passage', 'main-idea', 'ai-healthcare'],
     learningObjective: 'Identify the central argument of a passage on technology and ethics.',
     batch: 'P1-U03-B2',
@@ -63,10 +63,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The passage states that the strength of AI systems lies in pattern recognition across large datasets, which can exceed human consistency in narrow tasks. Option A contradicts the passage, which retains clinician responsibility. Option B is the opposite of the stated bias concern, and option C is not mentioned.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original passage and question written for NETPrep; the detail was taken directly from the second sentence.',
+      'Original passage and question written for CS Prep; the detail was taken directly from the second sentence.',
     tags: ['passage', 'detail', 'ai-healthcare'],
     learningObjective: 'Retrieve an explicit statement of a system’s strength.',
     batch: 'P1-U03-B2',
@@ -99,10 +99,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'The passage states that performance measured in development may not survive the messier conditions of real clinics, where equipment, populations and workflows differ. Option A restates that reason. The other options introduce causes not mentioned in the passage.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original passage and question written for NETPrep; the inference was checked against the sentence about real-clinic conditions.',
+      'Original passage and question written for CS Prep; the inference was checked against the sentence about real-clinic conditions.',
     tags: ['passage', 'inference', 'ai-healthcare'],
     learningObjective: 'Infer why laboratory performance may not generalise to clinical settings.',
     batch: 'P1-U03-B2',
@@ -134,10 +134,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'The passage says systems learn from historical data that may encode biases in diagnosis and treatment, meaning past unfair or skewed patterns are embedded in the data and carried into predictions. Option A captures this. Option B confuses encode with encryption, option C is the opposite of the passage’s emphasis on clinician responsibility, and option D misreads the word as literal coding.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original passage and question written for NETPrep; the meaning was checked against the sentence about historical data.',
+      'Original passage and question written for CS Prep; the meaning was checked against the sentence about historical data.',
     tags: ['passage', 'vocabulary', 'ai-healthcare'],
     learningObjective: 'Infer the meaning of a phrase from its context.',
     batch: 'P1-U03-B2',
@@ -169,10 +169,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The final sentence states that protecting pollinators is not a single-species rescue effort but a way of maintaining the ecological relationships on which both agriculture and biodiversity depend. Option A narrows the value to honey, which the passage explicitly goes beyond. Option C contradicts the statement that gardeners and municipalities can act, and option D overstates one of several causes listed.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original passage and question written for NETPrep; the broader point was checked against the concluding sentence.',
+      'Original passage and question written for CS Prep; the broader point was checked against the concluding sentence.',
     tags: ['passage', 'main-idea', 'pollinators'],
     learningObjective: 'Identify the broader significance stated in a passage.',
     batch: 'P1-U03-B2',
@@ -204,10 +204,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The passage lists habitat loss, pesticide exposure, disease and climate change as factors linked to pollinator decline. The other options name causes not mentioned in the passage.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original passage and question written for NETPrep; the factors were taken directly from the second sentence.',
+      'Original passage and question written for CS Prep; the factors were taken directly from the second sentence.',
     tags: ['passage', 'detail', 'pollinators'],
     learningObjective: 'Retrieve an explicit list of causes from a passage.',
     batch: 'P1-U03-B2',
@@ -239,10 +239,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The passage explains that different pollinator species are active at different times and in different conditions, so a diverse community provides insurance if one species falters. Option A overstates the guarantee, option C contradicts the call for conservation, and option D introduces a honey claim not tied to diversity.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original passage and question written for NETPrep; the inference was checked against the sentence about insurance.',
+      'Original passage and question written for CS Prep; the inference was checked against the sentence about insurance.',
     tags: ['passage', 'inference', 'pollinators'],
     learningObjective: 'Infer the ecological reason for valuing species diversity.',
     batch: 'P1-U03-B2',
@@ -275,10 +275,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'The passage first defines pollinators and their decline (problem), then explains why diversity provides insurance, then lists conservation measures, and finally states the broader point about ecological relationships. Option A captures this sequence. Option B is wrong because there is no personal story, option C is wrong because no theories are compared, and option D is wrong because no statistic is central.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original passage and question written for NETPrep; the structure was checked against the paragraph sequence.',
+      'Original passage and question written for CS Prep; the structure was checked against the paragraph sequence.',
     tags: ['passage', 'structure', 'pollinators'],
     learningObjective: 'Identify the rhetorical structure of a multi-sentence passage.',
     batch: 'P1-U03-B2',
@@ -310,10 +310,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The final sentence states that organisations are learning to match work arrangements to tasks, teams and individual circumstances rather than asking whether remote work is better or worse in general. Options A and B state the general verdicts the passage rejects, and option D contradicts the mention of coordination costs in hybrid arrangements.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original passage and question written for NETPrep; the central argument was checked against the concluding sentence.',
+      'Original passage and question written for CS Prep; the central argument was checked against the concluding sentence.',
     tags: ['passage', 'main-idea', 'remote-work'],
     learningObjective: 'Identify the central argument of a passage evaluating a workplace change.',
     batch: 'P1-U03-B2',
@@ -345,10 +345,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The passage states that some teams maintained or improved output, particularly in individual tasks. Option A names teams that suffered weakened coordination, while options B and C are not supported by the passage.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original passage and question written for NETPrep; the detail was taken directly from the productivity sentence.',
+      'Original passage and question written for CS Prep; the detail was taken directly from the productivity sentence.',
     tags: ['passage', 'detail', 'remote-work'],
     learningObjective: 'Retrieve an explicit detail about productivity findings.',
     batch: 'P1-U03-B2',
@@ -380,10 +380,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'The passage states that remote work is feasible mainly for those with suitable housing, reliable connectivity and jobs that can be digitised, so access is uneven. Option A restates this. The other options introduce claims not made in the passage.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original passage and question written for NETPrep; the inference was checked against the sentence about exposed inequalities.',
+      'Original passage and question written for CS Prep; the inference was checked against the sentence about exposed inequalities.',
     tags: ['passage', 'inference', 'remote-work'],
     learningObjective: 'Infer a social consequence from a stated condition of feasibility.',
     batch: 'P1-U03-B2',
@@ -415,10 +415,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The passage acknowledges benefits such as autonomy and fewer interruptions while also noting coordination losses, onboarding difficulties and inequality, and it ends by urging context-specific choices. Option A ignores the costs, option B ignores the benefits, and option D misreads the balanced treatment of hybrid arrangements.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original passage and question written for NETPrep; the tone was checked against the mixed evidence presented.',
+      'Original passage and question written for CS Prep; the tone was checked against the mixed evidence presented.',
     tags: ['passage', 'tone', 'remote-work'],
     learningObjective: 'Characterise the author’s balanced tone in a passage with mixed evidence.',
     batch: 'P1-U03-B2',

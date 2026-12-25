@@ -71,11 +71,11 @@ The palette and counters implement the official answer-state machine, verified e
 | Marked for Review | violet | flag set, no saved answer — not evaluated (UG-23) |
 | Answered & Marked for Review | violet + green tick | saved answer + flag — evaluated as answered (UG-24/25) |
 
-**Platform policy P-2 (recorded honestly):** the official interfaces record an option only when the candidate presses Save & Next / Mark for Review & Next. NETPrep additionally **autosaves every selection** (debounced PUT) so a refresh never loses work on a practice platform. The five states, buttons and evaluation semantics are faithful; autosave is an additive resilience layer, not a replacement. The palette click still navigates without saving (UG-18), and the keyboard remains available because every shipped profile's accessibility policy declares `keyboardNavigable: true` (screen-reader support; the official UG-17 "keyboard disabled" anti-cheat rule is deliberately not reproduced on a practice platform).
+**Platform policy P-2 (recorded honestly):** the official interfaces record an option only when the candidate presses Save & Next / Mark for Review & Next. CS Prep additionally **autosaves every selection** (debounced PUT) so a refresh never loses work on a practice platform. The five states, buttons and evaluation semantics are faithful; autosave is an additive resilience layer, not a replacement. The palette click still navigates without saving (UG-18), and the keyboard remains available because every shipped profile's accessibility policy declares `keyboardNavigable: true` (screen-reader support; the official UG-17 "keyboard disabled" anti-cheat rule is deliberately not reproduced on a practice platform).
 
 ## 5. Virtual scientific calculator (GC-14)
 
-The GATE 2027 brochure §7.3 provides a virtual scientific calculator on screen; personal calculators are prohibited. NETPrep ships the equivalent practice capability, rendered **only** for papers configured `calculator: 'virtual'`:
+The GATE 2027 brochure §7.3 provides a virtual scientific calculator on screen; personal calculators are prohibited. CS Prep ships the equivalent practice capability, rendered **only** for papers configured `calculator: 'virtual'`:
 
 - **Safe by construction:** a tokenizer → shunting-yard → stack evaluator. Unknown characters, unknown words and malformed expressions are typed errors. `eval` and the `Function` constructor are never used, so no expression can execute anything.
 - **Capability set:** DEG/RAD toggle, sin/cos/tan and inverses, ln, log₁₀, eˣ, 10ˣ, xʸ, x², √, 1/x, n!, %, parentheses, π, e, unary minus (mathematical binding: −2² = −4), backspace and clear.

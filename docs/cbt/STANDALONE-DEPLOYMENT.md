@@ -1,6 +1,6 @@
 # STANDALONE-DEPLOYMENT — Running the CBT system independently
 
-How to operate the NETPrep CBT engine **decoupled from the full NETPrep
+How to operate the CS Prep CBT engine **decoupled from the full CS Prep
 learning platform**: embedded in another website, driven over the
 versioned integration API, or hosted as its own application.
 
@@ -61,7 +61,7 @@ For container deployment, a minimal Dockerfile is three stages: install
 `/api/cbt/v1` accepts two identity kinds (both resolve to the same
 internal `CbtIdentity` the in-app flow uses):
 
-1. **NETPrep session** — a candidate signed in through the app's own
+1. **CS Prep session** — a candidate signed in through the app's own
    auth (NextAuth credentials). Zero extra configuration.
 2. **Signed identity assertion** — a JWT-style bearer token minted by
    YOUR backend, verified by this engine. Configure issuers:

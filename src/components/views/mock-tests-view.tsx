@@ -750,7 +750,7 @@ export function MockTestsView() {
             </span>
             <span>
               <span className="block text-sm font-semibold text-slate-900">
-                NETPrep CBT Simulator — exam-centre-style full-length practice
+                CS Prep CBT Simulator — exam-centre-style full-length practice
               </span>
               <span className="block text-xs text-slate-600">
                 Candidate welcome screen, examination instructions, system

@@ -27,10 +27,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Content coupling — the tightest form — occurs when one module modifies or depends on the internal data or code of another, exactly what X does to Y’s local variables. Option A names the loosest form, involving simple parameter passing. Option B involves whole record structures passed as parameters, which is not the situation. Option D would require passing flags that direct another module’s logic, not reaching into its internals.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the coupling classification follows standard design theory and the scenario was worded to exhibit the distinguishing act of one variety only.',
+      'Original question written for CS Prep; the coupling classification follows standard design theory and the scenario was worded to exhibit the distinguishing act of one variety only.',
     tags: ['software-engineering', 'design', 'coupling'],
     learningObjective: 'Identify content coupling from a module-interaction scenario.',
     batch: 'P2-U06-B2',
@@ -61,10 +61,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'The Model owns domain state and business rules (q); the View renders model data into a presentation (p); the Controller receives input, updates the model and chooses the view to show next (r). Option B swaps model and view, option C swaps view and controller, and option D swaps model and controller — each breaking the separation of concerns MVC exists to provide.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the MVC responsibilities follow the classic pattern description and the matching was checked to have exactly one consistent pairing.',
+      'Original question written for CS Prep; the MVC responsibilities follow the classic pattern description and the matching was checked to have exactly one consistent pairing.',
     tags: ['software-engineering', 'architecture', 'mvc', 'match', 'design-patterns'],
     learningObjective: 'Match MVC elements to their responsibilities.',
     batch: 'P2-U06-B2',
@@ -95,10 +95,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Strict layering buys separation of concerns and replaceable implementations, but its acknowledged cost is inefficiency and plumbing code: a top-layer request may have to tunnel through middle layers as pure pass-through, and lower-layer interface changes can ripple upward. Option B inverts a benefit — replaceability is precisely what layering enables. Option C contradicts the low coupling layering achieves. Option D celebrates traversal overhead as speed, which is backwards.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; layered-architecture benefits and costs follow standard architecture theory and every option was reviewed for a single defensible evaluation.',
+      'Original question written for CS Prep; layered-architecture benefits and costs follow standard architecture theory and every option was reviewed for a single defensible evaluation.',
     tags: ['software-engineering', 'architecture', 'layered'],
     learningObjective:
       'Evaluate the benefits and costs of a strictly layered architecture.',
@@ -130,10 +130,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The attach/detach registration combined with a broadcast notify call on state change is the defining structure of the Observer pattern, whose intent is one-to-many dependency notification. Option A concerns instance counts, which the scenario never mentions. Option B concerns object-creation specialisation. Option C concerns interchangeable algorithms, not subscription-based notification. The mechanism described — registration plus automatic notification — is the distinguishing signature, not any of those other intents.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the pattern structure and intent follow standard design-pattern descriptions and the distractor patterns have unrelated intents.',
+      'Original question written for CS Prep; the pattern structure and intent follow standard design-pattern descriptions and the distractor patterns have unrelated intents.',
     tags: ['software-engineering', 'design-patterns', 'observer'],
     learningObjective:
       'Recognise the Observer pattern from its structural signature and state its intent.',
@@ -165,10 +165,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Validation checks the product against the customer’s real needs — the right product — while verification checks conformance of each work product to its specification — the product right. Option B swaps the two canonical slogans. Option C is wrong because both activities span documents and code. Option D is false: the standards deliberately separate the two concepts because they answer different questions.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the verification-versus-validation slogans follow standard software-quality terminology.',
+      'Original question written for CS Prep; the verification-versus-validation slogans follow standard software-quality terminology.',
     tags: ['software-engineering', 'testing', 'verification', 'validation'],
     learningObjective: 'State the distinction between validation and verification.',
     batch: 'P2-U06-B2',
@@ -213,10 +213,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The function contains four decision points: three else-if comparisons and the compound condition, giving $V(G) = 4 + 1 = 5$ (equivalently, four predicates plus one). The same figure follows from the graph: one entry, the sequential nodes, four branches and the join give $E - N + 2 = 5$. Option A counts only the else-if chain and forgets the compound test; option C counts three predicates plus one and overlooks that the compound if contributes a second independent condition to the same statement; option D double-counts somewhere. The count was independently re-computed by the verification harness.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the control-flow graph was derived by hand and the complexity value was independently verified by the harness expression 4 + 1.',
+      'Original question written for CS Prep; the control-flow graph was derived by hand and the complexity value was independently verified by the harness expression 4 + 1.',
     tags: ['software-engineering', 'testing', 'cyclomatic-complexity', 'calculation', 'white-box'],
     learningObjective:
       'Compute cyclomatic complexity from a small code fragment.',
@@ -254,10 +254,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The rule divides the input domain into a valid class (18–60) and two invalid classes (below 18, above 60), and one representative from each class is selected — e.g. 17, any value strictly inside such as 35, and 61. Option A picks two invalid representatives but samples the valid class only at its boundary (18), which is boundary-value analysis territory and leaves the class interior untested by partitioning. Option B tests only the valid class. Option D mistakes exhaustive testing for partition testing, which exists precisely to avoid that cost.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the equivalence-partitioning rule follows standard black-box testing theory and the option set was reviewed for a single defensible choice.',
+      'Original question written for CS Prep; the equivalence-partitioning rule follows standard black-box testing theory and the option set was reviewed for a single defensible choice.',
     tags: ['software-engineering', 'testing', 'equivalence-partitioning', 'black-box'],
     learningObjective:
       'Select representatives from valid and invalid equivalence classes.',
@@ -289,10 +289,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Experience shows that defects such as using > instead of >=, or looping one time too few, reveal themselves exactly at range edges, so BVA samples the maximum, minimum, just-inside and just-outside values. Option A invents a performance rationale — execution speed is irrelevant. Option C contradicts the method, which still treats mid-range values as valid class members. Option D overstates BVA: it complements, rather than replaces, equivalence partitioning.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the fault-clustering rationale follows standard black-box testing theory.',
+      'Original question written for CS Prep; the fault-clustering rationale follows standard black-box testing theory.',
     tags: ['software-engineering', 'testing', 'boundary-value', 'black-box'],
     learningObjective: 'Explain the rationale for boundary value analysis.',
     batch: 'P2-U06-B2',
@@ -323,10 +323,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Top-down integration exercises the upper modules first, so any module it calls but that is not yet integrated must be replaced by a stub that accepts the call and returns a controlled result. Drivers, option B, serve the opposite situation: bottom-up integration of low-level modules needs a harness that calls them. Option A is wrong because scaffolding is exactly what makes top-down early testing possible, and option D imports an unrelated infrastructure concern.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; stub versus driver usage follows standard integration-testing terminology and the scenario fixes the integration direction.',
+      'Original question written for CS Prep; stub versus driver usage follows standard integration-testing terminology and the scenario fixes the integration direction.',
     tags: ['software-engineering', 'testing', 'integration', 'stubs', 'drivers'],
     learningObjective:
       'Distinguish stubs from drivers by integration direction.',
@@ -358,10 +358,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Both statements are true and R is the very definition of why regression testing exists: unintended side effects at a distance are exactly what the re-run suite is designed to catch, beyond the fixed behaviour the new test pins down. Option B wrongly cuts that link. Option C denies the distant-breakage risk that practice demonstrates constantly. Option A denies the need for full re-execution while admitting its cause, an inconsistent position.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the purpose of regression testing follows standard software-quality theory and the assertion-reason pair isolates side-effect detection as the cause.',
+      'Original question written for CS Prep; the purpose of regression testing follows standard software-quality theory and the assertion-reason pair isolates side-effect detection as the cause.',
     tags: ['software-engineering', 'testing', 'regression'],
     learningObjective:
       'Justify full regression re-execution after integrating a change.',

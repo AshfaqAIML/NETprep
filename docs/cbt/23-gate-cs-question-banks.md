@@ -23,8 +23,8 @@ through the CBT engine — without borrowing UGC practice content.
 GATE papers and answer keys are published by IIT Madras under terms that do
 not permit verbatim reuse in third-party products. This bank therefore
 contains **zero actual previous-year questions**: every row is authored for
-NETPrep, marked `sourceType: practice` with source
-`NETPrep GATE-CS original practice bank`, `isPYQ: false`, and a per-question
+CS Prep, marked `sourceType: practice` with source
+`CS Prep GATE-CS original practice bank`, `isPYQ: false`, and a per-question
 provenance statement. The validator enforces this: any text claiming to be
 a past examination question fails validation, and the DB verification suite
 re-checks the discipline on stored rows.

@@ -24,10 +24,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'June has the peak value of 34 °C on the line graph, whereas May is 30 °C, July is 32 °C and August is 31 °C. Each distractor is a nearby warm month, but none reaches June\'s value.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original line-graph item written for NETPrep; the maximum point was checked against the plotted data.',
+      'Original line-graph item written for CS Prep; the maximum point was checked against the plotted data.',
     tags: ['data-interpretation', 'line-graph'],
     learningObjective: 'Identify the maximum point on a line graph.',
     batch: 'P1-U07-B2',
@@ -55,10 +55,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The January value is 12 °C and the June value is 34 °C, so the increase is 34 - 12 = 22 °C. The value 20 uses 32 °C, 24 uses 36 °C, and 26 adds the two values instead of subtracting them.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original line-graph item written for NETPrep; the increase was independently evaluated by the bank validator.',
+      'Original line-graph item written for CS Prep; the increase was independently evaluated by the bank validator.',
     verification: {
       kind: 'math',
       expression: '34 - 12',
@@ -91,10 +91,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The months with a temperature of at least 30 °C are May (30), June (34), July (32) and August (31), giving 4 months. The value 3 counts only the months strictly above 30 °C, while 5 and 6 include months that fall below the threshold.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original line-graph item written for NETPrep; the count was checked against the plotted data.',
+      'Original line-graph item written for CS Prep; the count was checked against the plotted data.',
     tags: ['data-interpretation', 'line-graph'],
     learningObjective: 'Count the periods that meet a threshold on a line graph.',
     batch: 'P1-U07-B2',
@@ -122,10 +122,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The May to August values are 30, 34, 32 and 31, whose sum is 127; dividing by 4 gives 127 / 4 = 31.75 °C. The value 30.75 omits August, 31.25 omits July, and 32.25 adds an extra degree to each month.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original line-graph item written for NETPrep; the four-month average was independently evaluated by the bank validator.',
+      'Original line-graph item written for CS Prep; the four-month average was independently evaluated by the bank validator.',
     verification: {
       kind: 'math',
       expression: '(30 + 34 + 32 + 31) / 4',
@@ -158,10 +158,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Adding the production column gives 1200 + 1500 + 1300 + 1600 = 5600 units. The value 5400 omits Q4, 5500 omits Q2, and 5700 adds an extra 100 to the total.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original mixed-chart item written for NETPrep; the annual total was independently evaluated by the bank validator.',
+      'Original mixed-chart item written for CS Prep; the annual total was independently evaluated by the bank validator.',
     verification: {
       kind: 'math',
       expression: '1200 + 1500 + 1300 + 1600',
@@ -194,10 +194,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Adding the sales column gives 1000 + 1350 + 1400 + 1500 = 5250 units. The value 5050 omits Q4, 5150 omits Q3, and 5350 adds an extra 100 to the total.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original mixed-chart item written for NETPrep; the annual total was independently evaluated by the bank validator.',
+      'Original mixed-chart item written for CS Prep; the annual total was independently evaluated by the bank validator.',
     verification: {
       kind: 'math',
       expression: '1000 + 1350 + 1400 + 1500',
@@ -230,10 +230,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Production values are 1200, 1500, 1300 and 1600 units, so Q4 with 1600 units is the highest. Q2 at 1500 is the nearest rival, while Q1 and Q3 are lower.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original mixed-chart item written for NETPrep; the maximum production quarter was checked against the plotted data.',
+      'Original mixed-chart item written for CS Prep; the maximum production quarter was checked against the plotted data.',
     tags: ['data-interpretation', 'mixed-chart'],
     learningObjective: 'Identify the peak period in a mixed chart.',
     batch: 'P1-U07-B2',
@@ -261,10 +261,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'In Q2 production was 1500 units and sales were 1350 units, so the difference is 1500 - 1350 = 150 units. The value 100 is the Q1 difference, 200 is the Q3 difference with the sign reversed, and 250 is the Q4 difference.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original mixed-chart item written for NETPrep; the quarterly difference was independently evaluated by the bank validator.',
+      'Original mixed-chart item written for CS Prep; the quarterly difference was independently evaluated by the bank validator.',
     verification: {
       kind: 'math',
       expression: '1500 - 1350',
@@ -302,10 +302,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Questionnaire responses are first-hand data from respondents, so A matches 1. A hospital register is created at the point of service, so B matches 2. A WHO report compiles existing statistics, so C matches 3. A systematic review synthesises earlier studies, so D matches 4. The other options swap these roles, for example treating a questionnaire as an administrative record.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original matching item written for NETPrep; each source-classification pair was checked against standard data-source definitions.',
+      'Original matching item written for CS Prep; each source-classification pair was checked against standard data-source definitions.',
     tags: ['table', 'data-sources', 'match'],
     learningObjective: 'Match data sources to their primary or secondary classification.',
     batch: 'P1-U07-B2',
@@ -336,10 +336,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'A published census report was collected by an agency for its own purpose and is reused by another researcher, which makes it secondary data. Options A, B and D are all collected first-hand by the researcher for the current study, so they are primary data.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original item written for NETPrep; the primary-secondary distinction was checked against standard definitions.',
+      'Original item written for CS Prep; the primary-secondary distinction was checked against standard definitions.',
     tags: ['data-sources', 'secondary-data'],
     learningObjective: 'Distinguish secondary data from primary data.',
     batch: 'P1-U07-B2',
@@ -370,10 +370,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Data acquisition covers the collection, measurement and storage of data before analysis begins. Option B describes interpretation, option C describes only one cleaning step, and option D describes dissemination, so none of them defines acquisition.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original item written for NETPrep; the definition was checked against standard data-management terminology.',
+      'Original item written for CS Prep; the definition was checked against standard data-management terminology.',
     tags: ['data-acquisition', 'data-sources'],
     learningObjective: 'Define data acquisition in the research process.',
     batch: 'P1-U07-B2',
@@ -404,10 +404,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Statement II is true because it correctly distinguishes first-hand data from reused data. Statement I is false because primary data can suffer from poor instrument design, small samples or response bias, while well-curated secondary data can be highly reliable. Therefore the two statements are not both true.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original assertion-reason item written for NETPrep; the reliability claim was checked against standard research-methods principles.',
+      'Original assertion-reason item written for CS Prep; the reliability claim was checked against standard research-methods principles.',
     tags: ['data-sources', 'assertion-reason'],
     learningObjective: 'Evaluate a claim about the relative reliability of primary and secondary data.',
     batch: 'P1-U07-B2',

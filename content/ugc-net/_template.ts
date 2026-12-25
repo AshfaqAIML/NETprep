@@ -34,10 +34,10 @@ export const TEMPLATE_QUESTIONS: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Learner-centred instruction begins with learners’ existing ideas and actively involves them in constructing understanding. Asking students to explain a concept checks whether they can reorganise it in their own words, and transferring it to a new example tests application rather than verbatim recall. Memorisation, answer-first copying and simply adding lectures do not require students to process or use the idea, so they are weaker matches for the stated goal.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original scenario written for NETPrep; mapped to Teaching Aptitude (learner characteristics and teaching methods) and reviewed against standard teacher-education principles.',
+      'Original scenario written for CS Prep; mapped to Teaching Aptitude (learner characteristics and teaching methods) and reviewed against standard teacher-education principles.',
     tags: ['teaching-aptitude', 'learner-centred', 'application'],
     learningObjective:
       'Distinguish learner-centred teaching sequences from transmission-based sequences.',
@@ -64,7 +64,7 @@ export const TEMPLATE_QUESTIONS: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The terms are products of consecutive integers: $1\\times2=2$, $2\\times3=6$, $3\\times4=12$, $4\\times5=20$, $5\\times6=30$. The next term is $6\\times7=42$. The common difference grows by 2 each time (4, 6, 8, 10, 12), which confirms the same result.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original series; the closed form n(n+1) was independently evaluated for n = 6 by the bank validator.',
@@ -100,7 +100,7 @@ export const TEMPLATE_QUESTIONS: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The loop adds the squares of 1 through 5: $1+4+9+16+25=55$. The value 15 is the sum of 1 through 5 without squaring, 30 is the sum of the first four squares plus the first five integers, and 65 is the sum of the first five cubes. The validator executes the exact snippet and compares the printed value.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original code question; the exact JavaScript snippet was executed by the bank validator and produced 55.',
@@ -142,7 +142,7 @@ export const TEMPLATE_QUESTIONS: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The predicate `score >= 80` keeps Asha (82) and Chen (91) and rejects Bilal (76). `ORDER BY student` returns them alphabetically as Asha, Chen. The validator builds the same schema in an in-memory SQLite database, runs the query, and compares the result rows.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original SQL question; schema and query were executed in an in-memory SQLite database by the bank validator.',
@@ -184,7 +184,7 @@ export const TEMPLATE_QUESTIONS: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The machine stays in $q_0$ after a 0 and moves to $q_1$ after a 1; any later symbol updates the state according to the last symbol. Therefore the state after reading a string is $q_1$ exactly when the last symbol is 1. The validator checks the transition table and confirms that representative strings ending in 1 are accepted while strings ending in 0 are rejected.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original automaton question; the transition table and acceptance tests were checked by the bank validator.',
@@ -231,7 +231,7 @@ export const TEMPLATE_QUESTIONS: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Kruskal’s algorithm chooses A-B (1), then B-C (2), then C-D (3). These three edges connect all four vertices without a cycle, so the MST weight is $1+2+3=6$. Replacing any chosen edge with A-C (4) or B-D (5) would increase the total. The validator recomputes the MST independently from the edge list.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original graph question; the MST weight was recomputed from the edge list by the bank validator.',
@@ -273,7 +273,7 @@ export const TEMPLATE_QUESTIONS: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'With $A=1$, the first term is $1\\land0=0$ and the second term is $\\lnot1\\land1=0\\land1=0$. The OR of the two terms is therefore 0. The validator evaluates the expression for this assignment and compares the result with the truth-table entry.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original Boolean-circuit question; the expression was evaluated for the stated assignment by the bank validator.',

@@ -1,4 +1,4 @@
-# Integration Contract — Wiring into NETPrep Hub
+# Integration Contract — Wiring into CS Prep
 
 ## 1. Auth Interface §39
 Module obtains `currentUser` via:

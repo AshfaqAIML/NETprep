@@ -8,7 +8,7 @@
  *     thresholds, required vs advisory checks, pending probe state);
  *   - the simulator profile derivation — paper parts, pattern facts and
  *     time-and-marks facts for both families, negative-marking detection;
- *   - the fixed NETPrep disclaimer text (branding fidelity).
+ *   - the fixed CS Prep disclaimer text (branding fidelity).
  */
 
 import { describe, expect, test } from 'bun:test'
@@ -177,15 +177,15 @@ describe('simulator profile derivation', () => {
 describe('simulator branding', () => {
   test('the welcome greets the candidate and carries the fixed disclaimer', () => {
     const welcome = simulatorWelcome('Priya')
-    expect(welcome.title).toBe('NETPrep CBT Simulator')
+    expect(welcome.title).toBe('CS Prep CBT Simulator')
     expect(welcome.intro.some((line) => line.includes('Priya'))).toBe(true)
     expect(welcome.disclaimer).toHaveLength(3)
     expect(welcome.disclaimer.join('\n')).toBe(SIMULATOR_DISCLAIMER.join('\n'))
   })
 
-  test('the disclaimer disclaims official status under NETPrep branding', () => {
+  test('the disclaimer disclaims official status under CS Prep branding', () => {
     const text = SIMULATOR_DISCLAIMER.join(' ')
-    expect(text).toContain('NETPrep')
+    expect(text).toContain('CS Prep')
     expect(text).toContain('not an official NTA or GATE examination system')
     expect(text).toContain('publicly documented official patterns')
     const officialMentions = text.match(/official NTA/gi)?.length ?? 0

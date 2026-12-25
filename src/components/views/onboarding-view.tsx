@@ -76,7 +76,7 @@ export function OnboardingView() {
         prepLevel: level,
         examDate: examDate || undefined,
       })
-      toast.success('Profile saved! Welcome to NETPrep Hub.')
+      toast.success('Profile saved! Welcome to CS Prep.')
       navigate('dashboard')
     } catch (e: any) {
       toast.error('Failed to save profile')
@@ -103,7 +103,7 @@ export function OnboardingView() {
           <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white mb-4">
             <GraduationCap className="h-7 w-7" />
           </div>
-          <h1 className="text-3xl font-bold tracking-tight">Welcome to NETPrep Hub</h1>
+          <h1 className="text-3xl font-bold tracking-tight">Welcome to CS Prep</h1>
           <p className="mt-2 text-sm text-muted-foreground">
             Let's personalize your UGC NET preparation. This takes less than a minute.
           </p>

@@ -886,7 +886,7 @@ export async function approveCandidate(
       sourceType: 'practice',
       source: payload.source,
       sourceReference: payload.sourceReference,
-      answerKeyRef: verification ? 'NETPrep verification harness' : null,
+      answerKeyRef: verification ? 'CS Prep verification harness' : null,
       responseType: payload.responseType,
       ...(payload.responseType === 'single'
         ? { correctAnswer: payload.correctAnswer, correctOptions: null, numericAnswer: null }
@@ -904,8 +904,8 @@ export async function approveCandidate(
       verificationStatus: verification ? 'unverified' : null,
       answerConfidence: verification ? 'medium' : null,
       answerSource: verification
-        ? 'NETPrep independent verification harness'
-        : 'NETPrep editorial review',
+        ? 'CS Prep independent verification harness'
+        : 'CS Prep editorial review',
     },
     {
       actorId: actor.userId,

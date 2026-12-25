@@ -1,4 +1,4 @@
-# CANDIDATE-GUIDE — Taking examinations on NETPrep
+# CANDIDATE-GUIDE — Taking examinations on CS Prep
 
 Everything a candidate needs: finding an examination, sitting it,
 understanding the result and coming back later. For account issues or
@@ -132,4 +132,4 @@ corrections never rewrite your history.
 - Sessions or scores look wrong? Note the examination and approximate
   time; administrators can pull the exact attempt from the register.
 - Accessibility or accommodation requests, registration problems,
-  scheduled-window questions: contact the NETPrep administrator.
+  scheduled-window questions: contact the CS Prep administrator.

@@ -27,7 +27,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Here $h(47) = 47 - 44 = 3$. For $i = 3$ the probe position is $(3 + 3^2) \\bmod 11 = (3 + 9) \\bmod 11 = 12 \\bmod 11 = 1$. Option A (6) is what linear probing would give ($3 + 3$); option C (9) comes from using the offset $2i$ or forgetting the home slot 3; option D (12) forgets to reduce modulo 11.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original open-addressing question; the probe index was recomputed by the bank validator math evaluator.',
@@ -66,7 +66,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Linear probing advances by one slot, so occupied runs merge and primary clustering arises: (a)-(i). Separate chaining stores colliding keys in linked lists outside the table, so $\\alpha = n/m$ can exceed 1: (b)-(iii). Double hashing sets the step size from a second hash function $h_2(k)$, giving key-dependent probe sequences: (c)-(ii). Quadratic probing eliminates primary clustering, but every key with the same home slot still walks the identical $1, 4, 9, \\dots$ offset sequence, which is secondary clustering: (d)-(iv). Option B wrongly gives linear probing a second hash function, and option C swaps the clustering properties of linear and quadratic probing.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original hashing match question; each pairing was checked against the standard collision-resolution properties.',
@@ -100,7 +100,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'A sort is stable if records with equal keys keep their original relative order. Insertion sort shifts an element only past strictly greater keys, and the standard merge takes from the left run on a tie, so both are stable. Quicksort partitions with long-distance swaps, heapsort exchanges across the heap, and standard selection sort swaps distant elements; all three can reorder equal keys, so options B, C and D each contain at least one unstable algorithm.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original sorting question; the stability of each algorithm was checked against its standard in-place implementation.',
@@ -134,7 +134,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The array splits into $[4,2]$ and $[3,1]$. Merging $[4]$ with $[2]$ costs 1 comparison, giving $[2,4]$; merging $[3]$ with $[1]$ costs 1, giving $[1,3]$. The final merge of $[2,4]$ with $[1,3]$ compares $2{:}1$, $2{:}3$ and $4{:}3$ — three comparisons — and then copies the leftover 4 without comparing. Total: $1 + 1 + 3 = 5$. Option A counts only the final merge, option B adds a phantom comparison for the leftover element, and option D quotes $n \\log n = 8$ without tracing the run.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original merge-sort question; the comparison count was recomputed by the bank validator math evaluator.',
@@ -173,7 +173,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'The load factor is $\\alpha = n/m = 18/12 = 1.5$. An unsuccessful search hashes to a slot and scans that entire chain, whose expected length is $\\alpha$, so 1.5 keys are examined on average. Option B ($1 + \\alpha/2 = 1.75$) is the expected cost of a successful search, option C ($1 + \\alpha$) wrongly adds a constant 1 to the number of keys examined, and option D ($\\alpha/2$) takes half the chain length.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original chaining question; the expected chain length was recomputed by the bank validator math evaluator.',
@@ -212,7 +212,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Here $a = 4$, $b = 2$, so the critical function is $n^{\\log_2 4} = n^2$. Since $f(n) = n = O(n^{2-1})$ is polynomially smaller than $n^2$, Case 1 of the Master theorem applies and $T(n) = \\Theta(n^2)$. Option A is the answer for balanced recurrences such as $2T(n/2) + n$; option C wrongly lets the driving function dominate; option D tacks on an extra logarithmic factor as in Case 2.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original recurrence question; the critical exponent was recomputed by the bank validator math evaluator.',
@@ -251,7 +251,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The DFS visits A, moves along the tree edge A → B, then the tree edge B → C, so A, B and C are all still on the recursion stack (grey). While exploring the neighbours of C, the edge C → A leads to the in-progress vertex A, so C → A is a back edge and the cycle A → B → C → A exists. Tree edges such as A → B, B → C and A → D never signal a cycle; a directed graph is acyclic iff its DFS produces no back edge. The validator confirms independently that this digraph is not acyclic.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original DFS question; the cycle was independently confirmed by the bank validator graph check.',
@@ -300,7 +300,7 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The insertions give 50 as the root, 30 as its left child, 70 as its right child, 20 as the left child of 30, and 40 as the right child of 30. Preorder visits the root first, then the whole left subtree, then the right subtree: 50, 30, 20, 40, 70. Option A is the inorder traversal (which yields sorted order), option C is the postorder traversal, and option D is the level-order (breadth-first) listing of the same tree.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
       'Original BST question; the preorder traversal was generated by executing the inserted code in the bank validator.',

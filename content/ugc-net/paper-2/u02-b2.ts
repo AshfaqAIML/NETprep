@@ -27,10 +27,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Average memory access time is $AMAT = t_{hit} + (1 - h) \\times t_{miss} = 10 + 0.1 \\times 90 = 19$ ns. Option A ignores misses entirely, Option C uses the miss penalty alone, and Option D adds the hit time to the full miss penalty instead of to the miss rate times the penalty.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original cache-performance question written for NETPrep; the AMAT was independently recomputed by the bank validator.',
+      'Original cache-performance question written for CS Prep; the AMAT was independently recomputed by the bank validator.',
     verification: {
       kind: 'math',
       expression: '10 + (1 - 0.9) * 90',
@@ -68,10 +68,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Peak bandwidth is $8 \\times 200 = 1600$ MB/s (using $1\\ \\text{MB}=10^6\\ \\text{bytes}$). Option A halves the transfer size, Option B uses an intermediate 6-byte transfer, and Option D doubles the clock rate. The calculation multiplies bytes per cycle by cycles per second.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original bandwidth question written for NETPrep; the product was independently recomputed by the bank validator.',
+      'Original bandwidth question written for CS Prep; the product was independently recomputed by the bank validator.',
     verification: {
       kind: 'math',
       expression: '8 * 200',
@@ -109,10 +109,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'DMA uses a controller to move blocks directly between device and memory, freeing the CPU after setup. Programmed I/O and polling require the CPU to move every word, and interrupt-driven I/O still involves the CPU per transfer through an interrupt service routine. Option B is attractive because it reduces busy-waiting, but it does not remove per-transfer CPU participation the way DMA does.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original I/O-organisation question written for NETPrep; the DMA definition was checked against standard I/O-organisation descriptions.',
+      'Original I/O-organisation question written for CS Prep; the DMA definition was checked against standard I/O-organisation descriptions.',
     tags: ['io', 'dma'],
     learningObjective:
       'Identify the I/O method that bypasses the CPU for data movement.',
@@ -144,10 +144,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'A RAW dependency means an instruction reads a value before a previous instruction has written it, which is a data hazard. Structural hazards arise from resource conflicts such as a single memory port, control hazards arise from branches and jumps changing the program counter, and cache hazards are not a standard pipeline-hazard class. Option A would require a shared hardware resource, and Option C would require a change in control flow.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original pipeline-hazard question written for NETPrep; the hazard classification was checked against standard pipeline-hazard definitions.',
+      'Original pipeline-hazard question written for CS Prep; the hazard classification was checked against standard pipeline-hazard definitions.',
     tags: ['pipelining', 'hazards', 'data-hazard'],
     learningObjective:
       'Classify a read-after-write dependency as a data hazard.',
@@ -179,10 +179,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Superscalar execution increases instruction-level parallelism by issuing more than one instruction per cycle when independent instructions are available. Option A describes a non-pipelined design, Option C is false because hazards still exist and must be handled, and Option D is false because superscalar designs are common in RISC and CISC families alike. The key distinction is the issue width, not the instruction set.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original ILP question written for NETPrep; the superscalar definition was checked against standard computer-architecture descriptions.',
+      'Original ILP question written for CS Prep; the superscalar definition was checked against standard computer-architecture descriptions.',
     tags: ['pipelining', 'ilp', 'superscalar'],
     learningObjective:
       'Identify the defining feature of a superscalar processor.',
@@ -216,10 +216,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Immediate addressing keeps the operand in the instruction (1-Q); direct addressing uses the address field itself as the effective address (2-S); indirect addressing fetches the effective address from the memory location named by the address field (3-P); and indexed addressing adds an index register to the address field (4-R). Option B swaps direct and indirect, Option C mislabels immediate and direct, and Option D swaps indirect and indexed.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original match question written for NETPrep; the mappings were checked against standard addressing-mode definitions.',
+      'Original match question written for CS Prep; the mappings were checked against standard addressing-mode definitions.',
     tags: ['addressing-mode', 'match'],
     learningObjective:
       'Match common addressing modes to their effective-address formulas.',
@@ -251,10 +251,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'A microprogrammed control unit stores microinstructions in control memory and sequences through them, which makes it easier to modify or extend the instruction set (flexibility) but adds memory-read overhead (slower). The reason correctly identifies that mechanism, so it explains the assertion. Option B would fit only if the reason were an unrelated true statement; Options C and D are wrong because both the assertion and the reason are true.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original assertion-reason item written for NETPrep; both statements were checked against the properties of microprogrammed and hardwired control units.',
+      'Original assertion-reason item written for CS Prep; both statements were checked against the properties of microprogrammed and hardwired control units.',
     tags: ['control-unit', 'microprogramming', 'assertion-reason'],
     learningObjective:
       'Explain why microprogrammed control trades speed for flexibility.',
@@ -286,10 +286,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'The processor must first fetch the instruction from memory, then decode it to determine the operation and operands, then execute the operation, and finally access memory or write the result back to a register. Option B decodes before fetching, Option C executes before decoding, and Option D executes before decoding; none of those orders is feasible because each stage depends on the previous one.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original sequence question written for NETPrep; the order was checked against the standard fetch-decode-execute-writeback cycle.',
+      'Original sequence question written for CS Prep; the order was checked against the standard fetch-decode-execute-writeback cycle.',
     tags: ['instruction-cycle', 'sequence'],
     learningObjective:
       'State the correct order of stages in the basic instruction cycle.',
@@ -323,10 +323,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Originally $AMAT = 2 + 0.05 \\times 50 = 4.5$ ns. After the change $AMAT = 2 + 0.10 \\times 50 = 7$ ns. The increase is $7 - 4.5 = 2.5$ ns. Option A is half the actual increase, Option B ignores the doubling of the miss rate, and Option D is the new miss penalty contribution rather than the change in AMAT.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original case-based cache question written for NETPrep; the AMAT change was independently recomputed by the bank validator.',
+      'Original case-based cache question written for CS Prep; the AMAT change was independently recomputed by the bank validator.',
     verification: {
       kind: 'math',
       expression: '(2 + 0.10 * 50) - (2 + 0.05 * 50)',
@@ -364,10 +364,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The carry-out of a full adder is $(A \\land B) \\lor (A \\land C_{in}) \\lor (B \\land C_{in})$. With all three inputs 1, every term is 1, so the carry-out is 1 (and the sum bit is also 1). Option A would ignore the carry-in, Option B treats the result as a count rather than a Boolean value, and Option C omits the carry-in contributions, which are 1 in this case.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original full-adder question written for NETPrep; the carry-out was checked by evaluating the carry expression for the stated inputs.',
+      'Original full-adder question written for CS Prep; the carry-out was checked by evaluating the carry expression for the stated inputs.',
     verification: {
       kind: 'boolean',
       expression: '(A && B) || (A && Cin) || (B && Cin)',

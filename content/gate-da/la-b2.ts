@@ -34,10 +34,10 @@ export const questions: GateDaQuestion[] = [
     numericPrecision: 0,
     explanation:
       'Rank–nullity gives dim(null space) = number of columns − rank = 6 − 2 = 4. Each of the 6 unknowns corresponds to a column; with only 2 pivot columns, the remaining 4 columns are free variables, and each free variable contributes one basis vector to the solution space. A homogeneous system always has the trivial solution, so the space is never empty — its dimension measures how many independent solution directions exist.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original solution-space question written for NETPrep; the dimension was recomputed by the verification harness as executable evidence.',
+      'Original solution-space question written for CS Prep; the dimension was recomputed by the verification harness as executable evidence.',
     verification: {
       kind: 'math',
       expression: '6-2',
@@ -74,10 +74,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The singular values are the square roots of the eigenvalues of AᵀA, and the number of strictly positive eigenvalues of AᵀA equals rank(A) — rank(AᵀA) = rank(A) for every real matrix. With rank 2 there are exactly 2 nonzero singular values; the remaining singular value of the 4 × 3 matrix (at most 3 of them) is zero. This rank–singular-value equality is why SVD is the standard numerical tool for rank estimation and low-rank approximation.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original SVD question written for NETPrep; the rank/singular-value equality was checked against the standard theorem rank(AᵀA) = rank(A) during authoring.',
+      'Original SVD question written for CS Prep; the rank/singular-value equality was checked against the standard theorem rank(AᵀA) = rank(A) during authoring.',
     tags: ['svd', 'matrix', 'rank'],
     learningObjective: 'Connect the rank of a matrix to its nonzero singular values.',
     batch: 'LA-B2',
@@ -109,10 +109,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The projection of v onto a unit vector u is (vᵀu)u. Here vᵀu = 3·1 + 4·0 = 3, so the projection is 3·(1, 0) = (3, 0). The discarded component (0, 4) is orthogonal to the line, and the length of the projection is |vᵀu| = 3. Option D wrongly uses ‖v‖ = 5 as the projected length — that would only be correct if v were parallel to u.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original projection question written for NETPrep; the dot product vᵀu = 3 was recomputed by the verification harness as executable evidence.',
+      'Original projection question written for CS Prep; the dot product vᵀu = 3 was recomputed by the verification harness as executable evidence.',
     verification: {
       kind: 'math',
       expression: '3*1+4*0',
@@ -150,10 +150,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Gaussian elimination clears the (2,1) entry by subtracting 6/2 = 3 times the first row from the second, so the multiplier recorded in L is l₂₁ = 3. This gives L = [[1, 0], [3, 1]] and U = [[2, 1], [0, 4]], and multiplying back: LU = [[2, 1], [3·2 + 0, 3·1 + 4]] = [[2, 1], [6, 7]] = A. The multipliers, not the original entries, populate L — a common trap answered by option C.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original LU-decomposition question written for NETPrep; L = [[1,0],[3,1]] and U = [[2,1],[0,4]] were multiplied back to A by the executable code harness as evidence.',
+      'Original LU-decomposition question written for CS Prep; L = [[1,0],[3,1]] and U = [[2,1],[0,4]] were multiplied back to A by the executable code harness as evidence.',
     verification: {
       kind: 'code',
       language: 'python',
@@ -192,10 +192,10 @@ export const questions: GateDaQuestion[] = [
     correctOptions: ['A', 'C', 'D'],
     explanation:
       'A quadratic form xᵀAx with symmetric A has the cross-term coefficient 2a₁₂ = 2, so a₁₂ = 1 and A = [[1, 1], [1, 1]] (A). Its characteristic polynomial is λ² − 2λ, giving eigenvalues 0 and 2 — one is zero, so B is false. With all eigenvalues ≥ 0 but one equal to zero, Q is positive semi-definite yet not positive definite: Q(x, y) = (x + y)² ≥ 0 for every vector, and Q(1, −1) = 0 for a nonzero vector (C). The zero eigenvalue forces det A = 0, so A is singular (D).',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original quadratic-form question written for NETPrep; det A = 1·1 − 1·1 = 0 and the factorisation (x + y)² were recomputed by the verification harness.',
+      'Original quadratic-form question written for CS Prep; det A = 1·1 − 1·1 = 0 and the factorisation (x + y)² were recomputed by the verification harness.',
     verification: {
       kind: 'math',
       expression: '1*1-1*1',
@@ -233,10 +233,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Gaussian elimination solves the system uniquely: subtracting 2× and 3× the first equation from the second and third gives −3y + z = −3 and −5y − z = −13, from which y = 2, z = 3, and back-substitution gives x = 1. Hence x + y + z = 1 + 2 + 3 = 6. The determinant of the coefficient matrix is nonzero (it equals −4), so the solution is unique — there are no free variables to worry about.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original linear-system question written for NETPrep; the solution (1, 2, 3) was recomputed by the executable code harness as evidence.',
+      'Original linear-system question written for CS Prep; the solution (1, 2, 3) was recomputed by the executable code harness as evidence.',
     verification: {
       kind: 'code',
       language: 'python',
@@ -274,10 +274,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The determinant of a diagonal (or any triangular) matrix is the product of its diagonal entries: 2 × 3 × 4 = 24. Every off-diagonal permutation term in the Leibniz formula contains at least one zero entry and vanishes, leaving only the product along the main diagonal. Summing the diagonal (the trace, 9) is a different invariant entirely — the trace and determinant agree only in trivial special cases.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original determinant question written for NETPrep; the product 2 × 3 × 4 was recomputed by the verification harness as executable evidence.',
+      'Original determinant question written for CS Prep; the product 2 × 3 × 4 was recomputed by the verification harness as executable evidence.',
     verification: {
       kind: 'math',
       expression: '2*3*4',

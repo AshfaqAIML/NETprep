@@ -1,7 +1,7 @@
 'use client'
 
 /**
- * NETPrep Hub — root page. The shell (header/footer + zustand view
+ * CS Prep — root page. The shell (header/footer + zustand view
  * router) lives in `src/components/app/app-shell.tsx`; the deep-linked
  * `/cbt/...` pages render the same shell with a prescribed initial view.
  */

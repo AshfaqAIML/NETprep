@@ -4,7 +4,7 @@
  * Compact adaptive-practice summary panel (Prompt 25).
  *
  * Surfaces the engine's recommendation — weak topics, target difficulty,
- * spaced revisions due — inside the existing NETPrep dashboards so smart
+ * spaced revisions due — inside the existing CS Prep dashboards so smart
  * practice is discoverable without leaving the study flow. Self-contained:
  * fetches its own data and degrades to nothing on error, so embedding it
  * can never break the host dashboard.

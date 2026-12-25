@@ -1,5 +1,5 @@
 /**
- * NETPrep CBT Integration SDK — event contract + assertion helper (for
+ * CS Prep CBT Integration SDK — event contract + assertion helper (for
  * host backends). Node-oriented: mints the signed identity assertions the
  * v1 namespace accepts, so a host backend never has to re-implement the
  * format. The secret stays on the server.

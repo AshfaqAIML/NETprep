@@ -27,10 +27,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Factor the last two terms: $F = \\overline{A}B + A(\\overline{B}+B) = \\overline{A}B + A = A + \\overline{A}B$. By absorption this is $A + B$, so the function is the OR of A and B. Option A (AND) is 1 only when both inputs are 1, but F is also 1 when exactly one input is 1. Option C (XOR) excludes the case A=B=1, where the term AB makes F=1. Option D is 0 only when both inputs are 1, which is the opposite of AND rather than the required OR.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original Boolean-simplification question written for NETPrep; the simplification was checked by evaluating the original and simplified expressions for every assignment.',
+      'Original Boolean-simplification question written for CS Prep; the simplification was checked by evaluating the original and simplified expressions for every assignment.',
     verification: {
       kind: 'boolean',
       expression: '(!A && B) || (A && !B) || (A && B)',
@@ -74,10 +74,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       "De Morgan's theorem gives $\\overline{X+Y}=\\overline{X}\\cdot\\overline{Y}$ and $\\overline{X\\cdot Y}=\\overline{X}+\\overline{Y}$. Treating $X=AB$ and $Y=C$, we get $\\overline{AB+C}=\\overline{AB}\\cdot\\overline{C}=(\\overline{A}+\\overline{B})\\cdot\\overline{C}$. Option A applies De Morgan only to the product AB but forgets to complement the OR with C. Option C adds the complements instead of ANDing them with $\\overline{C}$. Option D is the complement of $A\\cdot B\\cdot C$, not of $AB+C$.",
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      "Original De Morgan question written for NETPrep; the equivalence was checked by evaluating both expressions for representative assignments.",
+      "Original De Morgan question written for CS Prep; the equivalence was checked by evaluating both expressions for representative assignments.",
     verification: {
       kind: 'boolean',
       expression: '!((A && B) || C)',
@@ -121,10 +121,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'A half adder adds two single bits: the sum bit is 1 when the inputs differ (X XOR Y), and the carry bit is 1 only when both inputs are 1 (X AND Y). Option A uses OR for the sum, which would give 1 when both inputs are 1 instead of 0 with a carry. Option B swaps the two roles. Option C uses XNOR for the sum, which is the complement of the required sum, and OR for the carry, which overcounts carries.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original half-adder question written for NETPrep; the sum and carry expressions were checked against the half-adder truth table.',
+      'Original half-adder question written for CS Prep; the sum and carry expressions were checked against the half-adder truth table.',
     verification: {
       kind: 'boolean',
       expression: '(X && !Y) || (!X && Y)',
@@ -168,10 +168,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The JK flip-flop truth table makes J=K=1 the toggle condition: the next state is the complement of the present state. J=1, K=0 sets the output to 1; J=0, K=1 resets it to 0; and J=K=0 holds the state. Option A describes J=1,K=0, Option C describes J=0,K=1, and Option D describes J=K=0, so each distractor corresponds to a different input combination.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original JK flip-flop question written for NETPrep; the transition behaviour was checked against the standard JK characteristic table.',
+      'Original JK flip-flop question written for CS Prep; the transition behaviour was checked against the standard JK characteristic table.',
     tags: ['sequential-circuit', 'flip-flop', 'jk'],
     learningObjective:
       'Predict the next state of a JK flip-flop from its J and K inputs.',
@@ -203,10 +203,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'A multiplexer routes one of several data inputs to the output under control of the select line; for a 2-to-1 mux the output is $\\overline{S}I_0 + S I_1$. Thus S=0 selects I0 and S=1 selects I1. Option B reverses the selection, while Options C and D ignore the select line entirely and compute a fixed function of both inputs, which is not multiplexing.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original multiplexer question written for NETPrep; the select behaviour was checked against the 2-to-1 multiplexer truth table.',
+      'Original multiplexer question written for CS Prep; the select behaviour was checked against the 2-to-1 multiplexer truth table.',
     verification: {
       kind: 'boolean',
       expression: '(!S && I0) || (S && I1)',
@@ -249,10 +249,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The opcode field encodes the operation (add, load, branch, etc.) that the control unit decodes. The operand or address fields identify where the data comes from or goes, and an immediate field holds a constant embedded in the instruction rather than selecting an operation. Option A confuses the data being operated on with the operation itself; Option B confuses a memory location with the operation; Option C confuses a constant value with the operation code.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original instruction-format question written for NETPrep; the field roles were checked against standard instruction-format definitions.',
+      'Original instruction-format question written for CS Prep; the field roles were checked against standard instruction-format definitions.',
     tags: ['instruction-format', 'opcode'],
     learningObjective:
       'Identify the opcode field in an instruction format.',
@@ -284,10 +284,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'In base-indexed addressing with displacement, $EA = [base] + [index] + displacement = 1000 + 20 + 50 = 1070$. Option A (1020) forgets the displacement, Option B (1050) forgets the index register, and Option D (1120) double counts one of the components. The calculation adds all three contributions exactly once.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original addressing-mode question written for NETPrep; the effective address was independently recomputed by the bank validator.',
+      'Original addressing-mode question written for CS Prep; the effective address was independently recomputed by the bank validator.',
     verification: {
       kind: 'math',
       expression: '1000 + 20 + 50',
@@ -325,10 +325,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'A hardwired control unit derives each control line as a Boolean function of the instruction opcode, the current state or timing pulse, and condition flags, using fixed combinational logic. Option A describes a microprogrammed control unit, where a stored microinstruction word drives the signals. Option B is insufficient because flags alone do not encode the instruction. Option C confuses process scheduling with the CPU control logic that executes a single instruction.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original control-unit question written for NETPrep; the distinction between hardwired and microprogrammed control was checked against standard computer-organisation texts.',
+      'Original control-unit question written for CS Prep; the distinction between hardwired and microprogrammed control was checked against standard computer-organisation texts.',
     tags: ['control-unit', 'hardwired-control'],
     learningObjective:
       'Distinguish hardwired control from microprogrammed control.',
@@ -360,10 +360,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'For a large number of instructions the speedup is the ratio of the non-pipelined time per instruction to the pipelined cycle time: $500 / 100 = 5$. The value 4 (Option A) would result from subtracting one stage incorrectly, 6 (Option C) adds an extra stage, and 10 (Option D) confuses the speedup with twice the stage count. The 5 stages give a maximum speedup of 5 when the cycle time equals the non-pipelined time divided by 5.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original pipelining question written for NETPrep; the speedup was independently recomputed by the bank validator.',
+      'Original pipelining question written for CS Prep; the speedup was independently recomputed by the bank validator.',
     verification: {
       kind: 'math',
       expression: '500 / 100',
@@ -401,10 +401,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'A direct-mapped cache needs $\\log_2(\\text{number of lines})$ index bits, so $\\log_2(2^{12}) = 12$ bits. The 16-byte line gives 4 offset bits, and the remaining $20 - 12 - 4 = 4$ bits form the tag. Option A is the offset size, Option B is an arbitrary intermediate value, and Option D is the sum of index and offset bits rather than the index alone.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original cache question written for NETPrep; the bit partition was independently recomputed by the bank validator.',
+      'Original cache question written for CS Prep; the bit partition was independently recomputed by the bank validator.',
     verification: {
       kind: 'math',
       expression: 'Math.log(Math.pow(2, 12)) / Math.log(2)',

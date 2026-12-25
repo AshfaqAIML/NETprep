@@ -525,7 +525,7 @@ describe('scoring strategy selection (Prompt 8)', () => {
     expect(result.strategy).toEqual({
       id: 'netprep-standard',
       version: 1,
-      name: 'NETPrep standard marking (MCQ/MSQ/NAT)',
+      name: 'CS Prep standard marking (MCQ/MSQ/NAT)',
     })
   })
 

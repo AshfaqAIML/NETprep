@@ -31,7 +31,7 @@ snapshot at build time, and `buildResult` threads them into every review
 row. The review screen now shows:
 
 - **difficulty** and **source** badges on every collapsed question row
-  ("easy", "PYQ 2023", "NETPrep original", …), plus a **Reported** badge;
+  ("easy", "PYQ 2023", "CS Prep original", …), plus a **Reported** badge;
 - a Topic / Source · difficulty cell in the expanded card.
 
 Legacy snapshots (started before Prompt 16) simply render without the
@@ -55,7 +55,7 @@ the release policy are enforced identically to the result itself):
 | **Comparison** | vs the candidate's OWN earlier released attempts of the same exam (exact percent/accuracy deltas), plus historical progress across all released attempts. |
 
 **Privacy rules (hard-coded):** comparisons are self-referential only; the
-payload carries an explicit note that NETPrep does not estimate
+payload carries an explicit note that CS Prep does not estimate
 percentiles, All-India ranks or official cut-offs. No cohort data is used
 anywhere in this module — there is nothing to aggregate away.
 

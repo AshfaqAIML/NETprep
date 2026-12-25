@@ -49,7 +49,7 @@ export function Footer() {
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 text-white">
                 <GraduationCap className="h-4 w-4" />
               </div>
-              <span className="text-base font-bold tracking-tight">NETPrep Hub</span>
+              <span className="text-base font-bold tracking-tight">CS Prep</span>
             </div>
             <p className="text-sm text-muted-foreground text-balance max-w-xs">
               A complete digital preparation ecosystem for UGC NET, GATE CS&IT and GATE DS&AI aspirants — notes, courses, practice, mock tests, analytics & planner in one place.
@@ -158,7 +158,7 @@ export function Footer() {
         </div>
 
         <div className="mt-8 border-t border-border pt-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-muted-foreground">
-          <p>© {new Date().getFullYear()} NETPrep Hub. Independently operated — not affiliated with NTA, UGC, IIT Madras or the GATE committee.</p>
+          <p>© {new Date().getFullYear()} CS Prep. Independently operated — not affiliated with NTA, UGC, IIT Madras or the GATE committee.</p>
           <p>Built for serious UGC NET, GATE CS&IT & GATE DS&AI aspirants · Demo data for educational purposes</p>
         </div>
       </div>

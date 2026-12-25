@@ -27,10 +27,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'PEAS stands for Performance measure, Environment, Actuators and Sensors. The performance measure specifies the criteria by which the agent’s behaviour is judged — for a taxi, reaching destinations safely, quickly and cheaply while obeying traffic law. Option A lists the sensors and Option C the actuators, while Option D describes the environment; all are genuine parts of the PEAS specification, but none of them is the performance measure.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the four PEAS components were checked against the standard rational-agent framework used in AI teaching.',
+      'Original question written for CS Prep; the four PEAS components were checked against the standard rational-agent framework used in AI teaching.',
     tags: ['intelligent-agents', 'peas', 'rational-agent'],
     learningObjective:
       'Identify the performance-measure component of a PEAS agent specification.',
@@ -64,10 +64,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Poker hides the opponents’ hole cards, so the state is only partially observable; the random shuffle and deal make the environment stochastic; and the opposing players make it multi-agent. Scenario X is fully observable, deterministic, episodic and single-agent. Scenario Y is fully observable and deterministic, with each envelope handled independently. Scenario Z is multi-agent but fully observable and deterministic, since both players’ moves follow from visible board positions. Only W satisfies all three required properties.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original scenario table written for NETPrep; each classification follows the standard task-environment taxonomy used in AI courses.',
+      'Original scenario table written for CS Prep; each classification follows the standard task-environment taxonomy used in AI courses.',
     tags: ['intelligent-agents', 'environment-properties', 'task-environment'],
     learningObjective:
       'Classify task environments along observability, determinism and agent-count dimensions.',
@@ -99,10 +99,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Breadth-first search generates nodes level by level, so it produces every node at depths 1 through d, giving the geometric sum $b + b^2 + b^3 = 3 + 9 + 27 = 39$. Option B (27) counts only the goal level. Option D (40) wrongly includes the root as well. Option A (13) stops at $1 + 3 + 9$, the nodes through depth 2 including the root. The validator recomputes the sum independently.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the node count was independently recomputed as a geometric sum by the bank validator.',
+      'Original question written for CS Prep; the node count was independently recomputed as a geometric sum by the bank validator.',
     verification: {
       kind: 'math',
       expression: '3 + 3^2 + 3^3',
@@ -140,10 +140,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Uniform-cost search expands the frontier node with the smallest path cost g(n) from the start state, making it a best-first form of Dijkstra’s algorithm; it is complete and optimal whenever every step cost is at least some positive value. Ordering by h(n) alone is greedy best-first search, ordering by g(n) + h(n) is A* search, and expanding purely by depth reproduces breadth-first behaviour, which is optimal only when all step costs are equal. Uniform-cost search is the general strategy that stays optimal even when step costs differ.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the queue-ordering criteria of the four strategies were cross-checked against standard informed and uninformed search definitions.',
+      'Original question written for CS Prep; the queue-ordering criteria of the four strategies were cross-checked against standard informed and uninformed search definitions.',
     tags: ['search', 'uniform-cost-search', 'dijkstra'],
     learningObjective:
       'State the priority quantity used by uniform-cost search and contrast it with other strategies.',
@@ -175,10 +175,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Breadth-first search is complete and, with equal step costs, optimal, but its frontier makes space exponential — (a)-2. Depth-first search keeps only a path of nodes in memory (linear in depth) yet can loop forever down an infinite path — (b)-3. Iterative deepening repeats depth-limited search with growing limits, obtaining breadth-first completeness and optimality at linear memory cost — (c)-4. Uniform-cost search expands nodes in nondecreasing path-cost order and stays optimal even with unequal step costs — (d)-1. Hence the mapping a-2, b-3, c-4, d-1.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original matching question written for NETPrep; the completeness, optimality and space properties follow the standard uninformed-search results.',
+      'Original matching question written for CS Prep; the completeness, optimality and space properties follow the standard uninformed-search results.',
     tags: ['search', 'uninformed-search', 'properties'],
     learningObjective:
       'Match uninformed search strategies with their completeness, optimality and memory properties.',
@@ -210,10 +210,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Statement (I) is admissibility — the heuristic never overestimates the true remaining cost. Statement (II) is consistency — a triangle inequality along every edge. Summing (II) along an optimal path from n to a goal with $h = 0$ yields $h(n) \\le h^*(n)$, so consistency implies admissibility. The converse fails: a heuristic can be admissible yet inconsistent, so Option C has the implication backwards, Option A swaps the two definitions, and Option B wrongly declares them equivalent. Consistency additionally guarantees that A* never reopens an expanded node during graph search.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the definitions and the implication direction follow standard heuristic-search theory.',
+      'Original question written for CS Prep; the definitions and the implication direction follow standard heuristic-search theory.',
     tags: ['a-star', 'heuristics', 'admissible-heuristic'],
     learningObjective:
       'Distinguish admissible from consistent heuristics and state the implication between them.',
@@ -245,10 +245,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Both statements are true, and the reason explains the assertion. Because node selection depends only on the estimated remaining cost $h(n)$, a node that looks close to the goal but was reached by an expensive path can be expanded first, so the first goal found need not lie on a cheapest path. A* repairs exactly this weakness by ordering the frontier on $f(n) = g(n) + h(n)$, which is why greedy search is generally not optimal while A* with an admissible heuristic is.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original assertion-reason question written for NETPrep; the behaviour of greedy best-first search was checked against standard informed-search results.',
+      'Original assertion-reason question written for CS Prep; the behaviour of greedy best-first search was checked against standard informed-search results.',
     tags: ['search', 'greedy-best-first', 'heuristic-search'],
     learningObjective:
       'Explain why greedy best-first search is not optimal and how A* corrects it.',
@@ -280,10 +280,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'A plateau is a flat area of the state space in which neighbours score almost identically, so greedy improvement gives no direction; a sideways move or random perturbation is the standard escape. A local maximum (Option A) is a peak lower than the global one, typically attacked with random restarts, and a ridge (Option C) is an ascending region reachable only by combining moves — neither matches the described flatness. Option D misreads flatness as optimality; a flat region says nothing about being globally best. Stochastic techniques such as simulated annealing accept occasional worse moves to escape exactly such situations.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the failure-mode taxonomy for hill climbing follows standard local-search treatments.',
+      'Original question written for CS Prep; the failure-mode taxonomy for hill climbing follows standard local-search treatments.',
     tags: ['local-search', 'hill-climbing', 'optimisation'],
     learningObjective:
       'Diagnose hill-climbing failure modes and select the appropriate escape strategy.',
@@ -315,10 +315,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The MIN player at the left child takes $\\min(5, 9) = 5$, and the MIN player at the right child takes $\\min(7, 3) = 3$. The MAX player at the root then takes $\\max(5, 3) = 5$. Option A is the right child’s value alone, Option D is just one leaf value, and Option B matches no node in the tree. Minimax assumes the opponent always plays the move that is worst for us, which is exactly why the minima are taken first.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original game-tree question written for NETPrep; the minimax value was recomputed by executing the stated min-max computation in the bank validator.',
+      'Original game-tree question written for CS Prep; the minimax value was recomputed by executing the stated min-max computation in the bank validator.',
     verification: {
       kind: 'code',
       language: 'javascript',
@@ -357,10 +357,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'For $d = 3$ the ceiling term is $\\lceil 3/2 \\rceil = 2$ and the floor term is $\\lfloor 3/2 \\rfloor = 1$, so the count is $3^2 + 3^1 - 1 = 9 + 3 - 1 = 11$. Option D ($27 = 3^3$) is the full leaf count with no pruning at all, Option C (13) adds 1 instead of subtracting it, and Option B (12) simply forgets the $-1$. In the best case alpha-beta effectively halves the search depth, giving the same work as plain minimax on a tree with branching factor about $\\sqrt{b}$, which is why move ordering matters so much.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the best-case leaf count was independently recomputed from the standard alpha-beta formula by the bank validator.',
+      'Original question written for CS Prep; the best-case leaf count was independently recomputed from the standard alpha-beta formula by the bank validator.',
     verification: {
       kind: 'math',
       expression: '3^2 + 3^1 - 1',

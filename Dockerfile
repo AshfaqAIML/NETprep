@@ -1,5 +1,5 @@
 # =============================================================================
-# NETPrep Hub — Dockerfile (multi-stage, production-ready)
+# CS Prep — Dockerfile (multi-stage, production-ready)
 # =============================================================================
 # Builds a standalone Next.js image that runs anywhere Docker runs.
 # =============================================================================

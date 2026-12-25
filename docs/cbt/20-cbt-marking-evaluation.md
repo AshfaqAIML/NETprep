@@ -2,7 +2,7 @@
 
 **Status:** implemented and verified on 2026-12-13 against live PostgreSQL 17.5.
 **Commits:** see §6.
-**Scope:** the centralized, server-side examination evaluator — a **versioned scoring strategy selected by the exam profile**, question-type evaluation for MCQ / MSQ / NAT (including explicit range-based numeric keys), the full result-field contract, and the strict separation of official scoring from NETPrep-derived analytics — per the Prompt 8 brief: *"Build a centralized server-side examination evaluator… Implement a versioned scoring strategy that is selected using the exam profile. Do not hardcode question types and marking logic inside the result page."*
+**Scope:** the centralized, server-side examination evaluator — a **versioned scoring strategy selected by the exam profile**, question-type evaluation for MCQ / MSQ / NAT (including explicit range-based numeric keys), the full result-field contract, and the strict separation of official scoring from CS Prep-derived analytics — per the Prompt 8 brief: *"Build a centralized server-side examination evaluator… Implement a versioned scoring strategy that is selected using the exam profile. Do not hardcode question types and marking logic inside the result page."*
 
 The Prompt 5 governing constraint (no exam-specific conditions — all rules through configuration) is preserved by construction: the strategy registry is addressed by data (`marking.strategy`), and the result page renders whatever the scored result carries. No `family === …` / `code === …` branch was added anywhere in this prompt.
 
@@ -20,7 +20,7 @@ The Prompt 5 governing constraint (no exam-specific conditions — all rules thr
 | 6 | NAT evaluation: configured precision, absolute/relative tolerance — **plus explicit inclusive range keys** `[min, max]` | "Numerical comparison using the configured acceptance method and tolerance. Support decimal and range-based answers" | strategy + `NumericAnswerKey.range` |
 | 7 | Question-type performance rollup: counts, marks, penalty, net, accuracy and time per response format, ordered by the profile's declared types | "Question-type performance" | `ResponseTypeScore`, `responseTypeScores()`, `CbtResult.responseTypes` |
 | 8 | Result-field contract completed: total, max, correct/incorrect/unanswered, section-wise, question-type, accuracy, time, negative marks, percentage | "Result fields" | `ExamScoreResult` / `CbtResult` (+ result view card) |
-| 9 | Official scoring kept separate from NETPrep-derived metrics, with an explicit provenance split documented at the type level and rendered in the report | "Keep official raw scoring separate from NETPrep-derived performance metrics" | §3, `CbtResult` field docs |
+| 9 | Official scoring kept separate from CS Prep-derived metrics, with an explicit provenance split documented at the type level and rendered in the report | "Keep official raw scoring separate from CS Prep-derived performance metrics" | §3, `CbtResult` field docs |
 | 10 | Independent verification: 43 unit tests + a 153-check live-DB suite whose expectations are hand-computed in integer sixths (the engine's fraction code is never used to produce them) | "Independent tests with manually calculated expected results" | `tests/unit/exam-scoring.test.ts`, `scripts/verify-cbt-scoring.ts` |
 | 11 | Save-boundary corruption defences re-verified end-to-end: unknown options, non-numeric / NaN NAT values refused with 400 `INVALID_RESPONSE`; wrong-shaped payloads ignored; MSQ duplicates normalized | "corrupted answer data" | verification suite §3 |
 
@@ -44,9 +44,9 @@ ExamProfile.marking.strategy?  ──►  resolveScoringStrategy()
 - **Validation closes the loop.** `validateExamProfile` rejects unknown or malformed strategy references (`UNKNOWN_SCORING_STRATEGY`, `INVALID_SCORING_STRATEGY_REF`); the Zod marking schema accepts the optional field. `scoreExam` refuses to run with an unresolvable strategy even when profile validation is skipped — a hand-edited configuration object can never be scored.
 - **The shared evaluation surface** (`ScoringStrategy`: `evaluateQuestion`, `penaltyForIncorrect`, capabilities) is what the orchestrator (`scoring.ts`) calls. `scoreQuestion` and the paper builder's penalty summary (candidate-facing marking chips) delegate through the same strategy, so the interface, the API and the score can never disagree about the rules.
 
-## 3. Official scoring vs NETPrep-derived analytics
+## 3. Official scoring vs CS Prep-derived analytics
 
-| Official (produced by the strategy; auditable, exact) | NETPrep-derived (computed by the platform layer for guidance) |
+| Official (produced by the strategy; auditable, exact) | CS Prep-derived (computed by the platform layer for guidance) |
 |---|---|
 | `totals.rawScore` / `finalScore` + `exact.{rawScore,finalScore}` rationals | `totals.percentage`, `totals.accuracy` |
 | `sections[]` per section (signed, additive) | `papers[]` (UGC Paper I/II rollups) |

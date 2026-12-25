@@ -37,10 +37,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Precision asks: of everything flagged positive, how much was truly positive? That is TP/(TP + FP) = 45/(45 + 10) = 45/55 ≈ 0.82. Option B is recall — TP/(TP + FN) = 45/50 = 0.90 — which answers the complementary question "of the actual positives, how many were found?" — and D is accuracy over all cells. Keeping the two straight matters because they trade off: raising the threshold lifts precision at the cost of recall.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original evaluation-metric question written for NETPrep; the precision was recomputed by the verification harness as executable evidence.',
+      'Original evaluation-metric question written for CS Prep; the precision was recomputed by the verification harness as executable evidence.',
     verification: {
       kind: 'math',
       expression: '45/(45+10)',
@@ -81,10 +81,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'The parent entropy is H(9,5) = −(9/14)log₂(9/14) − (5/14)log₂(5/14) ≈ 0.9403. The children have H(6,1) ≈ 0.5917 and H(3,4) ≈ 0.9852, each holding half the records, so the weighted child entropy is (7/14)(0.5917) + (7/14)(0.9852) ≈ 0.7885. Information gain is the difference: 0.9403 − 0.7885 ≈ 0.1518, i.e. about 0.15 bits. A greedy ID3/CART grower would compare this against every other attribute and pick the largest gain.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original decision-tree question written for NETPrep; the entropies and the gain were recomputed by the executable code harness as evidence.',
+      'Original decision-tree question written for CS Prep; the entropies and the gain were recomputed by the executable code harness as evidence.',
     verification: {
       kind: 'code',
       language: 'python',
@@ -120,10 +120,10 @@ export const questions: GateDaQuestion[] = [
     numericPrecision: 2,
     explanation:
       'Assigning by squared distance: (0,0) and (0,2) are closer to c₁ (0 and 4 versus 20 and 16 squared units to c₂), while (4,0) and (4,2) are closer to c₂. The c₁ cluster is therefore {(0,0), (0,2)}, and its mean is (0, (0+2)/2) = (0,1) — the new y-coordinate is 1. The update step recomputes every centroid as the component-wise mean of its assigned points, which is exactly what minimises within-cluster squared distance for a fixed assignment.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original k-means question written for NETPrep; one assign-update iteration was simulated by the executable code harness as evidence.',
+      'Original k-means question written for CS Prep; one assign-update iteration was simulated by the executable code harness as evidence.',
     verification: {
       kind: 'code',
       language: 'python',
@@ -161,10 +161,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Fitting any transformation on the full data set lets information from the test rows — their means, variances, feature importance — seep into the model building (B). The test set then measures performance on data the preprocessing has already "seen", and reported scores are optimistically biased. The remedy is exactly option A: fit every estimator on the training split alone, ideally inside a pipeline so cross-validation refits it per fold. Options C and D are standard, sound evaluation practices that do not leak.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original data-leakage question written for NETPrep; the leakage mechanism was checked against the standard train/test hygiene material during authoring.',
+      'Original data-leakage question written for CS Prep; the leakage mechanism was checked against the standard train/test hygiene material during authoring.',
     tags: ['evaluation', 'data-leakage'],
     learningObjective: 'Identify preprocessing leakage and its effect on validation scores.',
     batch: 'ML-B2',
@@ -196,10 +196,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Leave-one-out (LOO) leaves a single observation out per fold, so 40 observations means 40 folds, each training on 39. And 5-fold CV on 50 observations rotates a test block of 50/5 = 10 through the data, so each fold trains on 50 − 10 = 40. Both statements hold, so the answer is C. LOO uses the data maximally but its folds are highly correlated, making it expensive and higher-variance per fold than a 5-fold scheme on large data sets.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original cross-validation question written for NETPrep; the fold counts and training sizes were recomputed by the verification harness as evidence.',
+      'Original cross-validation question written for CS Prep; the fold counts and training sizes were recomputed by the verification harness as evidence.',
     verification: {
       kind: 'math',
       expression: '50-50/5',
@@ -237,10 +237,10 @@ export const questions: GateDaQuestion[] = [
     correctOptions: ['A', 'B', 'C'],
     explanation:
       'PCA eigendecomposes the covariance matrix: the eigenvectors are mutually orthogonal and sorted by eigenvalue, which is the captured variance (A), with the first component pointing along the maximum-variance direction (C). It is unsupervised — the class labels never enter the covariance computation, which is exactly what distinguishes it from linear discriminant analysis, a supervised projection that maximises between-class separation (B, and D is false). This distinction decides when each technique is appropriate: PCA for compression or visualisation without labels, LDA when labelled classes should separate well.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original PCA question written for NETPrep; the variance-orthogonality properties and the PCA/LDA contrast were checked against the standard derivations during authoring.',
+      'Original PCA question written for CS Prep; the variance-orthogonality properties and the PCA/LDA contrast were checked against the standard derivations during authoring.',
     tags: ['dimensionality-reduction', 'pca'],
     learningObjective: 'State the geometric and statistical properties of PCA and contrast it with LDA.',
     batch: 'ML-B2',
@@ -272,10 +272,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The prediction is ŷ = 1.0 × 2 = 2, so the error is ŷ − y = 1. The derivative of L = (ŷ − y)²/2 with respect to w factors through the chain rule to (ŷ − y)·x = 1 × 2 = 2. The gradient descent update gives w ← 1.0 − 0.1 × 2 = 0.8. The half in the loss exists precisely to cancel the exponent so the derivative is this clean product; gradient descent moves opposite to the gradient, pushing the prediction 2 down toward the target 1.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original neural-network question written for NETPrep; the update rule was recomputed by the verification harness as executable evidence.',
+      'Original neural-network question written for CS Prep; the update rule was recomputed by the verification harness as executable evidence.',
     verification: {
       kind: 'math',
       expression: '1.0-0.1*(1.0*2-1)*2',
@@ -312,10 +312,10 @@ export const questions: GateDaQuestion[] = [
     correctOptions: ['A', 'B', 'C'],
     explanation:
       'k-means needs k centroids at initialisation (A), while hierarchical methods build the full merge tree first and cut it later at whichever level gives the desired number of clusters (B). Single linkage measures cluster distance by the closest pair of points, which lets two genuinely separate blobs merge through a chain of intermediate outliers (C). k-medoids was invented precisely because a mean is fragile: it represents each cluster by its most central actual point — the medoid — so D is false.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original clustering question written for NETPrep; the linkage and medoid definitions were checked against the standard unsupervised-learning material during authoring.',
+      'Original clustering question written for CS Prep; the linkage and medoid definitions were checked against the standard unsupervised-learning material during authoring.',
     tags: ['clustering'],
     learningObjective: 'Compare k-means, k-medoids and hierarchical linkage rules.',
     batch: 'ML-B2',

@@ -11,7 +11,7 @@ unanswered/marked counts, submission confirmation and automatic
 finalization at expiry afterwards. Simulation profiles were fixed for UGC
 NET (Paper I + II, 150 questions, 180 minutes, no negative marking) and
 GATE CS / GATE DA (65 questions, 180 minutes, MCQ/MSQ/NAT), with two
-governing constraints: NETPrep's own branding (never claiming to be an
+governing constraints: CS Prep's own branding (never claiming to be an
 official NTA or GATE environment) and — critically — **the simulator must
 run on the same actual examination engine, session model, answer
 persistence and evaluator as production mock exams**, not a disconnected
@@ -32,7 +32,7 @@ control to the untouched engine via the single existing start endpoint.
 
 | Prompt requirement | Where it lives |
 | --- | --- |
-| Candidate welcome screen | Simulator landing — greeting, NETPrep branding, intro, disclaimer (new `simulator-view.tsx`) |
+| Candidate welcome screen | Simulator landing — greeting, CS Prep branding, intro, disclaimer (new `simulator-view.tsx`) |
 | Examination instructions | Gate step 1, serving the profile's frozen `instructions` (unchanged text the mock-test flow uses) |
 | Exam pattern | Gate step 2 — `simulatorPatternFacts` + the section table |
 | Time and marks details | Gate step 3 — `simulatorTimeAndMarksFacts` + marking summary |
@@ -52,8 +52,8 @@ control to the untouched engine via the single existing start endpoint.
   drift from the paper the engine assembles.
 - **Fixed welcome + disclaimer.** `simulatorWelcome(name)` composes the
   greeting; `SIMULATOR_DISCLAIMER` is a versioned three-line text:
-  NETPrep's own simulator, no NTA/UGC/IIT Madras/GATE affiliation, patterns
-  from public documentation with NETPrep-authored questions.
+  CS Prep's own simulator, no NTA/UGC/IIT Madras/GATE affiliation, patterns
+  from public documentation with CS Prep-authored questions.
 - **Facts builders.** `simulatorPatternFacts` (examination, pattern
   provenance, per-format counts — degrading gracefully when the official
   pattern fixes marks not counts, per-paper breakdown, penalty policy,
@@ -130,7 +130,7 @@ fidelity without breaking the attempt.
 | --- | --- |
 | Same engine, session, persistence, evaluator | The simulator owns no start path; `api.startExam(code)` → the existing attempts endpoint. Verification D starts a simulation through `startAttempt` and walks the full save/submit/result/history path. |
 | Full-length patterns, honestly derived | Cards and facts read the frozen profiles; requirement bars surface shortfalls instead of hiding them. |
-| NETPrep branding, never official | Fixed disclaimer text on landing, gate and footer; unit + end-to-end checks assert every "official NTA" mention is a negation. |
+| CS Prep branding, never official | Fixed disclaimer text on landing, gate and footer; unit + end-to-end checks assert every "official NTA" mention is a negation. |
 | No new candidate accounts | The simulator reuses `getCbtIdentity()` — the same identity attempts, dashboard and history use. |
 | Compatibility failures block | Start disabled on any failed required check, re-run on demand; pending probes keep the button disabled until the check settles. |
 | Resume parity | A live simulation surfaces on the card and in the gate through the ordinary active-attempt machinery. |
@@ -170,11 +170,11 @@ save ×3 → submit → 300-mark evaluation → ordinary dashboard history row,
   check covers what a browser can honestly verify.
 - The clock-sync check compares HTTP `Date` resolution (seconds); it warns
   about gross drift but never blocks, because the server owns the timer.
-- No attempt is made to hide that this is NETPrep: the disclaimer is shown
+- No attempt is made to hide that this is CS Prep: the disclaimer is shown
   before every simulation and the footer repeats it inside the gate.
 - Interface fidelity is anchored to the publicly documented patterns
   already frozen into the profiles (instruction lists, section structure,
-  marking rules); NETPrep does not reproduce NTA/GATE proprietary screen
+  marking rules); CS Prep does not reproduce NTA/GATE proprietary screen
   assets.
 - "During the exam" fidelity (workspace layout, palette, calculator,
   connection status, summary) is the verified Prompt 5–7 interface, reused

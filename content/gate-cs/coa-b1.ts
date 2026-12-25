@@ -35,10 +35,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Base-plus-offset (also called displacement or indexed) addressing adds a signed constant from the instruction to a register value to form the effective address; it is the standard way to address fields of a structure or array elements relative to a base pointer. Immediate mode embeds the operand itself rather than an address, register mode uses the register content as the operand, and direct mode uses a bare address with no register contribution.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original addressing-mode question written for NETPrep; the classification matches the standard taxonomy used in computer-organization texts.',
+      'Original addressing-mode question written for CS Prep; the classification matches the standard taxonomy used in computer-organization texts.',
     tags: ['addressing-modes', 'instruction-set'],
     learningObjective:
       'Identify the addressing mode from its effective-address computation.',
@@ -71,10 +71,10 @@ export const questions: GateQuestion[] = [
     correctOptions: ['A', 'B', 'D'],
     explanation:
       'RISC designs favour fixed-length instructions, a small set of addressing modes, and a load-store discipline in which only load and store instructions touch memory while arithmetic operates on registers. Option C describes the CISC approach, where complex operations are implemented by microcoded, variable-cycle instructions.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original ISA question written for NETPrep; the property lists were checked against the standard RISC and CISC design descriptions.',
+      'Original ISA question written for CS Prep; the property lists were checked against the standard RISC and CISC design descriptions.',
     tags: ['instruction-set', 'risc-cisc'],
     learningObjective:
       'Recognise the defining design properties of a RISC instruction set.',
@@ -107,10 +107,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'The pipelined machine needs 5 cycles for the first instruction plus one cycle for each additional instruction, that is 5 + 19 = 24 cycles. The non-pipelined machine needs 20 × 5 = 100 cycles, so the speedup is 100/24 ≈ 4.17, still below the ideal 5 because the pipeline fill overhead never disappears. Option B is the theoretical bound reached only with infinitely many instructions, and option D confuses cycle count with instruction count.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original pipeline question written for NETPrep; the speedup was recomputed independently by the validation harness (20 × 5 / (20 + 4) = 4.17).',
+      'Original pipeline question written for CS Prep; the speedup was recomputed independently by the validation harness (20 × 5 / (20 + 4) = 4.17).',
     verification: {
       kind: 'math',
       expression: '20 * 5 / (20 + 4)',
@@ -150,10 +150,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The capacity is the product of the number of lines and the bytes per line: 64 × 32 = 2048 bytes = 2 KB. Option A halves the count, option C doubles it, and option D uses a 64-byte line size that was not given.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original cache question written for NETPrep; the product was recomputed independently by the validation harness (64 × 32 = 2048 bytes).',
+      'Original cache question written for CS Prep; the product was recomputed independently by the validation harness (64 × 32 = 2048 bytes).',
     verification: {
       kind: 'math',
       expression: '64 * 32',
@@ -191,10 +191,10 @@ export const questions: GateQuestion[] = [
     numericPrecision: 0,
     explanation:
       'The number of lines is the total capacity divided by the line size: 16 KB = 16384 bytes, and 16384 / 64 = 256 lines. Entering 1024 would treat the capacity as 64 KB, and 64 would divide the line size by itself instead of the capacity.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original cache question written for NETPrep; the division was recomputed independently by the validation harness (16 × 1024 / 64 = 256).',
+      'Original cache question written for CS Prep; the division was recomputed independently by the validation harness (16 × 1024 / 64 = 256).',
     verification: {
       kind: 'math',
       expression: '16 * 1024 / 64',
@@ -231,10 +231,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'The average access time is the hit time plus the miss rate times the miss penalty: 1 + 0.10 × 20 = 1 + 2 = 2.9 cycles. Option B rounds the penalty to a hit rate, and options C and D compute 0.9 × 1 + 0.1 × 20 by forgetting that the hit time is paid on every access before any penalty is added.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original AMAT question written for NETPrep; the weighted sum was recomputed independently by the validation harness (0.9 × 1 + 0.1 × 20 = 2.9).',
+      'Original AMAT question written for CS Prep; the weighted sum was recomputed independently by the validation harness (0.9 × 1 + 0.1 × 20 = 2.9).',
     verification: {
       kind: 'math',
       expression: '0.9 * 1 + 0.1 * 20',
@@ -272,10 +272,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Microprogrammed control stores its control signals in a control memory, so changing the behaviour usually means rewriting the microprogram rather than altering logic gates; this flexibility is its main advantage. Hardwired control is a fixed combinatorial circuit: faster, but any change requires redesigning the hardware. The extreme options B and C are both wrong because the two designs differ precisely in modifiability.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original control-unit question written for NETPrep; the flexibility-versus-speed trade-off was checked against standard computer-organization texts.',
+      'Original control-unit question written for CS Prep; the flexibility-versus-speed trade-off was checked against standard computer-organization texts.',
     tags: ['control-unit', 'microprogramming'],
     learningObjective:
       'Compare the modifiability of microprogrammed and hardwired control.',
@@ -308,10 +308,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'A structural hazard arises from a resource conflict: two pipeline stages require the same hardware unit simultaneously and the hardware is not duplicated, so one instruction stalls. A data hazard comes from dependent values (RAW/WAR/WAW), a control hazard comes from branches changing the program counter, and here the collision is on a physical resource.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original hazard-classification question written for NETPrep; the taxonomy of pipeline hazards was checked against standard architecture texts.',
+      'Original hazard-classification question written for CS Prep; the taxonomy of pipeline hazards was checked against standard architecture texts.',
     tags: ['pipeline', 'hazards'],
     learningObjective: 'Classify pipeline hazards by their cause.',
     batch: 'COA-B1',

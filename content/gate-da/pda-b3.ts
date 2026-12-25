@@ -37,10 +37,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The two-pointer order matters: x.next = head.next first saves the address of the node 2, then head.next = x links 1 to the new node. Reversing those statements would orphan the entire tail (x.next would point to itself, losing 2 → 3). The result is 1 → 9 → 2 → 3. Singly linked lists cannot walk backward, which is why insertion at the head is O(1) while searching for a predecessor is O(n).',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original linked-list question written for NETPrep; the snippet was executed by the verification harness as evidence.',
+      'Original linked-list question written for CS Prep; the snippet was executed by the verification harness as evidence.',
     verification: {
       kind: 'code',
       language: 'python',
@@ -81,10 +81,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'The BST invariant keeps every left subtree smaller and every right subtree larger than its root, so an inorder traversal (left, node, right) visits keys in sorted order regardless of the insertion sequence: 20, 30, 40, 50, 70. Option B is the insertion order and C is the preorder traversal of this particular tree — neither matches inorder. The shape of the tree depends on insertion order, but the inorder sequence never does.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original BST question written for NETPrep; the insertions and the inorder traversal were executed by the verification harness as evidence.',
+      'Original BST question written for CS Prep; the insertions and the inorder traversal were executed by the verification harness as evidence.',
     verification: {
       kind: 'code',
       language: 'python',

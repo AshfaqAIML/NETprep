@@ -87,13 +87,13 @@ export function InstallDialog({
           <div className="relative px-6 pb-6 pt-8 text-center sm:px-8">
             <img
               src="/icons/icon-192.png"
-              alt="NETPrep Hub app icon"
+              alt="CS Prep app icon"
               width={64}
               height={64}
               className="mx-auto rounded-2xl shadow-md ring-1 ring-black/5"
             />
             <DialogTitle className="mt-3 text-xl font-semibold tracking-tight">
-              Get the NETPrep App
+              Get the CS Prep App
             </DialogTitle>
             <DialogDescription
               id="install-dialog-desc"

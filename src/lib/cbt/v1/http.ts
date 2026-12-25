@@ -7,7 +7,7 @@
  *   - CORS: the namespace may be called cross-origin from configured
  *     hosts (CBT_V1_ALLOWED_ORIGINS, comma-separated). No configured
  *     origins means same-origin only (browsers block the call anyway).
- *   - Identity: Bearer identity assertions first, then the NETPrep
+ *   - Identity: Bearer identity assertions first, then the CS Prep
  *     session. Raw user ids from browsers are never accepted.
  *   - Validation: zod-schem bodies, mapped to 400 INVALID_REQUEST.
  *   - Errors: CbtAttemptError / QbankAdminError mapped to JSON with
@@ -117,7 +117,7 @@ export function v1BodySizeCheck(request: NextRequest, preset: string = 'v1.defau
  * Resolve the caller for a v1 request.
  *
  * Authorization: Bearer <identity assertion> wins when present; otherwise
- * the existing NETPrep session is used. A present-but-invalid assertion is
+ * the existing CS Prep session is used. A present-but-invalid assertion is
  * always an error — never a silent fallback that would let a bad token
  * degrade into a weaker identity.
  */

@@ -34,10 +34,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The quotient is 0/0 at x = 3, but the limit exists: factorising gives (x² − 9)/(x − 3) = (x − 3)(x + 3)/(x − 3) = x + 3 for all x ≠ 3, so the limit is 3 + 3 = 6. The function has a removable (point) discontinuity at x = 3, and the limit describes the value the punctured neighbourhood approaches — not the value at the point itself.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original limit question written for NETPrep; the factorised form x + 3 was evaluated by the verification harness as executable evidence.',
+      'Original limit question written for CS Prep; the factorised form x + 3 was evaluated by the verification harness as executable evidence.',
     verification: {
       kind: 'math',
       expression: '3+3',
@@ -73,10 +73,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'The power rule gives d/dx(x³) = 3x², and at x = 2 this is 3 × 4 = 12. Option B is the value of the original function (2³ = 8), not its derivative, and D is the derivative scaled by the wrong exponent. The derivative measures the local growth rate, which for a cubic at x = 2 exceeds the function value.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original derivative question written for NETPrep; 3x² at x = 2 was recomputed by the verification harness as executable evidence.',
+      'Original derivative question written for CS Prep; 3x² at x = 2 was recomputed by the verification harness as executable evidence.',
     verification: {
       kind: 'math',
       expression: '3*pow(2,2)',
@@ -111,10 +111,10 @@ export const questions: GateDaQuestion[] = [
     numericPrecision: 2,
     explanation:
       "Since f′(x) = 2x − 4 = 0 at x = 2 and f″(x) = 2 > 0, the critical point is a global minimum. The minimum value is f(2) = 4 − 8 + 7 = 3. Equivalently, completing the square gives f(x) = (x − 2)² + 3, which makes the vertex form visible: the parabola opens upward with vertex (2, 3), so 3 is the smallest value attained.",
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original minima question written for NETPrep; the vertex value f(2) = 3 was recomputed by the verification harness as executable evidence.',
+      'Original minima question written for CS Prep; the vertex value f(2) = 3 was recomputed by the verification harness as executable evidence.',
     verification: {
       kind: 'math',
       expression: 'pow(2,2)-4*2+7',
@@ -150,10 +150,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The absolute-value function satisfies lim(x→0) f(x) = f(0) = 0, so it is continuous at 0. But the one-sided derivatives disagree: from the left the slope is −1 and from the right +1, so the two-sided limit defining f′(0) does not exist. Continuity is necessary but not sufficient for differentiability — a corner (or cusp) in the graph marks exactly where the derivative fails while the function itself stays connected.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original differentiability question written for NETPrep; the one-sided slopes −1 and +1 were checked during authoring.',
+      'Original differentiability question written for CS Prep; the one-sided slopes −1 and +1 were checked during authoring.',
     tags: ['derivative', 'continuity'],
     learningObjective: 'Distinguish continuity from differentiability at a corner point.',
     batch: 'CO-B1',
@@ -183,10 +183,10 @@ export const questions: GateDaQuestion[] = [
     numericPrecision: 2,
     explanation:
       'The Taylor series of eˣ at 0 is 1 + x + x²/2! + x³/3! + …, so the second-order polynomial is P₂(x) = 1 + x + x²/2. At x = 1 this gives 1 + 1 + 0.5 = 2.5. The true value e ≈ 2.71828 shows the truncation error of stopping at second order; each additional term xⁿ/n! shrinks the error, which is the practical trade-off behind Newton-style local approximations used by optimisation methods.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original Taylor-series question written for NETPrep; 1 + 1 + 0.5 was recomputed by the verification harness as executable evidence.',
+      'Original Taylor-series question written for CS Prep; 1 + 1 + 0.5 was recomputed by the verification harness as executable evidence.',
     verification: {
       kind: 'math',
       expression: '1+1+pow(1,2)/2',
@@ -223,10 +223,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'B',
     explanation:
       "f′(x) = 3x² − 3 = 3(x − 1)(x + 1) vanishes at x = ±1, and f″(x) = 6x. At x = −1, f″ = −6 < 0, so the critical point is a local maximum with value f(−1) = −1 + 3 = 2; at x = 1, f″ = 6 > 0 gives a local minimum with value f(1) = 1 − 3 = −2. A cubic can absolutely have local extrema — it is the *global* maximum/minimum that a cubic lacks, which is what makes option D a trap.",
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original critical-point question written for NETPrep; f(−1) = 2 and f(1) = −2 with the second-derivative signs were recomputed by the verification harness.',
+      'Original critical-point question written for CS Prep; f(−1) = 2 and f(1) = −2 with the second-derivative signs were recomputed by the verification harness.',
     verification: {
       kind: 'math',
       expression: 'pow(-1,3)-3*(-1)',
@@ -263,10 +263,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Continuity at 2 requires the two one-sided limits to agree with f(2): the left branch gives 2 + a and the right branch gives 3·2 − 1 = 5. Setting 2 + a = 5 yields a = 3. With any other value the graph has a jump — the two pieces end at different heights at the seam, and no amount of definition at the single point can bridge a jump discontinuity.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original continuity question written for NETPrep; the patching equation 2 + a = 3·2 − 1 was recomputed by the verification harness.',
+      'Original continuity question written for CS Prep; the patching equation 2 + a = 3·2 − 1 was recomputed by the verification harness.',
     verification: {
       kind: 'math',
       expression: '3*2-1-2',
@@ -303,10 +303,10 @@ export const questions: GateDaQuestion[] = [
     correctOptions: ['A', 'B', 'D'],
     explanation:
       "Fermat's theorem gives f′(c) = 0 at any interior extremum where f is differentiable (A). The second derivative cannot be negative at a local minimum, so f″(c) ≥ 0 (B), but it may vanish: f(x) = x⁴ has a strict local minimum at 0 with f″(0) = 0, so C is false. The definition of a local minimum is precisely that f(c) is minimal on some neighbourhood of c (D). Note the trap in C — it overstates what first-order optimality implies.",
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original optimality-conditions question written for NETPrep; the counterexample f(x) = x⁴ at 0 was verified during authoring.',
+      'Original optimality-conditions question written for CS Prep; the counterexample f(x) = x⁴ at 0 was verified during authoring.',
     tags: ['optimization', 'derivative'],
     learningObjective: 'State the necessary conditions satisfied at an interior local minimum.',
     batch: 'CO-B1',
@@ -338,10 +338,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'A',
     explanation:
       "Newton's update is x₁ = x₀ − f(x₀)/f′(x₀) = 1 − (1 − 2)/2 = 1 + 0.5 = 1.5. Each step moves x₀ to where its tangent line crosses the axis, and the sequence converges quadratically to √2 ≈ 1.41421 — the next iterate would be 1.41667. Option B would be a bisection-style midpoint and D moves in the wrong direction, since the negative function value at x₀ demands an increase.",
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      "Original Newton-method question written for NETPrep; the update 1 − (1 − 2)/2 was recomputed by the verification harness as executable evidence.",
+      "Original Newton-method question written for CS Prep; the update 1 − (1 − 2)/2 was recomputed by the verification harness as executable evidence.",
     verification: {
       kind: 'math',
       expression: '1-(1-2)/2',
@@ -378,10 +378,10 @@ export const questions: GateDaQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'f″(x) = 6x − 6 changes sign exactly at x = 1: it is negative for x < 1 (concave down) and positive for x > 1 (concave up), making x = 1 the unique inflection point. The value there is f(1) = 1 − 3 = −2. Option B confuses the inflection with the second root of f (x = 3, and x = 0), which are zeros of the function, not of the second derivative — inflection is about curvature, not height.',
-    source: 'NETPrep GATE-DA original practice bank',
+    source: 'CS Prep GATE-DA original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original inflection-point question written for NETPrep; f(1) = −2 and the sign change of f″ at 1 were recomputed by the verification harness.',
+      'Original inflection-point question written for CS Prep; f(1) = −2 and the sign change of f″ at 1 were recomputed by the verification harness.',
     verification: {
       kind: 'math',
       expression: 'pow(1,3)-3*pow(1,2)',

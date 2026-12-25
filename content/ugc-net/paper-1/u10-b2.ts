@@ -27,10 +27,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The National Education Policy, 2020 designs school education as 5+3+3+4: a foundational stage of five years covering three years of pre-primary and the first two grades, a preparatory stage of three grades, a middle stage of three grades and a secondary stage of four grades. The earlier arrangement followed the 10+2 pattern, and the remaining options do not correspond to any stage design in the policy.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; the stage structure was checked against the widely published text of the National Education Policy, 2020.',
+      'Original question authored for CS Prep; the stage structure was checked against the widely published text of the National Education Policy, 2020.',
     tags: ['nep-2020', 'school-structure', 'education-policy'],
     learningObjective:
       'State the new curricular and pedagogical structure of school education under NEP 2020.',
@@ -62,10 +62,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'NEP 2020 allows a learner to exit a four-year undergraduate programme with a certificate after one year, a diploma after two years and a bachelor’s degree after three years; a fourth year of study can lead to a bachelor’s degree with research. The Academic Bank of Credits preserves the credits earned at each exit point so that the learner can rejoin later. Options that place the diploma or the research degree before the bachelor’s degree misread the qualification ladder.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; the exit qualifications were checked against the widely published multiple entry-exit provisions of NEP 2020.',
+      'Original question authored for CS Prep; the exit qualifications were checked against the widely published multiple entry-exit provisions of NEP 2020.',
     tags: ['nep-2020', 'multiple-entry-exit', 'academic-bank-of-credits'],
     learningObjective:
       'Order the qualifications earned at successive exit points of a four-year undergraduate programme.',
@@ -99,10 +99,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The University Education Commission under Dr S. Radhakrishnan reported in 1948–49; the Secondary Education Commission under A. L. Mudaliar reported in 1952–53; the Education Commission under D. S. Kothari reported in 1964–66; and the first National Policy on Education, which drew upon the Kothari Commission, was adopted in 1968. The correct order is therefore (iv), (ii), (i), (iii). The other orders place a report or the policy at a position inconsistent with these dates.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; the dates of the commissions and the first National Policy on Education were checked against widely published accounts of Indian education policy.',
+      'Original question authored for CS Prep; the dates of the commissions and the first National Policy on Education were checked against widely published accounts of Indian education policy.',
     tags: ['commissions', 'education-policy', 'chronology'],
     learningObjective:
       'Sequence the major education commissions and the first national policy chronologically.',
@@ -134,10 +134,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Community colleges, introduced through a UGC scheme in 2013, offer flexible, modular, credit-based programmes — commonly two-year associate degrees — aligned with the skill needs of local industry and the community, often serving learners who cannot access conventional higher education. A conventional degree college, by contrast, runs university-affiliated degree courses; honours and postgraduate provision characterise other institutional types; and teacher preparation belongs to specialised institutions regulated by the NCTE.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; the defining features of community colleges were checked against widely published accounts of the Indian community college scheme.',
+      'Original question authored for CS Prep; the defining features of community colleges were checked against widely published accounts of the Indian community college scheme.',
     tags: ['community-colleges', 'vocational-education', 'skill-development'],
     learningObjective:
       'Distinguish a community college from a conventional degree college by its programme design.',
@@ -170,10 +170,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Copying one’s own previously published text into a new document without acknowledging the earlier publication is self-plagiarism, and reproducing another author’s sentences with cosmetic changes and no citation is plagiarism. The UGC regulations on the promotion of academic integrity and prevention of plagiarism (2018) prescribe graded penalties for such textual similarity. Reuse of one’s own text still requires attribution, and rewording does not remove the duty to cite, so options A and B state common misconceptions; no collaboration between the scholar and the other authors is involved in the passage.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original scenario authored for NETPrep; the classification of the conduct follows standard norms of research integrity and the UGC regulations on plagiarism of 2018.',
+      'Original scenario authored for CS Prep; the classification of the conduct follows standard norms of research integrity and the UGC regulations on plagiarism of 2018.',
     tags: ['research-integrity', 'plagiarism', 'research-ethics'],
     learningObjective:
       'Classify instances of textual reuse as self-plagiarism or plagiarism of others’ work.',
@@ -205,10 +205,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'The rationale for value education is that knowledge and skill, unaccompanied by ethical judgment, can be misused; education is therefore expected to develop character and responsible citizenship along with competence. Option B wrongly treats values as a replacement for knowledge rather than a complement; option C denies the formative role of education, although values are learnt through practice and example; and option D ignores the fact that professional fields explicitly demand ethical conduct, as codes of professional ethics show.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; the rationale was checked against standard discussions of value education in higher education policy.',
+      'Original question authored for CS Prep; the rationale was checked against standard discussions of value education in higher education policy.',
     tags: ['value-education', 'ethics', 'higher-education'],
     learningObjective:
       'Explain why value education is included alongside knowledge and skill in higher education.',
@@ -240,10 +240,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The WHO framework of core life skills for well-being lists self-awareness, empathy, critical and creative thinking, decision making, problem solving, effective communication, interpersonal relationship skills and the ability to cope with stress and emotions. Machine operation, financial auditing and computer programming are occupational or technical skills acquired through specific training, not the psychosocial competencies that the life-skills framework identifies.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; the classification follows the widely published WHO listing of core life skills.',
+      'Original question authored for CS Prep; the classification follows the widely published WHO listing of core life skills.',
     tags: ['life-skills', 'soft-skills', 'value-education'],
     learningObjective:
       'Identify a WHO core life skill and distinguish it from technical skills.',
@@ -275,10 +275,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The NSQF, notified in 2013, is a nationally integrated, competency-based framework that arranges qualifications — school, vocational, technical and general — at ten levels according to learning outcomes, with provision for credit accumulation and transfer. This design allows progression to higher levels and movement between vocational and general education. The framework neither imposes a single curriculum nor caps or replaces qualifications, so the other options contradict its purpose.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; the features of the NSQF were checked against widely published accounts of the national qualifications framework.',
+      'Original question authored for CS Prep; the features of the NSQF were checked against widely published accounts of the national qualifications framework.',
     tags: ['nsqf', 'vocational-education', 'skill-development'],
     learningObjective:
       'Explain how the NSQF enables progression and mobility for vocational learners.',
@@ -309,10 +309,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'ITIs, administered through the Directorate General of Training, conduct craft and trade training of typically one to two years, with successful trainees certified by the National Council for Vocational Training. Three-year engineering diplomas are awarded by polytechnics approved by the AICTE, ITIs do not offer postgraduate degrees, and associate degrees belong to the community college stream — each option describes a different institutional track with its own credential.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; the role and certification of ITIs were checked against widely published accounts of vocational training in India.',
+      'Original question authored for CS Prep; the role and certification of ITIs were checked against widely published accounts of vocational training in India.',
     tags: ['vocational-education', 'industrial-training-institutes', 'skill-development'],
     learningObjective:
       'Identify the level of training and the certificate offered by Industrial Training Institutes.',
@@ -344,10 +344,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Apprenticeship under the Apprentices Act, 1961 is a sandwich arrangement: the apprentice receives related classroom instruction together with practical training at the workplace under a training contract with an employer, usually accompanied by a stipend. It is not confined to institutions, it covers several categories of apprentices rather than engineering students alone, and on completion it leads to a certificate of apprenticeship training rather than a university degree.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; the structure of apprenticeship training was checked against widely published accounts of the Apprentices Act, 1961.',
+      'Original question authored for CS Prep; the structure of apprenticeship training was checked against widely published accounts of the Apprentices Act, 1961.',
     tags: ['apprenticeship', 'vocational-education', 'skill-development'],
     learningObjective:
       'Explain the defining feature of apprenticeship training under the Apprentices Act, 1961.',
@@ -381,10 +381,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Development grants from the UGC support central universities and colleges eligible for UGC assistance, so (a)-(ii). RUSA is a centrally sponsored scheme that funds state universities and colleges, so (b)-(iii). HEFA extends loans for capital expenditure on infrastructure through a funding arrangement with a market agency, so (c)-(i). Philanthropic gifts, alumni contributions and corporate social responsibility spending form a supplementary non-governmental stream, so (d)-(iv). The other pairings confuse the target sector or the nature of each funding channel.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; each funding channel was checked against widely published accounts of the financing of Indian higher education.',
+      'Original question authored for CS Prep; each funding channel was checked against widely published accounts of the financing of Indian higher education.',
     tags: ['funding', 'rusa', 'hefa', 'higher-education'],
     learningObjective:
       'Distinguish the principal funding channels of Indian higher education by their source and purpose.',
@@ -416,10 +416,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'NAAC came into existence in 1994 as an autonomous institution, headquartered in Bengaluru, in response to the emphasis on quality assurance in the National Policy on Education, 1986 and its Programme of Action. The year 1985 is associated with the establishment of IGNOU, 2015 with the launch of NIRF, and 2003 is not linked with the founding of any of these bodies — the distractors trade on confusion among nearby quality-related milestones.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; the founding year of NAAC was checked against widely published accounts of Indian accreditation.',
+      'Original question authored for CS Prep; the founding year of NAAC was checked against widely published accounts of Indian accreditation.',
     tags: ['naac', 'accreditation', 'quality-assurance'],
     learningObjective:
       'Recall the year of establishment of NAAC and the context in which it was set up.',

@@ -138,7 +138,7 @@ export function GateChapterReaderView() {
           </span>
           <span className="inline-flex items-center gap-1">
             <BookOpen className="h-3.5 w-3.5" />
-            NETPrep GATE course
+            CS Prep GATE course
           </span>
         </div>
 

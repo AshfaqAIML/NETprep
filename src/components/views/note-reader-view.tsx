@@ -100,7 +100,7 @@ export function NoteReaderView() {
           <span className="inline-flex items-center gap-1"><Clock className="h-3.5 w-3.5" />{note.readingTime} min read</span>
           <span className="inline-flex items-center gap-1"><FileText className="h-3.5 w-3.5" />{note.views} views</span>
           <span className="inline-flex items-center gap-1"><Calendar className="h-3.5 w-3.5" />Updated {new Date(note.updatedAt).toLocaleDateString()}</span>
-          <span className="inline-flex items-center gap-1"><User className="h-3.5 w-3.5" />NETPrep Editorial</span>
+          <span className="inline-flex items-center gap-1"><User className="h-3.5 w-3.5" />CS Prep Editorial</span>
         </div>
 
         <div className="mt-4 flex items-center gap-2">

@@ -1695,7 +1695,7 @@ export function ExamDashboardView() {
           </div>
         ) : (
           <EmptyNote>
-            Nothing to flag yet — submit examinations and NETPrep will
+            Nothing to flag yet — submit examinations and CS Prep will
             shortlist your weakest topics here.
           </EmptyNote>
         )}

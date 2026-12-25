@@ -96,7 +96,7 @@ export function InstallAppHint() {
       <button
         type="button"
         onClick={tap}
-        aria-label="Get the NETPrep app"
+        aria-label="Get the CS Prep app"
         className={cn(
           "fixed bottom-5 right-5 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full",
           "bg-emerald-600 text-white shadow-lg ring-1 ring-black/10",

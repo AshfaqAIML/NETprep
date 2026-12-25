@@ -11,7 +11,7 @@
 | # | Principle | Consequence in this design |
 |---|---|---|
 | P1 | **Configuration over code.** No examination's rules may be hardcoded in the engine. All pattern differences live in versioned `ExamProfile` data (see 09). | The engine (`src/lib/exam/**`) keeps its pure-function, data-driven design; new exams = new profile records + content. |
-| P2 | **Modular monolith first.** The NETPrep app already hosts the UI, identity, database and deployment. | CBT ships as modules inside the Next.js app; extraction to a separate service is a deployment decision, not a rewrite (see §8 and 11). |
+| P2 | **Modular monolith first.** The CS Prep app already hosts the UI, identity, database and deployment. | CBT ships as modules inside the Next.js app; extraction to a separate service is a deployment decision, not a rewrite (see §8 and 11). |
 | P3 | **Additive evolution.** Existing models (`Question`, `QuestionTranslation`, `ExamAttempt`, `User`…) are reused and extended; never duplicated. | New entities are limited to `QuestionBank`, `ExamProfileRecord`, `ExamAuditEvent` and nullable columns on `Question` (see 07). |
 | P4 | **Server authority.** Timing, scoring, answer keys, and attempt state are owned by the server. The client is a rendering surface. | Already true in `src/lib/cbt/attempt.ts` (expiresAt-driven timing, idempotent finalization, sanitized papers) — formalized as a system invariant. |
 | P5 | **Backward compatibility.** Every existing route, model and seeded bank keeps working. | `/api/exams/**` contracts are frozen; new capabilities are added beside them. |
@@ -48,7 +48,7 @@ flowchart TB
     end
 
     DB[("PostgreSQL — Prisma<br/>Question banks · ExamProfileRecord · ExamAttempt · Users")]
-    IDP["NETPrep Identity<br/>(NextAuth: credentials / OAuth / embed tokens)"]
+    IDP["CS Prep Identity<br/>(NextAuth: credentials / OAuth / embed tokens)"]
 
     RUNNER --> EXAMS
     CATALOGUE --> EXAMS
@@ -198,7 +198,7 @@ Key property: **the engine is a leaf dependency** — pure TypeScript with no da
 
 ### L. Integration and Embedding Layer
 
-**Responsibility.** Make the CBT embeddable by external hosts (other NETPrep surfaces, partner LMS sites) and runnable standalone.
+**Responsibility.** Make the CBT embeddable by external hosts (other CS Prep surfaces, partner LMS sites) and runnable standalone.
 
 - **Design:** three supported integration surfaces, all backed by the same service layer:
   1. **In-app** (default): existing views + hash router (`#/exam/...`).
@@ -275,7 +275,7 @@ sequenceDiagram
 
 **Extraction triggers (any two met ⇒ design separate deployment, see 11 §6):**
 1. Sustained >500 concurrent attempt sessions (heartbeat/autosave load measurably degrading study-content routes).
-2. An external host needs SLA/isolation NETPrep cannot share (compliance-driven tenancy).
+2. An external host needs SLA/isolation CS Prep cannot share (compliance-driven tenancy).
 3. Exam scheduling windows requiring independent scaling or maintenance windows.
 4. A proctored, high-stakes mode needing lockdown browser/websocket invigilation (different runtime profile).
 

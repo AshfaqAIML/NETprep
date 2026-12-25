@@ -27,10 +27,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The Shannon–Weaver model separates the information source, transmitter, channel, receiver and destination. The transmitter is the encoder: it turns the message produced by the source into a physical signal suitable for the channel. The receiver performs the reverse operation, decoding the signal back into a message, while the information source only originates the content. The destination is the final consumer of the message, not the component that performs signal conversion.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; the component roles were checked against the standard Shannon–Weaver block diagram.',
+      'Original question authored for CS Prep; the component roles were checked against the standard Shannon–Weaver block diagram.',
     tags: ['communication-process', 'shannon-weaver', 'encoding'],
     learningObjective:
       'Identify the encoding function of the transmitter in the Shannon–Weaver model.',
@@ -62,10 +62,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Feedback closes the communication loop. The receiver\'s response is itself a message that the original sender receives, interprets and uses to revise the next message, so both parties continually influence each other. A channel is still required, so feedback does not remove it. Feedback improves mutual understanding but cannot guarantee that the message is decoded exactly as intended, and the receiver decodes rather than taking over the sender\'s encoding role.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; the circular-feedback relationship was checked against standard linear and circular model descriptions.',
+      'Original question authored for CS Prep; the circular-feedback relationship was checked against standard linear and circular model descriptions.',
     tags: ['communication-process', 'feedback', 'circular-model'],
     learningObjective:
       'Explain how feedback converts one-way transmission into a circular exchange.',
@@ -97,10 +97,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'The transactional model treats communication as a continuous, simultaneous exchange in which each participant is at once a sender and a receiver. Meaning is co-constructed as people interpret each other\'s words, tone, posture and timing. Reason (R) states exactly this simultaneous sending and interpreting, so it explains the assertion. Options B, C and D fail because both statements are accurate and R is the underlying justification for A.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original assertion–reason question authored for NETPrep; the transactional model claims were checked against standard model typologies.',
+      'Original assertion–reason question authored for CS Prep; the transactional model claims were checked against standard model typologies.',
     tags: ['communication-process', 'transactional-model', 'simultaneity'],
     learningObjective:
       'Relate the transactional model to simultaneous encoding and decoding in face-to-face interaction.',
@@ -134,10 +134,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Kinesics is the study of body movement and gesture, so a student nodding while listening belongs to (a)-(iii). Proxemics concerns the use of space, so a teacher standing closer is (b)-(i). Chronemics concerns time, so arriving late is (c)-(iv). Paralanguage covers vocal cues other than words, such as pitch and pauses, so the rising voice is (d)-(ii). The other options swap space with time or treat vocal pitch as kinesics.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original matching question authored for NETPrep; each category–example pairing was checked against standard non-verbal communication classifications.',
+      'Original matching question authored for CS Prep; each category–example pairing was checked against standard non-verbal communication classifications.',
     tags: ['non-verbal', 'kinesics', 'proxemics', 'chronemics', 'paralanguage'],
     learningObjective:
       'Classify everyday non-verbal behaviours into kinesics, proxemics, chronemics and paralanguage.',
@@ -169,10 +169,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Proxemics, developed by Edward T. Hall, examines how people use distance and personal space to signal intimacy, status and social relationships. Kinesics covers body movement and gesture, haptics covers touch, and oculesics covers eye behaviour. None of those three is defined primarily by the use of space, so proxemics is the precise label.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; the definition was checked against standard non-verbal communication terminology.',
+      'Original question authored for CS Prep; the definition was checked against standard non-verbal communication terminology.',
     tags: ['non-verbal', 'proxemics', 'space'],
     learningObjective:
       'Define proxemics and distinguish it from other non-verbal categories.',
@@ -204,10 +204,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Aristotle\'s speaker–speech–audience model is the oldest, dating to classical Greece. The Shannon–Weaver mathematical model appeared in 1949, Berlo\'s SMCR model in 1960, and Dance\'s helical model in 1967. Option A preserves this order. Option B places Berlo before Shannon–Weaver, option C begins with the twentieth-century model, and option D puts Dance before Berlo.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original sequencing question authored for NETPrep; the publication sequence was checked against standard histories of communication theory.',
+      'Original sequencing question authored for CS Prep; the publication sequence was checked against standard histories of communication theory.',
     tags: ['communication-models', 'chronology', 'berlo', 'shannon-weaver'],
     learningObjective:
       'Place major communication models in their historical order.',
@@ -241,10 +241,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The students\' hesitation is a response that the teacher observes and interprets, and the teacher then modifies the next message accordingly. That is feedback in action, because the receiver\'s reaction becomes input for the sender. Encoding refers to the teacher\'s formulation of the message, the channel is the medium through which it travels, and noise is interference that disrupts the message rather than the information used to adjust it.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original classroom scenario authored for NETPrep; the mapping of the teacher\'s observation to feedback was checked against the standard communication process model.',
+      'Original classroom scenario authored for CS Prep; the mapping of the teacher\'s observation to feedback was checked against the standard communication process model.',
     tags: ['classroom-communication', 'feedback', 'communication-process'],
     learningObjective:
       'Identify feedback in a classroom episode and distinguish it from encoding, channel and noise.',
@@ -276,10 +276,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Semantic barriers arise from problems in meaning: unfamiliar jargon, acronyms, ambiguous words or different interpretations of the same term. The lecturer and students are not separated by distance or physical noise, nor by hearing impairment, and the problem is not caused by organisational hierarchy. The obstacle is that the code itself is not shared, which is the defining feature of a semantic barrier.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; the barrier classification was checked against standard semantic, physical, physiological and organisational categories.',
+      'Original question authored for CS Prep; the barrier classification was checked against standard semantic, physical, physiological and organisational categories.',
     tags: ['barriers', 'semantic-barrier', 'jargon'],
     learningObjective:
       'Distinguish semantic barriers from physical, physiological and organisational barriers.',
@@ -311,10 +311,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Semantic noise occurs when the receiver cannot assign the intended meaning to the words. Defining technical terms, anchoring them in concrete examples and checking understanding directly repair the shared code. Speaking faster or adding slides with the same wording increases the decoding burden, and recording the lecture only postpones the problem because the student still meets the same unexplained terminology later.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original applied question authored for NETPrep; the recommended strategies were checked against standard principles of semantic clarity and comprehension checking.',
+      'Original applied question authored for CS Prep; the recommended strategies were checked against standard principles of semantic clarity and comprehension checking.',
     tags: ['barriers', 'semantic-noise', 'effective-communication'],
     learningObjective:
       'Select the intervention that most directly repairs a semantic mismatch in a lecture.',
@@ -345,10 +345,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Paralanguage refers to how something is said rather than what is said: pitch, rate, volume, stress, pauses and vocal quality. A rising pitch and a deliberate pause are vocal cues that modify the meaning of the words. Folded arms are a postural or kinesic cue, distance belongs to proxemics, and a slide diagram is a visual channel element rather than a vocal one.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; the examples were checked against standard paralanguage and non-verbal category definitions.',
+      'Original question authored for CS Prep; the examples were checked against standard paralanguage and non-verbal category definitions.',
     tags: ['non-verbal', 'paralanguage', 'vocal-cues'],
     learningObjective:
       'Recognise paralanguage and distinguish it from kinesics, proxemics and visual channels.',
@@ -380,10 +380,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Wait time is the pause a teacher allows after asking a question before calling on someone. A pause of roughly three to five seconds gives students time to retrieve and organise ideas, and it is associated with longer, more elaborated answers and greater participation. Silence does not mean the question is unimportant, and it does not transfer encoding to students; it supports their decoding and thinking.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original classroom question authored for NETPrep; the wait-time effect was checked against standard classroom interaction research summaries.',
+      'Original classroom question authored for CS Prep; the wait-time effect was checked against standard classroom interaction research summaries.',
     tags: ['classroom-communication', 'wait-time', 'questioning'],
     learningObjective:
       'Explain how wait time after a question supports student processing and response quality.',

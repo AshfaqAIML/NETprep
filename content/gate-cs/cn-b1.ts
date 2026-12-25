@@ -35,10 +35,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'TCP establishes a connection, numbers every byte, acknowledges data, retransmits losses and reorders segments, delivering a reliable byte stream. UDP is connectionless and best-effort, ICMP carries control and error messages, and ARP resolves link-layer addresses below the transport layer entirely.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original protocol question written for NETPrep; the service definitions match the standard TCP/IP layer descriptions.',
+      'Original protocol question written for CS Prep; the service definitions match the standard TCP/IP layer descriptions.',
     tags: ['tcp-ip', 'transport'],
     learningObjective:
       'Match the reliable byte-stream service to its transport protocol.',
@@ -71,10 +71,10 @@ export const questions: GateQuestion[] = [
     numericPrecision: 0,
     explanation:
       'The mask 255.255.255.240 keeps the top four bits of the last octet, so the network address is the bitwise AND 77 AND 240: 77 is 0100 1101 in binary and the mask is 1111 0000, giving 0100 0000 = 64; the network is therefore 192.168.10.64. Entering 77 forgets the AND, and 80 or 48 belong to the neighbouring /28 blocks.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original subnetting question written for NETPrep; the bitwise AND was recomputed independently by the validation harness (77 & 240 = 64).',
+      'Original subnetting question written for CS Prep; the bitwise AND was recomputed independently by the validation harness (77 & 240 = 64).',
     verification: {
       kind: 'math',
       expression: '77 & 240',
@@ -112,10 +112,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'A /26 subnet has 32 − 26 = 6 host bits, giving 2⁶ = 64 addresses, of which the all-zeros address is the subnet address and the all-ones address is the broadcast address, leaving 62 usable hosts. Option C forgets those two reserved addresses, option A is the count for /27, and option D for /25.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original subnetting question written for NETPrep; the count was recomputed independently by the validation harness (2^6 − 2 = 62).',
+      'Original subnetting question written for CS Prep; the count was recomputed independently by the validation harness (2^6 − 2 = 62).',
     verification: {
       kind: 'math',
       expression: '2^6 - 2',
@@ -153,10 +153,10 @@ export const questions: GateQuestion[] = [
     correctOptions: ['A', 'B', 'C'],
     explanation:
       'TCP sets up a connection with a three-way handshake (option A), numbers and acknowledges bytes so the stream arrives reliably and in order (option B), and advertises a receive window that throttles the sender (option C). Option D describes UDP: TCP never intentionally hands data to the application out of order.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original TCP question written for NETPrep; the property list was checked against the standard TCP specification model.',
+      'Original TCP question written for CS Prep; the property list was checked against the standard TCP specification model.',
     tags: ['tcp-ip', 'transport'],
     learningObjective: 'Enumerate the core service properties of TCP.',
     batch: 'CN-B1',
@@ -187,10 +187,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'ARP lets a host on the local network ask "who has IP x — tell me your MAC address" so the next hop can be framed on the link. Domain-name resolution belongs to DNS, port numbers are transport-layer endpoints, and autonomous-system numbers identify routing domains, not hosts.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original ARP question written for NETPrep; the resolution direction was checked against the standard link-layer description.',
+      'Original ARP question written for CS Prep; the resolution direction was checked against the standard link-layer description.',
     tags: ['link-layer', 'arp'],
     learningObjective: 'State what ARP maps and on which network scope.',
     batch: 'CN-B1',
@@ -220,10 +220,10 @@ export const questions: GateQuestion[] = [
     numericPrecision: 0,
     explanation:
       'The bandwidth-delay product is the number of bits the link can hold in flight: 10⁹ bits per second multiplied by 0.01 s gives 10⁷ bits. Entering 10⁶ forgets the milliseconds-to-seconds conversion, and 2 × 10⁷ would be the two-way (round-trip) product.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original performance question written for NETPrep; the product was recomputed independently by the validation harness (1000000000 × 0.01 = 10000000).',
+      'Original performance question written for CS Prep; the product was recomputed independently by the validation harness (1000000000 × 0.01 = 10000000).',
     verification: {
       kind: 'math',
       expression: '1000000000 * 0.01',
@@ -261,10 +261,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The Domain Name System is a distributed, hierarchical database that answers name-to-address queries for the application layer. SMTP moves email between servers, DHCP assigns host configuration such as addresses, and FTP transfers files — none of them performs name resolution.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original protocol question written for NETPrep; the application-layer service boundaries were checked against the standard TCP/IP model.',
+      'Original protocol question written for CS Prep; the application-layer service boundaries were checked against the standard TCP/IP model.',
     tags: ['application-layer', 'dns'],
     learningObjective: 'Identify DNS by its name-resolution role.',
     batch: 'CN-B1',
@@ -296,10 +296,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Classic shared-medium Ethernet uses Carrier Sense Multiple Access with Collision Detection: stations listen before transmitting and detect collisions on the wire to retry with a backoff. Wireless networks cannot detect collisions on air, so 802.11 uses CSMA/CA (collision avoidance) instead, and Bluetooth or SONET use entirely different schemes.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original access-control question written for NETPrep; the CD-versus-CA distinction was checked against the standard link-layer descriptions.',
+      'Original access-control question written for CS Prep; the CD-versus-CA distinction was checked against the standard link-layer descriptions.',
     tags: ['link-layer', 'medium-access'],
     learningObjective:
       'Associate CSMA/CD with its classic network technology.',
@@ -330,10 +330,10 @@ export const questions: GateQuestion[] = [
     numericPrecision: 0,
     explanation:
       'A TCP acknowledgment is cumulative and names the next byte expected: after cleanly receiving bytes 0–1999 the receiver acknowledges 2000, which also confirms everything before it. Acknowledging 1999 would re-confirm an already received byte, and 2001 or 1000 would indicate a gap that does not exist.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original TCP question written for NETPrep; the cumulative-acknowledgment rule was recomputed independently by the validation harness (1000 + 1000 = 2000).',
+      'Original TCP question written for CS Prep; the cumulative-acknowledgment rule was recomputed independently by the validation harness (1000 + 1000 = 2000).',
     verification: {
       kind: 'math',
       expression: '1000 + 1000',
@@ -371,10 +371,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Simple Mail Transfer Protocol is the push protocol that carries messages between mail servers and from clients to their outgoing server. POP3 and IMAP run in the opposite direction — they let a user agent retrieve mail from a mailbox — and HTTP serves web pages, with webmail merely wrapping SMTP/IMAP underneath.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original protocol question written for NETPrep; the sending-versus-retrieval roles of the mail protocols were checked against the standard application-layer model.',
+      'Original protocol question written for CS Prep; the sending-versus-retrieval roles of the mail protocols were checked against the standard application-layer model.',
     tags: ['application-layer', 'email'],
     learningObjective:
       'Distinguish server-to-server mail transfer from mailbox retrieval.',

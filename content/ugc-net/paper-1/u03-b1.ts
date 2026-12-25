@@ -28,10 +28,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The passage moves from describing the urban heat island problem to evidence about green roofs and ends with the planners’ position that green roofs should be treated as infrastructure rather than ornament because their benefits accumulate across decades. Option A overstates the evidence, which reports a 1.2 degree reduction rather than elimination. Option C narrows the causes, ignoring built surfaces, reduced vegetation and waste heat. Option B repeats a criticism raised by opponents but not the author’s concluding position.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original passage and question written for NETPrep; the central argument was checked against the concluding sentences of the passage.',
+      'Original passage and question written for CS Prep; the central argument was checked against the concluding sentences of the passage.',
     tags: ['passage', 'main-idea', 'urban-heat-island'],
     learningObjective: 'Identify the central argument of a multi-paragraph passage.',
     batch: 'P1-U03-B1',
@@ -64,10 +64,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The passage states that a study of a mid-latitude city found that widespread adoption of green roofs reduced peak summer temperatures in the central business district by 1.2 degrees Celsius. The other values are not mentioned; 2.0 and 3.5 exaggerate the finding, and 0.5 understates it.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original passage and question written for NETPrep; the figure was taken directly from the stated study result.',
+      'Original passage and question written for CS Prep; the figure was taken directly from the stated study result.',
     tags: ['passage', 'detail', 'urban-heat-island'],
     learningObjective: 'Retrieve an explicit numerical detail from a passage.',
     batch: 'P1-U03-B1',
@@ -100,10 +100,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The passage links the night-time peak to the slow release of stored heat: built surfaces absorb solar energy during the day and re-radiate it at night. Option A introduces traffic, which the passage lists as an amplifier rather than a night-specific cause. Option C is unsupported, and Option D misreads the mechanism, since the absence of solar radiation would not by itself raise night temperatures.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original passage and question written for NETPrep; the inference was checked against the sentence about stored heat being released slowly.',
+      'Original passage and question written for CS Prep; the inference was checked against the sentence about stored heat being released slowly.',
     tags: ['passage', 'inference', 'urban-heat-island'],
     learningObjective: 'Infer a cause from an explicitly stated mechanism in a passage.',
     batch: 'P1-U03-B1',
@@ -135,10 +135,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The passage defines evapotranspiration as the process by which plants release water vapour, so option D restates that definition. Option A describes a property of built surfaces, option B confuses the process with condensation, and option C describes shading or reflectance rather than water loss.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original passage and question written for NETPrep; the meaning was checked against the in-text definition provided in the passage.',
+      'Original passage and question written for CS Prep; the meaning was checked against the in-text definition provided in the passage.',
     tags: ['passage', 'vocabulary', 'urban-heat-island'],
     learningObjective: 'Infer the meaning of a technical term from its context.',
     batch: 'P1-U03-B1',
@@ -170,10 +170,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The passage’s concluding sentence states that technology does not determine learning outcomes and that the practices wrapped around it do, which option C captures. Option A contradicts the passage, which explicitly says screens are not unusable for serious study. Option B overstates the contrast, since the passage only notes tendencies rather than universal superiority. Option D is a policy not supported by the passage.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original passage and question written for NETPrep; the central argument was checked against the final sentence.',
+      'Original passage and question written for CS Prep; the central argument was checked against the final sentence.',
     tags: ['passage', 'main-idea', 'digital-reading'],
     learningObjective: 'Identify the central argument of a passage about reading media.',
     batch: 'P1-U03-B1',
@@ -205,10 +205,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The passage states that screen readers tend to scan in an F-shaped pattern, fixating on headings and the first lines of paragraphs while skipping the lower portions. The other options describe scanning patterns not mentioned in the passage.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original passage and question written for NETPrep; the detail was taken directly from the eye-tracking description.',
+      'Original passage and question written for CS Prep; the detail was taken directly from the eye-tracking description.',
     tags: ['passage', 'detail', 'digital-reading'],
     learningObjective: 'Retrieve an explicit descriptive detail from a passage.',
     batch: 'P1-U03-B1',
@@ -240,10 +240,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The passage attributes better memory for print readers to a sense of spatial location within a text, such as knowing roughly where an argument appeared on a page. Option A is not mentioned, option C mistakes an absence for the stated cause, and option D confuses a possible strategy with the reason given in the passage.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original passage and question written for NETPrep; the inference was checked against the sentence about spatial location aiding memory.',
+      'Original passage and question written for CS Prep; the inference was checked against the sentence about spatial location aiding memory.',
     tags: ['passage', 'inference', 'digital-reading'],
     learningObjective: 'Infer a reason from a stated comparison in a passage.',
     batch: 'P1-U03-B1',
@@ -275,10 +275,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The author acknowledges challenges such as F-shaped scanning and superficial attention, but explicitly states that screens are not unusable for serious study and that instruction in annotation and slow reading reduces performance gaps. Option A ignores the qualifying sentences, option B contradicts the cautionary evidence, and option C misreads the claim that practices matter as a claim that the medium is irrelevant.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original passage and question written for NETPrep; the tone was checked against the qualifying language in the middle and final paragraphs.',
+      'Original passage and question written for CS Prep; the tone was checked against the qualifying language in the middle and final paragraphs.',
     tags: ['passage', 'tone', 'digital-reading'],
     learningObjective: 'Characterise the author’s tone and attitude toward a contested medium.',
     batch: 'P1-U03-B1',
@@ -310,10 +310,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The passage’s final sentence states that the debate has shifted from whether microfinance works to how it can be designed to serve different needs, which option C reproduces. Option A is too strong, since the passage notes increased business activity and more options. Option B repeats the original promise that the passage qualifies. Option D introduces a policy not discussed in the passage.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original passage and question written for NETPrep; the central argument was checked against the concluding sentence.',
+      'Original passage and question written for CS Prep; the central argument was checked against the concluding sentence.',
     tags: ['passage', 'main-idea', 'microfinance'],
     learningObjective: 'Identify the central argument of a passage evaluating a social intervention.',
     batch: 'P1-U03-B1',
@@ -346,10 +346,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The passage states that rigorous evaluations show access to microcredit increases business activity and gives households more options, yet average income and consumption gains are small and uneven. Option A and B overstate the original promise, while option C contradicts the stated increase in business activity.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original passage and question written for NETPrep; the detail was taken directly from the evaluation findings.',
+      'Original passage and question written for CS Prep; the detail was taken directly from the evaluation findings.',
     tags: ['passage', 'detail', 'microfinance'],
     learningObjective: 'Retrieve an explicit evaluative detail from a passage.',
     batch: 'P1-U03-B1',
@@ -381,10 +381,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'The passage states that repayment pressure can strain borrowers, especially when loans are used for consumption rather than investment or when multiple lenders compete for the same clients. Option B misattributes harm to women, who are in fact highlighted as beneficiaries. Options C and D introduce conditions not discussed in the passage.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original passage and question written for NETPrep; the inference was checked against the sentence about repayment pressure.',
+      'Original passage and question written for CS Prep; the inference was checked against the sentence about repayment pressure.',
     tags: ['passage', 'inference', 'microfinance'],
     learningObjective: 'Infer the conditions under which a stated risk becomes most severe.',
     batch: 'P1-U03-B1',
@@ -417,10 +417,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'The passage contrasts the original promise of lifting households out of poverty with the more modest findings of rigorous evaluations, which show small and uneven average income and consumption gains. The reason therefore directly explains the assertion. Option B is wrong because the reason is not merely an additional true statement; it identifies the evidence behind the qualified promise. Option C is wrong because the reason is supported by the passage, and option D is wrong because the assertion matches the passage’s contrast between promise and evidence.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original assertion-reason item written for NETPrep; both statements were checked against the passage’s contrast between promise and evaluation.',
+      'Original assertion-reason item written for CS Prep; both statements were checked against the passage’s contrast between promise and evaluation.',
     tags: ['passage', 'assertion-reason', 'microfinance'],
     learningObjective: 'Evaluate whether evaluation evidence explains a qualified claim about microfinance.',
     batch: 'P1-U03-B1',

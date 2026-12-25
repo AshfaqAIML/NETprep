@@ -27,10 +27,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'In the NAAC process the two are sequential: the institution is assessed — through its self-study report, data analysis and a peer team visit — and the outcome of that assessment is a decision on accreditation with a grade. Option A reverses the usual roles, since self-assessment is internal to the institution while accreditation is conferred by an external agency; option B creates a false separation of functions, as both cover the whole range of institutional work; and option C cannot hold, because the Council’s own name distinguishes the two functions.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; the distinction was checked against widely published accounts of the NAAC methodology.',
+      'Original question authored for CS Prep; the distinction was checked against widely published accounts of the NAAC methodology.',
     tags: ['accreditation', 'quality-assurance', 'assessment'],
     learningObjective:
       'Distinguish quality assessment as evaluation from accreditation as certification.',
@@ -62,10 +62,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'The cycle begins with self-analysis and preparation by the institution, usually coordinated by its Internal Quality Assurance Cell, which results in the Self-Study Report submitted to NAAC. NAAC then examines the report and sends a peer team to validate it on site, and finally its decision-making body declares the grade and accreditation status. Orders that place the submission or the visit before the internal self-study reverse this natural sequence.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; the sequence of steps was checked against widely published descriptions of the NAAC accreditation methodology.',
+      'Original question authored for CS Prep; the sequence of steps was checked against widely published descriptions of the NAAC accreditation methodology.',
     tags: ['naac', 'accreditation', 'quality-assurance'],
     learningObjective:
       'Sequence the steps through which an institution passes in the NAAC accreditation cycle.',
@@ -99,10 +99,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'A CGPA of 3.28 falls within the band 3.26 to 3.50, which corresponds to the grade A+. The grade A++ would require a CGPA of at least 3.51, grade A applies to the band ending at 3.25, and B++ applies to the band ending at 3.00, so each of the other options misreads the boundary of the band that contains 3.28.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; the grade bands reproduce the widely published NAAC grading system in use since 2017, and the lookup was verified directly from the table.',
+      'Original question authored for CS Prep; the grade bands reproduce the widely published NAAC grading system in use since 2017, and the lookup was verified directly from the table.',
     tags: ['naac', 'accreditation', 'grading'],
     learningObjective:
       'Read the NAAC grading table and assign the correct grade to a given CGPA.',
@@ -134,10 +134,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'GATS recognises four modes of supplying a service: cross-border supply, consumption abroad, commercial presence and movement of natural persons. Setting up a campus is the supply of education through a commercial presence of the provider inside the host country, that is, Mode 3. Online delivery from abroad corresponds to Mode 1, students travelling abroad to study corresponds to Mode 2, and individual teachers moving across borders corresponds to Mode 4.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; the classification follows the widely published description of the four GATS modes of supply.',
+      'Original question authored for CS Prep; the classification follows the widely published description of the four GATS modes of supply.',
     tags: ['gats', 'internationalisation', 'trade-in-education'],
     learningObjective:
       'Classify a foreign campus under the GATS modes of trade in educational services.',
@@ -169,10 +169,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Under the UGC regulations of 2022 on academic collaboration, a joint degree programme is designed and delivered jointly by the Indian and foreign institutions, and a single degree or certificate is awarded jointly by both. A twinning arrangement also involves study at both campuses, but the degree is awarded by the Indian institution alone, so option A misses the defining feature; a dual degree programme results in two separate credentials; and a student exchange does not lead to a joint award of the kind described in the question.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; the definitions of joint, twinning and dual arrangements were checked against widely published accounts of the UGC collaboration regulations of 2022.',
+      'Original question authored for CS Prep; the definitions of joint, twinning and dual arrangements were checked against widely published accounts of the UGC collaboration regulations of 2022.',
     tags: ['internationalisation', 'joint-degrees', 'twinning'],
     learningObjective:
       'Distinguish joint degree, twinning and dual degree collaborations by their credential outcomes.',
@@ -206,10 +206,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The passage begins with outmigration — the classic brain drain — but continues with knowledge exchange through diaspora networks, short visits and partial return, a combination described as brain circulation. Option A ignores the later flows described in the passage; option C overstates return, since many researchers remain abroad; and option D contradicts the passage, which concerns scientists and engineers. The value of a diaspora lies in the networks it creates, not merely in the numbers who leave.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original scenario authored for NETPrep; the classification follows standard discussions of brain drain, brain gain and brain circulation in higher education.',
+      'Original scenario authored for CS Prep; the classification follows standard discussions of brain drain, brain gain and brain circulation in higher education.',
     tags: ['internationalisation', 'brain-drain', 'mobility'],
     learningObjective:
       'Distinguish brain drain from brain circulation using a described migration pattern.',
@@ -243,10 +243,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The University Education Commission under Radhakrishnan (1948–49) examined university education and supported the idea of rural universities, so (a)-(ii). The Mudaliar Commission (1952–53) dealt with secondary education and recommended multipurpose higher secondary schools, so (b)-(i). The Kothari Commission (1964–66) recommended a common school system and the 10+2+3 structure, so (c)-(iv). Operation Blackboard and Navodaya Vidyalayas belong to the National Policy on Education, 1986, so (d)-(iii). The remaining options misallocate the concerns among the four bodies.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; each commission–concern pairing was checked against widely published accounts of Indian education commissions and policies.',
+      'Original question authored for CS Prep; each commission–concern pairing was checked against widely published accounts of Indian education commissions and policies.',
     tags: ['commissions', 'kothari-commission', 'education-policy'],
     learningObjective:
       'Match the major commissions and policies with their salient concerns.',
@@ -278,10 +278,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Institutional accreditation by NAAC and programme accreditation by the NBA are separate processes with separate criteria, so an engineering college may hold one without the other — the assertion is true. The reason is false because it reverses the two mandates: NAAC assesses and accredits institutions as a whole, whereas the NBA accredits individual programmes such as those in engineering and technology. Hence A is true and R is false.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; the separate mandates of NAAC and the NBA were checked against widely published accounts of the two accreditation systems.',
+      'Original question authored for CS Prep; the separate mandates of NAAC and the NBA were checked against widely published accounts of the two accreditation systems.',
     tags: ['accreditation', 'naac', 'nba'],
     learningObjective:
       'Evaluate the truth of assertions about institutional and programme accreditation and their relation.',
@@ -313,10 +313,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Both statements are true, and the reason explains the assertion: the multiple entry and exit provision works in practice because the Academic Bank of Credits keeps a digital record of credits earned at recognised institutions, allowing learners to redeem them on re-entry through credit transfer. Without such a mechanism, exiting and re-entering would strand the credits already earned, so the reason is the correct explanation rather than a merely related fact.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; the multiple entry-exit provision and the role of the Academic Bank of Credits were checked against widely published accounts of NEP 2020.',
+      'Original question authored for CS Prep; the multiple entry-exit provision and the role of the Academic Bank of Credits were checked against widely published accounts of NEP 2020.',
     tags: ['nep-2020', 'academic-bank-of-credits', 'multiple-entry-exit'],
     learningObjective:
       'Explain how the Academic Bank of Credits makes multiple entry and exit practicable.',
@@ -348,10 +348,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Both the assertion and the reason state genuine recommendations of the Education Commission of 1964–66 under D. S. Kothari: the common school system and the goal of spending about six per cent of GDP on education. The reason is, however, a separate fiscal recommendation; it does not explain why a common school system was proposed, which rested on the goal of equalising educational opportunity. Hence both statements are true but the reason is not the explanation of the assertion.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question authored for NETPrep; both recommendations of the Kothari Commission were checked against widely published accounts of the Education Commission of 1964–66.',
+      'Original question authored for CS Prep; both recommendations of the Kothari Commission were checked against widely published accounts of the Education Commission of 1964–66.',
     tags: ['commissions', 'kothari-commission', 'education-policy'],
     learningObjective:
       'Recognise that two true statements about the Kothari Commission need not stand in an explanatory relation.',
@@ -384,10 +384,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The professor stood to gain financially from the outcome of a decision she helped make, which is a textbook conflict of interest; accepted practice requires disclosure of the interest and recusal from the discussion and the vote. Options A and B are wrong because the quality or price of the book is irrelevant to the procedural wrong of non-disclosure, and option C wrongly implies that a monetary threshold legitimates the conflict. Ethical decision-making in academic governance rests on transparency rather than on the merits of the outcome.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original scenario authored for NETPrep; the evaluation follows standard norms of research and academic ethics concerning conflict of interest.',
+      'Original scenario authored for CS Prep; the evaluation follows standard norms of research and academic ethics concerning conflict of interest.',
     tags: ['research-ethics', 'conflict-of-interest', 'academic-governance'],
     learningObjective:
       'Apply the principle of disclosure and recusal to a conflict of interest in academic decision-making.',

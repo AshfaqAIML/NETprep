@@ -2,7 +2,7 @@
  * Annual examination update and question-bank maintenance (Prompt 26 / doc 38).
  *
  * Shared types and the maintenance error class. The maintenance subsystem
- * exists so NETPrep can adopt future examination years without breaking
+ * exists so CS Prep can adopt future examination years without breaking
  * existing question banks or candidate results:
  *
  *   - official source monitoring feeds a review gate that must clear before

@@ -24,10 +24,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Adding the 2023 column gives 500 + 650 + 450 + 360 = 1960 students. The value 1900 leaves out the Technology row, 2010 mistakenly uses the 2022 Technology figure, and 2110 is the 2024 total rather than the 2023 total.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original table item written for NETPrep; the column total was independently evaluated by the bank validator.',
+      'Original table item written for CS Prep; the column total was independently evaluated by the bank validator.',
     verification: {
       kind: 'math',
       expression: '500 + 650 + 450 + 360',
@@ -60,10 +60,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Science had 680 and Commerce had 470 students in 2024, so the difference is 680 - 470 = 210. The value 190 mixes the 2023 Commerce figure with the 2024 Science figure, 200 rounds the true difference, and 220 adds the two values instead of subtracting them.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original table item written for NETPrep; the row difference was independently evaluated by the bank validator.',
+      'Original table item written for CS Prep; the row difference was independently evaluated by the bank validator.',
     verification: {
       kind: 'math',
       expression: '680 - 470',
@@ -96,10 +96,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The absolute increases are Arts 560 - 480 = 80, Science 680 - 620 = 60, Commerce 470 - 400 = 70 and Technology 400 - 300 = 100. Technology therefore has the largest increase. Arts and Commerce did grow, but by less than Technology, and Science grew by only 60.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original table item written for NETPrep; each row increase was checked independently.',
+      'Original table item written for CS Prep; each row increase was checked independently.',
     tags: ['table', 'enrolment', 'trend-analysis'],
     learningObjective: 'Compare absolute changes across rows of a table.',
     batch: 'P1-U07-B1',
@@ -127,10 +127,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'The increase is 2110 - 1800 = 310 students, so the percentage increase is (310 / 1800) * 100 = 17.22%. The 15.56% option divides 310 by 2000, 18.89% divides 310 by 1640, and 20.00% rounds the raw ratio 310 / 1800 to 0.20 without expressing it as a percentage.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original table item written for NETPrep; the percentage increase was independently evaluated by the bank validator.',
+      'Original table item written for CS Prep; the percentage increase was independently evaluated by the bank validator.',
     verification: {
       kind: 'math',
       expression: '(2110 - 1800) / 1800 * 100',
@@ -165,10 +165,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'City S has the tallest bar at 200 mm, compared with 120 mm for Q, 100 mm for P and 80 mm for R. The other cities all have lower rainfall values, so none of them can be the highest.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original bar-chart item written for NETPrep; the maximum value was checked against the plotted data.',
+      'Original bar-chart item written for CS Prep; the maximum value was checked against the plotted data.',
     tags: ['data-interpretation', 'bar-chart'],
     learningObjective: 'Identify the category with the maximum value in a bar chart.',
     batch: 'P1-U07-B1',
@@ -196,10 +196,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The highest rainfall is 200 mm for city S and the lowest is 80 mm for city R, so the difference is 200 - 80 = 120 mm. The value 100 subtracts R from Q, 140 subtracts P from S, and 160 adds the two extremes instead of finding their difference.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original bar-chart item written for NETPrep; the range was independently evaluated by the bank validator.',
+      'Original bar-chart item written for CS Prep; the range was independently evaluated by the bank validator.',
     verification: {
       kind: 'math',
       expression: '200 - 80',
@@ -232,10 +232,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The total rainfall is 100 + 120 + 80 + 200 = 500 mm, and dividing by four cities gives 500 / 4 = 125 mm. The value 115 omits city S, 120 divides 480 by 4, and 130 incorrectly rounds the total up to 520 before dividing.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original bar-chart item written for NETPrep; the average was independently evaluated by the bank validator.',
+      'Original bar-chart item written for CS Prep; the average was independently evaluated by the bank validator.',
     verification: {
       kind: 'math',
       expression: '(100 + 120 + 80 + 200) / 4',
@@ -268,10 +268,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'City S received 200 mm out of a total of 500 mm, so its share is (200 / 500) * 100 = 40%. The value 35% divides 200 by 570, 45% divides 200 by 445, and 50% assumes S contributes half of the total rainfall.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original bar-chart item written for NETPrep; the percentage share was independently evaluated by the bank validator.',
+      'Original bar-chart item written for CS Prep; the percentage share was independently evaluated by the bank validator.',
     verification: {
       kind: 'math',
       expression: '200 / (100 + 120 + 80 + 200) * 100',
@@ -305,10 +305,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Food has the largest slice at 30%, followed by Housing at 25%, Education at 20% and Transport at 15%. Housing is the nearest rival but is still 5 percentage points smaller, while Education and Transport are clearly smaller.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original pie-chart item written for NETPrep; the largest share was checked against the plotted percentages.',
+      'Original pie-chart item written for CS Prep; the largest share was checked against the plotted percentages.',
     tags: ['data-interpretation', 'pie-chart'],
     learningObjective: 'Identify the largest component in a pie chart.',
     batch: 'P1-U07-B1',
@@ -336,10 +336,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Food accounts for 30% of Rs 40,000, so the amount is (30 / 100) * 40000 = Rs 12,000. The value 10,000 corresponds to Housing at 25%, 14,000 is close to Transport plus Education, and 15,000 is 37.5% of the total rather than 30%.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original pie-chart item written for NETPrep; the expenditure amount was independently evaluated by the bank validator.',
+      'Original pie-chart item written for CS Prep; the expenditure amount was independently evaluated by the bank validator.',
     verification: {
       kind: 'math',
       expression: '30 / 100 * 40000',
@@ -372,10 +372,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Housing is 25% and Transport is 15%, so the difference is 25 - 15 = 10 percentage points. The value 5 is the difference between Transport and Others, 15 is the difference between Food and Transport, and 20 is the difference between Food and Education.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original pie-chart item written for NETPrep; the percentage-point difference was independently evaluated by the bank validator.',
+      'Original pie-chart item written for CS Prep; the percentage-point difference was independently evaluated by the bank validator.',
     verification: {
       kind: 'math',
       expression: '25 - 15',
@@ -408,10 +408,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Education is 20% of Rs 40,000, which equals Rs 8,000. Housing at 25% equals Rs 10,000, Transport at 15% equals Rs 6,000, and Others at 10% equals Rs 4,000, so only Education matches Rs 8,000.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original pie-chart item written for NETPrep; the category amount was independently evaluated by the bank validator.',
+      'Original pie-chart item written for CS Prep; the category amount was independently evaluated by the bank validator.',
     verification: {
       kind: 'math',
       expression: '20 / 100 * 40000',

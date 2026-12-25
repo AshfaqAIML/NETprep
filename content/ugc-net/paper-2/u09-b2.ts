@@ -1,8 +1,8 @@
 /**
- * NETPrep UGC-NET original practice bank — Paper II, Unit P2-U09
+ * CS Prep UGC-NET original practice bank — Paper II, Unit P2-U09
  * Data Communication and Computer Networks — Batch B2 (questions 111-119).
  *
- * All questions are original practice material authored for NETPrep.
+ * All questions are original practice material authored for CS Prep.
  */
 
 import type { UgcQuestion } from '../types'
@@ -34,10 +34,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'At 10 Mbps a station transmits 10 bits per microsecond, so during the 51.2 microsecond slot time it sends $10 \\times 51.2 = 512$ bits. A shorter frame could finish before the collision signal returns, and the collision would go undetected — this is why classic Ethernet enforces a minimum frame of 512 bits, that is 64 bytes. Option A (256 bits) covers only the one-way propagation delay, option C (1024 bits) doubles the slot time, and option B (64) is the well-known minimum expressed in bytes rather than bits.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original calculation written for NETPrep; the minimum frame size was recomputed by the bank validator from the transmission rate and slot time.',
+      'Original calculation written for CS Prep; the minimum frame size was recomputed by the bank validator from the transmission rate and slot time.',
     verification: {
       kind: 'math',
       expression: '10 * 51.2',
@@ -75,10 +75,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Most 802.11 radios are half duplex: while transmitting, the station cannot hear another station because its own signal dominates, and the hidden-terminal problem means the sender may sense an idle medium even though a distant station interferes at the receiver. Collision detection is therefore unreliable, so 802.11 avoids collisions using interframe spaces and random backoff (optionally RTS/CTS) and detects lost frames through link-layer acknowledgements. Option A contradicts the radio physics, option B confuses error repair with collision prevention, and option D is false because stations share one channel half duplex.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the CSMA/CA rationale was checked against the IEEE 802.11 medium-access description.',
+      'Original question written for CS Prep; the CSMA/CA rationale was checked against the IEEE 802.11 medium-access description.',
     tags: ['mac', 'csma-ca', 'wireless'],
     learningObjective:
       'Explain why wireless LANs must avoid collisions rather than detect them.',
@@ -110,10 +110,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'A transparent switch learns from the SOURCE address of every incoming frame, so it records that S lies behind port 1. Because the destination D is unknown, it floods the frame out of all ports except the incoming port, which still guarantees delivery to D; when D replies, the switch learns the port leading to D and later forwards unicasts directly. Option A learns from the wrong field, option B would break connectivity for unknown destinations, and option C confuses switch behaviour with ARP, which is a layer-3 mechanism run by hosts, never by switches.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original scenario written for NETPrep; switch learning and flooding behaviour was checked against standard transparent-switching descriptions.',
+      'Original scenario written for CS Prep; switch learning and flooding behaviour was checked against standard transparent-switching descriptions.',
     tags: ['lan', 'switching', 'bridges'],
     learningObjective:
       'Predict how a learning switch treats a frame whose destination is unknown.',
@@ -145,10 +145,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'A VLAN partitions one physical switch into several isolated broadcast domains: a broadcast sent in the Finance VLAN is forwarded only to that VLAN member ports, so it never reaches HR ports, and communication between the two VLANs must pass through routing. The Spanning Tree Protocol only blocks redundant links to prevent loops, port security only limits which MAC addresses may use a port, and full-duplex mode merely disables CSMA/CD collision detection. None of these contains broadcast traffic.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; VLAN broadcast-domain behaviour was checked against standard LAN-switching descriptions.',
+      'Original question written for CS Prep; VLAN broadcast-domain behaviour was checked against standard LAN-switching descriptions.',
     tags: ['lan', 'vlan'],
     learningObjective:
       'State how VLANs separate broadcast domains on a single physical switch.',
@@ -180,10 +180,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'In token passing a small control frame circulates and grants exclusive transmission permission, so stations never collide and the worst-case access delay can be computed from the token rotation time — access is deterministic. CSMA/CD, described in option B, is contention-based and probabilistic: under heavy load repeated collisions make the delay unbounded. Option C is false because token rings exist while classical Ethernet also ran on a bus, and option D is false because at very light load a station must still wait for the token to come around, which wastes time compared with transmitting at once.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; token-passing access properties were checked against standard medium-access-control descriptions.',
+      'Original question written for CS Prep; token-passing access properties were checked against standard medium-access-control descriptions.',
     tags: ['mac', 'token-passing', 'lan'],
     learningObjective:
       'Contrast deterministic token-passing access with contention-based CSMA/CD.',
@@ -215,10 +215,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'A /26 mask leaves $32 - 26 = 6$ bits for the host part, giving $2^6 = 64$ addresses per subnet. The all-zeros host address names the subnet itself and the all-ones host address is the directed broadcast, so $64 - 2 = 62$ addresses remain usable by hosts. Option A (64) forgets these two reserved addresses, option B (32) corresponds to the five host bits of a /27, and option D (126) is the count for a /25 with seven host bits.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original calculation written for NETPrep; the usable-host count was recomputed by the bank validator from the /26 host-bit count.',
+      'Original calculation written for CS Prep; the usable-host count was recomputed by the bank validator from the /26 host-bit count.',
     verification: {
       kind: 'math',
       expression: 'pow(2, 6) - 2',
@@ -256,10 +256,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Both statements are true. If router X learns "network N is reachable via neighbour Y" and advertises that route back to Y, Y can be fooled into believing X has an independent path to N. When N dies, X and Y keep swapping the route with metrics 4, 5, 6, ... each time, each thinking the other still reaches N — the classic count-to-infinity loop. Split horizon removes precisely this reverse advertisement, so R describes the exact failure mode that the rule in A exists to break, making R the correct explanation of A.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original assertion-reason question written for NETPrep; split horizon and count-to-infinity behaviour were checked against standard distance-vector routing descriptions.',
+      'Original assertion-reason question written for CS Prep; split horizon and count-to-infinity behaviour were checked against standard distance-vector routing descriptions.',
     tags: ['routing', 'distance-vector', 'count-to-infinity'],
     learningObjective:
       'Link the split-horizon rule to the count-to-infinity problem it prevents.',
@@ -291,10 +291,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'While transmitting at 4 MB/s the bucket drains at the net rate of $4 - 1 = 3$ MB/s, because new tokens keep arriving at 1 MB/s. The 3 MB capacity is therefore consumed in $3 \\div 3 = 1$ second, after which the interface can continue only at the 1 MB/s token rate. Option A (0.75 s) divides the capacity by the full drain rate ($3 \\div 4$), option B (3 s) divides by the refill rate alone ($3 \\div 1$), and option D (1.33 s) swaps capacity and drain rate ($4 \\div 3$).',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original calculation written for NETPrep; the burst duration was recomputed by the bank validator from the token-bucket capacity and the two rates.',
+      'Original calculation written for CS Prep; the burst duration was recomputed by the bank validator from the token-bucket capacity and the two rates.',
     verification: {
       kind: 'math',
       expression: '3 / (4 - 1)',
@@ -332,10 +332,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'During slow start each arriving acknowledgement enlarges the window, so cwnd grows exponentially — 1, 2, 4, 8 MSS over successive RTTs. When cwnd reaches the threshold of 8 MSS, slow start ends and congestion avoidance (the additive part of AIMD) begins: the window grows by one MSS per RTT, that is 9, 10, 11, ... until loss is detected, at which point multiplicative decrease halves it. Option A describes additive increase from the start, option C wrongly keeps exponential growth forever, and option D states the opposite of what happens.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; slow-start and congestion-avoidance growth rules were checked against standard TCP congestion-control descriptions.',
+      'Original question written for CS Prep; slow-start and congestion-avoidance growth rules were checked against standard TCP congestion-control descriptions.',
     tags: ['tcp', 'congestion-control', 'slow-start'],
     learningObjective:
       'Trace congestion-window growth from slow start into congestion avoidance.',

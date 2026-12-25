@@ -27,10 +27,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Systematic research is public, planned and replicable: the problem, procedure, evidence and reasoning are documented so that other investigators can scrutinise or repeat the work. Personal conviction and experience are anecdotal rather than systematic evidence. Accepting the first plausible explanation is premature closure and invites confirmation bias, while deliberately leaving assumptions unstated makes the reasoning harder to evaluate rather than more flexible.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; reviewed against standard research-methods descriptions of systematic, replicable inquiry.',
+      'Original question written for CS Prep; reviewed against standard research-methods descriptions of systematic, replicable inquiry.',
     tags: ['research-aptitude', 'nature-of-research', 'systematic-inquiry'],
     learningObjective:
       'Identify the features that make an inquiry systematic, public and replicable.',
@@ -62,10 +62,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Applied research uses systematic methods to answer a practical question and inform a decision, which is exactly what the district evaluation does. Basic or pure research aims primarily at general theoretical understanding, and the university setting does not by itself make a study basic. Historical research works mainly from past records to explain past events, whereas this study measures current outcomes. Conceptual research develops and clarifies ideas rather than collecting empirical evidence about a programme.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original scenario written for NETPrep; classified using the standard distinction between basic and applied research.',
+      'Original scenario written for CS Prep; classified using the standard distinction between basic and applied research.',
     tags: ['types-of-research', 'applied-research', 'basic-research'],
     learningObjective:
       'Distinguish applied research from basic, historical and conceptual research in a concrete scenario.',
@@ -97,10 +97,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'In deductive quantitative research the hypothesis is stated before data collection, specifies an expected relationship and guides the design and analysis. If it is rewritten after the results are known, the prediction is fitted to the data and the test becomes circular; the reported significance no longer evaluates an advance claim. Statement II supplies exactly that rationale, so it explains Statement I. Statement I is therefore not false, and the two statements are not merely independently true.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original assertion-reason item written for NETPrep; reasoning checked against the standard pre-specification logic of null-hypothesis testing.',
+      'Original assertion-reason item written for CS Prep; reasoning checked against the standard pre-specification logic of null-hypothesis testing.',
     tags: ['hypothesis', 'hypothesis-testing', 'assertion-reason'],
     learningObjective:
       'Explain why hypotheses must be specified before data analysis in a deductive study.',
@@ -132,10 +132,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The independent variable is the presumed cause or input that the researcher examines or manipulates; here it is the number of hours of sleep. Performance on the memory test is the dependent variable because it is the outcome expected to change. Prior academic achievement is held constant, so it functions as a control variable rather than the independent variable. Age is not part of the stated relationship and is not identified as a study variable at all.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original scenario written for NETPrep; variable roles checked against standard definitions of independent, dependent and control variables.',
+      'Original scenario written for CS Prep; variable roles checked against standard definitions of independent, dependent and control variables.',
     tags: ['variables', 'independent-variable', 'research-design'],
     learningObjective:
       'Assign independent, dependent and control roles to variables in a described study.',
@@ -167,10 +167,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The null hypothesis states the absence of the effect being investigated, namely no difference between the two teaching conditions; it provides the baseline that the data are tested against. Options A and B restate the directional research prediction and therefore belong to the alternative hypothesis, not the null. Option D is a statement about a sample mean relative to a population mean and does not express the comparison between the two teaching groups at all.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; checked against the standard formulation of null and directional alternative hypotheses.',
+      'Original question written for CS Prep; checked against the standard formulation of null and directional alternative hypotheses.',
     tags: ['hypothesis', 'null-hypothesis', 'alternative-hypothesis'],
     learningObjective:
       'Formulate a null hypothesis that corresponds to a directional research prediction.',
@@ -204,10 +204,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Simple random sampling gives every member an equal chance, typically through a lottery or random-number table, so A matches 2. Stratified sampling first divides the population into homogeneous strata and then samples randomly within each stratum, so B matches 1. Cluster sampling randomly selects intact groups and studies all members of the chosen groups, so C matches 3. Convenience sampling selects whoever is easiest to reach, so D matches 4. The other options swap these defining procedures, for example treating cluster sampling as stratified sampling.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original matching item written for NETPrep; each method-procedure pair checked against standard sampling definitions.',
+      'Original matching item written for CS Prep; each method-procedure pair checked against standard sampling definitions.',
     tags: ['sampling', 'probability-sampling', 'match'],
     learningObjective:
       'Match probability and non-probability sampling methods to their defining procedures.',
@@ -234,10 +234,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Substituting gives $n=\\frac{1.96^2 \\times 0.5 \\times 0.5}{0.05^2}=\\frac{3.8416 \\times 0.25}{0.0025}=384.16$. A sample cannot contain a fraction of a person, and 384 would fall just short of the required precision, so the minimum is 385. The value 384 comes from truncating 384.16 instead of rounding up. The value 96 arises from using a margin of error of 0.10, and 1,537 arises from using 0.025, so both answer a different precision requirement.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original calculation item written for NETPrep; the sample-size formula was independently evaluated by the bank validator, which produced 384.16 and confirmed that the key rounds it up to 385.',
+      'Original calculation item written for CS Prep; the sample-size formula was independently evaluated by the bank validator, which produced 384.16 and confirmed that the key rounds it up to 385.',
     verification: {
       kind: 'math',
       expression: '1.96 * 1.96 * 0.5 * (1 - 0.5) / (0.05 * 0.05)',
@@ -277,10 +277,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'A literature review situates the proposed study in existing knowledge: it shows which questions have been answered, where findings conflict and which gaps remain, and it helps refine the problem and framework. Merely collecting and summarising sources without appraisal produces an annotated list rather than a critical review. A review cannot prove the hypothesis in advance, because that is the job of the empirical investigation. It also cannot replace the research design, which specifies how new evidence will be generated.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; reviewed against standard guidance on the problem-formulation and literature-review stages of research.',
+      'Original question written for CS Prep; reviewed against standard guidance on the problem-formulation and literature-review stages of research.',
     tags: ['research-process', 'literature-review', 'problem-formulation'],
     learningObjective:
       'Explain how a critical literature review contributes to defining a research problem.',
@@ -312,10 +312,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The problem must be identified first, because it determines what literature is relevant and what design is appropriate. The literature review then sharpens the problem and informs the hypotheses and design, after which data are collected, analysed and interpreted, and finally reported. Option A reviews literature before the problem is defined, and option B designs the study before the review that should inform it. Option D collects data before the design is specified and reports before interpretation is complete.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original sequencing item written for NETPrep; order checked against the conventional stages of a quantitative research process.',
+      'Original sequencing item written for CS Prep; order checked against the conventional stages of a quantitative research process.',
     tags: ['research-process', 'sequence', 'research-design'],
     learningObjective:
       'Order the main stages of a quantitative research process logically.',
@@ -349,10 +349,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Questions about meaning, interpretation and lived experience call for a qualitative approach, and purposive sampling selects information-rich participants who can illuminate that experience. A quantitative survey with simple random sampling would need predetermined measures and a larger sample aimed at statistical generalisation, which does not fit the exploratory question. An experiment would manipulate a treatment and is not described here. Historical research relies on archival traces of past events, not on the participants’ current accounts.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original case scenario written for NETPrep; the design and sampling choice was checked against standard qualitative inquiry principles.',
+      'Original case scenario written for CS Prep; the design and sampling choice was checked against standard qualitative inquiry principles.',
     tags: ['qualitative-research', 'purposive-sampling', 'case-based'],
     learningObjective:
       'Select a qualitative design and purposive sampling for a meaning-focused research question.',

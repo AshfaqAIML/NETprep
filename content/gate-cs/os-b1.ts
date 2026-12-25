@@ -35,10 +35,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'With a quantum at least as large as every burst, each process runs to completion in its first turn before the next one starts — exactly first-come-first-served order. Shortest-job-first and priority scheduling order by burst length or priority, which a pure round-robin quantum never inspects, and multilevel feedback queues use multiple varying quanta.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original scheduling question written for NETPrep; the limiting behaviour was traced on three-process examples with increasing quanta during authoring.',
+      'Original scheduling question written for CS Prep; the limiting behaviour was traced on three-process examples with increasing quanta during authoring.',
     tags: ['scheduling', 'cpu-scheduling'],
     learningObjective:
       'Recognise the FCFS limit of round-robin scheduling.',
@@ -71,10 +71,10 @@ export const questions: GateQuestion[] = [
     numericPrecision: 2,
     explanation:
       'SJF runs the shortest burst first: 2, then 3, then 5, then 6. The waiting times are 0, 2, 5 and 10 milliseconds, whose average is (0 + 2 + 5 + 10)/4 = 4.25 ms. Entering 4.0 would swap the order of the first two jobs, and 5.25 or higher corresponds to FCFS or longest-first orders.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original scheduling question written for NETPrep; the waiting-time sum was recomputed independently by the validation harness ((0 + 2 + 5 + 10)/4 = 4.25).',
+      'Original scheduling question written for CS Prep; the waiting-time sum was recomputed independently by the validation harness ((0 + 2 + 5 + 10)/4 = 4.25).',
     verification: {
       kind: 'math',
       expression: '(0 + 2 + 5 + 10) / 4',
@@ -111,10 +111,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Mutual exclusion is the safety property of a critical-section protocol: execution of the guarded region never overlaps between two processes. Option B describes progress or liveness, option C contradicts the very need for locking, and option D describes a barrier rather than exclusion.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original synchronization question written for NETPrep; the definition was checked against the classical critical-section requirements (mutual exclusion, progress, bounded waiting).',
+      'Original synchronization question written for CS Prep; the definition was checked against the classical critical-section requirements (mutual exclusion, progress, bounded waiting).',
     tags: ['synchronization', 'critical-section'],
     learningObjective: 'State the safety property of critical-section protocols.',
     batch: 'OS-B1',
@@ -146,10 +146,10 @@ export const questions: GateQuestion[] = [
     correctOptions: ['A', 'B', 'C', 'D'],
     explanation:
       'A deadlock can occur only when all four Coffman conditions hold simultaneously: resources are exclusively held, processes keep allocated resources while waiting for more, allocated resources cannot be forcibly taken back, and the waits form a cycle. Because all four are necessary, breaking any single one — preemption, wait-die ordering, or one-shot allocation — suffices to prevent deadlock.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original deadlock question written for NETPrep; the four conditions were checked against the classical deadlock taxonomy and a resource-allocation graph argument.',
+      'Original deadlock question written for CS Prep; the four conditions were checked against the classical deadlock taxonomy and a resource-allocation graph argument.',
     tags: ['deadlocks', 'concurrency'],
     learningObjective: 'List the four necessary conditions for deadlock.',
     batch: 'OS-B1',
@@ -181,10 +181,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'FIFO evicts by arrival order, which ignores locality, so adding a frame can change the eviction order in a way that raises the fault count — the classic Belady anomaly. OPT and LRU are stack algorithms: the pages kept with k + 1 frames always include those kept with k frames, so more frames can never increase their fault counts, and the clock approximation of LRU is likewise designed to respect recency.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      "Original replacement question written for NETPrep; the standard anomaly reference string (1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5) was traced under FIFO with 3 and 4 frames during authoring.",
+      "Original replacement question written for CS Prep; the standard anomaly reference string (1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5) was traced under FIFO with 3 and 4 frames during authoring.",
     tags: ['memory', 'page-replacement'],
     learningObjective:
       "Explain why FIFO exhibits Belady's anomaly while LRU/OPT do not.",
@@ -215,10 +215,10 @@ export const questions: GateQuestion[] = [
     numericPrecision: 0,
     explanation:
       'The first three references fault and fill the frames with 1, 2, 3. Reference 4 faults and evicts the oldest page 1, leaving 2, 3, 4. Reference 2 is a hit. Reference 1 faults and evicts 2, leaving 3, 4, 1. In total there are 5 faults. Entering 4 stops before the final reference, and 6 counts the hit as a fault.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original FIFO question written for NETPrep; the simulation was executed by the validation harness, which counted exactly 5 faults for the same trace.',
+      'Original FIFO question written for CS Prep; the simulation was executed by the validation harness, which counted exactly 5 faults for the same trace.',
     verification: {
       kind: 'code',
       language: 'javascript',
@@ -257,10 +257,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Thrashing occurs when the total working sets of the resident processes exceed physical memory: every progress attempt evicts a page that is needed again immediately, so fault handling dominates execution and throughput collapses. It is a property of memory pressure, not of table sizes or the disk queue, and a high TLB hit ratio is desirable rather than pathological.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original thrashing question written for NETPrep; the working-set characterisation was checked against standard operating-system texts.',
+      'Original thrashing question written for CS Prep; the working-set characterisation was checked against standard operating-system texts.',
     tags: ['memory', 'virtual-memory'],
     learningObjective: 'Define thrashing by its observable effect on CPU usage.',
     batch: 'OS-B1',
@@ -292,10 +292,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The semaphore value is 1, so the first two wait operations (one per process, or two by one process before the other runs) consume the permit and take the value to 0; any further wait blocks until a signal that never comes, so exactly one process ends up waiting forever. All four waits can never succeed with a single permit, waits never fail immediately, and semaphore values do not wrap modulo their count.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original semaphore question written for NETPrep; the counter trajectory 1 → 0 → block was traced for both interleavings of the two processes during authoring.',
+      'Original semaphore question written for CS Prep; the counter trajectory 1 → 0 → block was traced for both interleavings of the two processes during authoring.',
     tags: ['synchronization', 'semaphores'],
     learningObjective:
       'Trace semaphore counters to find which operations block.',
@@ -328,10 +328,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'SCAN sweeps the arm in one direction, servicing every request it passes, until it reaches the end of the disk (or the furthest request) and then reverses — like an elevator serving floors in order. Option A describes shortest-seek-time-first, which risks starvation, option B describes alternating extremes without servicing, and option C is plain FCFS.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original disk-scheduling question written for NETPrep; the policy descriptions were checked against the standard scheduling taxonomy.',
+      'Original disk-scheduling question written for CS Prep; the policy descriptions were checked against the standard scheduling taxonomy.',
     tags: ['file-systems', 'disk-scheduling'],
     learningObjective: 'Describe the sweep behaviour of SCAN disk scheduling.',
     batch: 'OS-B1',
@@ -363,10 +363,10 @@ export const questions: GateQuestion[] = [
     correctOptions: ['A', 'B', 'D'],
     explanation:
       'Virtual memory keeps only the active pages resident, so working sets larger than RAM can run (option A), address translation through page tables is its core mechanism (option B), and per-process page tables prevent one process from reading or writing another’s memory (option D). Page faults still happen — they are the mechanism, not a defect — so option C is false.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original virtual-memory question written for NETPrep; the benefit list was checked against the standard paging model.',
+      'Original virtual-memory question written for CS Prep; the benefit list was checked against the standard paging model.',
     tags: ['memory', 'virtual-memory', 'isolation'],
     learningObjective:
       'Distinguish the genuine benefits of paging from common misconceptions.',

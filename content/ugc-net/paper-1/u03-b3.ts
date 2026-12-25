@@ -28,10 +28,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The passage argues that scarcity is often framed as absolute shortage while the deeper issue is governance, waste, pollution and inefficient allocation, and it concludes that the debate is less about how much water exists than about how societies choose to manage it. Option A overstates the role of climate change, which the passage says acts on already stressed systems. Option B contradicts the discussion of solutions, and option D is an extreme not supported by the passage.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original passage and question written for NETPrep; the central argument was checked against the concluding sentence.',
+      'Original passage and question written for CS Prep; the central argument was checked against the concluding sentence.',
     tags: ['passage', 'main-idea', 'water-scarcity'],
     learningObjective: 'Identify the central argument of a passage reframing a resource problem.',
     batch: 'P1-U03-B3',
@@ -63,10 +63,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The passage states that agriculture accounts for the largest share of withdrawals. Options A, B and D name sectors not identified as the largest share in the passage.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original passage and question written for NETPrep; the detail was taken directly from the second sentence.',
+      'Original passage and question written for CS Prep; the detail was taken directly from the second sentence.',
     tags: ['passage', 'detail', 'water-scarcity'],
     learningObjective: 'Retrieve an explicit detail about water use.',
     batch: 'P1-U03-B3',
@@ -98,10 +98,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'The passage states that climate change adds pressure by altering rainfall patterns and accelerating glacier melt, but it acts on systems that are already stressed. Option A captures this interaction. The other options are unsupported or contrary to the passage.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original passage and question written for NETPrep; the inference was checked against the sentence about climate change.',
+      'Original passage and question written for CS Prep; the inference was checked against the sentence about climate change.',
     tags: ['passage', 'inference', 'water-scarcity'],
     learningObjective: 'Infer how a new pressure interacts with existing stress in a system.',
     batch: 'P1-U03-B3',
@@ -133,10 +133,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'In the context of water use, "withdrawals" refers to amounts of water taken from sources for use, as in agriculture accounting for the largest share of withdrawals. Option B gives the financial sense, which is not intended here. Option C confuses withdrawals with treatment, and option D confuses them with rainfall changes.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original passage and question written for NETPrep; the meaning was checked against the sentence about agriculture.',
+      'Original passage and question written for CS Prep; the meaning was checked against the sentence about agriculture.',
     tags: ['passage', 'vocabulary', 'water-scarcity'],
     learningObjective: 'Infer the meaning of a word from its technical context.',
     batch: 'P1-U03-B3',
@@ -168,10 +168,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The final sentence states that the persistence of libraries suggests their value lies in providing equitable access to information and a shared public space in an increasingly fragmented digital world. Option A contradicts the passage, option B is the view the passage rejects, and option D contradicts the mention of new demands on staff.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original passage and question written for NETPrep; the central argument was checked against the concluding sentence.',
+      'Original passage and question written for CS Prep; the central argument was checked against the concluding sentence.',
     tags: ['passage', 'main-idea', 'public-libraries'],
     learningObjective: 'Identify the central argument of a passage defending an institution.',
     batch: 'P1-U03-B3',
@@ -203,10 +203,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'The passage lists internet access, digital literacy training, community meeting spaces and programmes for children and older adults as services beyond lending books. The other options name services not mentioned.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original passage and question written for NETPrep; the detail was taken directly from the second sentence.',
+      'Original passage and question written for CS Prep; the detail was taken directly from the second sentence.',
     tags: ['passage', 'detail', 'public-libraries'],
     learningObjective: 'Retrieve an explicit list of services from a passage.',
     batch: 'P1-U03-B3',
@@ -239,10 +239,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The passage notes that in areas with poor connectivity the library may be the only place where residents can complete online forms, search for jobs or access government services, and that staff combine traditional expertise with technology support. Closing the only library would therefore most affect residents who depend on it for connectivity and digital support. Option A contradicts the passage, option C ignores the expanded services, and option D mistakes closure for a reduction in demand rather than a loss of service.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original case-based question written for NETPrep; the application was checked against the passage’s statements about connectivity and staff roles.',
+      'Original case-based question written for CS Prep; the application was checked against the passage’s statements about connectivity and staff roles.',
     tags: ['passage', 'case-based', 'public-libraries'],
     learningObjective: 'Apply a passage’s claims about library services to a closure scenario.',
     batch: 'P1-U03-B3',
@@ -274,10 +274,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The author defends libraries against claims of obsolescence, stresses their expanded and vital role, and criticises the mismatch between responsibilities and funding. Option A contradicts the defence, option C ignores the evaluative language, and option D misreads the passage, which embraces digital services rather than opposing technology.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original passage and question written for NETPrep; the tone was checked against the evaluative and critical language in the passage.',
+      'Original passage and question written for CS Prep; the tone was checked against the evaluative and critical language in the passage.',
     tags: ['passage', 'tone', 'public-libraries'],
     learningObjective: 'Characterise the author’s defensive and appreciative tone.',
     batch: 'P1-U03-B3',
@@ -309,10 +309,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Skimming seeks a general overview, so A matches 2. Scanning looks for a specific fact or keyword, so B matches 3. Intensive reading requires careful word-by-word comprehension, so C matches 1. Extensive reading covers longer texts for pleasure or general understanding, so D matches 4. The distractors swap skimming and scanning or confuse intensive reading with scanning.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original matching item written for NETPrep; the four skills were checked against standard reading-strategy descriptions.',
+      'Original matching item written for CS Prep; the four skills were checked against standard reading-strategy descriptions.',
     tags: ['reading-skills', 'match', 'comprehension'],
     learningObjective: 'Match common reading skills to their characteristic purposes.',
     batch: 'P1-U03-B3',
@@ -343,10 +343,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Critical reading begins with previewing the text and noting its structure, then identifying the main claim, summarising the argument in one’s own words, inferring unstated assumptions, and finally evaluating the evidence and reasoning. Option B follows this order. Option A evaluates before summarising, option C starts with the claim before previewing, and option D begins with evaluation, which must come after understanding the argument.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original sequencing item written for NETPrep; the order was checked against standard critical-reading procedures.',
+      'Original sequencing item written for CS Prep; the order was checked against standard critical-reading procedures.',
     tags: ['critical-reading', 'sequence', 'comprehension'],
     learningObjective: 'Order the steps of critical reading from preview to evaluation.',
     batch: 'P1-U03-B3',
@@ -377,10 +377,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'An inference goes beyond the explicit wording while remaining grounded in textual clues and reasoned judgement, so the reason explains why an inference need not be stated yet must be supported. Option B is wrong because the reason is not merely an additional true claim; it identifies the mechanism. Option C is wrong because the reason is true, and option D is wrong because the assertion correctly defines inference.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original assertion-reason item written for NETPrep; both statements were checked against standard definitions of inference in reading comprehension.',
+      'Original assertion-reason item written for CS Prep; both statements were checked against standard definitions of inference in reading comprehension.',
     tags: ['inference', 'assertion-reason', 'comprehension'],
     learningObjective: 'Explain the relationship between inference and explicit textual support.',
     batch: 'P1-U03-B3',

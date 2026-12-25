@@ -96,8 +96,8 @@ async function main(): Promise<void> {
     'every GATE-DA row is classified as original practice material',
   )
   check(
-    daRows.every((row) => row.source === 'NETPrep GATE-DA original practice bank'),
-    'every GATE-DA row names the NETPrep GATE-DA original practice bank as source',
+    daRows.every((row) => row.source === 'CS Prep GATE-DA original practice bank'),
+    'every GATE-DA row names the CS Prep GATE-DA original practice bank as source',
   )
   check(
     daRows.every((row) => row.examName === 'GATE DA'),
@@ -199,7 +199,7 @@ async function main(): Promise<void> {
     }
     if (row.answerKeyRef) {
       check(
-        row.answerKeyRef === 'NETPrep verification harness',
+        row.answerKeyRef === 'CS Prep verification harness',
         `${row.questionCode}: answer key references the verification harness`,
       )
     }

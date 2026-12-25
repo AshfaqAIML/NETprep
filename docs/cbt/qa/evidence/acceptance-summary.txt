@@ -1,4 +1,4 @@
-NETPrep CBT acceptance suite — started 2026-12-15T14:25:05Z
+CS Prep CBT acceptance suite — started 2026-12-15T14:25:05Z
 database: postgresql://postgres:postgres@127.0.0.1:5433/netprep_test
 
 === chaos-reliability ===

@@ -35,10 +35,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Each comparison of binary search discards half of the remaining elements, so after at most log₂ n + 1 comparisons the interval is empty; the worst case is therefore O(log n). Constant time would require direct addressing, O(n) describes linear search, and O(n log n) is the cost of sorting the array first.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original complexity question written for NETPrep; the halving argument was checked by counting the comparisons of an equivalent binary-search loop on power-of-two sizes during authoring.',
+      'Original complexity question written for CS Prep; the halving argument was checked by counting the comparisons of an equivalent binary-search loop on power-of-two sizes during authoring.',
     tags: ['complexity', 'searching'],
     learningObjective:
       'Derive the logarithmic worst case of binary search from its halving step.',
@@ -69,10 +69,10 @@ export const questions: GateQuestion[] = [
     numericPrecision: 0,
     explanation:
       'Unrolling the recurrence: T(2) = 4, T(4) = 12, T(8) = 32, so each doubling adds a level of n units of work plus the accumulated base cases; closed form, T(n) = n·log₂ n + n, gives T(16) = 16 × 4 + 16 = 80. Entering 64 counts only the four internal levels (4 × 16) and forgets the sixteen base-case contributions, and 32 stops one level early.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original recurrence question written for NETPrep; the value was computed by the validation harness by executing the recurrence as a program, which returned 80.',
+      'Original recurrence question written for CS Prep; the value was computed by the validation harness by executing the recurrence as a program, which returned 80.',
     verification: {
       kind: 'code',
       language: 'javascript',
@@ -112,10 +112,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Merge sort splits the array in half, sorts both halves and merges them without ever reordering equal elements, so it is stable, and its recurrence T(n) = 2T(n/2) + n gives Θ(n log n) in every case. Quicksort degrades to Θ(n²) on bad pivots, heapsort is not stable, and selection sort is stable in its usual form but runs in Θ(n²).',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original sorting question written for NETPrep; stability and worst-case bounds were checked against the standard comparison-sort taxonomy.',
+      'Original sorting question written for CS Prep; stability and worst-case bounds were checked against the standard comparison-sort taxonomy.',
     tags: ['sorting', 'complexity'],
     learningObjective:
       'Identify the comparison sort that is simultaneously stable and worst-case O(n log n).',
@@ -149,10 +149,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The loop runs three times, appending the two-character string "ab" each time, so s is "ababab" and its length is 6. Option A counts iterations rather than characters, option C adds the characters of two-and-a-half iterations, and option D would need more than three iterations.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original trace question written for NETPrep; the program was executed by the validation harness, which printed 6.',
+      'Original trace question written for CS Prep; the program was executed by the validation harness, which printed 6.',
     verification: {
       kind: 'code',
       language: 'javascript',
@@ -191,10 +191,10 @@ export const questions: GateQuestion[] = [
     correctOptions: ['A', 'B', 'D'],
     explanation:
       'Dijkstra finalises the vertex with the smallest tentative distance at each step, a greedy choice that is safe only when weights are non-negative; from one run it yields the shortest paths from the chosen source to all other vertices. With negative weights a later edge could still reduce an already-finalised distance, which is why option C is false and Bellman-Ford is needed there.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original Dijkstra question written for NETPrep; the non-negativity requirement was checked with the standard exchange argument and the harness recomputed a representative shortest-path distance as evidence.',
+      'Original Dijkstra question written for CS Prep; the non-negativity requirement was checked with the standard exchange argument and the harness recomputed a representative shortest-path distance as evidence.',
     verification: {
       kind: 'graph',
       vertices: ['S', 'A', 'B'],
@@ -236,10 +236,10 @@ export const questions: GateQuestion[] = [
     numericPrecision: 0,
     explanation:
       'Going directly S–A–C costs 2 + 6 = 8, while S–A–B–C costs 2 + 1 + 2 = 5, and S–B–C costs 5 + 2 = 7; the shortest distance is therefore 5. Entering 8 takes the first path examined, and 7 misses the cheaper detour through A and B.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original graph question written for NETPrep; the distance was recomputed independently by the validation harness with its own Dijkstra-style shortest-path check (expected 5).',
+      'Original graph question written for CS Prep; the distance was recomputed independently by the validation harness with its own Dijkstra-style shortest-path check (expected 5).',
     verification: {
       kind: 'graph',
       vertices: ['S', 'A', 'B', 'C'],
@@ -284,10 +284,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Dynamic programming stores the result of each solved subproblem (memoisation or tabulation) and reuses it on later encounters, converting exponential recursion with overlapping subproblems into polynomial time. Divide and conquer applies to disjoint subproblems, backtracking searches solution spaces with pruning, and randomisation reduces expected cost without removing recomputation.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original technique question written for NETPrep; the overlapping-subproblems characterisation of dynamic programming was checked against standard algorithm texts.',
+      'Original technique question written for CS Prep; the overlapping-subproblems characterisation of dynamic programming was checked against standard algorithm texts.',
     tags: ['dynamic-programming', 'design-techniques'],
     learningObjective:
       'Recognise when dynamic programming applies to a recursive formulation.',
@@ -321,10 +321,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The function is the textbook Fibonacci recurrence with f(0) = 0 and f(1) = 1, so the values are f(2) = 1, f(3) = 2, f(4) = 3 and f(5) = 5; the program prints 5. Option A is f(4), option C is f(6), and option D is f(7).',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original trace question written for NETPrep; the program was executed by the validation harness, which printed 5.',
+      'Original trace question written for CS Prep; the program was executed by the validation harness, which printed 5.',
     verification: {
       kind: 'code',
       language: 'javascript',
@@ -363,10 +363,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Exponential functions dominate every polynomial: 2ⁿ / nᵏ → ∞ for any fixed k, so 2ⁿ eventually exceeds n² (which in turn exceeds n log n, itself exceeding log n). The ordering is log n ≪ n log n ≪ n² ≪ 2ⁿ, making the exponential the fastest-growing choice.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original growth-order question written for NETPrep; the dominance order was checked by evaluating all four functions at increasing powers of ten during authoring.',
+      'Original growth-order question written for CS Prep; the dominance order was checked by evaluating all four functions at increasing powers of ten during authoring.',
     tags: ['complexity', 'growth-rates'],
     learningObjective: 'Order common complexity functions by asymptotic growth.',
     batch: 'ALG-B1',
@@ -398,10 +398,10 @@ export const questions: GateQuestion[] = [
     correctOptions: ['A', 'B', 'C'],
     explanation:
       'Quicksort partitions around a pivot; with consistently bad pivots (for example, already sorted input with a first-element pivot) each partition removes only one element, giving Θ(n²) worst-case behaviour, while balanced partitions give the Θ(n log n) average. In-place partitioning plus recursion on the smaller side first keeps the stack at O(log n). Option D contradicts option A, which is the textbook worst case.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original quicksort question written for NETPrep; the worst-case and average-case bounds were checked against the standard partition analysis.',
+      'Original quicksort question written for CS Prep; the worst-case and average-case bounds were checked against the standard partition analysis.',
     tags: ['sorting', 'complexity'],
     learningObjective:
       'Distinguish quicksort’s worst case from its average case and space use.',

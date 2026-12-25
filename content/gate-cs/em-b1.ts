@@ -36,10 +36,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'By De Morgan’s law, the negation of P OR Q is (not P) AND (not Q). With P = "the packet is lost" and Q = "the packet is corrupted", the negation requires both parts to fail simultaneously, which is exactly option A. Options B and D leave an OR between the negated parts, which negates only one disjunct at a time, and option C restates the original claim.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original wording written for NETPrep; the equivalence was re-evaluated by the validation harness on the full truth table of the negated disjunction.',
+      'Original wording written for CS Prep; the equivalence was re-evaluated by the validation harness on the full truth table of the negated disjunction.',
     verification: {
       kind: 'boolean',
       expression: '!P && !Q',
@@ -84,10 +84,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'A',
     explanation:
       '"There is no x for which P holds" is the same as saying "for every x, P does not hold", so the negation of the existential is the universal statement in option A. Option B says only that P fails somewhere (a weaker statement), option C asserts a specific x where P fails, and option D claims P always holds, which is the opposite of the given formula.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original quantifier question written for NETPrep; the equivalence was checked by enumerating a two-element model of the domain during authoring.',
+      'Original quantifier question written for CS Prep; the equivalence was checked by enumerating a two-element model of the domain during authoring.',
     tags: ['discrete', 'logic', 'quantifiers', 'hierarchy'],
     learningObjective:
       'Negate an existential quantifier into the equivalent universal form.',
@@ -120,10 +120,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'By inclusion-exclusion, the union counts each student in both sets once, so |C ∪ Python| = 40 + 25 − 10 = 55. Option A subtracts the intersection twice, option B adds the intersection back instead of subtracting it, and option D adds the two sizes without removing the ten shared students at all.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original set problem written for NETPrep; the union size was recomputed independently by the validation harness (40 + 25 − 10 = 55).',
+      'Original set problem written for CS Prep; the union size was recomputed independently by the validation harness (40 + 25 − 10 = 55).',
     verification: {
       kind: 'math',
       expression: '40 + 25 - 10',
@@ -161,10 +161,10 @@ export const questions: GateQuestion[] = [
     correctOptions: ['A', 'D'],
     explanation:
       'Reflexivity requires every element to relate to itself, so (a, a) and (b, b) must both be present in R. The cross pairs (a, b) and (b, a) are neither required nor forbidden by reflexivity: a relation containing only the two diagonal pairs is reflexive, and so is the full relation that also contains the cross pairs.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original relation question written for NETPrep; the definition of reflexivity was applied directly and all four candidate relations on {a, b} were enumerated during authoring.',
+      'Original relation question written for CS Prep; the definition of reflexivity was applied directly and all four candidate relations on {a, b} were enumerated during authoring.',
     tags: ['discrete', 'relations'],
     learningObjective:
       'Identify the pairs forced by the reflexivity property of a relation.',
@@ -197,10 +197,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Each of the 3 domain elements independently chooses one of 4 images, giving 4 × 4 × 4 = 4³ = 64 functions. Option A counts only injective-style pairings (4 × 3), option C counts 3⁴, the number of functions in the opposite direction, and option D counts 4⁴.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original counting problem written for NETPrep; the count was recomputed independently by the validation harness (4^3 = 64).',
+      'Original counting problem written for CS Prep; the count was recomputed independently by the validation harness (4^3 = 64).',
     verification: {
       kind: 'math',
       expression: '4^3',
@@ -238,10 +238,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Strings with no 1: exactly one (000). Strings with exactly one 1: choose which of the 3 positions holds the 1, giving C(3, 1) = 3 strings. The total is 1 + 3 = 4. Option A misses the all-zero string, option B counts the strings with at least one 1, and option C is the count of all 3-bit strings.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original combinatorics problem written for NETPrep; the count was recomputed independently by the validation harness (1 + 3 = 4) and by listing all eight strings.',
+      'Original combinatorics problem written for CS Prep; the count was recomputed independently by the validation harness (1 + 3 = 4) and by listing all eight strings.',
     verification: {
       kind: 'math',
       expression: '1 + 3',
@@ -279,10 +279,10 @@ export const questions: GateQuestion[] = [
     correctOptions: ['A', 'C'],
     explanation:
       'Reflexivity forces every element to appear paired with itself, so the diagonal pairs (a, a), (b, b) and (c, c) are all mandatory. The off-diagonal pairs (a, b) and (a, c) are optional: adding them keeps the relation reflexive, but they are not required, so selecting them would make the answer set too large.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original relation question written for NETPrep; the reflexivity definition was applied directly and the optional pairs were checked against the two extreme relations (diagonal-only and universal).',
+      'Original relation question written for CS Prep; the reflexivity definition was applied directly and the optional pairs were checked against the two extreme relations (diagonal-only and universal).',
     tags: ['discrete', 'relations'],
     learningObjective:
       'Distinguish mandatory diagonal pairs from optional off-diagonal pairs in a reflexive relation.',
@@ -315,10 +315,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Every time a tree grows by one new vertex, exactly one new edge attaches it to the existing structure, starting from a single vertex with no edges. Induction therefore gives n minus 1 edges for n vertices. Option A counts the vertices, option C overcounts by two edges, and option D is the count for a graph containing two spanning structures rather than one.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original tree property question written for NETPrep; the edge count was confirmed on trees of sizes 1 through 6 during authoring.',
+      'Original tree property question written for CS Prep; the edge count was confirmed on trees of sizes 1 through 6 during authoring.',
     tags: ['discrete', 'trees', 'graphs'],
     learningObjective: 'State and justify the edge count of a tree on n vertices.',
     batch: 'EM-B1',
@@ -350,10 +350,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Running Kruskal’s algorithm: take A–B (1), then B–C (2) — skipping A–C (4) because C is already connected — then C–D (3). The spanning tree A–B–C–D uses weights 1 + 2 + 3 = 6. Option B replaces the 1-edge by the 4-edge, option C adds both heavy edges, and option D sums four edges although only three are needed for four vertices.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original graph written for NETPrep; the MST weight was recomputed independently by the validation harness using a union-find implementation.',
+      'Original graph written for CS Prep; the MST weight was recomputed independently by the validation harness using a union-find implementation.',
     verification: {
       kind: 'graph',
       vertices: ['A', 'B', 'C', 'D'],
@@ -399,10 +399,10 @@ export const questions: GateQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'The sum of degrees counts every edge twice, so 2|E| = 7 × 4 = 28, giving |E| = 14 edges. Option B forgets one vertex pair, option C reports the degree sum without halving it, and option D equals the vertex count rather than an edge count.',
-    source: 'NETPrep GATE-CS original practice bank',
+    source: 'CS Prep GATE-CS original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original handshake-lemma problem written for NETPrep; the arithmetic was recomputed independently by the validation harness (7 × 4 / 2 = 14).',
+      'Original handshake-lemma problem written for CS Prep; the arithmetic was recomputed independently by the validation harness (7 × 4 / 2 = 14).',
     verification: {
       kind: 'math',
       expression: '7 * 4 / 2',

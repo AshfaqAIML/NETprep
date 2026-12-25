@@ -27,10 +27,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       "The leading 1 indicates a negative number. Inverting 1011 gives 0100 and adding 1 gives 0101 = 5, so the value is -5. Equivalently, $1\\cdot2^3 + 0\\cdot2^2 + 1\\cdot2^1 + 1\\cdot2^0 - 2^4 = 8+0+2+1-16 = -5$. Option A mis-inverts the bits, C subtracts one less, and D ignores the sign bit.",
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      "Original number-system question authored for NETPrep; the two's complement value was independently evaluated by the bank validator.",
+      "Original number-system question authored for CS Prep; the two's complement value was independently evaluated by the bank validator.",
     verification: {
       kind: 'math',
       expression: '1*2**3 + 0*2**2 + 1*2**1 + 1*2**0 - 2**4',
@@ -67,10 +67,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'IPv6 uses 128-bit addresses, vastly expanding the address space beyond IPv4’s 32 bits. IPX and AppleTalk are legacy network protocols with different addressing schemes and are not versions of IP.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original internet question authored for NETPrep; the address lengths were checked against standard IP specifications.',
+      'Original internet question authored for CS Prep; the address lengths were checked against standard IP specifications.',
     tags: ['internet', 'ip', 'ipv6'],
     learningObjective:
       'Recall the address length of IPv6.',
@@ -102,10 +102,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The minus operator excludes pages containing the following term, so climate -change returns pages with climate but not change. AND requires both terms, OR allows either, and quotation marks require the exact phrase, so none of those expresses exclusion.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original search question authored for NETPrep; the operator semantics were checked against standard search-engine syntax.',
+      'Original search question authored for CS Prep; the operator semantics were checked against standard search-engine syntax.',
     tags: ['search', 'operators', 'exclusion'],
     learningObjective:
       'Use a Boolean exclusion operator in a search query.',
@@ -137,10 +137,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'An analytic rubric evaluates each criterion separately and gives a score for each, making strengths and weaknesses explicit. A holistic rubric gives one overall score. Neither type eliminates feedback, and both can be used with tasks other than essays, so options A, B and D are inaccurate.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original ICT-in-education question authored for NETPrep; the rubric types were checked against standard assessment terminology.',
+      'Original ICT-in-education question authored for CS Prep; the rubric types were checked against standard assessment terminology.',
     tags: ['ict-education', 'rubric', 'assessment'],
     learningObjective:
       'Distinguish analytic from holistic rubrics.',
@@ -172,10 +172,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Virtualization abstracts physical hardware so several isolated virtual machines can run on a single physical host, improving utilisation and flexibility. It does not change monitor size, remove networking, or require manual assembly, so options A, C and D are incorrect.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original cloud question authored for NETPrep; the virtualization concept was checked against standard cloud definitions.',
+      'Original cloud question authored for CS Prep; the virtualization concept was checked against standard cloud definitions.',
     tags: ['cloud', 'virtualization'],
     learningObjective:
       'Explain the primary purpose of virtualization in cloud computing.',
@@ -207,10 +207,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'OER are teaching, learning and research materials released under open licences that permit free use, adaptation and redistribution. They are not commercial copyrighted products, subscription databases or hardware, so options A, B and D do not fit.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original digital-resources question authored for NETPrep; the OER definition was checked against the UNESCO open-licence description.',
+      'Original digital-resources question authored for CS Prep; the OER definition was checked against the UNESCO open-licence description.',
     tags: ['digital-resources', 'oer', 'open-licence'],
     learningObjective:
       'Define Open Educational Resources.',
@@ -242,10 +242,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'A digital signature uses the sender’s private key to sign a hash of the message, allowing the receiver to verify who sent it and whether it was altered. It does not encrypt the content for confidentiality, compress data or affect network speed, so options A, B and D are incorrect.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original security question authored for NETPrep; the digital-signature properties were checked against standard cryptography descriptions.',
+      'Original security question authored for CS Prep; the digital-signature properties were checked against standard cryptography descriptions.',
     tags: ['security', 'digital-signature', 'integrity'],
     learningObjective:
       'Identify the security properties provided by a digital signature.',
@@ -277,10 +277,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'Cyber plagiarism is the unattributed use of material found online. Proper citation, original work and licensed use with permission are all legitimate practices, so options A, B and C are not plagiarism.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original cyber-ethics question authored for NETPrep; the plagiarism definition was checked against standard academic-integrity guidelines.',
+      'Original cyber-ethics question authored for CS Prep; the plagiarism definition was checked against standard academic-integrity guidelines.',
     tags: ['cyber-ethics', 'plagiarism', 'academic-integrity'],
     learningObjective:
       'Recognise cyber plagiarism.',
@@ -312,10 +312,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'A blockchain is a distributed ledger in which blocks of transactions are linked by cryptographic hashes, making tampering evident. It is not centrally controlled, not a firewall and not an image format, so options A, C and D are incorrect.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original emerging-technology question authored for NETPrep; the blockchain definition was checked against standard descriptions.',
+      'Original emerging-technology question authored for CS Prep; the blockchain definition was checked against standard descriptions.',
     tags: ['emerging-tech', 'blockchain', 'distributed-ledger'],
     learningObjective:
       'Define blockchain.',
@@ -347,10 +347,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'E-governance typically begins with a static web presence, moves to two-way interaction, then enables online transactions, and finally integrates services across agencies. Thus the order is II, I, III, IV. Option A starts with interaction, B places integration before transaction, and D reverses the whole progression.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original sequencing question authored for NETPrep; the e-governance maturity progression was checked against standard stage models.',
+      'Original sequencing question authored for CS Prep; the e-governance maturity progression was checked against standard stage models.',
     tags: ['digital-governance', 'e-governance', 'maturity-stages'],
     learningObjective:
       'Order the stages of e-governance by increasing interactivity.',
@@ -382,10 +382,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'AI-based adaptive systems use learner data such as response times and accuracy to tailor the sequence and difficulty of content, so personalisation is supported. Reason (R) states exactly that mechanism, so it explains the assertion. Options B, C and D fail because both statements are accurate and R is the justification for A.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original assertion-reason question authored for NETPrep; the adaptive-learning claim was checked against standard descriptions of AI in education.',
+      'Original assertion-reason question authored for CS Prep; the adaptive-learning claim was checked against standard descriptions of AI in education.',
     tags: ['emerging-tech', 'ai', 'adaptive-learning'],
     learningObjective:
       'Relate adaptive learning systems to personalised education.',

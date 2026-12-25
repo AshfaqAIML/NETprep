@@ -19,7 +19,7 @@ Deep contracts, schemas and error semantics for group 1:
 - JSON bodies and responses. Errors carry
   `{ error: { code, message, ...context } }` (v1 namespace: documented
   per-endpoint in 30-portable-package.md).
-- Identity: a NETPrep session cookie **or** an integration assertion
+- Identity: a CS Prep session cookie **or** an integration assertion
   (`Authorization: Bearer <assertion>` on the v1 namespace). Assertion
   failures are always errors — a bad token never degrades silently.
 - Anonymous access gets the `demo-user` identity: catalogue discovery is

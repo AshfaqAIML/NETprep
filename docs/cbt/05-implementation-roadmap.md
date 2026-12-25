@@ -49,7 +49,7 @@ Sequencing rule: **stabilize the live environment first, then build platform cap
 
 ## Phase 3 — User-facing integration
 
-**Goal:** CBT becomes part of each student's NETPrep life, not an island.
+**Goal:** CBT becomes part of each student's CS Prep life, not an island.
 
 | # | Task | Files / touchpoints |
 |---|---|---|

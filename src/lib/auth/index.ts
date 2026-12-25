@@ -11,7 +11,7 @@ import { logSecurityEvent } from '@/lib/security/audit'
 import { isSecureCookieMode } from '@/lib/security/cookies'
 
 /**
- * NextAuth configuration for NETPrep Hub.
+ * NextAuth configuration for CS Prep.
  *
  * Supports:
  * - Credentials (email + password) — always available

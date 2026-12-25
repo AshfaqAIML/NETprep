@@ -27,10 +27,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'The World Commission on Environment and Development, in its 1987 report Our Common Future, framed sustainable development as development that meets present needs while safeguarding the ability of future generations to meet theirs, placing intergenerational equity at the core of the idea. Option A equates development with growth alone, which the concept explicitly rejects. Option B is a misreading: sustainable development seeks prosperity and environmental protection together, not a shutdown of industry. Option C describes income equality, which is at most one strand of the sustainability idea.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the definition was checked against the Brundtland report’s formulation and options were reviewed for a single defensible key.',
+      'Original question written for CS Prep; the definition was checked against the Brundtland report’s formulation and options were reviewed for a single defensible key.',
     tags: ['environment', 'sustainable-development'],
     learningObjective:
       'State the Brundtland definition of sustainable development and its core principle.',
@@ -62,10 +62,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The 2030 Agenda set 17 Sustainable Development Goals — spanning poverty, hunger, health, education, gender equality, energy, climate action and more — with 169 associated targets running to the year 2030. Eight is the number of the earlier Millennium Development Goals, which is exactly the confusion option A relies on. Ten and twenty-one are distractor counts with no basis in the framework.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the count was checked against the published 2030 Agenda and options were reviewed for a single defensible key.',
+      'Original question written for CS Prep; the count was checked against the published 2030 Agenda and options were reviewed for a single defensible key.',
     tags: ['sdg', 'sustainable-development'],
     learningObjective:
       'Recall the number of Sustainable Development Goals and the Agenda under which they were adopted.',
@@ -97,10 +97,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Agenda 21 is the comprehensive, non-binding action programme agreed at the United Nations Conference on Environment and Development — the Rio Earth Summit of 1992 — setting out how governments, communities and major groups could pursue sustainable development into the twenty-first century. It is not a binding treaty, so option A fails. The 17 goals belong to the 2030 Agenda adopted in 2015, so option C confuses two different frameworks. Indigenous peoples’ rights were addressed in a separate United Nations declaration, not in Agenda 21.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the description was checked against the standard account of the Rio Earth Summit outcomes and options were reviewed for a single defensible key.',
+      'Original question written for CS Prep; the description was checked against the standard account of the Rio Earth Summit outcomes and options were reviewed for a single defensible key.',
     tags: ['sdg', 'sustainable-development', 'agenda-21'],
     learningObjective: 'Describe the nature and origin of Agenda 21.',
     batch: 'P1-U09-B3',
@@ -133,10 +133,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'SDG 1 is “End poverty in all its forms everywhere”, so (a) pairs with No Poverty. SDG 4 is “Ensure inclusive and equitable quality education”, so (b) pairs with Quality Education. SDG 7 is “Ensure access to affordable, reliable, sustainable and modern energy for all”, so (c) pairs with Affordable and Clean Energy. SDG 13 is “Take urgent action to combat climate change and its impacts”, so (d) pairs with Climate Action. The remaining codes scramble these number–theme pairings.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the goal themes were checked against the official SDG titles and options were reviewed for a single defensible key.',
+      'Original question written for CS Prep; the goal themes were checked against the official SDG titles and options were reviewed for a single defensible key.',
     tags: ['sdg', 'goal-mapping'],
     learningObjective: 'Map selected SDG numbers to their official themes.',
     batch: 'P1-U09-B3',
@@ -168,10 +168,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The passage states two commitments in the Agenda’s own words — universality, meaning the goals bind all countries morally rather than only poor ones, and leaving no one behind, meaning those furthest behind are reached first — and option B combines exactly these two points. Option A contradicts the stated universality. Option C overreaches: the Agenda is a political undertaking, not a treaty, and nothing in the passage claims legal force. The critic’s remark is presented as an outside objection, not the Agenda’s own position, so option D is unsupported.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original passage written for NETPrep; the wording follows the published language of the 2030 Agenda and options were reviewed for a single defensible key.',
+      'Original passage written for CS Prep; the wording follows the published language of the 2030 Agenda and options were reviewed for a single defensible key.',
     tags: ['sdg', 'sustainable-development', 'equity'],
     learningObjective:
       'Draw the inference about the 2030 Agenda that a passage best supports and reject unsupported readings.',
@@ -203,10 +203,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'The justification values the forest instrumentally — for the services and revenue it yields people — which is the hallmark of anthropocentric, human-centred environmental ethics. Ecocentric ethics would claim intrinsic value for the whole ecosystem irrespective of human benefit, and biocentric ethics would centre the inherent worth of living beings; the subject matter overlaps, but the stated reason is what classifies the argument, so options B and C misclassify it. Option D fails because an appeal to value, however human-centred, is still an ethical argument.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the ethical categories were checked against standard environmental-ethics usage and options were reviewed for a single defensible key.',
+      'Original question written for CS Prep; the ethical categories were checked against standard environmental-ethics usage and options were reviewed for a single defensible key.',
     tags: ['environment', 'environmental-ethics'],
     learningObjective:
       'Classify an environmental argument as anthropocentric, ecocentric or biocentric based on its stated justification.',
@@ -238,10 +238,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Intergenerational equity — the moral core of the Brundtland idea of sustainable development — holds that people yet to be born have genuine claims: the present generation may not consume the resource base that future people will need in order to live comparably. Inability to vote is irrelevant to holding a moral claim, so the premise of option A is rejected. Option C asserts a purely extractive view of value that conservation ethics denies. Option D invents a fact: no such universal legal representation exists, and the objection to the argument is ethical rather than institutional.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original scenario written for NETPrep; the principle follows standard sustainability ethics and options were reviewed for a single defensible key.',
+      'Original scenario written for CS Prep; the principle follows standard sustainability ethics and options were reviewed for a single defensible key.',
     tags: ['environmental-ethics', 'intergenerational-equity'],
     learningObjective: 'Evaluate an argument against the principle of intergenerational equity.',
     batch: 'P1-U09-B3',
@@ -272,10 +272,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'A states the precautionary principle correctly: it shifts the burden of justification onto the proponent of a risky activity and permits preventive measures while scientific uncertainty remains — the approach captured in Principle 15 of the Rio Declaration. R asserts the exact opposite of the principle, which exists precisely because lack of full certainty must not be used as a reason for postponing cost-effective preventive measures. Hence A is true while R is false, and the other codes misjudge one statement or the other.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the principle was checked against the Rio Declaration’s precautionary language and options were reviewed for a single defensible key.',
+      'Original question written for CS Prep; the principle was checked against the Rio Declaration’s precautionary language and options were reviewed for a single defensible key.',
     tags: ['environmental-ethics', 'precautionary-principle'],
     learningObjective:
       'Judge the truth of an assertion and its reason about the burden of proof under the precautionary principle.',
@@ -309,10 +309,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'The Water Act of 1974 established the Central and State Pollution Control Boards to prevent and control water pollution, so (a) pairs with (ii). The Environment (Protection) Act of 1986, enacted after the Bhopal gas leak in the wake of the Stockholm Conference, serves as the umbrella statute arming the Centre to act across the whole range of environmental matters, including hazardous substances, so (b) pairs with (i). The Wildlife (Protection) Act of 1972 protects wild animals and plants and provides for sanctuaries and national parks, so (c) pairs with (iv). The National Green Tribunal, established in 2010, provides specialised and fast-track environmental adjudication, so (d) pairs with (iii). The other codes swap these mandates.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the mandates were checked against the widely known provisions of the listed laws and options were reviewed for a single defensible key.',
+      'Original question written for CS Prep; the mandates were checked against the widely known provisions of the listed laws and options were reviewed for a single defensible key.',
     tags: ['environment', 'environmental-law'],
     learningObjective:
       'Match major Indian environmental laws and institutions with their principal mandates.',
@@ -344,10 +344,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Before the event, mitigation reduces the impact a hazard can cause — embankments, building codes, land-use controls — and preparedness builds readiness through plans, drills, early warning and relief stockpiles. When the hazard strikes, response delivers rescue and immediate relief, and once the acute phase passes, recovery rebuilds livelihoods and infrastructure. The conventional cycle therefore reads mitigation, preparedness, response, recovery. Option B starts with preparedness before mitigation and misplaces response. Option C has response arriving before any preparedness exists. Option D begins with the post-event phases, which cannot precede the event itself.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the phase order follows the widely taught disaster-management cycle and options were reviewed for a single defensible key.',
+      'Original question written for CS Prep; the phase order follows the widely taught disaster-management cycle and options were reviewed for a single defensible key.',
     tags: ['disaster-management', 'disaster-cycle'],
     learningObjective:
       'Order the four phases of the disaster-management cycle for a hazard that has not yet occurred.',
@@ -378,10 +378,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'The Sendai Framework for Disaster Risk Reduction 2015–2030, adopted at the Third UN World Conference on Disaster Risk Reduction held in Sendai, Japan, guides countries in preventing new disaster risk, reducing existing risk and strengthening resilience; it is a voluntary, people-centred agreement. Ozone-depleting substances are governed by the Montreal Protocol, so option C names the wrong regime. Emission targets belong to the climate agreements such as the Kyoto Protocol, ruling out option D, and option B describes trade policy rather than the Framework’s purpose.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the purpose was checked against the published outline of the Sendai Framework and options were reviewed for a single defensible key.',
+      'Original question written for CS Prep; the purpose was checked against the published outline of the Sendai Framework and options were reviewed for a single defensible key.',
     tags: ['disaster-management', 'sendai-framework'],
     learningObjective: 'Identify the primary purpose of the Sendai Framework for Disaster Risk Reduction.',
     batch: 'P1-U09-B3',

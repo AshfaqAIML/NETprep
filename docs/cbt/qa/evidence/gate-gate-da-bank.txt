@@ -7,7 +7,7 @@
   PASS  no GATE-DA row claims a UGC syllabus unit code
   PASS  no GATE-DA row is flagged as a previous-year question
   PASS  every GATE-DA row is classified as original practice material
-  PASS  every GATE-DA row names the NETPrep GATE-DA original practice bank as source
+  PASS  every GATE-DA row names the CS Prep GATE-DA original practice bank as source
   PASS  every GATE-DA row names the GATE DA exam
   PASS  every published GATE-DA row carries the editorial verified stamp
   PASS  73 GATE-DA rows carry executable verification evidence (73)

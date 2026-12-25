@@ -19,7 +19,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "NETPrep Hub — UGC NET, GATE CS&IT & GATE DS&AI Preparation Platform",
+  title: "CS Prep — UGC NET, GATE CS&IT & GATE DS&AI Preparation Platform",
   description:
     "Exam-real CBT mock tests and sectional practice for UGC NET, GATE CS&IT and GATE DS&AI — plus books, notes, cheat sheets, PYQs and progress tracking in one unified platform.",
   keywords: [
@@ -37,10 +37,10 @@ export const metadata: Metadata = {
     "CBT mock test",
     "Mock Test",
     "PYQ",
-    "NETPrep Hub",
+    "CS Prep",
   ],
-  authors: [{ name: "NETPrep Hub" }],
-  applicationName: "NETPrep Hub",
+  authors: [{ name: "CS Prep" }],
+  applicationName: "CS Prep",
   manifest: "/manifest.webmanifest",
   icons: {
     icon: [
@@ -50,10 +50,10 @@ export const metadata: Metadata = {
     apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180" }],
   },
   openGraph: {
-    title: "NETPrep Hub — UGC NET, GATE CS&IT & GATE DS&AI Preparation Platform",
+    title: "CS Prep — UGC NET, GATE CS&IT & GATE DS&AI Preparation Platform",
     description:
       "Prepare smarter for UGC NET, GATE CS&IT and GATE DS&AI. Exam-real CBT mock tests, sectional practice, PYQs, notes and analytics in one place.",
-    siteName: "NETPrep Hub",
+    siteName: "CS Prep",
     type: "website",
   },
 };

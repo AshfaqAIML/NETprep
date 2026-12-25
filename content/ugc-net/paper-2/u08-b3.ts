@@ -27,10 +27,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'The character stream is first grouped into tokens by the lexical analyser; the syntax analyser then parses the token stream into a parse tree; the semantic analyser type-checks and annotates it; the annotated tree is lowered to an intermediate representation such as three-address code; the optimiser improves that intermediate code; and finally the code generator emits target code. Option A swaps the first two phases, but grouping characters into tokens must precede parsing those tokens. Option B puts semantic analysis before a parse tree exists to annotate. Option D optimises before any intermediate code has been produced to work on.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the phase order was checked against the standard phase structure of a conventional compiler.',
+      'Original question written for CS Prep; the phase order was checked against the standard phase structure of a conventional compiler.',
     tags: ['compiler-phases', 'compiler-design'],
     learningObjective:
       'Order the phases of a compiler and justify why each phase needs the output of the previous one.',
@@ -62,10 +62,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'The scanner partitions the statement into the tokens: identifier $rate$, assignment operator $=$, identifier $rate$, multiplication operator $*$, real constant $0.5$ and the semicolon, for a total of $2 + 1 + 3 = 6$ tokens. The count 5 typically forgets the semicolon or the assignment operator, both of which are genuine tokens. The count 7 splits $0.5$ into pieces such as $0$, $.$ and $5$, but the longest-match rule makes the scanner return one real-literal token. The count 8 has no justification in the statement. The harness re-evaluates the token arithmetic independently.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the token split of the statement was written out by hand and the count was re-evaluated by the bank validator.',
+      'Original question written for CS Prep; the token split of the statement was written out by hand and the count was re-evaluated by the bank validator.',
     verification: {
       kind: 'math',
       expression: '2 + 1 + 3',
@@ -103,10 +103,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'From $S \\to Ab$ we take $FIRST(A)$, which is $\\{a, \\varepsilon\\}$. Since $A$ can derive the empty string, the terminal $b$ that follows it can also begin a string derived from $S$, so $FIRST(S) = \\{a, b\\}$. Option B ignores the nullable prefix $A$. Option C ignores that $S$ can start with $a$. Option D is the classic error of copying the $\\varepsilon$ of $FIRST(A)$ into $FIRST(S)$; that would mean $S \\Rightarrow \\varepsilon$, but every $S$-derivation ends with the terminal $b$, so $S$ never derives the empty string. The harness program computes the FIRST sets by a fixpoint algorithm and prints the result for $S$.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; FIRST sets were derived by hand and re-computed by a fixpoint program executed by the bank validator.',
+      'Original question written for CS Prep; FIRST sets were derived by hand and re-computed by a fixpoint program executed by the bank validator.',
     verification: {
       kind: 'code',
       language: 'javascript',
@@ -145,10 +145,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'An LR(0) parser decides reductions with no lookahead at all, so it handles the fewest grammars. SLR(1) uses the same LR(0) item automaton but consults FOLLOW sets as lookaheads, resolving some conflicts and handling strictly more grammars. LALR(1) uses exact one-symbol lookaheads computed per item, which is at least as strong as the FOLLOW approximation, and is obtained from CLR(1) by merging states with identical cores. CLR(1), which keeps the unmerged LR(1) state set, is the most powerful. So the inclusion chain is LR(0) ⊂ SLR(1) ⊂ LALR(1) ⊂ CLR(1). Option A wrongly promotes SLR(1) above LR(0) in the wrong slot; option B swaps SLR(1) and LALR(1); option C reverses the entire chain. All four classes recognise exactly the deterministic context-free languages, but the grammars they can be built from differ.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the inclusion relations among LR parser classes were checked against the standard lookahead refinement chain LR(0), SLR(1), LALR(1), CLR(1).',
+      'Original question written for CS Prep; the inclusion relations among LR parser classes were checked against the standard lookahead refinement chain LR(0), SLR(1), LALR(1), CLR(1).',
     tags: ['lr-parsing', 'parser-power', 'parsing'],
     learningObjective:
       'Order LR parser classes by the grammars they accept and justify each strict inclusion.',
@@ -180,10 +180,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'An LL(1) parser is a top-down predictive parser that chooses productions using FIRST and, when a prefix is nullable, FOLLOW sets, so A matches III. An LR(0) parser reduces purely on the completed item, with no lookahead at all, so B matches II. SLR(1) keeps the LR(0) item automaton and only uses FOLLOW sets of the left-hand-side nonterminal as approximate lookaheads, so C matches IV. LALR(1) first constructs the full LR(1) item set with exact lookaheads and then merges states whose LR(0) cores agree, so D matches I. Option B swaps the SLR(1) and LALR(1) characteristics, option A swaps LR(0) with LALR(1), and option D misassigns the predictive-parser property to SLR(1).',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; each parser-to-characteristic pairing was checked against the standard construction of LL(1), LR(0), SLR(1) and LALR(1) parsers.',
+      'Original question written for CS Prep; each parser-to-characteristic pairing was checked against the standard construction of LL(1), LR(0), SLR(1) and LALR(1) parsers.',
     tags: ['parsing', 'll1', 'lr-parsing', 'parser-construction'],
     learningObjective:
       'Associate each parser construction with the lookahead machinery that defines it.',
@@ -215,10 +215,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'A',
     explanation:
       'Synthesized attributes flow bottom-up: the attribute value at a node is a function of the attribute values at its children, as when the value of an expression node is computed from the values of its operand subtrees. Option B actually describes inherited attributes, which are computed from the parent and left siblings and flow downward and rightward through the tree. Option C reverses the direction of flow in the opposite way. Option D is false because a definition may use only synthesized attributes (an S-attributed definition) or only inherited ones; nothing forces both kinds on every symbol.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the direction of attribute dependency for synthesized and inherited attributes was checked against the standard definition of syntax-directed definitions.',
+      'Original question written for CS Prep; the direction of attribute dependency for synthesized and inherited attributes was checked against the standard definition of syntax-directed definitions.',
     tags: ['syntax-directed-translation', 'attributes', 'sdd'],
     learningObjective:
       'Distinguish synthesized from inherited attributes by the direction of dependency in the parse tree.',
@@ -252,10 +252,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'D',
     explanation:
       'There are five three-address instructions, and each becomes exactly one quadruple: four arithmetic quadruples for the operations +, *, -, / that produce $t1$ through $t4$, plus one quadruple of the form (=, t4, -, x) for the final copy, giving $4 + 1 = 5$. The answer 4 is the common error of treating the copy instruction as free and not recording it. The answer 3 counts only the quadruples whose arguments are both named source operands, and 6 over-counts by treating the assignment twice. The harness recomputes the total independently.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the quadruple list was written out instruction by instruction and the count was re-evaluated by the bank validator.',
+      'Original question written for CS Prep; the quadruple list was written out instruction by instruction and the count was re-evaluated by the bank validator.',
     verification: {
       kind: 'math',
       expression: '4 + 1',
@@ -293,10 +293,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'B',
     explanation:
       'Constant folding evaluates expressions whose operands are known constants at compile time, so 2 * 3.14 becomes 6.28 (A-II). Common subexpression elimination stores a repeated expression such as b * c in a temporary once and reuses that temporary (B-IV). Dead-code elimination removes instructions whose results can never influence the program output, such as an assignment that is never read (C-III). Peephole optimization slides a small window over the target code and applies local patterns, of which replacing a jump to a jump by a direct jump is the classic example (D-I). Option A swaps the elimination techniques; option C misassigns folding; option D swaps the elimination and peephole illustrations.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; each technique-to-transformation pairing was checked against the standard definitions of the four local optimization techniques.',
+      'Original question written for CS Prep; each technique-to-transformation pairing was checked against the standard definitions of the four local optimization techniques.',
     tags: ['code-optimization', 'local-optimization', 'compiler-optimizations'],
     learningObjective:
       'Match optimization techniques with the transformations that characterise them.',
@@ -328,10 +328,10 @@ export const questions: UgcQuestion[] = [
     correctAnswer: 'C',
     explanation:
       'Assertion A is the defining feature of peephole optimization: the compiler slides a small window over the generated code and rewrites patterns such as redundant loads and stores, jump chains, and algebraic identities locally. Reason R is false, and this is exactly why peephole optimization is cheap and runs late in compilation: its safety comes from the local pattern itself, not from global analysis. Typical transformations are locally checkable, for instance deleting a load immediately followed by a store of the same location. Since R asserts the opposite requirement, C is the correct choice; option A or B would endorse the mistaken need for whole-program analysis.',
-    source: 'NETPrep original practice bank',
+    source: 'CS Prep original practice bank',
     sourceType: 'practice',
     provenance:
-      'Original question written for NETPrep; the locality of peephole transformations was checked against the standard characterization of peephole optimization.',
+      'Original question written for CS Prep; the locality of peephole transformations was checked against the standard characterization of peephole optimization.',
     tags: ['peephole-optimization', 'code-optimization'],
     learningObjective:
       'Recognise that peephole optimization is defined by local, window-based rewriting rather than global analysis.',
