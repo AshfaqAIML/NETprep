@@ -6,6 +6,7 @@ import { useAppStore, type ViewKey } from '@/lib/store'
 const PLATFORM_LINKS: { label: string; view: ViewKey }[] = [
   { label: 'Home', view: 'home' },
   { label: 'Subjects', view: 'subjects' },
+  { label: 'GATE CS&IT Course', view: 'gate-course' },
   { label: 'Resources', view: 'resources' },
   { label: 'Articles', view: 'articles' },
   { label: 'Exam Info', view: 'exam-info' },
@@ -13,13 +14,26 @@ const PLATFORM_LINKS: { label: string; view: ViewKey }[] = [
   { label: 'Admin', view: 'admin' },
 ]
 
-const PREP_LINKS: { label: string; view: ViewKey }[] = [
-  { label: 'Paper I', view: 'subjects' },
-  { label: 'Paper II', view: 'subjects' },
+/** One link per preparation programme — the footer's exam coverage story. */
+const PROGRAMME_LINKS: { label: string; view: ViewKey }[] = [
+  { label: 'UGC NET Paper I', view: 'subjects' },
+  { label: 'UGC NET Paper II', view: 'subjects' },
+  { label: 'GATE CS&IT Subjects', view: 'gate-course' },
   { label: 'PYQs', view: 'pyqs' },
-  { label: 'Mock Tests', view: 'mock-tests' },
+  { label: 'Mock Tests (all exams)', view: 'mock-tests' },
   { label: 'Cheat Sheets', view: 'cheat-sheets' },
   { label: 'Revision', view: 'revision' },
+]
+
+/** Official external portals — one per exam authority, plus help/legal. */
+const OFFICIAL_LINKS: { label: string; href?: string; view?: ViewKey }[] = [
+  { label: 'NTA UGC NET', href: 'https://ugcnet.nta.ac.in/' },
+  { label: 'UGC Official', href: 'https://www.ugc.gov.in/' },
+  { label: 'GATE 2027 (IIT Madras)', href: 'https://gate2027.iitm.ac.in/' },
+  { label: 'GOAPS Portal', href: 'https://goaps.iitm.ac.in/' },
+  { label: 'Help & FAQ', view: 'faq' },
+  { label: 'Privacy Policy' },
+  { label: 'Terms of Use' },
 ]
 
 export function Footer() {
@@ -38,7 +52,7 @@ export function Footer() {
               <span className="text-base font-bold tracking-tight">NETPrep Hub</span>
             </div>
             <p className="text-sm text-muted-foreground text-balance max-w-xs">
-              A complete digital preparation ecosystem for UGC NET aspirants — notes, practice, mock tests, analytics & planner in one place.
+              A complete digital preparation ecosystem for UGC NET, GATE CS&IT and GATE DS&AI aspirants — notes, courses, practice, mock tests, analytics & planner in one place.
             </p>
             <div className="flex items-center gap-1">
               <a
@@ -95,11 +109,11 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Preparation */}
+          {/* Programmes */}
           <div>
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-foreground mb-3">Preparation</h4>
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-foreground mb-3">Programmes</h4>
             <ul className="space-y-2 text-sm">
-              {PREP_LINKS.map((l) => (
+              {PROGRAMME_LINKS.map((l) => (
                 <li key={l.label}>
                   <button
                     onClick={() => navigate(l.view)}
@@ -116,43 +130,36 @@ export function Footer() {
           <div>
             <h4 className="text-xs font-semibold uppercase tracking-wider text-foreground mb-3">Official</h4>
             <ul className="space-y-2 text-sm">
-              <li>
-                <a
-                  href="https://ugcnet.nta.ac.in/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  NTA UGC NET <ExternalLink className="h-3 w-3" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://www.ugc.gov.in/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  UGC Official <ExternalLink className="h-3 w-3" />
-                </a>
-              </li>
-              <li>
-                <button
-                  onClick={() => navigate('faq')}
-                  className="text-muted-foreground hover:text-foreground transition-colors text-left"
-                >
-                  Help & FAQ
-                </button>
-              </li>
-              <li className="text-muted-foreground">Privacy Policy</li>
-              <li className="text-muted-foreground">Terms of Use</li>
+              {OFFICIAL_LINKS.map((l) => (
+                <li key={l.label}>
+                  {l.href ? (
+                    <a
+                      href={l.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-muted-foreground hover:text-foreground transition-colors"
+                    >
+                      {l.label} <ExternalLink className="h-3 w-3" />
+                    </a>
+                  ) : l.view ? (
+                    <button
+                      onClick={() => l.view && navigate(l.view)}
+                      className="text-muted-foreground hover:text-foreground transition-colors text-left"
+                    >
+                      {l.label}
+                    </button>
+                  ) : (
+                    <span className="text-muted-foreground">{l.label}</span>
+                  )}
+                </li>
+              ))}
             </ul>
           </div>
         </div>
 
         <div className="mt-8 border-t border-border pt-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-muted-foreground">
-          <p>© {new Date().getFullYear()} NETPrep Hub. Independently operated — not affiliated with NTA or UGC.</p>
-          <p>Built for serious UGC NET aspirants · Demo data for educational purposes</p>
+          <p>© {new Date().getFullYear()} NETPrep Hub. Independently operated — not affiliated with NTA, UGC, IIT Madras or the GATE committee.</p>
+          <p>Built for serious UGC NET, GATE CS&IT & GATE DS&AI aspirants · Demo data for educational purposes</p>
         </div>
       </div>
     </footer>

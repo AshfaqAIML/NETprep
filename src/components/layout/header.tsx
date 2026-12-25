@@ -231,7 +231,7 @@ export function Header() {
               </div>
               <div className="mt-4 rounded-lg border border-dashed bg-muted/40 p-3 text-xs text-muted-foreground">
                 <div className="font-medium text-foreground mb-1">Demo Account</div>
-                Signed in as <span className="font-mono text-foreground">Kamraan</span> · preparing for UGC NET JRF (Computer Science)
+                Signed in as <span className="font-mono text-foreground">Kamraan</span> · preparing for UGC NET, GATE CS&IT & GATE DS&AI
               </div>
 
               {/* Mobile auth — shows Sign Out when logged in */}
